@@ -69,6 +69,7 @@ def main():
                                    cwd=K.ROOT, timeout=15, capture_output=True, stdin=subprocess.DEVNULL)
                 if r.returncode == 0:
                     print("열려 있던 탭을 앞으로 가져옴")
+                    next_step(kws)
                     return
         except subprocess.SubprocessError:
             pass  # 못 찾으면 새로 연다
@@ -77,6 +78,13 @@ def main():
         subprocess.run(cmd, cwd=K.ROOT, timeout=40, check=True, stdin=subprocess.DEVNULL)
     except subprocess.SubprocessError as e:
         sys.exit(f"탭 열기 실패: {type(e).__name__}")
+    next_step(kws)
+
+
+def next_step(kws):
+    # 2026-12-07 사용자 「키워드 검색하면 제목5개 추천해야하잖아. 왜 안하지?」 — 조사만 하고 끝내지 않게 출력에 다음 일을 박는다
+    print(f"\n다음: 추천 제목 5개 — {', '.join(kws)} (keyword SKILL.md 2번 advise: 상세 데이터로 제목 5개 만들고 저장 → 답에 결과 한 줄 + 제목 5개. 묻지 말고 바로)")
+    sys.stdout.flush()
 
 
 if __name__ == "__main__":
