@@ -131,17 +131,11 @@ def main():
         sys.exit(f"파일이 없습니다: {rel}  (별명은 --list)")
     url = f"http://127.0.0.1:{PORT}/" + urllib.parse.quote(rel)
 
+    # 8765 가 다른 폴더(원본·시험 폴더)를 띄우고 있으면 이 폴더 서버로 바꾼다 (2026-12-07)
+    sys.path.insert(0, str(SCRIPTS))
+    import serve
+    print("서버", serve.ensure(ROOT, PORT, start=start_server))
     code = status(url)
-    if code is None:
-        start_server()
-        for _ in range(40):
-            time.sleep(0.25)
-            code = status(url)
-            if code is not None:
-                break
-        print("서버 켬")
-    else:
-        print("서버 이미 켜져 있음")
     if code != 200:
         sys.exit(f"서버 응답 {code}: {url}  (포트 {PORT}를 다른 서버가 쓰는지 확인)")
 

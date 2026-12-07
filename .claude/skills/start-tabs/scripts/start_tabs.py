@@ -117,14 +117,13 @@ def explorer_port():
 
 def root_server():
     """8765 프로젝트 루트 서버 (플래너 보기.html · 키워드 상세 링크가 같은 서버에서 열림)"""
-    url = f"http://127.0.0.1:{ROOT_PORT}{PLANNER_URL_PATH}"
-    if http(url)[0] == 200:
-        log(f"루트 서버 {ROOT_PORT} 이미 켜짐")
-        return
-    spawn([sys.executable, str(TAB / "serve.py"), str(ROOT_PORT)], PROJ)
-    if not wait_until(lambda: http(url)[0] == 200):
-        raise SystemExit("루트 서버(8765)를 못 켬")
-    log(f"루트 서버 {ROOT_PORT} 켬")
+    # 다른 폴더(예: 원본과 시험 폴더)가 8765 를 잡고 있으면 그 플래너가 뜨므로 이 폴더 서버로 바꾼다 (2026-12-07)
+    sys.path.insert(0, str(TAB))
+    import serve
+    r = serve.ensure(PROJ, ROOT_PORT, log, start=lambda: spawn([sys.executable, str(TAB / "serve.py"), str(ROOT_PORT)], PROJ))
+    if r not in ("이미", "켬", "바꿈"):
+        raise SystemExit("루트 서버: " + r)
+    log(f"루트 서버 {ROOT_PORT} {r}")
 
 
 def redirect_page(url, name):
