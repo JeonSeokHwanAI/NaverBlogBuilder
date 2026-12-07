@@ -136,7 +136,11 @@ def main():
         tmp.unlink()
     else:
         shutil.copyfile(tmp, out)
-        if out.stat().st_size != tmp.stat().st_size:
+        for _ in range(15):   # 구글 드라이브는 쓴 직후 크기를 늦게 알려 줌(12-07 같은 크기인데 멈춤) → 기다렸다 다시 잼
+            if out.stat().st_size == tmp.stat().st_size:
+                break
+            time.sleep(2)
+        else:
             sys.exit("드라이브 복사 크기가 다름 — 다시 실행")
         tmp.replace(LAST)
         lap("드라이브로 복사 끝")
