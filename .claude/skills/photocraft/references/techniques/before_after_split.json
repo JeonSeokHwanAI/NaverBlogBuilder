@@ -1,0 +1,245 @@
+{
+ "id": "before_after_split",
+ "name": "전후 비교 (좌우 분할·사선 분할 + BEFORE/AFTER 라벨)",
+ "category": "composite",
+ "looks_like": [
+  "한 장 안에 같은 장면의 전(왼쪽)·후(오른쪽)가 정확히 반반 이어 붙어 있음(사이 틈 없음)",
+  "왼쪽 위 'BEFORE', 오른쪽 아래 'AFTER' — 얇은 대문자 산세리프, 짙은 회색, 사진 위에 직접",
+  "또는 사선(약 40°)으로 잘린 분할 + 진회색 얇은 띠(약 8px)가 경계선",
+  "가로로 긴 SNS 비율(1200×630)"
+ ],
+ "use_for": [
+  "인테리어·정리·청소 전후",
+  "보정·편집 전후(사진 보정 강좌)",
+  "다이어트·피부·헤어 변화 후기"
+ ],
+ "source": [
+  {
+   "title": "How to Make Before and After Images (Corel PaintShop Pro, 서면 튜토리얼 PDF)",
+   "url": "https://learn.corel.com/wp-content/uploads/2022/03/PSP-BeforeAfterImages-WrittenTutorial.pdf"
+  },
+  {
+   "title": "PaintShop Pro Before and After Images (Corel Discovery Center)",
+   "url": "https://learn.corel.com/tutorials/paintshop-pro-before-and-after-images/"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  630
+ ],
+ "key_idea": "캔버스 높이에 맞춰 각 사진을 '폭의 절반 × 전체 높이'(1200×630이면 600×630)로 리사이즈+크롭해 좌우에 딱 붙인다. 사선 버전은 after를 위에 올리고 얇은 직사각형 띠를 기울여 놓은 뒤, 띠 한쪽의 after를 지워 before가 비치게.",
+ "photoshop_original": {
+  "sizes": {
+   "facebook": "1200×630",
+   "instagram": "1080×1080",
+   "twitter": "1024×512"
+  },
+  "sideBySide": {
+   "canvas": "1200×630, 투명",
+   "eachImage": "높이 630으로 리사이즈 → 폭 600으로 크롭",
+   "place": "before는 캔버스 왼쪽 끝, after는 오른쪽 끝에 정렬(Align)",
+   "labels": "Text 도구로 'Before', 'After'"
+  },
+  "labelsMeasured": {
+   "BEFORE": "왼쪽 위, 글자 상자 x41~214 · y28~78 (대문자 높이 약 50px)",
+   "AFTER": "오른쪽 아래, 글자 상자 x1008~1188 · y534~588",
+   "color": "#46464B 근처 짙은 회색",
+   "font": "얇은 고딕 대문자(콘덴스드)"
+  },
+  "diagonalSplit": {
+   "order": "before 위에 after를 새 레이어로",
+   "divider": "Rectangle 도구로 얇은 세로 직사각형, 캔버스 위아래 밖까지 길게 → 원하는 각도로 회전(가운데·비대칭 자유)",
+   "measuredDivider": "결과 이미지에서 가로 폭 약 10px(수직 두께 약 7~8px), 색 #46464E 근처, 기울기 약 41°(세로 기준)",
+   "reveal": "점-대-점 올가미로 띠 왼쪽을 선택 → after 레이어에서 Delete → before가 비침"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "before.png / after.png (같은 구도. 다르면 정렬 먼저)"
+  ],
+  "steps": [
+   {
+    "do": "캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 630,
+     "background": "white"
+    }
+   },
+   {
+    "do": "before: 폭 600으로 줄이고(비율 유지) 630 높이로 크롭 후 복사",
+    "cmd": "image.imageSize",
+    "params": {
+     "width": 600
+    },
+    "note": "검증: imageSize에 width만 주면 비율 유지(1259×1696 → 600×808). 세로 사진이라 y 90부터 잘라 책상이 들어가게(별 표시도 잘림)",
+    "then": [
+     {
+      "cmd": "image.crop",
+      "params": {
+       "x": 0,
+       "y": 90,
+       "width": 600,
+       "height": 630
+      }
+     },
+     {
+      "cmd": "layer.copyToDocument",
+      "params": {
+       "document": 0,
+       "name": "BEFORE사진",
+       "at": [
+        300,
+        315
+       ]
+      },
+      "note": "이후 file.closeOthers {document:0}"
+     }
+    ]
+   },
+   {
+    "do": "after도 같은 방법, 오른쪽 절반",
+    "cmd": "layer.copyToDocument",
+    "params": {
+     "document": 0,
+     "name": "AFTER사진",
+     "at": [
+      900,
+      315
+     ]
+    },
+    "note": "검증: at = 절반의 중심이면 bounds [600,0,600,630]로 딱 붙음"
+   },
+   {
+    "do": "BEFORE 라벨",
+    "cmd": "type.create",
+    "params": {
+     "x": 41,
+     "y": 78,
+     "text": "BEFORE",
+     "font": "Pretendard",
+     "weight": 300,
+     "size": 68,
+     "color": "#46464B",
+     "name": "BEFORE"
+    }
+   },
+   {
+    "do": "AFTER 라벨(오른쪽 아래, 오른쪽 정렬)",
+    "cmd": "type.create",
+    "params": {
+     "x": 1188,
+     "y": 588,
+     "text": "AFTER",
+     "font": "Pretendard",
+     "weight": 300,
+     "size": 68,
+     "color": "#46464B",
+     "align": "right",
+     "name": "AFTER"
+    }
+   },
+   {
+    "do": "(사선 버전, 미검증) after를 캔버스 전체 크기로 위에 두고 왼쪽 사다리꼴 path",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "fill": "#000000",
+     "name": "임시_왼쪽",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": [
+         [
+          0,
+          0
+         ],
+         [
+          890,
+          0
+         ],
+         [
+          340,
+          630
+         ],
+         [
+          0,
+          630
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "do": "(사선 버전, 미검증) 그 모양 반전 선택 → after 마스크",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "transparency",
+     "layer": "임시_왼쪽",
+     "invert": true
+    },
+    "then": [
+     {
+      "cmd": "layer.layerMask.revealSelection",
+      "params": {
+       "layer": "AFTER사진"
+      }
+     },
+     {
+      "cmd": "layer.delete",
+      "params": {
+       "layer": "임시_왼쪽"
+      }
+     }
+    ]
+   },
+   {
+    "do": "(사선 버전, 미검증) 경계 띠",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "line",
+     "rect": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "from": [
+      896,
+      -10
+     ],
+     "to": [
+      334,
+      640
+     ],
+     "weight": 8,
+     "fill": "#46464E",
+     "name": "구분선"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "두 사진 구도가 다르면 비교가 안 됨 — 같은 위치·화각으로 찍거나 정렬(Photoshop은 Auto-Align Layers)",
+  "좌우 버전은 각 사진을 반드시 '정확히 절반 폭 × 전체 높이'로 — 크기가 다르면 가운데 틈·겹침",
+  "띠는 캔버스 위아래 밖까지 길게 그려야 회전해도 끝이 안 보임(Corel TIP)",
+  "라벨 위치가 피사체를 가리지 않게 — BEFORE 왼쪽 위 / AFTER 오른쪽 아래 대각 배치",
+  "원문은 PaintShop Pro(Photoshop 아님) — 방법은 동일하나 라벨·띠 수치는 결과 이미지 측정값",
+  "사선 버전은 가로 사진 두 장(캔버스 전체 크기)이 필요 — 세로 소재(12_전/후)로는 좌우 절반 버전만 검증"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_before_after_split.jpg",
+  "match": "원본과 같음 — 같은 구도 전/후 사진을 정확히 절반씩 붙이고 BEFORE 왼쪽 위·AFTER 오른쪽 아래 얇은 라벨. 사선 버전은 미검증"
+ },
+ "preview_source": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\1eda31ab87532d78\\123cbd92-f8da-44fc-8dd3-555d2e51e6cc\\scratchpad\\learn2\\prac_11\\pdf_p3_5_Image43.jpg",
+ "learn": {
+  "role": "응용",
+  "core": 26,
+  "note": "마스크 + 거친 가장자리와 같은 기능. 블로그 실용도 높아 레시피로 유지"
+ }
+}

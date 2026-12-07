@@ -1,0 +1,186 @@
+{
+ "id": "double_exposure_silhouette",
+ "name": "이중노출 (인물 실루엣 안에 풍경)",
+ "category": "composite",
+ "looks_like": [
+  "흰(또는 아주 밝은) 배경 위에 인물 옆모습·상반신 실루엣 하나",
+  "실루엣 바깥은 깨끗한 흰색, 안쪽에만 풍경(숲·안개·도시·사람 실루엣)이 비쳐 보임",
+  "얼굴(눈·코·입)은 흑백 인물 사진이 또렷이 남고, 어깨·몸통 쪽으로 갈수록 풍경이 진해짐",
+  "인물은 채도 없는 흑백, 풍경은 청록·민트 같은 은은한 색 → 전체가 물 빠진 파스텔 톤",
+  "경계가 칼같지 않고 풍경이 인물 위로 스며들듯 부드럽게 섞임(안개·연기 질감)"
+ ],
+ "use_for": [
+  "감성 에세이·회고 글 대표 이미지",
+  "인물 + 장소(여행지·추억) 한 장 요약",
+  "영화 포스터풍 썸네일"
+ ],
+ "source": [
+  {
+   "title": "포토샵 강좌 :: 이중노출(Double Exposure) 아트웍 만들기 (밍디)",
+   "url": "https://blog.naver.com/mindimindi94/220919198832"
+  },
+  {
+   "title": "#1 그래픽 합성 디자인 이중 노출 효과주기 - 디자인베이스 포토샵 실전 강좌",
+   "url": "https://blog.naver.com/designbasekorea/221828832187"
+  },
+  {
+   "title": "[포토샵 강좌] 블렌딩 모드를 이용한 이중노출 효과",
+   "url": "https://blog.naver.com/gatedd/221544232712"
+  }
+ ],
+ "base_canvas": [
+  540,
+  810
+ ],
+ "key_idea": "인물만 오려 흑백으로 만든 뒤 흰 배경에 두고, 풍경을 인물 레이어에 '클리핑 마스크'로 묶어 블렌드 Screen(또는 Lighten)으로 겹친다. 흰 배경은 Screen해도 흰색이라 바깥이 저절로 깨끗해지고, 풍경 레이어 마스크를 검정 브러시로 칠해 얼굴이 살아나게 한 뒤 풍경 불투명도 70%.",
+ "photoshop_original": {
+  "cutout": "선택툴로 배경 선택 → 반전(Ctrl+Shift+I) → 가장자리 다듬기(Refine Edge)로 잔머리 칠하기 → Ctrl+J로 인물만 복제",
+  "background": "새 레이어 전체선택(Ctrl+A) → Ctrl+Delete 흰색(#FFFFFF) 채움, 원본 배경은 숨김",
+  "person": "인물 레이어에 레이어 마스크, Ctrl+Shift+U 채도 감소(흑백). (디자인베이스: Black & White 조정 레이어를 클리핑)",
+  "landscape": "풍경 이미지 2장 각각 래스터화 → 원하는 크기로 키움 → 인물 레이어에 클리핑 마스크 → 블렌드 Screen(스크린). (디자인베이스: Lighten, 풍경에도 Black & White 클리핑)",
+  "blend_mask": "각 풍경 레이어에 레이어 마스크 → 검정 브러시로 겹친 부분을 자연스럽게 지움(얼굴 쪽을 지워 인물이 보이게)",
+  "opacity": "풍경 레이어 2개 선택 후 불투명도 70%",
+  "extra": "연기(Smoke) 텍스처를 한 장 더 클리핑해 질감 추가, 로고 글자. (gatedd: Levels 밝기, Burn 도구로 일부 어둡게, Flip Horizontal, Gradient Map 조정레이어로 색 입히기)"
+ },
+ "photocraft": {
+  "needs": [
+   "인물 사진: 제미나이에 '순백(#FFFFFF) 배경, 옆모습(프로필) 상반신, 머리카락 윤곽 또렷, 대비 강한 스튜디오 조명, 어깨까지 보이게' 요청 — 흰 배경이면 cutout이 깨끗함",
+   "풍경 사진 1~2장: '안개 낀 숲/새벽 호수/도시 야경, 위쪽이 밝고 아래가 어두운 구도, 세로 사진' — Screen은 밝은 부분만 남으므로 밝은 하늘·안개가 많은 풍경이 잘 맞음"
+  ],
+  "steps": [
+   {
+    "do": "세로 캔버스(흰 배경)",
+    "cmd": "file.new",
+    "params": {
+     "width": 800,
+     "height": 1200,
+     "background": "white"
+    },
+    "note": "CPU 고려해 원래 1080×1620 대신 800×1200"
+   },
+   {
+    "do": "인물 열어 줄이기",
+    "cmd": "app.open",
+    "params": {
+     "path": "소재_01.jpg"
+    },
+    "note": "별도 문서에서 image.imageSize {height:1150} → layer.removeBackground → layer.layerMask.apply → copyToDocument(name '인물') → file.closeOthers"
+   },
+   {
+    "do": "인물을 오른쪽 아래에",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "인물",
+     "dx": -86,
+     "dy": 50
+    },
+    "note": "인물 오른쪽 끝이 캔버스 밖으로 40px, 아래 끝 맞춤"
+   },
+   {
+    "do": "인물 흑백",
+    "cmd": "image.adjustments.desaturate",
+    "params": {
+     "layer": "인물"
+    }
+   },
+   {
+    "do": "인물 대비",
+    "cmd": "layer.newAdjustmentLayer.levels",
+    "params": {
+     "inBlack": 20,
+     "inWhite": 235,
+     "clipToPrevious": true
+    }
+   },
+   {
+    "do": "풍경 열어 줄이기",
+    "cmd": "app.open",
+    "params": {
+     "path": "소재_03.jpg"
+    },
+    "note": "image.imageSize {width:900} → copyToDocument(name '풍경1'). 뒤집지 않음"
+   },
+   {
+    "do": "풍경 왼쪽 아래 맞춤",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "풍경1",
+     "dx": -50,
+     "dy": 83
+    }
+   },
+   {
+    "do": "풍경을 인물 모양에만(클리핑)",
+    "cmd": "layer.createClippingMask",
+    "params": {
+     "layer": "풍경1"
+    },
+    "note": "Levels와 함께 인물 클리핑 묶음에 들어감 ✓"
+   },
+   {
+    "do": "블렌드 Screen",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "풍경1",
+     "blend": "Screen",
+     "opacity": 0.85
+    }
+   },
+   {
+    "do": "풍경 마스크",
+    "cmd": "layer.layerMask.revealAll",
+    "params": {
+     "layer": "풍경1"
+    }
+   },
+   {
+    "do": "얼굴 쪽 풍경 걷어내기",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      300,
+      500
+     ],
+     "to": [
+      470,
+      700
+     ],
+     "colors": [
+      "#000000",
+      "#FFFFFF"
+     ],
+     "target": "mask"
+    },
+    "note": "얼굴(왼쪽 위) 검정 → 뒷머리·몸통(오른쪽 아래) 흰색 사선 그라데이션"
+   },
+   {
+    "do": "제목 글자(흰 여백에)",
+    "cmd": "type.create",
+    "params": {
+     "x": 60,
+     "y": 190,
+     "text": "NaverBlog",
+     "font": "NanumBarunpen",
+     "size": 96,
+     "color": "#1E2A3A",
+     "weight": 700
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "인물에 apply_mask 없이 마스크만 있으면 클리핑 결과가 경계에서 사각형으로 비칠 수 있음 → apply_mask=True로 픽셀 확정",
+  "배경이 흰색이 아니면 Screen 바깥이 지저분해짐 — 이 효과는 '흰 배경 + 실루엣'이 전제",
+  "어두운 풍경은 Screen에서 거의 사라짐(검정=투명) → 밝은 하늘·안개 많은 풍경을 고르거나 Lighten/Normal+마스크로",
+  "풍경을 얼굴 위까지 그대로 두면 누군지 안 보임 → 얼굴 쪽 마스크를 꼭 검정으로",
+  "인물 사진은 실존 인물(연예인) 대신 제미나이 생성 인물이나 본인 사진 사용",
+  "검증(2026-11-24): 숲을 뒤집어 밝은 안개를 검은 옷 위에 두면 몸통이 회색으로 바래 나무가 안 보임 → 뒤집지 말고 어두운 줄기·숲 바닥이 검은 옷 위에, 밝은 안개는 머리 쪽에",
+  "Screen + 흰 배경 + 검은 옷 인물 조합이면 마스크 하나(얼굴만)로 충분 — 두 번째 풍경·색 입히기는 생략"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_double_exposure_silhouette.jpg",
+  "match": "원본과 같음 — 흰 배경 옆모습 실루엣, 얼굴은 흑백 그대로·뒷머리와 몸통에 안개 숲이 스며듦"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/photo_1/26.png"
+}

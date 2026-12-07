@@ -1,0 +1,30 @@
+{
+  "name": "카드형 3:2",
+  "file": "template.psd",
+  "size": [1500, 1000],
+  "use": "정보형 글(체크리스트·네 가지·준비물). 왼쪽 큰 제목+알약 부제+카드 4개, 오른쪽 인물 사진.",
+  "colors": {"navy": "#1E2A4A", "accent": "#F2B33D", "card": "#BFDFD2", "wall": "#EBE6DA"},
+  "layout": {
+    "x0": 150, "card_w": 280, "card_h": 225, "gap": 16, "card_y1": 395, "card_y2": 640,
+    "pill": [150, 268, 700, 92],
+    "photo": {"scale": 59.34, "center": [790, 503]},
+    "fade_from": 600, "fade_to": 735
+  },
+  "texts": {
+    "제목": {"default": "2027 재수 결정", "size": 150, "max_width": 1000},
+    "부제": {"default": "시작 전 꼭 따져볼 네 가지", "size": 50, "max_width": 640},
+    "카드1": {"default": "성적 분석", "size": 42, "max_width": 250},
+    "카드2": {"default": "생활 패턴", "size": 42, "max_width": 250},
+    "카드3": {"default": "학원 형태", "size": 42, "max_width": 250},
+    "카드4": {"default": "1년 비용", "size": 42, "max_width": 250}
+  },
+  "images": {
+    "인물": {"default": "docs/10.input/images/20261123_재수결정/1_엄마와아들.png",
+             "fit": [2528, 1696],
+             "spec": "3:2 사진. 크기가 다르면 fill.py가 2528x1696으로 가운데 맞춰 자름(cover). 인물은 오른쪽 절반, 왼쪽 절반은 빈 벽."},
+    "아이콘1": {"default": "성적분석", "spec": "references/icons 이름 또는 480px 투명 PNG 경로"},
+    "아이콘2": {"default": "생활패턴", "spec": "〃"},
+    "아이콘3": {"default": "학원건물", "spec": "〃"},
+    "아이콘4": {"default": "비용지갑", "spec": "〃"}
+  }
+}

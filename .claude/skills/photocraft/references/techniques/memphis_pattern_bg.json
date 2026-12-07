@@ -1,0 +1,130 @@
+{
+ "id": "memphis_pattern_bg",
+ "name": "멤피스 패턴 배경 (작은 도형 반복)",
+ "category": "background",
+ "looks_like": [
+  "짙은 남색(#010C39) 바탕에 작은 도형이 일정 간격으로 반복",
+  "속 빈 원(분홍)·속 빈 마름모(마젠타)·속 빈 삼각형(보라)·점(노랑)·사선(파랑)·물결선(올리브)",
+  "줄마다 반 칸씩 엇갈린 벽돌식 배치 — 사선 방향으로 흐르는 리듬",
+  "가운데 흰 굵은 대문자 제목(MEMPHIS PATTERN)"
+ ],
+ "use_for": [
+  "팝·레트로·키즈 썸네일 배경",
+  "이벤트·공지 배너",
+  "제목이 주인공인 카드 바탕"
+ ],
+ "source": [
+  {
+   "title": "Memphis Pattern (datadrivdesignerlucy)",
+   "url": "https://blog.naver.com/datadrivdesignerlucy/221990702715"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "100×100 투명 캔버스에 도형 툴로 원·사각·삼각·선을 여러 색으로 → 배경 눈 끄고 패턴 정의 → 800×1000 캔버스에 Fill 패턴 + 스크립트 'Brick Fill'(벽돌 엇갈림).",
+ "photoshop_original": {
+  "tile": {
+   "width": 100,
+   "height": 100,
+   "resolution": 72,
+   "background": "배경 레이어 눈 끔(투명)"
+  },
+  "shapes": "Shape 툴로 사각형·원·삼각형·선 등 다양한 색",
+  "definePattern": "Edit > Define Pattern",
+  "canvas": {
+   "width": 800,
+   "height": 1000
+  },
+  "fill": {
+   "contents": "Pattern",
+   "script": "Brick Fill",
+   "mode": "normal",
+   "opacity": 100
+  },
+  "text": "가운데 정렬 흰 굵은 글자"
+ },
+ "photocraft": {
+  "needs": [
+   "Brick Fill 스크립트 없음 → scripts/make_memphis.py로 벽돌 엇갈림을 미리 그린 100×200 seamless 타일 생성: python -X utf8 scripts/make_memphis.py references/patterns/memphis.png [--bg '#010C39' | --transparent] → app.open → edit.definePattern {name:'멤피스'}",
+   "도형 색: 마젠타 #FF00FF·노랑 #FFFF4E·남색 #010C39는 완성본 픽셀 추출, 분홍 #FF4D7D·보라 #5B3FD0·파랑 #1F6FB5·올리브 #A6A63A는 눈대중 추정"
+  ],
+  "steps": [
+   {
+    "do": "타일 생성(읽기 폴더 안에 임시로)",
+    "cmd": "python make_memphis.py",
+    "params": {
+     "out": "<소재 폴더>/_tmp_memphis.png"
+    },
+    "note": "검증: 기본값(남색 바탕 포함) 100x200 벽돌 엇갈림 타일. 앱은 읽기 폴더 안 파일만 열 수 있음 → 소재 폴더에 임시로 쓰고, 패턴 등록 후 삭제"
+   },
+   {
+    "do": "메인 캔버스(0번 문서)",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 800,
+     "background": "white"
+    }
+   },
+   {
+    "do": "타일 열고 패턴 등록",
+    "cmd": "app.open + edit.definePattern",
+    "params": {
+     "path": "_tmp_memphis.png",
+     "name": "멤피스"
+    },
+    "note": "이후 file.closeOthers {document:0}. 앱 안에 등록되면 파일은 지워도 됨"
+   },
+   {
+    "do": "남색 바탕",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#010C39"
+    },
+    "note": "바탕 포함 타일이라 사실상 생략 가능 — 제목 뒤 그림자 색 기준"
+   },
+   {
+    "do": "패턴 채우기 레이어",
+    "cmd": "layer.newFillLayer.pattern",
+    "params": {
+     "pattern": "멤피스",
+     "scale": 130,
+     "angle": 0
+    },
+    "note": "검증: 이름으로 지정 ✅. 1200px에 130%면 도형 크기가 원본 비율"
+   },
+   {
+    "do": "제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 445,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 900,
+     "size": 140,
+     "color": "#FFFFFF"
+    },
+    "note": "가독성: dropShadow {color:'#010C39', opacity:90, distance:0, size:24, spread:40} — 글자 주변 도형을 남색으로 눌러줌"
+   }
+  ]
+ },
+ "pitfalls": [
+  "도형을 크게 그리면 정신없어짐 — 원문 타일 100px에 도형 ≈15~20px, 선 굵기 2~3px",
+  "엇갈림 없이 격자로만 반복하면 체크무늬처럼 딱딱함 → 벽돌 배치(반 칸 밀기)",
+  "제목 뒤 가독성: 글자 영역에 남색 반투명 사각형을 깔거나 글자에 dropShadow(추정)",
+  "Brick Fill은 Fill 대화상자 전용 — 패턴 채우기 레이어엔 없으므로 타일 자체를 엇갈리게 만든 것",
+  "검증: 생성 타일은 쓰기 폴더(OUT)에 두면 못 엶 — 읽기 폴더에 임시 파일로 만들고 등록 후 삭제",
+  "검증: 제목 뒤 도형이 거슬리면 남색 그림자(distance 0, size 24, spread 40, 90%)로 글자 주변만 덮으면 반투명 사각형보다 자연스러움",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 800x1000"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_memphis_pattern_bg.jpg",
+  "match": "원본과 같음 — 남색 바탕에 원·마름모·삼각형·점·사선·물결이 벽돌식으로 엇갈려 반복 + 흰 굵은 제목"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/bg_memphis/11.png"
+}

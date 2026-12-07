@@ -1,0 +1,327 @@
+{
+ "id": "window_blind_shadow",
+ "name": "창문 블라인드 그림자 (줄무늬 그림자가 몸·물체 굴곡을 따라 휨)",
+ "category": "light",
+ "looks_like": [
+  "인물·물체와 흰 배경 위로 가로 줄무늬 그림자가 일정 간격(줄 두께 ≈ 간격의 절반)으로 지나감",
+  "줄 가장자리가 칼같지 않고 부드럽게 번짐(햇빛이 블라인드 틈으로 들어온 느낌)",
+  "배경에서는 줄이 곧은데, 인물 몸·얼굴 위에서는 굴곡을 따라 살짝 위아래로 휘어짐(입체감의 핵심)",
+  "그림자가 새까맣지 않고 반투명(약 40%) — 밑의 그림이 비침",
+  "그림자 색이 순검정이 아니라 올리브·카키빛(따뜻한 오후 햇살 느낌)"
+ ],
+ "use_for": [
+  "감성 인물·제품 사진 분위기(오후 햇살, 카페 창가)",
+  "단조로운 흰 배경 누끼 사진에 '실내 공간감' 주기",
+  "필름·레트로 무드 썸네일 배경"
+ ],
+ "source": [
+  {
+   "title": "원화 포토샵 블라인드 창 그림자 효과 주기 (D 스튜디오)",
+   "url": "https://blog.naver.com/yojunom/222179028631"
+  }
+ ],
+ "base_canvas": [
+  290,
+  290
+ ],
+ "base_canvas_note": "스크린샷 100% 표시 기준 캔버스 ≈290px 정사각(측정). 줄 두께·간격은 비율로 옮길 것",
+ "key_idea": "명도 채널로 '변위 맵'(흑백, 레벨 28/1.00/225, 배경 흰색, 흐림 3)을 따로 만들고, 사각 선택 반복으로 그린 검은 줄무늬 레이어를 흐림 5 → Displace(가로 0, 세로 15)로 그 맵에 따라 휘게. 불투명도 40% + Color Balance(Shadows 3/0/-47)로 따뜻한 그림자색.",
+ "photoshop_original": {
+  "displacement_map": {
+   "mode": "Image › Mode › Lab Color → Channels에서 Lightness 채널 Duplicate Channel(Document: New)",
+   "levels": {
+    "input_black": 28,
+    "gamma": 1.0,
+    "input_white": 225,
+    "output": [
+     0,
+     255
+    ]
+   },
+   "background": "자동 선택 도구(Tolerance 10, Contiguous)로 배경 선택 → 흰색 채우기",
+   "gaussianBlur": 3,
+   "save": "PSD로 저장(변위 맵)"
+  },
+  "stripes": {
+   "back_to_rgb": "원본 문서 RGB로 되돌리고 새 레이어",
+   "draw": "사각 선택 윤곽 도구로 캔버스 가로 전체 띠 → 검정 채우기 → Ctrl+J 복사 + Ctrl+T 이동 반복(총 7줄) → 7개 선택 후 Ctrl+E 병합",
+   "measured": "290px 캔버스에서 줄 두께 18px, 줄 간격(주기) 35~43px — 스크린샷 측정",
+   "gaussianBlur": 5
+  },
+  "displace": {
+   "horizontal": 0,
+   "vertical": 15,
+   "map": "Stretch To Fit",
+   "undefinedAreas": "Repeat Edge Pixels",
+   "file": "앞서 저장한 PSD"
+  },
+  "layer_opacity": 40,
+  "colorBalance": {
+   "tone": "Shadows",
+   "cyan_red": 3,
+   "magenta_green": 0,
+   "yellow_blue": -47,
+   "preserveLuminosity": true
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "흰 배경 인물: 기존 소재 docs/10.input/images/20261124_견본소재/소재_01.jpg(흰 배경 옆모습 여성) 재사용 — 원본 튜토리얼도 흰 배경 인물 그림",
+   "새로 만든다면 제미나이: 'Studio portrait of a young East Asian woman in side profile facing left, waist-up, wearing a plain cream knit sweater, hair tied loosely, standing against a seamless pure white background, soft even frontal light, no shadows on the background, no window, no stripes, sharp focus, realistic photography, 4:5 portrait' — 블라인드 줄은 직접 넣는 게 통제 쉬움"
+  ],
+  "steps": [
+   {
+    "do": "인물 사진 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "소재_01.jpg"
+    }
+   },
+   {
+    "do": "작업 크기",
+    "cmd": "image.imageSize",
+    "params": {
+     "width": 1000
+    },
+    "note": "1856×2304 → 1000×1241"
+   },
+   {
+    "do": "제미나이 별 가리기",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<배경 id>",
+     "rect": [
+      0,
+      0,
+      1000,
+      1241
+     ],
+     "scaleX": 110,
+     "scaleY": 110,
+     "reference": "topLeft"
+    }
+   },
+   {
+    "do": "변위 맵용 새 문서(사진 복제)",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "document": "new",
+     "documentName": "변위맵"
+    },
+    "note": "결과 {document:1} — 새 문서가 활성이 됨(검증)"
+   },
+   {
+    "do": "흑백(명도)",
+    "cmd": "image.adjustments.desaturate",
+    "params": {}
+   },
+   {
+    "do": "레벨 28 / 1.00 / 225",
+    "cmd": "image.adjustments.levels",
+    "params": {
+     "inBlack": 28,
+     "gamma": 1.0,
+     "inWhite": 225
+    }
+   },
+   {
+    "do": "흐림",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 10
+    }
+   },
+   {
+    "do": "원래 문서로",
+    "cmd": "document.activate",
+    "params": {
+     "document": 0
+    }
+   },
+   {
+    "do": "블라인드 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "블라인드"
+    }
+   },
+   {
+    "do": "줄 8개 선택(두께 77, 주기 171)",
+    "cmd": "select.rect",
+    "params": {
+     "x": 0,
+     "y": 60,
+     "width": 1000,
+     "height": 77
+    },
+    "then": [
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 231,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 402,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 573,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 744,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 915,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 1086,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.rect",
+      "params": {
+       "x": 0,
+       "y": 1257,
+       "width": 1000,
+       "height": 77,
+       "mode": "add"
+      }
+     }
+    ]
+   },
+   {
+    "do": "검정 채우기",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#000000"
+    }
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {}
+   },
+   {
+    "do": "줄 가장자리 흐림",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 17
+    }
+   },
+   {
+    "do": "굴곡 따라 휘기(원본 값 그대로)",
+    "cmd": "filter.distort.displace",
+    "params": {
+     "horizontal": 0,
+     "vertical": 15,
+     "fit": "stretch",
+     "undefinedAreas": "repeat",
+     "mapDocument": 1
+    },
+    "note": "1241px 높이에서 세로 15 → 약 80px 휨 = 원본(290px에서 ≈19px)과 같은 비율. 값을 키우지 말 것(검증)"
+   },
+   {
+    "do": "불투명도 40%",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<블라인드 id>",
+     "opacity": 0.4
+    }
+   },
+   {
+    "do": "그림자 색 따뜻하게",
+    "cmd": "layer.newAdjustmentLayer.colorBalance",
+    "params": {
+     "shadows": [
+      3,
+      0,
+      -47
+     ],
+     "preserveLuminosity": true,
+     "name": "그림자색"
+    }
+   },
+   {
+    "do": "변위맵 문서 닫기",
+    "cmd": "file.closeOthers",
+    "params": {
+     "document": 0
+    }
+   },
+   {
+    "do": "(변형) 대각선 블라인드",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<블라인드 id>",
+     "rotate": -25,
+     "scaleX": 140,
+     "scaleY": 140
+    },
+    "note": "미검증 — 하려면 displace 전에"
+   }
+  ]
+ },
+ "pitfalls": [
+  "Displace는 '맵 밝기'로 픽셀을 민다 — 맵이 흐리지 않으면 줄이 계단처럼 끊김 → 맵에 꼭 흐림(원본 3)",
+  "변위 맵 배경이 흰색이 아니면 배경에서도 줄이 휨 → 원본은 자동선택으로 배경을 순백으로 채움",
+  "줄을 먼저 흐리고(5) 그다음 Displace — 순서를 바꾸면 휜 가장자리가 다시 딱딱해짐",
+  "layer.duplicate {document:'new'} 뒤 활성 문서가 바뀜 → 메인으로 document.activate, 끝나면 file.closeOthers {document:0} (recipes §10 '메인 문서가 닫힘')",
+  "Color Balance를 클리핑 없이 두면 사진 전체 어두운 부분도 노래짐(원본 의도). 줄만 바꾸려면 clipToPrevious:true",
+  "줄 그림자 100%면 '검은 줄무늬 무늬'처럼 보임 — 불투명도 30~45%",
+  "PhotoCraft displace는 캔버스 크기에 비례해 휨(1000×1241에서 세로 15 ≈ 80px) — '큰 캔버스면 40~60으로 키움'은 틀림, 원본 값 15 그대로",
+  "검은 옷·머리 위에선 40% 검정 줄이 거의 안 보임 — 줄은 얼굴·흰 배경에서 읽힘(원본도 같음)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_window_blind_shadow.jpg",
+  "match": "흰 배경·얼굴 위 블라인드 줄이 인물 굴곡 따라 휘고 전체가 따뜻한 톤 — 원본과 같음"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/light_3/final_crop.png"
+}

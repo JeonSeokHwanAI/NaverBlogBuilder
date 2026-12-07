@@ -1,0 +1,251 @@
+{
+ "id": "masking_tape",
+ "name": "마스킹 테이프 (반투명 무늬 테이프 + 찢긴 양 끝)",
+ "category": "texture",
+ "looks_like": [
+  "가로로 길쭉한 띠 모양, 양 끝이 손으로 뜯은 듯 톱니·지그재그로 들쭉날쭉",
+  "물방울(도트)·사선 줄무늬 같은 잔무늬가 비침",
+  "살짝 반투명해서 아래 사진·종이가 은은하게 비침(곱하기 또는 불투명도 80%)",
+  "파스텔 단색(분홍·노랑·하늘) 또는 색 덮개 52% 정도의 진한 색",
+  "아주 얇은 그림자(1~4px)로 종이에 붙은 느낌, 보통 살짝 기울어져 사진 모서리·위쪽에 붙어 있음"
+ ],
+ "use_for": [
+  "폴라로이드·사진을 붙인 듯한 콜라주",
+  "다꾸 느낌 썸네일",
+  "글자 아래 깔리는 테이프 라벨",
+  "테이프 글씨(조각을 이어 글자 만들기)"
+ ],
+ "source": [
+  {
+   "title": "[포토샵 효과] 테이프 글씨 만드는 법 - 마스킹테이프 폰트 효과 (릴주니 A DAY)",
+   "url": "https://blog.naver.com/yjw3347/223934926836"
+  },
+  {
+   "title": "송송이's 포토샵으로 사진꾸미기 ★포토샵 마스킹테이프 효과★",
+   "url": "https://blog.naver.com/whitesha/10142272076"
+  },
+  {
+   "title": "포토샵 마스킹테이프 효과 만들기 (푸딩이)",
+   "url": "https://blog.naver.com/todeli28/221217228726"
+  }
+ ],
+ "base_canvas": [
+  900,
+  600
+ ],
+ "key_idea": "테이프 = 직사각형 + 양 끝 지우개(거친 브러시)로 뜯기 + 패턴 오버레이(무늬) + 색상 오버레이로 색 + 1px 그림자 + 레이어 불투명도 80%(또는 곱하기)로 반투명.",
+ "photoshop_original": {
+  "A_dot_tape(yjw3347)": {
+   "shape": "사각형 툴로 테이프 크기 직사각형(색 임의) → 지우개 툴(거친 브러시)을 '드래그 말고 클릭'으로 양 끝을 뜯은 모양으로, 반대편은 브러시 X축 뒤집기",
+   "patternOverlay": {
+    "blend": "normal",
+    "opacity": 100,
+    "pattern": "레거시 패턴 중 흰 바탕 검은 물방울(도트)",
+    "angle": 0,
+    "scale": 100,
+    "linkWithLayer": true
+   },
+   "colorOverlay": {
+    "blend": "normal",
+    "color": "#0000FF(파랑, 스크린샷 색)",
+    "opacity": 52
+   },
+   "dropShadow": {
+    "blend": "normal",
+    "color": "#000000",
+    "opacity": 45,
+    "angle": 60,
+    "useGlobalLight": false,
+    "distance": 1,
+    "spread": 0,
+    "size": 2,
+    "antiAlias": true,
+    "noise": 0,
+    "knocksOut": true
+   },
+   "layerOpacity": 80,
+   "letters": "길이 다른 테이프 여러 개(높이 같게)를 회전·배치해 글자 획을 만듦"
+  },
+  "B_stripe_tape(whitesha)": {
+   "pattern_tile": "새 문서 40×40px, 새 레이어에 20×40px(왼쪽 절반) #FCB4AB 채움, 배경 숨김 → 편집 > 패턴 정의",
+   "shape": "펜 툴로 테이프 모양(양 끝 들쭉날쭉) 모양 레이어, 칠 #FFF200",
+   "dropShadow": {
+    "opacity": 20,
+    "distance": 4,
+    "size": 5
+   },
+   "patternOverlay": {
+    "pattern": "위 줄무늬 패턴",
+    "scale": 70
+   },
+   "blendMode": "Multiply(곱하기) — 반투명 테이프",
+   "photo": "사진은 Free Transform W 70%로 줄여 배치"
+  },
+  "C_photo_tape(todeli28)": "구글 'masking tape' 사진에서 사각 선택 → 투명 새 문서로 옮김 → 스파크형 지우개로 양 끝 지움 → 크롭 → PNG 저장(수치 없음)"
+ },
+ "photocraft": {
+  "needs": [
+   "줄무늬(B) 패턴: PIL로 40×40 PNG(왼쪽 20px #FCB4AB, 오른쪽 투명) 생성 → app.open → edit.definePattern {name:'테이프줄무늬'}. 사선으로 하려면 patternOverlay angle 45",
+   "도트(A)는 기본 라이브러리 'Dots'로 대체 가능(색·간격이 원본과 다를 수 있음)"
+  ],
+  "steps": [
+   {
+    "do": "(B용) 줄무늬 패턴을 문서로 만들어 등록",
+    "cmd": "file.new → select.rect → edit.fill → edit.definePattern",
+    "params": {
+     "width": 40,
+     "height": 40,
+     "background": "transparent",
+     "rect": [
+      0,
+      0,
+      20,
+      40
+     ],
+     "color": "#FCB4AB",
+     "name": "테이프줄무늬"
+    },
+    "note": "검증: PNG 파일 없이 40×40 투명 문서에 왼쪽 절반 칠하고 definePattern(선택 해제 후) → 라이브러리에 등록됨"
+   },
+   {
+    "do": "테이프 모양(양 끝 톱니)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "fill": "#FFFFFF",
+     "name": "테이프A",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": "윗변 직선 → 오른끝: y를 6~10px씩 내려가며 x=x1±7 랜덤 → 아랫변 직선 → 왼끝: 같은 방식으로 위로"
+       }
+      ]
+     }
+    },
+    "note": "검증: 260×62(1200x800 캔버스). 끝을 ±7px 랜덤이면 손으로 뜯은 느낌"
+   },
+   {
+    "do": "(A) 도트 무늬",
+    "cmd": "layer.layerStyle.patternOverlay",
+    "params": {
+     "pattern": "Dots",
+     "opacity": 100,
+     "blend": "normal",
+     "scale": 100,
+     "angle": 0
+    }
+   },
+   {
+    "do": "(A) 색 덮기 52%",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "color": "#FF8FAE",
+     "opacity": 52,
+     "blend": "normal",
+     "add": true
+    },
+    "note": "기본 Dots는 회색 점 → 분홍 52%를 덮으면 자주빛 점이 비침"
+   },
+   {
+    "do": "(A) 1px 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#000000",
+     "blend": "normal",
+     "opacity": 45,
+     "angle": 60,
+     "useGlobalLight": false,
+     "distance": 1,
+     "spread": 0,
+     "size": 3,
+     "add": true
+    }
+   },
+   {
+    "do": "(A) 반투명",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<테이프 id>",
+     "opacity": 0.8
+    }
+   },
+   {
+    "do": "(A) 기울여 사진 모서리에",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<테이프 id>",
+     "rotate": -35
+    }
+   },
+   {
+    "do": "(B) 노랑 테이프 + 줄무늬 70%",
+    "cmd": "layer.layerStyle.patternOverlay",
+    "params": {
+     "pattern": "테이프줄무늬",
+     "scale": 70,
+     "opacity": 100,
+     "blend": "normal",
+     "angle": 0
+    },
+    "note": "테이프 fill #FFF200. 패턴은 레이어를 회전해도 캔버스 기준 그대로 → 세로 줄무늬가 기운 테이프 위에서 사선으로 보임(검증)"
+   },
+   {
+    "do": "(B) 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "opacity": 20,
+     "distance": 4,
+     "size": 5,
+     "add": true
+    }
+   },
+   {
+    "do": "(B) 곱하기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<테이프 id>",
+     "blend": "Multiply"
+    }
+   },
+   {
+    "do": "(B) 기울이기",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<테이프 id>",
+     "rotate": 32
+    }
+   },
+   {
+    "do": "(선택) 라벨 테이프 + 손글씨",
+    "cmd": "shape.create + type.create",
+    "params": {
+     "fill": "#BFE3F0",
+     "size": [
+      380,
+      76
+     ],
+     "text": "NaverBlog",
+     "font": "NanumBarunpen",
+     "textSize": 52,
+     "color": "#2B3A55"
+    },
+    "note": "테이프(A 그림자, 불투명도 0.85) 위에 글자 → edit.transform {layers:[테이프, 글자], rotate:-2}"
+   }
+  ]
+ },
+ "pitfalls": [
+  "지우개를 세로로 드래그하면 직선으로 잘려 '가위로 자른' 느낌 — 원본도 클릭으로 뜯으라고 강조. path 지그재그도 랜덤해야 함",
+  "곱하기 모드는 흰 바탕 위에서만 예쁨. 어두운 사진 위에선 테이프가 거의 사라짐 → A 방식(불투명도 80%) 사용(추정)",
+  "그림자 거리 1·크기 2는 900px 기준. 큰 캔버스는 2~3/4~5 정도(추정)",
+  "Dots 기본 패턴의 점 크기·색이 원본 레거시 도트와 다를 수 있음 — 미검증",
+  "patternOverlay와 colorOverlay 순서: 색 덮기 52%가 패턴 위에 올라가 패턴이 '비쳐' 보이는 구조(fabric_label과 같은 원리)",
+  "검증: patternOverlay 무늬는 레이어 회전(edit.transform rotate)을 따라 돌지 않음 — 캔버스 기준으로 고정. 테이프 방향에 맞춘 줄무늬가 필요하면 angle을 회전각과 같게"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_masking_tape.jpg",
+  "match": "원본과 비슷함 — 양 끝 뜯긴 도트·줄무늬 테이프가 사진 모서리에 붙음. 기본 Dots 점이 원본보다 작고 회색빛"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_14/15.png"
+}

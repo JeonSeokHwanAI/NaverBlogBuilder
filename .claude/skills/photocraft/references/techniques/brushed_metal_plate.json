@@ -1,0 +1,282 @@
+{
+ "id": "brushed_metal_plate",
+ "name": "브러시드 메탈(헤어라인 금속판) 질감",
+ "category": "texture",
+ "looks_like": [
+  "은회색 금속판에 가로 방향 머리카락 같은 가는 결(헤어라인)이 빽빽하게 — 노트북 상판·스테인리스 같은 무광 금속",
+  "위쪽이 밝고(#F0F0F2 근처 거의 흰색) 아래로 갈수록 청회색(#85888F)으로 어두워지는 세로 그라데이션",
+  "결은 완전한 수평 직선, 군데군데 더 진하거나 밝은 결이 섞여 미세하게 반짝",
+  "네 모서리가 살짝 어둡게(비네팅) 눌려 가운데 위쪽이 빛을 받은 판처럼 보임",
+  "좌우 가장자리 몇 px는 결이 번져 끊김(원본 그대로 — 잘라내면 깔끔)"
+ ],
+ "use_for": [
+  "IT·가전·노트북 리뷰 썸네일 배경",
+  "금속 명판·각인 글자 바탕",
+  "테크 정보 카드 배경"
+ ],
+ "source": [
+  {
+   "title": "Metal texture Photoshop tutorial (PSD Graphics)",
+   "url": "https://www.psdgraphics.com/tutorials/metal-texture-photoshop-tutorial/"
+  },
+  {
+   "title": "How to Create Metal Textures in Photoshop — Brushed Steel (Envato Tuts+)",
+   "url": "https://design.tutsplus.com/tutorials/how-to-create-metal-textures-in-photoshop--cms-40677"
+  }
+ ],
+ "base_canvas": [
+  500,
+  375
+ ],
+ "key_idea": "회색 세로 그라데이션(#85888F→#F0F0F2) → 단색 노이즈 20% → 동작 흐림 0°·35px로 노이즈를 가로 결로 늘림 → 큰 소프트 브러시(#8A8D96)로 네 모서리를 어둡게.",
+ "photoshop_original": {
+  "A_psdgraphics(주 방법)": {
+   "new": {
+    "width": 500,
+    "height": 375
+   },
+   "gradientOverlay": {
+    "blend": "normal",
+    "opacity": 100,
+    "colors": [
+     "#85888f",
+     "#f0f0f2"
+    ],
+    "style": "linear",
+    "alignWithLayer": true,
+    "angle": 90,
+    "scale": 100,
+    "note": "완성본은 위 밝고 아래 어두움"
+   },
+   "merge": "아래 빈 레이어를 만들고 Ctrl+E로 병합(효과를 픽셀로)",
+   "addNoise": {
+    "amount": 20,
+    "distribution": "uniform",
+    "monochromatic": true
+   },
+   "motionBlur": {
+    "angle": 0,
+    "distance": 35
+   },
+   "cornerShade": {
+    "tool": "브러시",
+    "diameter": 250,
+    "hardness": 0,
+    "color": "#8a8d96",
+    "where": "네 모서리"
+   }
+  },
+  "B_tuts(사선 결 변형)": {
+   "gradient": "세로 검정→흰색",
+   "addNoise": {
+    "amount": 44,
+    "distribution": "gaussian",
+    "monochromatic": true
+   },
+   "motionBlur": {
+    "angle": 20,
+    "distance": 50
+   },
+   "tip": "가장자리가 일그러지므로 필요한 것보다 크게 만들어 자르기"
+  }
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 문서(원본 2배)",
+    "cmd": "file.new",
+    "params": {
+     "width": 1000,
+     "height": 750,
+     "background": "white"
+    }
+   },
+   {
+    "do": "세로 금속 그라데이션",
+    "cmd": "layer.layerStyle.gradientOverlay",
+    "params": {
+     "layer": "<배경 id>",
+     "stops": [
+      [
+       0,
+       "#85888F"
+      ],
+      [
+       1,
+       "#F0F0F2"
+      ]
+     ],
+     "style": "linear",
+     "angle": 90,
+     "scale": 100,
+     "opacity": 100,
+     "blend": "normal"
+    },
+    "note": "배경 레이어에도 바로 붙음(검증). angle 90 → 아래 어둡고 위 밝음"
+   },
+   {
+    "do": "효과를 픽셀로",
+    "cmd": "layer.rasterize.layerStyle",
+    "params": {
+     "layer": "<배경 id>"
+    }
+   },
+   {
+    "do": "단색 노이즈",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 30,
+     "distribution": "uniform",
+     "monochromatic": true
+    },
+    "note": "원본 20은 1000px에서 결이 흐림 → 30"
+   },
+   {
+    "do": "가로 결",
+    "cmd": "filter.blur.motionBlur",
+    "params": {
+     "angle": 0,
+     "distance": 70
+    }
+   },
+   {
+    "do": "좌우 번진 가장자리 자르기",
+    "cmd": "image.crop",
+    "params": {
+     "x": 40,
+     "y": 0,
+     "width": 920,
+     "height": 750
+    }
+   },
+   {
+    "do": "모서리 음영 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "모서리 음영"
+    },
+    "then": [
+     {
+      "do": "",
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         0,
+         0
+        ]
+       ],
+       "size": 500,
+       "hardness": 0,
+       "opacity": 1,
+       "color": "#8A8D96"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         920,
+         0
+        ]
+       ],
+       "size": 500,
+       "hardness": 0,
+       "opacity": 1,
+       "color": "#8A8D96"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         0,
+         750
+        ]
+       ],
+       "size": 500,
+       "hardness": 0,
+       "opacity": 1,
+       "color": "#8A8D96"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         920,
+         750
+        ]
+       ],
+       "size": 500,
+       "hardness": 0,
+       "opacity": 1,
+       "color": "#8A8D96"
+      }
+     }
+    ]
+   },
+   {
+    "do": "음영을 Multiply 70%",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<음영 id>",
+     "blend": "Multiply",
+     "opacity": 0.7
+    },
+    "note": "Normal이면 모서리에서 결이 덮여 사라짐(검증)"
+   },
+   {
+    "do": "각인 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 460,
+     "y": 420,
+     "align": "center",
+     "text": "NaverBlog",
+     "size": 130,
+     "color": "#6E7279",
+     "font": "Pretendard",
+     "weight": 800,
+     "name": "NaverBlog"
+    }
+   },
+   {
+    "do": "각인(파인 느낌)",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "layer": "<글자 id>",
+     "style": "inner",
+     "technique": "chiselHard",
+     "depth": 100,
+     "direction": "down",
+     "size": 3,
+     "soften": 0,
+     "angle": 90,
+     "altitude": 30,
+     "useGlobalLight": false
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "노이즈를 컬러로 두면 무지개 점 결 → monochromatic 필수",
+  "동작 흐림 거리가 짧으면(10↓) 결 대신 모래알, 길면(150↑) 결이 사라져 매끈한 회색 — 캔버스 폭의 7% 근처",
+  "동작 흐림 후 좌우 끝이 번짐(원본 완성본에도 보임) → 크게 만들고 자르기",
+  "그라데이션 방향 반대로 나오면 stops 순서를 바꾸거나 reverse:true",
+  "모서리 음영 브러시를 Normal 레이어로 두면 결이 덮임 → Multiply 70%"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_brushed_metal_plate.jpg",
+  "match": "가로 헤어라인 결의 은회색 판 + 위 밝음·모서리 음영 + 각인 글자 — 원본과 같음"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/tex_metal/brushed_metal_texture.jpg"
+}

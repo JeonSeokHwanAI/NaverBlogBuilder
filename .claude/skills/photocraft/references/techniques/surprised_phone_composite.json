@@ -1,0 +1,115 @@
+{
+ "no": 1,
+ "id": "surprised_phone_composite",
+ "name": "놀란 사람 + 휴대폰 합성 (풍경 배경, 화면 속 사진)",
+ "category": "composite",
+ "looks_like": [
+  "풍경(초원·노을) 배경 한 장 위에 옆모습으로 놀란 사람(입 벌림)을 오려 붙임",
+  "사람이 들거나 손에 든 휴대폰 화면 안에 배경과 같은/다른 사진이 들어가 있음",
+  "비스듬히 기운 금색(노랑+갈색 테두리) 외침 글자 '이게 진짜 된다고?!'",
+  "16:9 가로, 사람은 한쪽 끝에 크게 잘려 들어감"
+ ],
+ "use_for": [
+  "후기·신기한 기능 소개 썸네일",
+  "유튜브식 리액션 썸네일"
+ ],
+ "source": [
+  {
+   "title": "자체 제작(PhotoCraft 학습) 2026-11-23",
+   "url": ""
+  }
+ ],
+ "base_canvas": [
+  2752,
+  1536
+ ],
+ "key_idea": "소재 3장(배경·사람·손+폰)을 제미나이로 같은 빛 방향으로 받아 배경 제거 후 배치. 폰 화면은 배경 사진을 복제해 화면 모양으로 마스크/클리핑. 글자는 노랑 + 갈색 바깥 테두리 + 진갈색 그림자.",
+ "photoshop_original": null,
+ "photocraft": {
+  "example": null,
+  "recipes": [
+   "recipes.md §1 넣기·배경 제거",
+   "§2 반전·위치(rect 기준 주의)",
+   "§3 머리카락 흰 테두리 → 마스크 줄이기",
+   "§6 금색 글자"
+  ],
+  "steps": [
+   {
+    "do": "배경 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "1_배경.png"
+    }
+   },
+   {
+    "do": "사람 오려 넣기(필요시 좌우 반전으로 시선 맞춤)",
+    "cmd": "app.bring",
+    "params": {
+     "cutout": true
+    },
+    "note": "반전은 rect에 물체 상자를 줘야 제자리"
+   },
+   {
+    "do": "머리카락 흰 테두리 제거",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "mask"
+    },
+    "note": "→ select.modify.contract 12 → feather 3 → layerMask.delete → revealSelection"
+   },
+   {
+    "do": "손+폰 오려 넣기",
+    "cmd": "app.bring",
+    "params": {
+     "cutout": true
+    }
+   },
+   {
+    "do": "폰 화면에 사진: 배경 복제 → 화면 사각형 선택(quad/rect) → 마스크",
+    "cmd": "layer.layerMask.revealSelection",
+    "params": {}
+   },
+   {
+    "do": "외침 글자",
+    "cmd": "type.create",
+    "params": {
+     "font": "Pretendard",
+     "size": 150,
+     "color": "#FFC93C"
+    },
+    "note": "weight 900, edit.transform rotate -8"
+   },
+   {
+    "do": "글자 갈색 테두리",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 4,
+     "color": "#7A4A00",
+     "position": "outside"
+    }
+   },
+   {
+    "do": "글자 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#3A1D00",
+     "opacity": 70,
+     "distance": 10,
+     "size": 18,
+     "spread": 10,
+     "add": true
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "캔버스 크기 레이어의 반전·확대는 캔버스 중심 기준 → rect로 물체 상자 지정",
+  "transparency 채널로 선택하면 흰 배경이 되살아남 → channel:'mask'",
+  "제미나이 별 표시(오른쪽 아래)를 사람·폰으로 덮을 배치"
+ ],
+ "verified": {
+  "date": "2026-11-23",
+  "result": "docs/30.output/31.posts/images/20261123_썸네일/썸네일_놀란사람_초원_v3.jpg",
+  "match": "사용자 확인 완료"
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "id": "screenshot_callout_spotlight",
+ "name": "캡처 강조 (손그림 빨간 동그라미·화살표·박스 + 나머지 어둡게)",
+ "category": "shape",
+ "looks_like": [
+  "캡처·문서 위 강조할 부분을 빨간 펜으로 휘갈긴 듯한 타원 — 살짝 기울고, 끝이 시작점을 지나 겹치며 열려 있음",
+  "선 굵기가 일정하지 않음(굵었다 가늘어짐), 가장자리가 붓처럼 약간 거침",
+  "빨간 화살표·빨간 사각 박스가 함께 쓰이기도 함",
+  "강조 영역 바깥은 반투명 검정으로 어둡고, 강조 부분만 원래 밝기(가장자리 부드러운 스포트라이트)"
+ ],
+ "use_for": [
+  "프로그램·앱 사용법 캡처에서 누를 버튼 표시",
+  "문서·영수증의 핵심 줄 강조",
+  "썸네일에서 시선 한 곳으로 모으기"
+ ],
+ "source": [
+  {
+   "title": "Hand-drawn Circle (Planet Photoshop)",
+   "url": "https://planetphotoshop.com/hand-drawn-circle.html"
+  },
+  {
+   "title": "포토샵 원형 선택 도구 사용법, 동그란 영역을 깔끔하게 고르는 방법 (스포트라이트 활용)",
+   "url": "https://blog.naver.com/octfam/224427465333"
+  }
+ ],
+ "base_canvas": [
+  374,
+  406
+ ],
+ "key_idea": "손그림 동그라미 = 타원 선택 → 패스 → 브러시로 Stroke Path, 이때 Shape Dynamics의 Size Jitter 10~40% + Fade로 굵기가 변하게. 스포트라이트 = 강조부 원형 선택(페더 5~10px) → 선택 반전 → 바깥만 어둡게.",
+ "photoshop_original": {
+  "handDrawnCircle": {
+   "layer": "새 레이어(권장)",
+   "path": "원/타원 선택 → Paths 패널 '선택을 작업 패스로'",
+   "brush": "각진(angled) 원형 브러시 + Dual Brush, 가장자리 거칠게 spatter 브러시(값 미기재)",
+   "shapeDynamics": {
+    "sizeJitter": "10~40%",
+    "control": "Fade",
+    "steps": "패스 둘레·최소 굵기에 맞춰 여러 번 Undo하며 조절(값 미기재)"
+   },
+   "stroke": "Stroke Path, 필요하면 다른 브러시·색으로 한 번 더(레이어 블렌드·불투명도 조절 가능)",
+   "measuredFromResult": {
+    "color": "#EB1210 근처의 선명한 빨강",
+    "width": "374px 폭 결과에서 약 8~16px로 변함",
+    "shape": "가로로 긴 타원, 시작·끝이 겹쳐 열린 고리"
+   }
+  },
+  "spotlight": {
+   "select": "원형 선택 윤곽(Shift 정원, Alt 중심에서)",
+   "feather": "5px, 10px처럼 조금씩 올리며 확인",
+   "then": "선택 반전 → 바깥만 어둡게(어둡게 하는 정도 값 미기재)"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "강조할 대상 상자 [x,y,w,h]",
+   "손그림 동그라미 점열: 타원 매개식으로 1.1바퀴(≈400°) 점을 만들고, 반지름에 ±3% 흔들림, pressure를 0.4→1→0.5로(끝으로 갈수록 Fade)"
+  ],
+  "steps": [
+   {
+    "do": "캡처 열기·크기",
+    "cmd": "app.open + image.imageSize",
+    "params": {
+     "path": "캡처.png",
+     "width": 1200,
+     "height": 900
+    },
+    "note": "검증: 콘솔 캡처 1362×1021 → 1200×900"
+   },
+   {
+    "do": "스포트라이트: 강조부 원형 선택(페더)",
+    "cmd": "select.rect",
+    "params": {
+     "x": 62,
+     "y": 298,
+     "width": 236,
+     "height": 224,
+     "ellipse": true,
+     "feather": 10
+    }
+   },
+   {
+    "do": "선택 반전",
+    "cmd": "select.inverse",
+    "params": {}
+   },
+   {
+    "do": "바깥 검정 칠 레이어",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#000000"
+    },
+    "then": [
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "opacity": 0.55,
+       "name": "어둡게"
+      },
+      "note": "검증: 0.55면 흰 화면이 #737373 정도 — 강조부만 밝게 남음"
+     }
+    ]
+   },
+   {
+    "do": "동그라미용 새 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "빨간 동그라미"
+    }
+   },
+   {
+    "do": "손그림 타원(굵기 변화)",
+    "cmd": "paint.stroke",
+    "params": {
+     "points": "hand_ellipse: 각도 −200°→+200°(1.1바퀴) 121점, 반지름 (r+16)·(1+0.03·sin(3a+1)+uniform(±0.006)), 기울기 −6°, pressure 0.4→1(앞 60%)→0.5(끝)",
+     "size": 14,
+     "hardness": 0.85,
+     "color": "#EB1210",
+     "smoothing": 0.5,
+     "brush": {
+      "pressureSize": true
+     }
+    },
+    "note": "검증: 점마다 [x,y,pressure]를 주고 brush.pressureSize:true면 굵기가 압력 따라 변함(없으면 무시되고 균일). 끝이 시작점을 지나 겹쳐 손으로 그린 느낌"
+   },
+   {
+    "do": "빨간 화살표",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "line",
+     "rect": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "from": [
+      470,
+      640
+     ],
+     "to": [
+      320,
+      500
+     ],
+     "weight": 8,
+     "arrowEnd": true,
+     "arrowWidth": 36,
+     "arrowLength": 32,
+     "fill": "#EB1210",
+     "name": "화살표"
+    }
+   },
+   {
+    "do": "(선택, 미검증) 빨간 사각 박스",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "roundedRect",
+     "rect": [
+      30,
+      40,
+      320,
+      120
+     ],
+     "radii": 6,
+     "fill": null,
+     "stroke": {
+      "width": 5,
+      "color": "#EB1210",
+      "align": "outside"
+     },
+     "name": "박스"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "ellipse 도형 + 균일 stroke는 '깔끔한 원'이라 손그림 느낌이 없음 → 브러시 stroke(paint.stroke)로 열린 고리 + 굵기 변화",
+  "완벽한 정원·완전히 닫힌 원이면 기계적으로 보임 — 살짝 기울이고 끝을 시작점 너머로 겹치게",
+  "Photoshop의 Dual Brush·spatter(거친 가장자리)는 PhotoCraft 대응 미확인 → hardness 0.85로 약간만 부드럽게(추정)",
+  "스포트라이트 페더는 크게 한 번에 올리지 말 것 — 5→10px 단계로(octfam)",
+  "어둡게 레이어를 동그라미 위에 두면 동그라미도 어두워짐 → 어둡게 레이어가 아래, 빨간 표시가 맨 위",
+  "선택 반전은 새 칠 레이어 만들기 전에 — 칠 레이어가 선택을 마스크로 소비",
+  "검증: paint.stroke의 pressure(점의 3번째 값)는 brush {pressureSize:true}를 함께 줘야 크기에 반영됨"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_screenshot_callout_spotlight.jpg",
+  "match": "원본과 비슷함 — 바깥이 어두워지고 강조부가 밝은 스포트라이트 + 굵기가 변하는 손그림 빨간 고리 + 화살표"
+ },
+ "preview_source": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\1eda31ab87532d78\\123cbd92-f8da-44fc-8dd3-555d2e51e6cc\\scratchpad\\learn2\\prac_10\\227_07.png"
+}

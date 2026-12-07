@@ -1,0 +1,287 @@
+{
+ "id": "displacement_map",
+ "name": "변위 맵(Displace) — 천 주름·벽돌 굴곡에 로고·글자 입히기",
+ "area": "필터 · 합성",
+ "photoshop_menu": "필터(Filter) > 왜곡(Distort) > 변위(Displace)… → 이어서 '변위 맵 선택(Choose a displacement map)' 창에서 PSD 고르기",
+ "what_it_does": "회색조 '변위 맵'의 밝기만큼 픽셀을 가로·세로로 밀어 글자·로고 가장자리를 바탕의 굴곡(천 주름, 수건 올, 벽 요철)에 맞춰 휘게 한다. 맵의 중간 회색(128)은 안 밀리고, 0과 255 쪽으로 갈수록 반대 방향으로 최대만큼 밀린다. 휘기만 할 뿐 색은 안 바꾸므로 혼합 모드(곱하기·선형 번)와 혼합 조건(Blend If)으로 바탕의 명암·질감을 비치게 해야 '인쇄된 것처럼' 보인다.",
+ "when_to_use_blog": [
+  "가게 현수막·깃발·앞치마·에코백 사진에 블로그 이름·로고를 입힌 목업",
+  "티셔츠·수건 굿즈 시안(공장 샘플 없이 미리 보기)",
+  "벽돌·콘크리트 벽에 페인트로 쓴 듯한 간판 글씨 썸네일",
+  "구겨진 종이·천 배경 위에 제목 글자를 자연스럽게 얹기"
+ ],
+ "source": [
+  {
+   "title": "포토샵 왜곡 변위, 수건, 에코백 재질에 글씨 이미지 합성 Displace (yunaspin33)",
+   "url": "https://blog.naver.com/yunaspin33/222403257963"
+  },
+  {
+   "title": "티셔츠, 패브릭에 로고 이미지를 자연스럽게 합성하기 (denebdesign)",
+   "url": "https://blog.naver.com/denebdesign/222996297847"
+  },
+  {
+   "title": "나만의 커스텀 디자인 티셔츠 제작하기 (포토샵 로고 합성 방법) (todshrck)",
+   "url": "https://blog.naver.com/todshrck/223446138181"
+  },
+  {
+   "title": "Adobe Photoshop Elements 도움말 — Distort filters (Displace 옵션 설명)",
+   "url": "https://helpx.adobe.com/photoshop-elements/desktop/guided-edits-effects-and-filters/distort-filters.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "가로 비율 (Horizontal Scale)",
+   "meaning": "맵 밝기 차이 1당 가로로 미는 양(%). 100%일 때 최대 128px(포토샵 기준).",
+   "typical_value": "10 (todshrck 기본값 그대로, yunaspin33 수건), 15 (yunaspin33 에코백), 40 (denebdesign 티셔츠 — 큰 원본)",
+   "from": "튜토리얼 3개 본문 + Adobe 설명"
+  },
+  {
+   "name": "세로 비율 (Vertical Scale)",
+   "meaning": "세로로 미는 양(%). 보통 가로와 같은 값.",
+   "typical_value": "가로와 같게 10 / 15 / 40",
+   "from": "튜토리얼 3개 본문"
+  },
+  {
+   "name": "변위 맵: 늘이기 / 바둑판식 (Stretch to Fit / Tile)",
+   "meaning": "맵 크기가 대상과 다를 때 맵을 늘려 맞출지, 원래 크기로 반복할지. 사진 자체를 맵으로 쓰면 '늘이기'.",
+   "typical_value": "Stretch to Fit(동일한 크기로 맞추기)",
+   "from": "yunaspin33 본문"
+  },
+  {
+   "name": "정의되지 않은 영역: 둘러싸기 / 가장자리 픽셀 반복 (Wrap Around / Repeat Edge Pixels)",
+   "meaning": "밀려서 빈 곳을 반대쪽 픽셀로 채울지, 가장자리 색을 늘여 채울지.",
+   "typical_value": "Repeat Edge Pixels(가장자리 픽셀 반복)",
+   "from": "yunaspin33 본문"
+  },
+  {
+   "name": "변위 맵 파일 (PSD)",
+   "meaning": "바탕 사진을 흑백으로 만들고 흐리게 해서 PSD로 저장한 파일. 필터 확인 후 파일 선택 창에서 고른다(포토샵은 PSD만 받음).",
+   "typical_value": "바탕 사진 복제 → 채도 0(Desaturate 또는 색조/채도 채도 0) → 가우시안 흐림 → .psd 저장",
+   "from": "튜토리얼 3개 + 스크린샷(Choose a displacement map, Displacement File (.psd))"
+  },
+  {
+   "name": "맵용 가우시안 흐림 반경",
+   "meaning": "맵의 잔결(올·노이즈)을 지워 가장자리가 계단처럼 깨지지 않게. 굴곡이 큰 천일수록 크게.",
+   "typical_value": "5.0을 두 번 (denebdesign 티셔츠 주름), 1 (yunaspin33 수건, 본문엔 '1%'로 적힘), 흑백 에코백은 흐림 생략",
+   "from": "denebdesign·yunaspin33 본문"
+  },
+  {
+   "name": "맵 명암 보정(레벨)",
+   "meaning": "굴곡이 약하면 레벨로 대비를 올려 휨을 키움.",
+   "typical_value": "수치 없음(yunaspin33: '굴곡이 없어 생략'). 이전 견본 window_blind_shadow는 28/1.00/225",
+   "from": "yunaspin33 본문, techniques/window_blind_shadow.json"
+  },
+  {
+   "name": "글자 레이어 혼합 모드",
+   "meaning": "휜 글자에 바탕 명암을 섞음. 곱하기는 어두워짐, 선형 번은 더 진함.",
+   "typical_value": "곱하기 Multiply (todshrck), 선형 번 Linear Burn (yunaspin33 에코백), 핀 라이트 Pin Light (yunaspin33 수건 일러스트)",
+   "from": "본문"
+  },
+  {
+   "name": "혼합 조건(Blend If) — 밑에 있는 레이어",
+   "meaning": "바탕이 밝은 곳(주름 하이라이트)에서 글자를 빼서 빛이 글자 위로 비치게. Alt로 흰 삼각형을 쪼개 왼쪽으로 끌면 부드럽게 빠짐.",
+   "typical_value": "회색 · 밑에 있는 레이어 0 · 216/255 (todshrck 스크린샷). denebdesign 스크린샷은 53 · 184 · 255로 표시(분할 위치 판독 애매)",
+   "from": "todshrck·denebdesign 레이어 스타일 스크린샷"
+  },
+  {
+   "name": "칠(Fill) 0% + 색상 오버레이 + 경사와 엠보스",
+   "meaning": "글자 원래 색을 지우고 효과로만 칠해 바탕 질감이 그대로 비치게(수건 올이 글자에 보임).",
+   "typical_value": "칠 0%, 색상 오버레이 혼합 선형 번(또는 색상 번), 경사 쿠션 엠보스 깊이 136 · 크기 6 · 부드럽게 2 · 각도 45 · 밝은 영역 선형 닷지(추가) 15% · 그림자 선형 번 15%",
+   "from": "yunaspin33 본문(에코백)"
+  }
+ ],
+ "steps_photoshop": [
+  "1. 바탕 사진(천·벽)을 연다. 레이어 > 레이어 복제 > 대상 문서 '새로 만들기'(denebdesign) 또는 사본을 따로 만든다.",
+  "2. 사본 문서에서 이미지 > 조정 > 채도 감소(Desaturate) 또는 색조/채도 채도 0 → 흑백. 스마트 레이어면 먼저 래스터화.",
+  "3. 필터 > 흐림 > 가우시안 흐림(천 주름 5.0을 1~2번, 잔결 수건은 1). 필요하면 레벨로 대비 올림.",
+  "4. PSD로 저장(예: displacement.psd) — 위치를 기억해 둔다.",
+  "5. 원래 문서로 돌아와 글자/로고를 배치(자유 변형으로 크기·각도 맞춤). 필터를 걸려면 래스터화하거나 고급 개체로 변환.",
+  "6. 필터 > 왜곡 > 변위: 가로·세로 10(큰 원본은 15~40), 늘이기(Stretch to Fit), 가장자리 픽셀 반복 → 확인 → 4번 PSD 선택.",
+  "7. 글자 레이어 혼합 모드 곱하기(또는 선형 번).",
+  "8. 레이어 스타일 > 혼합 옵션 > 혼합 조건 '밑에 있는 레이어' 흰 삼각형을 Alt로 쪼개 왼쪽으로(예: 216/255) → 주름 하이라이트가 글자 위로.",
+  "9. (선택) 칠 0% + 색상 오버레이(선형 번) + 쿠션 엠보스 약하게로 올 질감 살리기."
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.duplicate",
+   "image.adjustments.desaturate",
+   "filter.blur.gaussianBlur",
+   "image.adjustments.levels",
+   "document.activate",
+   "type.create",
+   "layer.rasterize.type",
+   "filter.distort.displace",
+   "layer.setProps",
+   "layer.layerStyle.blendingOptions",
+   "layer.layerStyle.colorOverlay",
+   "layer.layerStyle.bevelEmboss",
+   "file.closeOthers"
+  ],
+  "steps": [
+   {
+    "do": "바탕 사진 열기(메인 문서 0번)",
+    "cmd": "app.open",
+    "params": {
+     "path": "현수막_천.png"
+    },
+    "note": "읽기 루트 안 파일. 반환 = 배경 레이어 id"
+   },
+   {
+    "do": "변위 맵용 새 문서로 복제",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "document": "new",
+     "documentName": "변위맵"
+    },
+    "note": "결과 문서 1번이 활성이 됨 (window_blind_shadow에서 검증된 방식). PSD로 저장할 필요 없음"
+   },
+   {
+    "do": "흑백",
+    "cmd": "image.adjustments.desaturate",
+    "params": {},
+    "note": ""
+   },
+   {
+    "do": "맵 흐림(주름 천)",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 5
+    },
+    "note": "denebdesign은 5.0을 두 번. 잔결 수건은 1. 흐림이 없으면 글자 가장자리가 계단처럼 깨짐"
+   },
+   {
+    "do": "(선택) 맵 대비 올리기",
+    "cmd": "image.adjustments.levels",
+    "params": {
+     "inBlack": 28,
+     "gamma": 1.0,
+     "inWhite": 225
+    },
+    "note": "튜토리얼 수치 없음 — window_blind_shadow 값 재사용, 굴곡이 약할 때만"
+   },
+   {
+    "do": "메인 문서로 돌아가기",
+    "cmd": "document.activate",
+    "params": {
+     "document": 0
+    },
+    "note": ""
+   },
+   {
+    "do": "글자 넣기",
+    "cmd": "type.create",
+    "params": {
+     "x": "<중앙 x>",
+     "y": "<기준선 y>",
+     "text": "NaverBlog",
+     "font": "<굵은 글꼴 가족명>",
+     "weight": "bold",
+     "size": "<pt>",
+     "color": "#1F3A93",
+     "align": "center"
+    },
+    "note": "주름 한가운데를 가로지르게 배치"
+   },
+   {
+    "do": "글자 래스터화",
+    "cmd": "layer.rasterize.type",
+    "params": {
+     "layer": "<글자 id>"
+    },
+    "note": "고급 개체 위 displace가 스마트 필터로 되는지는 미검증 → 래스터화가 안전"
+   },
+   {
+    "do": "굴곡 따라 휘기",
+    "cmd": "filter.distort.displace",
+    "params": {
+     "horizontal": 10,
+     "vertical": 10,
+     "fit": "stretch",
+     "undefinedAreas": "repeat",
+     "mapDocument": 1
+    },
+    "note": "mapDocument = 열린 문서 번호. 데스크톱 채널은 mapPath(파일 경로)를 거부함. PhotoCraft 휨은 캔버스 크기에 비례 → 튜토리얼 값(10~15)을 그대로, 키우지 말 것"
+   },
+   {
+    "do": "바탕 명암 섞기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<글자 id>",
+     "blend": "multiply"
+    },
+    "note": "더 진한 인쇄 느낌은 linearBurn"
+   },
+   {
+    "do": "주름 하이라이트가 글자 위로 비치게",
+    "cmd": "layer.layerStyle.blendingOptions",
+    "params": {
+     "layer": "<글자 id>",
+     "blendIf": {
+      "channel": "gray",
+      "underlying": [
+       0,
+       0,
+       216,
+       255
+      ]
+     }
+    },
+    "note": "[blackLo, blackHi, whiteLo, whiteHi] — todshrck 화면 0 · 216/255"
+   },
+   {
+    "do": "(선택) 수건·캔버스 올 질감",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "pillow",
+     "depth": 136,
+     "size": 6,
+     "soften": 2,
+     "angle": 45
+    },
+    "note": "yunaspin33 에코백 값. 밝은 영역/그림자 모드·불투명도 15%는 파라미터 없음 → 효과가 세면 depth를 낮추거나 생략"
+   },
+   {
+    "do": "변위맵 문서 닫기",
+    "cmd": "file.closeOthers",
+    "params": {
+     "document": 0
+    },
+    "note": "메인만 남김"
+   }
+  ],
+  "unsupported": [
+   "mapPath(PSD 파일 경로로 맵 지정) — 데스크톱 제어 채널이 경로 파라미터를 거부. 대신 mapDocument(열린 문서 번호) 사용. 헤드리스 serve/CLI에선 mapPath 가능성 있음(미검증)",
+   "경사와 엠보스의 밝은 영역 모드/불투명도·그림자 모드/불투명도(선형 닷지 15%·선형 번 15%) — bevelEmboss 파라미터에 없음",
+   "고급 개체(스마트 오브젝트)에 displace를 스마트 필터로 거는 것 — 명령 설명에 언급 없어 미확인",
+   "mapLayer(json) 파라미터의 정확한 형식 — 문서에 'json'으로만 적힘, 미확인"
+  ]
+ },
+ "exercise": {
+  "task": "구겨진 천 현수막 사진에 'NaverBlog' 글자를 주름 따라 휘게 입히고, 곱하기 + 혼합 조건으로 주름 하이라이트가 글자 위로 비치게 해 '인쇄된 현수막'처럼 만든다. 같은 글자를 displace 없이 곱하기만 한 버전과 나란히 비교.",
+  "material": "Gemini prompt: \"A photorealistic close-up photo of a plain off-white cotton canvas banner hanging on a wall, with several deep soft diagonal folds and wrinkles crossing the center, visible woven fabric texture, soft natural window light from the upper left creating clear highlights on the ridges and soft shadows in the folds, no text, no logo, no people, evenly filled frame, 1:1 aspect ratio, high resolution\"",
+  "success_check": "① 글자 가장자리가 주름 능선에서 꺾여 보인다(직선 그대로면 실패 — mapDocument 번호·흐림 확인). ② 주름 그림자 부분에서 글자가 더 어둡고 하이라이트 부분은 밝게 빠진다. ③ 글자 가장자리가 계단처럼 깨지지 않는다(깨지면 맵 흐림을 키움). ④ 바탕 천의 올이 글자 안에도 보인다."
+ },
+ "pitfalls": [
+  "맵 흐림을 빼먹으면 글자 가장자리가 지글지글 계단처럼 깨짐 — 천 주름은 흐림 5 정도(denebdesign 5.0×2)",
+  "PhotoCraft 휨 크기는 캔버스 크기에 비례(1241px 높이에서 세로 15 ≈ 80px, recipes §10 검증) — 포토샵처럼 '100% = 128px' 고정이 아님. 큰 사진이라고 40으로 키우면 과하게 휨",
+  "맵은 대상 문서와 같은 크기여야 위치가 맞는다 — layer.duplicate {document:'new'}로 만들면 캔버스 크기 동일",
+  "displace는 휘기만 함 — 혼합 모드·Blend If 없이 Normal이면 '스티커를 붙인 것'처럼 보임",
+  "layer.duplicate {document:'new'} 뒤 활성 문서가 1번으로 바뀜 → document.activate {document:0} 잊지 말 것, 끝나면 file.closeOthers {document:0}",
+  "맵 밝기 방향(어두운 쪽이 어느 방향으로 밀리는지)은 자료마다 설명이 엇갈림 — 실습 때 결과 보고 기록",
+  "곱하기는 전체 색이 어두워짐(todshrck) — 밝은 색 로고는 연해 보일 수 있으니 진한 색 글자로 연습"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/77_변위맵.jpg",
+  "match": "동작 — 맵 문서(흑백+흐림 5×2) → 글자 래스터화 → displace mapDocument → 곱하기 → 혼합 조건. 변위 10 적당, 40은 글자가 찢어짐"
+ },
+ "practice_lessons": [
+  "변위 맵 만들기: layer.duplicate {document:'new'}로 바탕을 새 문서(1번)에 → image.adjustments.desaturate → filter.blur.gaussianBlur 5를 두 번",
+  "글자는 layer.rasterize.type 후 filter.distort.displace {horizontal:10, vertical:10, fit:'stretch', undefinedAreas:'repeat', mapDocument:1} — 파일 경로(mapPath) 대신 열린 문서 번호",
+  "displace만으론 '휜 글자'일 뿐 — 레이어를 곱하기(Multiply)로 해야 천의 명암이 글자에 묻음",
+  "혼합 조건 layer.layerStyle.blendingOptions {blendIf:{channel:'gray', underlying:[0,0,216,255]}} → 주름 하이라이트가 글자 위로 비쳐 '인쇄된' 느낌",
+  "변위 값은 사진 크기 기준: 1024px에서 10~15가 자연스럽고 40은 글자가 찢어짐",
+  "맵 문서는 다 쓰면 file.closeOthers {document:0}"
+ ]
+}

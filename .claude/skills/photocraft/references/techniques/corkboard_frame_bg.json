@@ -1,0 +1,181 @@
+{
+ "id": "corkboard_frame_bg",
+ "name": "코르크 게시판 (코르크 질감 + 나무 테두리)",
+ "category": "background",
+ "looks_like": [
+  "황갈색(#B07033) 판에 밝고 어두운 작은 알갱이가 오톨도톨 뭉친 코르크 결",
+  "알갱이가 노이즈처럼 고르지 않고 유리 필터로 살짝 일그러져 덩어리진 느낌",
+  "가장자리를 두른 짙은 갈색 테두리, 안쪽 경사(베벨)로 액자처럼 볼록",
+  "메모지·사진·압정을 꽂는 게시판"
+ ],
+ "use_for": [
+  "공지·체크리스트·정리 썸네일 바탕",
+  "폴라로이드·메모지 콜라주 배경",
+  "다이어리·계획 글"
+ ],
+ "source": [
+  {
+   "title": "포토샵 코르크 게시판 만들기 = 응용학습 (kjswoow)",
+   "url": "https://blog.naver.com/kjswoow/220853182608"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "#B07033 채움 → 노이즈 25% 균일·단색 → 필터 갤러리 유리(왜곡 2·매끄러움 3·결빙 텍스처·비율 60%)로 알갱이를 뭉침 → 새 레이어에 안쪽 획 20px #854202 → 내부 경사 5px.",
+ "photoshop_original": {
+  "fill": "#B07033 (새 레이어, Alt+Delete)",
+  "addNoise": {
+   "amount": 25,
+   "distribution": "uniform",
+   "monochromatic": true
+  },
+  "glass": {
+   "distortion": 2,
+   "smoothness": 3,
+   "texture": "Frosted(결빙 효과)",
+   "scaling": 60,
+   "invert": false
+  },
+  "frame": "새 레이어 → 코르크 레이어 썸네일 Ctrl+클릭(전체 선택) → 획 20px #854202 위치 안쪽, 모드 표준 100%",
+  "frameBevel": {
+   "style": "inner",
+   "technique": "smooth",
+   "depth": 100,
+   "direction": "up",
+   "size": 5,
+   "soften": 0,
+   "angle": 120,
+   "useGlobalLight": true,
+   "altitude": 30,
+   "glossContour": "Linear",
+   "highlight": "Screen #FFFFFF 75",
+   "shadow": "Multiply #000000 75"
+  }
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 800,
+     "background": "white"
+    }
+   },
+   {
+    "do": "코르크 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "코르크"
+    }
+   },
+   {
+    "do": "황갈색 채움",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#B07033"
+    }
+   },
+   {
+    "do": "알갱이",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 25,
+     "distribution": "uniform",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "알갱이 뭉치기(유리)",
+    "cmd": "filter.gallery.glass",
+    "params": {
+     "distortion": 2,
+     "smoothness": 3,
+     "texture": "frosted",
+     "scaling": 150,
+     "invert": false
+    },
+    "note": "검증: 1200px엔 scaling 150이면 코르크 알갱이 크기가 맞음. 유리 필터는 전경/배경색 지정 불필요"
+   },
+   {
+    "do": "테두리 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "테두리"
+    }
+   },
+   {
+    "do": "전체 선택",
+    "cmd": "select.all",
+    "params": {}
+   },
+   {
+    "do": "안쪽 획 44px",
+    "cmd": "edit.stroke",
+    "params": {
+     "width": 44,
+     "color": "#854202",
+     "location": "inside",
+     "mode": "normal",
+     "opacity": 100
+    },
+    "note": "400px 원본 20px의 비율(×2.2)"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {},
+    "note": "soft=True"
+   },
+   {
+    "do": "테두리 볼록",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "inner",
+     "technique": "smooth",
+     "depth": 100,
+     "direction": "up",
+     "size": 12,
+     "soften": 0,
+     "angle": 120,
+     "altitude": 30
+    },
+    "note": "app.select(테두리) 후. 400px 원본 5px → 12"
+   },
+   {
+    "do": "흰 제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 445,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 130,
+     "color": "#FFFFFF"
+    },
+    "note": "dropShadow {color:'#3A1D00', opacity:60, angle:120, useGlobalLight:false, distance:5, size:10}"
+   }
+  ]
+ },
+ "pitfalls": [
+  "유리 필터 없이 노이즈만이면 모래·사포처럼 보임 — '결빙(frosted)' 텍스처가 코르크 알갱이를 만든다",
+  "노이즈를 Gaussian으로 하면 대비가 세져 얼룩덜룩 — 원문은 균일(Uniform)",
+  "큰 캔버스에서는 알갱이가 상대적으로 작아짐 → glass scaling을 100~150으로 키우거나 작은 문서에서 만들어 확대(추정)",
+  "테두리 획은 반드시 새 레이어에 — 코르크 레이어에 직접 그리면 베벨이 코르크 전체에 걸림",
+  "검증: 레시피 그대로 동작. 큰 캔버스는 glass scaling 150 + 테두리·베벨 px만 비율대로",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 400x300"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_corkboard_frame_bg.jpg",
+  "match": "원본과 같음 — 오톨도톨한 황갈색 코르크 결 + 볼록한 짙은 갈색 액자 테두리"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/bg_cork/11.png"
+}

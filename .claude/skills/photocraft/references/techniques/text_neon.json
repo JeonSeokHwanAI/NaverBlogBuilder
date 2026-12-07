@@ -1,0 +1,281 @@
+{
+ "no": 6,
+ "id": "text_neon",
+ "name": "네온사인 글자 (보라·분홍 빛 번짐, 어두운 배경)",
+ "category": "text",
+ "looks_like": [
+  "아주 어두운 남보라·검정 배경(벽돌 질감이 살짝 비치기도) 위 글자",
+  "글자 속(가운데)이 거의 흰색에 가깝게 밝고, 가장자리로 갈수록 분홍·보라색",
+  "글자 둘레로 같은 색 빛이 넓게 번짐(2겹: 가까운 진한 빛 + 먼 옅은 빛)",
+  "유리관처럼 가는 하이라이트 줄이 글자 가운데를 따라감",
+  "얇은 손글씨·라인 글꼴일수록 네온관 느낌이 강함"
+ ],
+ "use_for": [
+  "밤·카페·술집·이벤트 분위기 썸네일 제목",
+  "강조 한 단어(OPEN, SALE, 신상)",
+  "어두운 사진 위 제목"
+ ],
+ "source": [
+  {
+   "title": "Envato Tuts+ — 10 Useful Layer Style Text Effects (4. Neon Text Effect)",
+   "url": "https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  500
+ ],
+ "font_basis": "글자 250pt(≈250px) 기준. 다른 크기면 size·distance를 (글자크기/250)배.",
+ "key_idea": "글자 Fill 0% + 안쪽은 흰빛(내부 광선·내부 그림자 Linear Dodge)으로 '관 속 빛', 바깥은 외부 광선 + Screen 드롭섀도 2개(distance 0, size 50/60)로 넓은 번짐. 핵심은 '가운데 밝고 바깥 색' 그라데이션.",
+ "photoshop_original": {
+  "background": {
+   "gradient": "radial #2e0d45 → #0d0317, scale 200",
+   "pattern": "BrickLargeBrown0025, Overlay"
+  },
+  "text": {
+   "font": "MM Cruella 100",
+   "size_pt": 250,
+   "tracking": 10,
+   "color": "#d87aff",
+   "fill": 0
+  },
+  "bevelEmboss": {
+   "depth": 250,
+   "size": 5,
+   "soften": 2,
+   "angle": 60,
+   "altitude": 0,
+   "glossContour": "Ring - Double",
+   "highlight": "colorDodge #dcdcdc 50",
+   "shadow": "vividLight #e5e5e5 10",
+   "contour": "Cone - Inverted"
+  },
+  "innerShadow": {
+   "blend": "linearLight",
+   "color": "#ebd5f3",
+   "opacity": 100,
+   "angle": 90,
+   "distance": 0,
+   "size": 5
+  },
+  "innerGlow": {
+   "blend": "linearDodge",
+   "color": "#ddbfff",
+   "opacity": 100,
+   "source": "center",
+   "size": 5
+  },
+  "satin": {
+   "blend": "vividLight",
+   "color": "#e6a2ee",
+   "opacity": 50,
+   "angle": 90,
+   "distance": 10,
+   "size": 35,
+   "contour": "Linear",
+   "invert": true
+  },
+  "outerGlow": {
+   "blend": "linearDodge",
+   "color": "#c689ff",
+   "opacity": 100,
+   "size": 15,
+   "range": 85
+  },
+  "dropShadow1": {
+   "blend": "screen",
+   "color": "#f227ff",
+   "opacity": 85,
+   "angle": 90,
+   "distance": 0,
+   "size": 50
+  },
+  "dropShadow2": {
+   "blend": "screen",
+   "color": "#f227ff",
+   "opacity": 100,
+   "angle": 90,
+   "distance": 0,
+   "size": 60
+  },
+  "dropShadow3": {
+   "blend": "multiply",
+   "opacity": 50,
+   "distance": 30,
+   "size": 7
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "손글씨·라인 느낌 글꼴: NanumBarunpen(설치됨). 굵은 고딕(Pretendard 300~400)도 가능하지만 얇을수록 네온다움"
+  ],
+  "steps": [
+   {
+    "do": "어두운 원형 배경",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "style": "radial",
+     "stops": [
+      [
+       0,
+       "#2e0d45"
+      ],
+      [
+       1,
+       "#0d0317"
+      ]
+     ],
+     "scale": 150
+    },
+    "note": "원본 scale 200 → PhotoCraft 상한 150"
+   },
+   {
+    "do": "글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 500,
+     "y": 300,
+     "text": "NaverBlog",
+     "font": "NanumBarunpen",
+     "size": 250,
+     "color": "#d87aff",
+     "align": "center",
+     "tracking": 10,
+     "weight": 700
+    },
+    "note": "검증: 1200x630 캔버스에 NanumBarunpen 700, 180px(=k 0.72) — size·distance는 ×k(bevel 4, inner 4, satin 7/25, outerGlow 11, 번짐 36/43, 벽 그림자 22/5)"
+   },
+   {
+    "do": "글자 채우기 0% (효과만 보이게)",
+    "cmd": "layer.layerStyle.blendingOptions",
+    "params": {
+     "fillOpacity": 0
+    }
+   },
+   {
+    "do": "관 입체·반사",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "inner",
+     "technique": "smooth",
+     "depth": 250,
+     "size": 5,
+     "soften": 2,
+     "angle": 60,
+     "altitude": 0,
+     "glossContour": "Ring - Double",
+     "contour": true,
+     "contourName": "Cone - Inverted"
+    }
+   },
+   {
+    "do": "안쪽 흰 테",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "linearLight",
+     "color": "#ebd5f3",
+     "opacity": 100,
+     "angle": 90,
+     "distance": 0,
+     "size": 5,
+     "add": true
+    }
+   },
+   {
+    "do": "관 속 빛(가운데에서)",
+    "cmd": "layer.layerStyle.innerGlow",
+    "params": {
+     "blend": "linearDodge",
+     "color": "#ddbfff",
+     "opacity": 100,
+     "source": "center",
+     "size": 5,
+     "add": true
+    }
+   },
+   {
+    "do": "빛 얼룩",
+    "cmd": "layer.layerStyle.satin",
+    "params": {
+     "blend": "vividLight",
+     "color": "#e6a2ee",
+     "opacity": 50,
+     "angle": 90,
+     "distance": 10,
+     "size": 35,
+     "contour": "Linear",
+     "invert": true,
+     "add": true
+    }
+   },
+   {
+    "do": "가까운 광선",
+    "cmd": "layer.layerStyle.outerGlow",
+    "params": {
+     "blend": "linearDodge",
+     "color": "#c689ff",
+     "opacity": 100,
+     "size": 15,
+     "range": 85,
+     "add": true
+    }
+   },
+   {
+    "do": "먼 번짐 1",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "screen",
+     "color": "#f227ff",
+     "opacity": 85,
+     "angle": 90,
+     "distance": 0,
+     "size": 50,
+     "add": true
+    },
+    "note": "add:true로 같은 종류(dropShadow)도 별도 효과로 쌓임(검증)"
+   },
+   {
+    "do": "먼 번짐 2",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "screen",
+     "color": "#f227ff",
+     "opacity": 100,
+     "angle": 90,
+     "distance": 0,
+     "size": 60,
+     "add": true
+    },
+    "note": "add:true로 같은 종류(dropShadow)도 별도 효과로 쌓임(검증)"
+   },
+   {
+    "do": "벽에 떨어진 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#000000",
+     "opacity": 50,
+     "angle": 90,
+     "distance": 30,
+     "size": 7,
+     "add": true
+    },
+    "note": "add:true로 같은 종류(dropShadow)도 별도 효과로 쌓임(검증)"
+   }
+  ]
+ },
+ "pitfalls": [
+  "Fill 0%가 핵심 — 안 하면 글자 색(#d87aff)이 그대로 덮여 '빛나는 관'이 아니라 '보라 글자+광채'가 됨",
+  "PhotoCraft bevelEmboss에는 하이라이트/그림자 모드·색 지정이 없음(fabric_label에서 확인) → 원본의 Color Dodge 반사가 약할 수 있음. 부족하면 depth를 올려 확인",
+  "Screen 드롭섀도는 밝은 배경에서 안 보임 — 반드시 어두운 배경",
+  "원본 벽돌 패턴 배경은 생략(패턴 미보유)",
+  "검증(2026-11-24): JSON 단계 그대로 한 번에 동작 — dropShadow 3개를 add:true로 쌓으면 효과 목록에 3개가 따로 들어감(복제 레이어 불필요)",
+  "bevel에 하이라이트 색 지정이 없어도 innerShadow(linearLight)+innerGlow(linearDodge)만으로 '가운데 흰 관' 느낌이 충분히 남",
+  "번짐은 원본보다 약간 좁게 보임 — 더 넓게 원하면 마지막 Screen dropShadow size를 글자 크기의 0.3배까지 키움"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_neon.jpg",
+  "match": "원본과 거의 같음 — 흰 관 속 빛+분홍·보라 번짐 재현. 벽돌 패턴 배경은 생략, 번짐이 원본보다 약간 좁음 (견본 글자 NaverBlog로 재저장)"
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "id": "torn_paper",
+ "name": "찢어진 종이 (사진 일부를 찢어낸 흰 종이 가장자리)",
+ "category": "composite",
+ "looks_like": [
+  "사진의 한쪽이 손으로 찢긴 듯 들쭉날쭉한 경계로 잘려 있음",
+  "찢긴 경계를 따라 얇은(5px 안팎) 불규칙한 흰 종이 섬유 띠",
+  "찢긴 구멍 너머로 다른 사진·배경이 보임(콜라주)",
+  "흰 띠 아래로 옅고 짧은 그림자(곱하기 50%, 5px)",
+  "스크랩북·다이어리·잡지 콜라주 분위기"
+ ],
+ "use_for": [
+  "비포/애프터 사진 합치기",
+  "콜라주 썸네일",
+  "사진 위 글자 들어갈 찢긴 종이 영역",
+  "빈티지·아날로그 감성 본문 이미지",
+  "썸네일 글자 띠·말상자 (빨간 띠, 흰 상자 양 끝을 투박하게 찢은 것) — 토픽별 #2405 재현에서 검증"
+ ],
+ "source": [
+  {
+   "title": "#28. 포토샵 찢어진 종이 효과 (ds1104)",
+   "url": "https://blog.naver.com/ds1104/30103642972"
+  },
+  {
+   "title": "포토샵 찢어진 종이 효과 만드는 방법 (그린컴퓨터아카데미)",
+   "url": "https://blog.naver.com/gitbtob/224242502411"
+  },
+  {
+   "title": "How to Create a Realistic Paper Tear in Photoshop (Photoshop Roadmap)",
+   "url": "https://www.photoshoproadmap.com/how-to-create-a-realistic-paper-tear-in-photoshop/"
+  }
+ ],
+ "base_canvas": [
+  346,
+  500
+ ],
+ "key_idea": "찢긴 모양(남길 영역)을 선택 → 사진에 마스크 → 같은 모양을 5px 확대해 그 아래 흰색으로 채움 = 흰 종이 섬유 띠 → 흰 띠에 그림자 50/5/0/5.",
+ "photoshop_original": {
+  "tear_shape": "퀵마스크 + 브러시(기본 '거친 브러시' 63px, 검정)로 찢어낼 부분을 칠함 → 퀵마스크 해제 → Ctrl+Shift+I 반전 → Delete",
+  "save_alpha": "채널 패널에서 선택을 알파 채널로 저장",
+  "expand": {
+   "menu": "선택 > 수정 > 확대",
+   "radius": 5
+  },
+  "white_edge": {
+   "newLayer": true,
+   "fill": {
+    "use": "white",
+    "opacity": 100
+   },
+   "order": "찢긴 사진 바로 아래, 뒤에 받칠 사진 위"
+  },
+  "dropShadow_on_white": {
+   "blend": "multiply",
+   "color": "#000000",
+   "opacity": 50,
+   "angle": 120,
+   "useGlobalLight": true,
+   "distance": 5,
+   "spread": 0,
+   "size": 5,
+   "noise": 0
+  },
+  "alt_brush_method": "gitbtob: 사진에 레이어 마스크 → '수채화 재질 브러시 > Kyle의 잉크상자-클래식 만화가'로 검정 칠해 지움 → 아래 새 레이어에 흰 브러시로 윤곽 따라 울퉁불퉁하게 칠함(임시로 어두운 단색 배경 깔고 작업)",
+  "alt_crystallize": "Photoshop Roadmap: 찢는 선(마스크)에 Crystallize를 30 → 15 → 4 세 번(굵은 결→잔결), 그 뒤 Select and Mask로 다듬기, 그림자 3겹"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "받침 배경(찢긴 구멍 너머)",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#EFE8DA"
+    },
+    "note": "검증: 1200x800 새 캔버스. 다른 사진을 깔아도 됨"
+   },
+   {
+    "do": "찢을 사진 넣기",
+    "cmd": "app.open + image.crop + image.imageSize + layer.copyToDocument",
+    "params": {
+     "path": "소재_03.jpg",
+     "crop": [
+      0,
+      1000,
+      1856,
+      1237
+     ],
+     "size": [
+      1200,
+      800
+     ],
+     "name": "찢긴사진",
+     "at": [
+      600,
+      400
+     ]
+    },
+    "note": "그 뒤 file.closeOthers {document:0}"
+   },
+   {
+    "do": "남길 영역 path(찢는 선만 들쭉날쭉)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "fill": "#000000",
+     "name": "찢긴모양",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": "[[-20,-20]] + 찢는선 + [[-20,H+20]]"
+       }
+      ]
+     }
+    },
+    "note": "찢는선: y를 6~13px 랜덤 간격으로 내려가며 x = 780 − 140·t + 22·sin(7t) + uniform(−6,6) (t=y/H). 큰 굴곡(sin) + 잔 굴곡(랜덤) 두 단계면 톱니처럼 안 보임(검증)"
+   },
+   {
+    "do": "찢긴 모양을 선택으로",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "transparency",
+     "layer": "<찢긴모양 id>"
+    },
+    "note": "도형 레이어는 transparency로 OK"
+   },
+   {
+    "do": "사진에 마스크",
+    "cmd": "layer.layerMask.revealSelection",
+    "params": {
+     "layer": "<찢긴사진 id>"
+    }
+   },
+   {
+    "do": "모양 레이어 숨김",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<찢긴모양 id>",
+     "visible": false
+    }
+   },
+   {
+    "do": "흰 띠용 선택",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "mask",
+     "layer": "<찢긴사진 id>"
+    }
+   },
+   {
+    "do": "확대",
+    "cmd": "select.modify.expand",
+    "params": {
+     "radius": 14
+    },
+    "note": "346px 기준 5 → 1200px 14 (흰 띠가 또렷)"
+   },
+   {
+    "do": "흰 종이 띠 레이어 + 흰색 채우기",
+    "cmd": "layer.new.layer → edit.fill",
+    "params": {
+     "name": "흰 종이 띠",
+     "contents": "color",
+     "color": "#FFFFFF",
+     "opacity": 100
+    }
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {},
+    "note": "soft=True(채우기가 선택을 소비했을 수 있음)"
+   },
+   {
+    "do": "흰 띠를 사진 아래로",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "<흰 종이 띠 id>",
+     "target": "<찢긴사진 id>",
+     "position": "below"
+    }
+   },
+   {
+    "do": "흰 띠 가장자리 종이 섬유 결",
+    "cmd": "filter.pixelate.crystallize",
+    "params": {
+     "cellSize": 6
+    },
+    "note": "검증: 흰 띠 레이어에 걸면 바깥 윤곽만 잘게 깨져 섬유처럼 보임(사진 쪽 경계는 그대로)"
+   },
+   {
+    "do": "흰 띠 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#000000",
+     "blend": "multiply",
+     "opacity": 50,
+     "angle": 120,
+     "distance": 8,
+     "spread": 0,
+     "size": 10
+    }
+   },
+   {
+    "do": "(선택) 드러난 면에 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 1010,
+     "y": 430,
+     "text": "NaverBlog",
+     "size": 64,
+     "color": "#3B4A3F",
+     "weight": 800,
+     "align": "center"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "마스크로 오린 레이어의 선택은 channel 'mask'로 불러온다(transparency면 사각형 전체) — recipes 10",
+  "path 지그재그가 규칙적이면 톱니(지퍼)처럼 보임 → 간격·진폭을 랜덤으로, 큰 굴곡 + 잔 굴곡 두 단계(추정)",
+  "확대 5px는 작은 이미지(346px) 기준 — 큰 캔버스는 비율대로 키울 것",
+  "원본 흰 띠는 균일 두께. 진짜 종이 섬유처럼 하려면 흰 띠에만 crystallize나 거친 path를 따로 주는 게 좋음(추정, 미검증)",
+  "PhotoCraft 기본 브러시에 '거친 브러시'·Kyle 브러시가 없어 path로 대체",
+  "검증: 확대 14px + crystallize 6이면 1200px에서 흰 띠가 손으로 찢은 종이처럼 보임 — 확대만 하면 균일한 흰 선(스티커 테두리 느낌)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_torn_paper.jpg",
+  "match": "원본과 비슷함 — 들쭉날쭉 찢긴 경계 + 결 있는 흰 종이 띠 + 옅은 그림자. 브러시 대신 path라 굴곡이 조금 규칙적"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_3/11.png",
+ "variant_torn_banner": {
+  "what": "사진 대신 단색 도형(띠·상자)을 찢긴 종이로: 찢긴 모양 path + 같은 선을 바깥으로 5~10px 민 '섬유 띠' path를 아래에",
+  "edge": "변마다 점을 촘촘히(양 끝 4~10px, 위아래 9~20px 간격). 오프셋 = a·(0.55·sin(5t+φ) + 0.3·sin(13t+2φ)) + uniform(±0.45a). 양 끝 a≈34~42px, 위아래 a≈8~10px (1920x1080 기준)",
+  "fiber": "섬유 띠 색: 빨간 띠 아래 #F4EFE6, 흰 상자 아래 #D8D2C6. 섬유 띠에만 dropShadow 55/120°/6/10",
+  "note": "양 끝만 ±7px 랜덤(#27 테이프 방식)은 얌전함 → 사용자는 이 투박한 쪽을 선호(2026-11-24)",
+  "code": "scratch wheel.py의 torn()/torn_piece() — references/examples/wheel_bearing_thumb.py"
+ }
+}

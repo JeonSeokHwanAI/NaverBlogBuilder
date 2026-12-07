@@ -1,0 +1,113 @@
+{
+ "id": "pen_path_cutout",
+ "name": "펜 패스 누끼 (제품 정밀 따기)",
+ "category": "feature",
+ "looks_like": [
+  "모양을 부분(원·목·몸통)으로 나눠 그려 합치기",
+  "선택 영역 만들기 페더 0.5",
+  "유리는 원래 배경이 비침 → 따로 처리"
+ ],
+ "use_for": [
+  "제품 사진 누끼",
+  "병·컵·상자"
+ ],
+ "photoshop_menu": "펜 도구(P) '패스' 모드 → 패스 패널 저장 → 선택 영역 만들기(Ctrl+Enter)",
+ "what_it_does": "윤곽을 점·곡선으로 그려 선택 → 마스크. 매끈한 제품 외곽에 가장 정확",
+ "source": [
+  {
+   "title": "포토샵 누끼 따는 법 (펜 툴·선택 및 마스크·가장자리 이동·색상 정화)",
+   "url": "https://blog.naver.com/ai_master_/224453037641"
+  },
+  {
+   "title": "[Adobe Photoshop] 헤어 누끼 자연스럽게 하는 방법 (선택 및 마스크 추천값 스크린샷)",
+   "url": "https://blog.naver.com/mueon_on/224290080682"
+  },
+  {
+   "title": "포토샵 누끼 따기 머리카락까지 자연스럽게 배경 지우는 방법 (보기 모드 검정 바탕·출력 위치)",
+   "url": "https://blog.naver.com/hunsih9/224476950849"
+  },
+  {
+   "title": "<포토샵> pen tool을 이용한 인물합성 (선택 영역 만들기 대화상자 페더 0.5)",
+   "url": "https://blog.naver.com/hubble1219/220667090832"
+  },
+  {
+   "title": "[영상편집 도전!?] 포토샵 - 펜 툴 2/3 (패스→영역 전환 4가지, Ctrl/Alt/Shift+썸네일 더하기·빼기)",
+   "url": "https://blog.naver.com/dorllove0827/222327178245"
+  },
+  {
+   "title": "[사진 생각] 포토샵 퀵 마스크(Quick Mask) 활용하기",
+   "url": "https://blog.naver.com/ssonflower/224472348595"
+  },
+  {
+   "title": "Adobe — Make precise selections in Select and Mask (Smart Radius, Shift Edge, Decontaminate Colors)",
+   "url": "https://helpx.adobe.com/lt/photoshop/how-to/make-precise-selections-in-select-mask.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "선택 영역 만들기 > 페더 반경 (Feather Radius)",
+   "meaning": "패스→선택 변환 시 가장자리를 몇 px 부드럽게 할지",
+   "typical_value": "0.5 px (인물 합성) / 0 (제품 분리: '거의 사용하지 않으며 0')",
+   "from": "hubble1219 대화상자 스크린샷(0.5) · dorllove0827 본문(0)"
+  },
+  {
+   "name": "선택 영역 만들기 > 앤티 앨리어스",
+   "meaning": "가장자리 계단 현상 완화",
+   "typical_value": "켬",
+   "from": "hubble1219 대화상자 스크린샷"
+  },
+  {
+   "name": "선택 영역 만들기 > 선택 범위(새 선택/추가/빼기/교차)",
+   "meaning": "기존 선택과 어떻게 합칠지. 단축키: Ctrl+패스 썸네일=새로, Ctrl+Shift=더하기, Ctrl+Alt=빼기",
+   "typical_value": "새 선택 영역. 구멍(손잡이 안쪽 등)은 두 번째 패스를 '빼기'",
+   "from": "hubble1219 스크린샷 · dorllove0827 본문"
+  }
+ ],
+ "practice_lessons": [
+  "펜 패스: path.set {name:'work', path:{subpaths:[원(24점), 목 사각형(op combine), 몸통 다각형(op combine)]}} — 모양을 부분별로 나눠 합치면 좌표 잡기 쉬움",
+  "path.rename {name:'work', to:'향수병외곽'} = 패스 저장 → path.toSelection {name, feather:0.5, antiAlias:true} → layer.layerMask.revealSelection (지우개 대신 마스크)",
+  "revealSelection 후엔 선택이 이미 소비됨 → select.deselect는 'no selection' 실패(soft로)",
+  "유리병은 외곽만 따면 원래 배경이 병 안에 비쳐 보임 → 유리 부분은 마스크를 회색(반투명)으로 칠하거나 새 배경을 병 뒤에 비치게 별도 처리 필요"
+ ],
+ "photocraft": {
+  "commands": [
+   "path.set",
+   "path.toSelection",
+   "path.addToSelection",
+   "path.subtractFromSelection",
+   "path.rename",
+   "select.subject",
+   "select.refineEdge",
+   "select.editInQuickMaskMode",
+   "paint.stroke",
+   "channel.options",
+   "layer.layerMask.revealSelection",
+   "select.toWorkPath",
+   "select.loadSelection"
+  ],
+  "unsupported": [
+   "선택 및 마스크의 '다듬기 모드(색상 인식/개체 인식)' 선택 파라미터 없음",
+   "'가는 선 다듬기(Refine Hair)' 버튼 직접 대응 명령 없음 — refineStrokes(가장자리 다듬기 브러시)로 대신",
+   "보기 모드(검정 바탕·불투명도)는 미리보기 전용이라 명령 없음 — 결과 확인은 아래에 검정/흰 칠 레이어를 깔고 ui.screenshot",
+   "'설정 저장'·사전 설정(프리셋) 저장 파라미터 없음",
+   "펜 도구 클릭·드래그 자체(러버 밴드 등)는 없음 — 좌표를 path.set으로 직접 지정해야 함"
+  ]
+ },
+ "pitfalls": [
+  "패스를 저장(path.rename)하지 않고 새 작업 패스를 그리면 이전 패스가 지워진다(hubble1219)",
+  "페더를 너무 높이면 머리카락이 흐려진다 — 1px 안팎(mueon_on)",
+  "가장자리 다듬기 브러시를 크게·전체 경계에 쓰면 머리카락이 지워지거나 부자연스러움 — 잔머리 부분만(mueon_on·hunsih9)",
+  "Photoshop에서는 색상 정화를 켜면 출력 위치 '레이어 마스크'가 사라진다(Adobe) → 새 레이어(마스크 포함)로 출력",
+  "밝은 배경에서는 테두리가 안 보여 놓친다 → 검정·흰 배경 둘 다에서 확인(ai_master_)",
+  "JPG 저장 시 투명이 흰색으로 — PNG + PSD 저장",
+  "마스크로 오린 레이어의 선택을 다시 불러올 땐 channel:'mask' (transparency 아님, recipes 3·10번)",
+  "피사체 선택이 그림자까지 잡으면 빠른 마스크/빠른 선택 Alt로 빼기"
+ ],
+ "from": "_묶음/pen_path_cutout_refine_edge.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/pen_path_cutout.jpg",
+  "match": "향수병을 민트 배경으로",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/73_펜누끼_가장자리다듬기.jpg"
+ }
+}

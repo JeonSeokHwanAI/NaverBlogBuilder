@@ -1,0 +1,21 @@
+{
+  "name": "vscode-quiet-browser",
+  "displayName": "VS Code Quiet Browser",
+  "publisher": "local",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Drives one integrated-browser tab for local scripts with a fixed set of operations, without touching the mouse or keyboard.",
+  "engines": {
+    "vscode": "^1.112.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {}
+}

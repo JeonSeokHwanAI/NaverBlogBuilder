@@ -1,0 +1,105 @@
+{
+ "id": "type_on_path",
+ "name": "패스 위 문자 (원 둘레 글자)",
+ "category": "feature",
+ "looks_like": [
+  "원형 배지 위쪽·아래쪽 둘레 글자",
+  "아래 글자는 뒤집고 원을 글자 높이만큼 크게",
+  "글자 폭/2 만큼 당겨 가운데 정렬"
+ ],
+ "use_for": [
+  "원형 로고·배지",
+  "스탬프",
+  "곡선 따라 흐르는 제목"
+ ],
+ "photoshop_menu": "원형 도구 '패스' 모드 → 문자 도구로 패스 위 클릭",
+ "what_it_does": "글자가 원·곡선 경로를 따라 흐름",
+ "source": [
+  {
+   "title": "포토샵 기초 강좌 53 < 그려준 패스위에 자유롭게 폰트,글쓰기 > (펜 물결·원형 도형 위 글쓰기)",
+   "url": "https://blog.naver.com/designgoood/90092574759"
+  },
+  {
+   "title": "포토샵 글자 왜곡 자유자재로! Warp Text 설정값 완벽 가이드 (텍스트 뒤틀기 대화상자 + 15개 스타일 결과)",
+   "url": "https://blog.naver.com/dreamdestar2/223446301607"
+  },
+  {
+   "title": "Adobe Community — Typing in a circle / text flip (위·아래 글자를 다른 패스로, 드래그로 뒤집기, 기준선 이동)",
+   "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/typing-in-a-circle/m-p/9466920"
+  },
+  {
+   "title": "Adobe Help — Warp and unwarp text",
+   "url": "https://helpx.adobe.com/lv/photoshop/desktop/text-typography/text-on-paths-shapes/warp-and-unwarp-text.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "도구 모드 '패스'(칠 없는 모드)",
+   "meaning": "원형/펜 도구가 칠 레이어가 아닌 패스만 만들게 함",
+   "typical_value": "패스",
+   "from": "designgoood 본문(컬러가 채워지지 않는 펜툴모드)"
+  },
+  {
+   "name": "패스 위 클릭 위치(시작점)",
+   "meaning": "클릭한 지점부터 글자가 패스 진행 방향(원은 시계 방향)으로 흐름",
+   "typical_value": "원 위쪽 왼편 — 글자 길이의 절반만큼 12시 왼쪽에서 시작하면 12시 중앙 정렬",
+   "from": "designgoood 본문(시작을 원하는 패스 위 클릭). 중앙 정렬 계산은 일반 원리(튜토리얼 수치 없음)"
+  },
+  {
+   "name": "뒤집기(Flip, 패스 선택 도구로 반대편 드래그)",
+   "meaning": "글자를 패스 반대쪽·반대 방향으로. 원 아래쪽 글자를 바로 읽히게 할 때",
+   "typical_value": "아래쪽 글자만 뒤집기 + 기준선 이동으로 원 둘레에 맞춤",
+   "from": "Adobe Community"
+  },
+  {
+   "name": "기준선 이동 (Baseline Shift, 문자 패널)",
+   "meaning": "패스에서 글자를 위/아래로 띄움. 뒤집힌 아래 글자를 위 글자와 같은 원 둘레에 맞출 때",
+   "typical_value": "미확인(글자 크기에 따라 몇 pt) — 실습으로 확정",
+   "from": "Adobe Community"
+  },
+  {
+   "name": "자간 (Tracking)",
+   "meaning": "원 둘레 글자 간격. 원을 꽉 채울 때 조절",
+   "typical_value": "미확인 — 튜토리얼은 '폰트 컬러·자간·자평·크기 모두 변경 가능'만 언급",
+   "from": "designgoood 본문"
+  }
+ ],
+ "practice_lessons": [
+  "패스 위 문자 순서: 칠·획 없는 원 도형(shape.create ellipse fill:null) → 직선 글자 type.create → type.attachToPath {layer, shape:원 id, at:[x,y]}",
+  "at은 글자의 '시작점'이지 가운데가 아님 → 같은 글자를 직선으로 만들어 type.info bounds 폭 w를 재고, type.setPathPlacement {start: 시작값 − w/2}로 가운데 정렬 (12시는 start 0 → 둘레 2πr − w/2)",
+  "아래쪽 글자: 같은 원에 붙이면 거꾸로 읽힘 → 반지름을 글자 높이만큼(+34px) 키운 원을 따로 만들고 attachToPath {at: 6시, flip:true} → 바로 읽히고 원판 둘레에 딱 맞음",
+  "글자용 원 도형은 붙인 뒤 숨겨도(visible false) 글자는 그대로"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "path.set",
+   "type.create",
+   "type.attachToPath",
+   "type.setPathPlacement",
+   "type.setStyle",
+   "type.warpText",
+   "type.createWorkPath",
+   "type.convertToShape"
+  ],
+  "unsupported": [
+   "문자 도구 커서로 패스를 클릭하는 동작은 없음 — attachToPath의 at/start 좌표로 대신",
+   "패스 선택 도구로 글자를 드래그하는 대화형 조작은 없음 — setPathPlacement start/end/flip 수치로",
+   "Photoshop 자체에도 Illustrator식 '패스 위 문자 옵션(정렬 기준 Ascender 등)'은 없음(Adobe Community) — PhotoCraft도 해당 파라미터 없음"
+  ]
+ },
+ "pitfalls": [
+  "원형 도구를 '모양' 모드로 그리면 칠 레이어가 생김 — 글자용 원은 칠·획 없음(designgoood: 칠 없는 모드)",
+  "원 패스의 시작점·방향 때문에 글자가 엉뚱한 곳에서 시작 — at 좌표로 12시를 지정",
+  "아래 글자를 같은 원에 붙이면 거꾸로 뒤집혀 읽힘 — flip + 기준선 이동 또는 별도 원",
+  "문자 레이어를 선택하지 않으면 패스가 안 보임 — 정상(designgoood)",
+  "Adobe 도움말 기억: 가짜 굵게(Faux Bold) 서식이 있거나 윤곽 데이터 없는 비트맵 글꼴은 뒤틀 수 없음 — 웹 확인 못함(helpx 403). PhotoCraft에서는 weight로 굵기 지정",
+  "뒤틀기는 레이어 단위 — 글자 일부만 휘게 할 수 없음"
+ ],
+ "from": "_묶음/type_on_path_warp_text.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/type_on_path.jpg",
+  "match": "원형 배지 위·아래 둘레 글자"
+ }
+}

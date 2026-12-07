@@ -1,0 +1,125 @@
+{
+ "id": "content_aware_scale",
+ "name": "내용 인식 비율 (사람은 두고 배경만 늘리기)",
+ "category": "feature",
+ "looks_like": [
+  "세로 사진 → 가로 16:9 썸네일",
+  "보호할 곳을 알파 채널로 저장해 지정",
+  "캔버스는 왼쪽 기준으로 넓힌 뒤"
+ ],
+ "use_for": [
+  "세로 사진을 가로 썸네일로",
+  "배경 여백 늘리기"
+ ],
+ "photoshop_menu": "편집 > 내용 인식 비율",
+ "what_it_does": "보호한 부분(사람)은 그대로 두고 나머지 배경만 늘이거나 줄임",
+ "source": [
+  {
+   "title": "비뚤어진 문서·간판, 한 방에 정리! '원근 자르기 도구' 사용하는 법 (davidsbook)",
+   "url": "https://blog.naver.com/davidsbook/223979174428"
+  },
+  {
+   "title": "Photoshop Essentials: The Perspective Crop Tool in Photoshop",
+   "url": "https://www.photoshopessentials.com/?p=1105"
+  },
+  {
+   "title": "[포토샵 샅샅이] 내용 인식(content-aware) - 2. 비율 (Adobe 도움말 번역 포함)",
+   "url": "https://blog.naver.com/ssyong201/221619771455"
+  },
+  {
+   "title": "[포토샵] 사진의 '배경'만 자연스럽게 늘리기 (brusher3063)",
+   "url": "https://blog.naver.com/brusher3063/221338494418"
+  },
+  {
+   "title": "[포토샵 - 1주차] Select > Save Selection 이미지 늘림없이 이미지 늘리기 (bijin1107)",
+   "url": "https://blog.naver.com/bijin1107/224140036588"
+  }
+ ],
+ "options": [
+  {
+   "name": "[내용 인식 비율] 준비: 캔버스 넓히기",
+   "meaning": "늘릴 만큼 이미지 > 캔버스 크기로 먼저 키움. 배경 레이어는 더블클릭해 일반 레이어로(또는 선택 > 모두)",
+   "typical_value": "960px 사진 → 캔버스 폭 2882px (약 3배)",
+   "from": "brusher3063/221338494418"
+  },
+  {
+   "name": "[내용 인식 비율] 보호(Protect)",
+   "meaning": "보호할 영역(인물)을 올가미로 선택 → 선택 영역을 채널로 저장(Alpha 1) → 옵션 막대 보호에서 그 채널 선택. 지정 안 하면 인물도 늘어남",
+   "typical_value": "Alpha 1 (또는 저장한 이름 '보호')",
+   "from": "brusher3063 IMG5 · bijin1107"
+  },
+  {
+   "name": "[내용 인식 비율] 피부 톤 보호(사람 아이콘)",
+   "meaning": "피부색 영역을 보존",
+   "typical_value": "켬",
+   "from": "brusher3063 IMG5 · bijin1107"
+  },
+  {
+   "name": "[내용 인식 비율] 양(Amount)",
+   "meaning": "내용 인식 비율과 일반 비율 사이의 비율. 100% = 전부 내용 인식",
+   "typical_value": "100% (화면 캡처)",
+   "from": "brusher3063 IMG5 · ssyong201(Adobe)"
+  },
+  {
+   "name": "[내용 인식 비율] W/H 백분율",
+   "meaning": "원래 크기 대비 비율. 핸들을 캔버스 끝까지 끌면 자동 입력",
+   "typical_value": "W 301.88%, H 100% (960 → 2882px)",
+   "from": "brusher3063 IMG5"
+  },
+  {
+   "name": "[내용 인식 비율] 참조점 위치",
+   "meaning": "비율 조정의 고정점. 기본은 이미지 중심",
+   "typical_value": "중심",
+   "from": "ssyong201(Adobe)"
+  },
+  {
+   "name": "[내용 인식 비율] 마무리 크기",
+   "meaning": "늘린 뒤 이미지 크기로 원하는 폭에 맞춤",
+   "typical_value": "폭 980px, 비율 제한, 바이큐빅(더 매끄럽게)",
+   "from": "brusher3063"
+  }
+ ],
+ "practice_lessons": [
+  "내용 인식 비율 순서: 보호할 대상 올가미 → select.saveSelection {name:'보호', channel:'new'} → layer.new.layerFromBackground → image.canvasSize {anchor:'left'} → edit.contentAwareScale {scaleX:238, protect:'보호', protectSkinTones:true}",
+  "canvasSize anchor를 center로 하면 레이어가 가운데(x 619)에 있어 오른쪽으로만 늘어나 왼쪽에 빈칸 → anchor 'left'로 레이어를 0에 두고 늘린다",
+  "보호 영역 밖의 반영·그림자는 늘어나며 번짐 → 반영까지 보호 선택에 넉넉히 포함",
+  "그냥 늘리기(edit.transform scaleX)는 인물까지 뚱뚱해짐 — 비교용"
+ ],
+ "photocraft": {
+  "commands": [
+   "image.perspectiveCrop",
+   "image.canvasSize",
+   "select.lasso",
+   "select.subject",
+   "select.saveSelection",
+   "select.deselect",
+   "select.all",
+   "edit.contentAwareScale",
+   "image.imageSize",
+   "image.crop"
+  ],
+  "unsupported": [
+   "원근 자르기 '격자 표시'·모서리 핸들 미세 조정(화면 조작) — 좌표를 직접 주므로 해당 없음, 대신 격자 이미지로 좌표 측정",
+   "원근 자르기 '앞면 이미지(Front Image)'(다른 문서 크기·해상도 가져오기) — 파라미터 없음(width/height/resolution 직접 지정으로 대신)",
+   "내용 인식 비율 '참조점의 상대 위치 사용' 토글 — x/y 절대 좌표만",
+   "내용 인식 비율 Shift+모서리 비례 드래그 — scaleX=scaleY로 같은 효과"
+  ]
+ },
+ "pitfalls": [
+  "원근 자르기는 사각형에만 — 모서리가 가려진(손·그림자) 사진은 모서리를 추정해야 해서 기울어짐",
+  "모서리를 대충 찍으면 반듯해지지 않음 → 확대(PhotoCraft는 격자 이미지로 좌표 측정)",
+  "결과 비율은 실제 종이 비율을 모름 → 알면 width/height로 지정",
+  "PhotoCraft perspectiveCrop은 문서 전체·모든 레이어에 적용, 글자·스마트 오브젝트는 래스터화 — 합성 전에 먼저",
+  "내용 인식 비율에서 보호를 안 하면 인물·건물도 늘어남 → 알파 채널 + 피부 톤 보호",
+  "Photoshop: 조정 레이어·레이어 마스크·스마트 오브젝트·레이어 그룹·여러 레이어에는 안 됨 → 픽셀 레이어 1장으로",
+  "배경에 무늬·사물이 많으면 늘어난 자국이 보임 → 3배처럼 크게 늘릴 땐 하늘·바다처럼 단조로운 사진, 아니면 두 번에 나눠 늘리거나 내용 인식 채우기로 보충",
+  "image.crop은 캔버스 밖 픽셀을 지움(recipes §10) — 늘리기 전 위치를 다 잡은 뒤 마지막에 자르기"
+ ],
+ "from": "_묶음/perspective_crop_content_aware_scale.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/content_aware_scale.jpg",
+  "match": "세로 3:4 → 가로 16:9, 인물 비율 유지",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/72_원근자르기_내용인식비율.jpg"
+ }
+}

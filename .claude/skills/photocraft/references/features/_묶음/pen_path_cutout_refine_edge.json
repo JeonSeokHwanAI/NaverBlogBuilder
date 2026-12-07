@@ -1,0 +1,375 @@
+{
+ "id": "pen_path_cutout_refine_edge",
+ "name": "펜 패스 누끼 → 선택 영역, 선택 및 마스크(가장자리 다듬기·머리카락), 빠른 마스크",
+ "area": "선택",
+ "photoshop_menu": [
+  "펜 도구(P) 옵션 막대 '패스' 모드 → 패스 패널에서 패스 저장 → 우클릭 '선택 영역 만들기'(Make Selection) 또는 Ctrl+Enter",
+  "선택 > 선택 및 마스크 (Select > Select and Mask, Ctrl+Alt+R) — 구버전 '가장자리 다듬기(Refine Edge)'를 대체한 작업 영역",
+  "도구 막대 맨 아래 '빠른 마스크 모드로 편집' (Q) / 선택 > 빠른 마스크 모드로 편집"
+ ],
+ "what_it_does": "세 가지 선택 방법. ① 펜 패스: 가장자리가 반듯한 제품(병·화장품·가전)을 벡터 곡선으로 정확히 따서 선택 영역으로 바꾼다. ② 선택 및 마스크: 이미 만든 선택(피사체 선택 등)의 가장자리를 반경·매끄럽게·페더·대비·가장자리 이동·색상 정화로 다듬어 머리카락·털을 살리고 배경색 테두리를 없앤다. ③ 빠른 마스크: 선택 영역을 붉은 오버레이(루비리스)로 보여 주고 브러시로 칠해 고친다(검정=선택에서 빼기, 흰색=더하기), Q를 다시 누르면 점선 선택으로 돌아온다.",
+ "when_to_use_blog": [
+  "상세·리뷰 글의 제품 사진(향수병, 텀블러, 화장품)을 깨끗한 배경 위에 올릴 때 — 펜 패스",
+  "인물·반려동물 사진을 썸네일 배경에 합성할 때 머리카락·털이 잘리거나 흰 테두리가 남는 문제 — 선택 및 마스크",
+  "자동 선택(피사체 선택·배경 제거)이 그림자나 옆 물건까지 잡았을 때 브러시로 빠르게 빼기 — 빠른 마스크",
+  "흰 배경 위 흰 물체처럼 자동 선택이 반쪽만 잡는 경우 보정"
+ ],
+ "source": [
+  {
+   "title": "포토샵 누끼 따는 법 (펜 툴·선택 및 마스크·가장자리 이동·색상 정화)",
+   "url": "https://blog.naver.com/ai_master_/224453037641"
+  },
+  {
+   "title": "[Adobe Photoshop] 헤어 누끼 자연스럽게 하는 방법 (선택 및 마스크 추천값 스크린샷)",
+   "url": "https://blog.naver.com/mueon_on/224290080682"
+  },
+  {
+   "title": "포토샵 누끼 따기 머리카락까지 자연스럽게 배경 지우는 방법 (보기 모드 검정 바탕·출력 위치)",
+   "url": "https://blog.naver.com/hunsih9/224476950849"
+  },
+  {
+   "title": "<포토샵> pen tool을 이용한 인물합성 (선택 영역 만들기 대화상자 페더 0.5)",
+   "url": "https://blog.naver.com/hubble1219/220667090832"
+  },
+  {
+   "title": "[영상편집 도전!?] 포토샵 - 펜 툴 2/3 (패스→영역 전환 4가지, Ctrl/Alt/Shift+썸네일 더하기·빼기)",
+   "url": "https://blog.naver.com/dorllove0827/222327178245"
+  },
+  {
+   "title": "[사진 생각] 포토샵 퀵 마스크(Quick Mask) 활용하기",
+   "url": "https://blog.naver.com/ssonflower/224472348595"
+  },
+  {
+   "title": "Adobe — Make precise selections in Select and Mask (Smart Radius, Shift Edge, Decontaminate Colors)",
+   "url": "https://helpx.adobe.com/lt/photoshop/how-to/make-precise-selections-in-select-mask.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "선택 영역 만들기 > 페더 반경 (Feather Radius)",
+   "meaning": "패스→선택 변환 시 가장자리를 몇 px 부드럽게 할지",
+   "typical_value": "0.5 px (인물 합성) / 0 (제품 분리: '거의 사용하지 않으며 0')",
+   "from": "hubble1219 대화상자 스크린샷(0.5) · dorllove0827 본문(0)"
+  },
+  {
+   "name": "선택 영역 만들기 > 앤티 앨리어스",
+   "meaning": "가장자리 계단 현상 완화",
+   "typical_value": "켬",
+   "from": "hubble1219 대화상자 스크린샷"
+  },
+  {
+   "name": "선택 영역 만들기 > 선택 범위(새 선택/추가/빼기/교차)",
+   "meaning": "기존 선택과 어떻게 합칠지. 단축키: Ctrl+패스 썸네일=새로, Ctrl+Shift=더하기, Ctrl+Alt=빼기",
+   "typical_value": "새 선택 영역. 구멍(손잡이 안쪽 등)은 두 번째 패스를 '빼기'",
+   "from": "hubble1219 스크린샷 · dorllove0827 본문"
+  },
+  {
+   "name": "보기 모드 > 보기 / 불투명도",
+   "meaning": "다듬는 동안의 미리보기 배경(어니언 스킨·검정 바탕·흰 바탕·오버레이 등). 결과에는 영향 없음",
+   "typical_value": "검정 바탕 + 불투명도 100% (밝은 배경색 테두리 확인), 흰 바탕으로 한 번 더 확인",
+   "from": "hunsih9 스크린샷 · ai_master_ 본문"
+  },
+  {
+   "name": "다듬기 모드 (색상 인식 / 개체 인식)",
+   "meaning": "가장자리 판단 방식. 색상 인식=배경이 단순·대비 클 때, 개체 인식=머리카락·털이 복잡한 배경일 때",
+   "typical_value": "색상 인식 (두 튜토리얼 모두 이 상태)",
+   "from": "mueon_on·hunsih9 스크린샷 (의미 설명은 Adobe 도움말 기억, 웹 확인 못함)"
+  },
+  {
+   "name": "가장자리 감지 > 반경 (Radius)",
+   "meaning": "선택 경계 주변에서 다듬기를 수행할 띠의 폭(px). 클수록 머리카락처럼 넓은 경계 처리",
+   "typical_value": "10 px (추천 3~10)",
+   "from": "mueon_on 스크린샷(10 픽셀)·본문(3~10)"
+  },
+  {
+   "name": "가장자리 감지 > 고급 반경 (Smart Radius)",
+   "meaning": "경계 종류에 따라 반경을 자동 조절(단순한 곳은 좁게, 머리카락은 넓게)",
+   "typical_value": "끔 (mueon_on 스크린샷)",
+   "from": "mueon_on 스크린샷 · Adobe how-to"
+  },
+  {
+   "name": "전역 다듬기 > 매끄럽게 (Smooth)",
+   "meaning": "울퉁불퉁한 경계선을 부드럽게",
+   "typical_value": "3",
+   "from": "mueon_on 스크린샷"
+  },
+  {
+   "name": "전역 다듬기 > 페더 (Feather)",
+   "meaning": "경계를 흐리게 번지게. 너무 높으면 머리카락이 흐려짐",
+   "typical_value": "1.0 px (추천 0.5~1)",
+   "from": "mueon_on 스크린샷·본문"
+  },
+  {
+   "name": "전역 다듬기 > 대비 (Contrast)",
+   "meaning": "경계를 또렷하게",
+   "typical_value": "15% (추천 10~20%)",
+   "from": "mueon_on 스크린샷·본문"
+  },
+  {
+   "name": "전역 다듬기 > 가장자리 이동 (Shift Edge)",
+   "meaning": "선택 경계를 안쪽(-)/바깥쪽(+)으로 %만큼 이동. 음수로 남은 배경색 테두리 제거",
+   "typical_value": "-5% ('조금 음수로')",
+   "from": "mueon_on 본문 · ai_master_ 본문"
+  },
+  {
+   "name": "가장자리 다듬기 브러시 (Refine Edge Brush, R)",
+   "meaning": "머리카락 경계만 문질러 그 부분을 이미지에서 다시 판단",
+   "typical_value": "작은 크기로 잔머리 부분만 (hunsih9 화면의 옵션 막대 크기 13). 너무 크게·전체를 문지르지 말 것",
+   "from": "hunsih9 스크린샷 · mueon_on 본문"
+  },
+  {
+   "name": "가는 선 다듬기 (Refine Hair) 버튼",
+   "meaning": "옵션 막대 버튼. 머리카락 경계를 자동으로 다시 계산",
+   "typical_value": "값 없음(버튼)",
+   "from": "hunsih9 스크린샷(옵션 막대) — 효과 값 미확인"
+  },
+  {
+   "name": "출력 설정 > 색상 정화 (Decontaminate Colors) + 양",
+   "meaning": "부드러운 경계에 묻은 원래 배경색을 근처 완전 선택 픽셀 색으로 바꿈. 켜면 출력 위치에서 '레이어 마스크'가 사라짐(새 레이어로만 출력)",
+   "typical_value": "켬, 양 값은 미확인(튜토리얼에 숫자 없음)",
+   "from": "mueon_on·ai_master_ 본문 · Adobe how-to"
+  },
+  {
+   "name": "출력 설정 > 출력 위치 (Output To)",
+   "meaning": "선택 / 레이어 마스크 / 새 레이어 / 레이어 마스크가 있는 새 레이어 / 새 문서 / 레이어 마스크가 있는 새 문서",
+   "typical_value": "레이어 마스크가 있는 새 레이어 (원본 보존, 수정 가능). 색상 정화 끄면 '레이어 마스크'도 가능",
+   "from": "mueon_on·hunsih9 본문"
+  },
+  {
+   "name": "빠른 마스크: 전경색 검정/흰색",
+   "meaning": "빠른 마스크 모드에서 검정으로 칠하면 붉은 오버레이(선택 제외), 흰색이면 오버레이 지움(선택 포함)",
+   "typical_value": "D로 기본색 초기화 후 칠하기, [ ]로 브러시 크기",
+   "from": "ssonflower 본문"
+  }
+ ],
+ "steps_photoshop": [
+  "[펜 패스 — 제품] 펜 도구(P) 옵션 막대에서 '패스' 모드 선택(모양 모드면 칠 레이어가 생김)",
+  "곡선이 꺾이는 지점에만 기준점을 찍고 핸들을 당겨 외곽을 따라 그린다(점을 많이 찍지 않기). 병 손잡이 안쪽처럼 뚫린 곳은 패스를 따로 그린다",
+  "패스 패널에서 작업 패스를 더블클릭해 저장(저장 안 하면 새로 그릴 때 지워짐)",
+  "패스 우클릭 > 선택 영역 만들기: 페더 반경 0.5 px(제품은 0), 앤티 앨리어스 켬, 새 선택 영역 → 구멍 패스는 Ctrl+Alt+썸네일 클릭으로 빼기",
+  "레이어 패널 아래 '마스크 추가' → 선택 부분만 보이게(지우개로 지우지 않기)",
+  "[선택 및 마스크 — 머리카락] 선택 > 피사체(또는 빠른 작업 > 피사체 선택)로 대략 선택",
+  "선택 및 마스크(Ctrl+Alt+R) → 보기: 검정 바탕, 불투명도 100%",
+  "가장자리 다듬기 브러시(R)로 잔머리 경계만 작게 문지르기(200~300% 확대)",
+  "반경 10px, 매끄럽게 3, 페더 1.0px, 대비 15%, 가장자리 이동 -5% (사진마다 조금씩 조절)",
+  "흰 테두리가 남으면 색상 정화 켬 → 출력 위치: 레이어 마스크가 있는 새 레이어 → 확인",
+  "검정·흰 배경을 한 번씩 깔아 테두리 확인 → PNG(투명) + PSD(수정용) 저장",
+  "[빠른 마스크] 선택이 있는 상태에서 Q → 브러시로 검정(빼기)/흰색(더하기) 칠하기 → Q로 나와 점선 선택 확인 → 필요하면 선택 > 반전"
+ ],
+ "photocraft": {
+  "commands": [
+   "path.set",
+   "path.toSelection",
+   "path.addToSelection",
+   "path.subtractFromSelection",
+   "path.rename",
+   "select.subject",
+   "select.refineEdge",
+   "select.editInQuickMaskMode",
+   "paint.stroke",
+   "channel.options",
+   "layer.layerMask.revealSelection",
+   "select.toWorkPath",
+   "select.loadSelection"
+  ],
+  "steps": [
+   {
+    "do": "제품 외곽 패스 그리기(작업 패스)",
+    "cmd": "path.set",
+    "params": {
+     "name": "work",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": [
+         {
+          "anchor": [
+           0,
+           0
+          ],
+          "in": [
+           0,
+           0
+          ],
+          "out": [
+           0,
+           0
+          ],
+          "smooth": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "note": "knots는 사진을 보고 좌표를 재서 채운다(꼭짓점=[x,y], 곡선=anchor/in/out). 눈대중은 10~15px 틀리므로 PIL로 50px 격자를 그려 Read로 좌표 측정(recipes 10번)."
+   },
+   {
+    "do": "구멍(손잡이 안쪽) 패스를 빼기 연산으로 추가",
+    "cmd": "path.set",
+    "params": {
+     "name": "work",
+     "op": "subtract",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": []
+       }
+      ]
+     }
+    },
+    "note": "또는 한 path 안에서 두 번째 subpath에 \"op\":\"subtract\""
+   },
+   {
+    "do": "패스 저장(이름 붙이기)",
+    "cmd": "path.rename",
+    "params": {
+     "name": "work",
+     "to": "제품외곽"
+    },
+    "note": "Photoshop의 '패스 저장'과 같음"
+   },
+   {
+    "do": "패스 → 선택 영역 (선택 영역 만들기 대화상자)",
+    "cmd": "path.toSelection",
+    "params": {
+     "name": "제품외곽",
+     "feather": 0.5,
+     "antiAlias": true,
+     "mode": "replace"
+    },
+    "note": "제품 분리만 할 땐 feather 0. Ctrl+Shift/Ctrl+Alt 썸네일 = path.addToSelection / path.subtractFromSelection"
+   },
+   {
+    "do": "마스크로 숨기기",
+    "cmd": "layer.layerMask.revealSelection",
+    "params": {
+     "layer": "<사진 레이어 id>"
+    },
+    "note": "지우개 대신 마스크"
+   },
+   {
+    "do": "머리카락 인물: 피사체 선택",
+    "cmd": "select.subject",
+    "params": {
+     "sampleAllLayers": false,
+     "mode": "replace"
+    },
+    "note": "refineEdge의 edits:[{tool:'subject'}]로 한 번에 해도 됨"
+   },
+   {
+    "do": "선택 및 마스크 값 적용 + 레이어 마스크 있는 새 레이어로 출력",
+    "cmd": "select.refineEdge",
+    "params": {
+     "radius": 10,
+     "smartRadius": false,
+     "smooth": 3,
+     "feather": 1,
+     "contrast": 15,
+     "shiftEdge": -5,
+     "decontaminate": true,
+     "output": "newLayerWithMask",
+     "refineStrokes": [
+      {
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "size": 13,
+       "mode": "add"
+      }
+     ]
+    },
+    "note": "refineStrokes = 가장자리 다듬기 브러시(머리카락 경계 좌표를 따라). amount(색상 정화 양)는 기본 100 — 튜토리얼에 숫자 없음. 다듬기 모드(색상/개체 인식) 파라미터는 없음."
+   },
+   {
+    "do": "빠른 마스크 켜기",
+    "cmd": "select.editInQuickMaskMode",
+    "params": {
+     "on": true
+    },
+    "note": ""
+   },
+   {
+    "do": "빠른 마스크에 검정으로 칠해 선택에서 빼기(그림자 등)",
+    "cmd": "paint.stroke",
+    "params": {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "size": 40,
+     "hardness": 0.5,
+     "color": "#000000",
+     "target": "quickMask"
+    },
+    "note": "흰색 #FFFFFF로 칠하면 선택에 더하기. size/hardness는 예시값(튜토리얼 수치 없음). color 파라미터명은 실습 때 brush 필드로 확인"
+   },
+   {
+    "do": "빠른 마스크 끄기 → 점선 선택으로",
+    "cmd": "select.editInQuickMaskMode",
+    "params": {
+     "on": false
+    },
+    "note": "오버레이 색·불투명도·'선택 영역/마스크 영역 표시'는 channel.options {channel:'quickMask', indicates, color, opacity}"
+   }
+  ],
+  "unsupported": [
+   "선택 및 마스크의 '다듬기 모드(색상 인식/개체 인식)' 선택 파라미터 없음",
+   "'가는 선 다듬기(Refine Hair)' 버튼 직접 대응 명령 없음 — refineStrokes(가장자리 다듬기 브러시)로 대신",
+   "보기 모드(검정 바탕·불투명도)는 미리보기 전용이라 명령 없음 — 결과 확인은 아래에 검정/흰 칠 레이어를 깔고 ui.screenshot",
+   "'설정 저장'·사전 설정(프리셋) 저장 파라미터 없음",
+   "펜 도구 클릭·드래그 자체(러버 밴드 등)는 없음 — 좌표를 path.set으로 직접 지정해야 함"
+  ]
+ },
+ "exercise": {
+  "task": "① 향수병 사진을 펜 패스(path.set)로 따서 선택→마스크, 연한 민트 배경 위에 올리고 'NaverBlog' 글자를 옆에 넣는다. ② 잔머리가 날리는 인물 사진을 피사체 선택 + select.refineEdge(반경10·매끄럽게3·페더1·대비15·가장자리 이동 -5·색상 정화)로 따서 진한 남색 배경에 올리고, 같은 사진을 refineEdge 없이 딴 것과 나란히 비교한다. ③ 빠른 마스크로 피사체 선택에 딸려 온 바닥 그림자를 칠해서 뺀다.",
+  "material": [
+   "Gemini prompt 1: \"A clear glass perfume bottle with a square body, a thick transparent base, a gold metal collar and a round matte black cap, standing on a cluttered wooden dresser next to a hairbrush and a folded scarf, soft window light from the left, sharp straight edges on the bottle, product photo, 4:3, photorealistic\"",
+   "Gemini prompt 2: \"Waist-up portrait of a Korean woman in her 20s with long wavy dark brown hair, many fine flyaway strands lit from behind, standing in front of a busy bright cafe interior with white walls and green plants, wearing a light blue knit sweater, natural daylight, 4:5, photorealistic, sharp focus on hair\""
+  ],
+  "success_check": [
+   "향수병 외곽에 배경(나무·스카프) 픽셀이 0, 병 곡선이 각지지 않음(확대 300%로 ui.screenshot)",
+   "남색 배경 위에서 머리카락 둘레에 흰/카페색 테두리가 보이지 않고, 잔머리가 뭉텅 잘리지 않음 — refineEdge 없는 버전과 비교해 차이가 눈에 보임",
+   "출력이 마스크 있는 새 레이어(원본 레이어 보존)",
+   "빠른 마스크 후 바닥 그림자가 선택에서 빠짐"
+  ]
+ },
+ "pitfalls": [
+  "패스를 저장(path.rename)하지 않고 새 작업 패스를 그리면 이전 패스가 지워진다(hubble1219)",
+  "페더를 너무 높이면 머리카락이 흐려진다 — 1px 안팎(mueon_on)",
+  "가장자리 다듬기 브러시를 크게·전체 경계에 쓰면 머리카락이 지워지거나 부자연스러움 — 잔머리 부분만(mueon_on·hunsih9)",
+  "Photoshop에서는 색상 정화를 켜면 출력 위치 '레이어 마스크'가 사라진다(Adobe) → 새 레이어(마스크 포함)로 출력",
+  "밝은 배경에서는 테두리가 안 보여 놓친다 → 검정·흰 배경 둘 다에서 확인(ai_master_)",
+  "JPG 저장 시 투명이 흰색으로 — PNG + PSD 저장",
+  "마스크로 오린 레이어의 선택을 다시 불러올 땐 channel:'mask' (transparency 아님, recipes 3·10번)",
+  "피사체 선택이 그림자까지 잡으면 빠른 마스크/빠른 선택 Alt로 빼기"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/73_펜누끼_가장자리다듬기.jpg",
+  "match": "동작 — 펜 패스(원+목+몸통 합치기)→선택(페더 0.5)→마스크로 향수병 누끼. 머리카락은 피사체 선택이 복잡한 배경을 같이 잡아 refineEdge로도 배경은 남음"
+ },
+ "practice_lessons": [
+  "펜 패스: path.set {name:'work', path:{subpaths:[원(24점), 목 사각형(op combine), 몸통 다각형(op combine)]}} — 모양을 부분별로 나눠 합치면 좌표 잡기 쉬움",
+  "path.rename {name:'work', to:'향수병외곽'} = 패스 저장 → path.toSelection {name, feather:0.5, antiAlias:true} → layer.layerMask.revealSelection (지우개 대신 마스크)",
+  "revealSelection 후엔 선택이 이미 소비됨 → select.deselect는 'no selection' 실패(soft로)",
+  "유리병은 외곽만 따면 원래 배경이 병 안에 비쳐 보임 → 유리 부분은 마스크를 회색(반투명)으로 칠하거나 새 배경을 병 뒤에 비치게 별도 처리 필요",
+  "select.subject는 배경이 복잡하면(카페 화분·사람) 배경까지 잡음 → 올가미 subtract나 빠른 마스크로 먼저 정리한 뒤 refineEdge",
+  "select.refineEdge {radius:10, smooth:3, feather:1, contrast:15, shiftEdge:-5, decontaminate:true} → 색상 정화를 켜면 output을 layerMask로 줘도 newLayerWithMask로 바뀜(Photoshop과 같음)"
+ ]
+}

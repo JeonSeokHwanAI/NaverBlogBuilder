@@ -1,0 +1,187 @@
+{
+ "id": "wood_grain_fibers_bg",
+ "name": "나무 질감 배경 (섬유 필터 + 판자 명암)",
+ "category": "texture",
+ "looks_like": [
+  "밝은 원목(소나무·자작) 베이지~연갈색, 세로로 길게 흐르는 나뭇결",
+  "결이 직선에 가깝고 가늘며 부드럽게 번짐(모션 블러) — 옹이·물결 무늬 없음",
+  "세로 판자 몇 장이 나란히 붙은 듯 판자마다 밝기가 조금씩 다름(경계선이 은은)",
+  "광택 없는 매트한 마감"
+ ],
+ "use_for": [
+  "원목 테이블·책상 플랫레이 바탕",
+  "따뜻한 생활·요리·인테리어 썸네일",
+  "제품을 올려놓는 바닥"
+ ],
+ "source": [
+  {
+   "title": "포토샵 강좌 - 나무 질감의 포토샵 배경 만들기 (비비안 포토샵 cfi)",
+   "url": "https://blog.naver.com/cfi/110158513944"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "전경 밝은 나무색 #F2DBB6 / 배경 진한 나무색 #DBAD77로 섬유(분산 16·강도 7) → 모션 블러 90°·53px로 결을 매끄럽게 → 세로 띠를 하나씩 선택해 곡선으로 밝게/어둡게 = 판자.",
+ "photoshop_original": {
+  "document": {
+   "width": 650,
+   "height": 600
+  },
+  "colors": {
+   "foreground": "#F2DBB6 (H37 S25 B95)",
+   "background": "#DBAD77 (H32 S46 B86)"
+  },
+  "fibers": {
+   "variance": 16,
+   "strength": 7,
+   "note": "'임의화'로 마음에 드는 결이 나올 때까지"
+  },
+  "motionBlur": {
+   "angle": 90,
+   "distance": 53
+  },
+  "planks": "사각 선택으로 세로 띠 → Curves(Ctrl+M): 어둡게 입력139→출력117, 밝게 입력119→출력138 — 띠를 옆으로 옮기며 번갈아"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 800,
+     "background": "white"
+    }
+   },
+   {
+    "do": "새 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "나무"
+    }
+   },
+   {
+    "do": "섬유",
+    "cmd": "filter.render.fibers",
+    "params": {
+     "variance": 16,
+     "strength": 7,
+     "seed": 5,
+     "foreground": "#F2DBB6",
+     "background": "#DBAD77"
+    },
+    "note": "검증: 색 json이 바로 먹음(tools.setColors 불필요)"
+   },
+   {
+    "do": "결 매끄럽게",
+    "cmd": "filter.blur.motionBlur",
+    "params": {
+     "angle": 90,
+     "distance": 90
+    },
+    "note": "800px 높이 기준"
+   },
+   {
+    "do": "판자 5장: 세로 띠마다 곡선으로 어둡게/밝게 번갈아",
+    "cmd": "select.rect + image.adjustments.curves",
+    "params": {
+     "planks": [
+      [
+       0,
+       240,
+       "어둡게"
+      ],
+      [
+       240,
+       260,
+       "밝게"
+      ],
+      [
+       500,
+       200,
+       "어둡게"
+      ],
+      [
+       700,
+       270,
+       "밝게"
+      ],
+      [
+       970,
+       230,
+       "어둡게"
+      ]
+     ],
+     "y": 0,
+     "height": 800,
+     "darker": [
+      [
+       0,
+       0
+      ],
+      [
+       139,
+       117
+      ],
+      [
+       255,
+       255
+      ]
+     ],
+     "lighter": [
+      [
+       0,
+       0
+      ],
+      [
+       119,
+       138
+      ],
+      [
+       255,
+       255
+      ]
+     ]
+    },
+    "note": "(x, 폭, 방향). 폭 200~270 불규칙"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {},
+    "note": "soft=True"
+   },
+   {
+    "do": "제목(짙은 갈색)",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 445,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 130,
+     "color": "#5A3A1A"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "모션 블러를 빼면 섬유가 거칠고 긁힌 자국처럼 보임",
+  "판자 폭을 똑같이 하면 줄무늬 벽지처럼 보임 — 폭·밝기를 불규칙하게",
+  "섬유 결은 세로 방향으로만 나옴 → 가로 판자 바닥이 필요하면 완성 후 edit.transform.rotate90Cw",
+  "진한 월넛 원목: 같은 방법에 전경/배경을 어두운 갈색으로(추정)",
+  "검증: 레시피 그대로 동작 — 모션 블러만 캔버스 높이 비율로(800px → 90)",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 650x600"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_wood_grain_fibers_bg.jpg",
+  "match": "원본과 같음 — 세로 나뭇결이 흐르는 밝은 원목 판자 5장(판자마다 밝기 다름) + 갈색 제목"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/bg_wood/25.png"
+}

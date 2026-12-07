@@ -1,0 +1,249 @@
+{
+ "no": 22,
+ "id": "recolor_object",
+ "name": "옷·물건 색 바꾸기 (Replace Color)",
+ "category": "photo",
+ "looks_like": [
+  "사진 속 옷·모자·소품의 색만 자연스럽게 다른 색(예: 빨강→겨자, 갈색→짙은 초록, 회색→초록)",
+  "니트 결·주름·그림자 명암은 그대로 살아 있음(덧칠한 느낌 없음)",
+  "피부·배경·머리카락 색은 원본 그대로",
+  "가장자리 털·술(fringe) 끝까지 색이 따라 바뀜"
+ ],
+ "use_for": [
+  "제품 색상 옵션 보여주기",
+  "사진 톤을 썸네일 색 조합에 맞추기",
+  "비교(전/후) 이미지"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제4) 옷 색상 바꿔보기",
+   "url": "https://blog.naver.com/jhk8967/221234848007"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  805
+ ],
+ "key_idea": "Replace Color는 '비슷한 색'을 사진 전체에서 고르므로 먼저 올가미로 대상 주변만 대충 선택해 범위를 가둔다(같은 색의 눈썹·벽이 바뀌는 것 방지). 스포이트로 짙은·중간·밝은 톤을 Shift+클릭해 고루 샘플링하고 Fuzziness로 경계를 조절, Hue만 돌린다.",
+ "photoshop_original": {
+  "prep": "Ctrl+J 레이어 복사, Lasso로 바꿀 부분 대충 선택(정밀 선택 시 feather 0)",
+  "shawl": {
+   "target": "빨간 숄/판초",
+   "sampleColor": "#9E2F2A",
+   "fuzziness": 26,
+   "hue": 33,
+   "saturation": 0,
+   "lightness": 0,
+   "result": "겨자/황토 #9A6A28"
+  },
+  "hat": {
+   "target": "갈색 비니",
+   "sampleColor": "#3A3133",
+   "fuzziness": 26,
+   "hue": 132,
+   "saturation": 0,
+   "lightness": 0,
+   "result": "짙은 초록 #353A33",
+   "note": "눈썹까지 선택되지만 올가미 밖이라 안 바뀜"
+  },
+  "knit": {
+   "target": "회청색 니트",
+   "sampleColor": "#4E5266",
+   "fuzziness": 19,
+   "hue": -111,
+   "saturation": 0,
+   "lightness": 0,
+   "result": "초록 #4E6650"
+  },
+  "sampling": "짙은·엷은·중간 톤 골고루, 추가는 Shift+클릭(+스포이트). 바꾼 뒤 안 변한 부분이 드러나면 다시 추가 샘플"
+ },
+ "photocraft": {
+  "needs": [
+   "사진 1장",
+   "대상 위 샘플 좌표 3~6개(어두운·중간·밝은 곳)"
+  ],
+  "steps": [
+   {
+    "do": "사진 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "인물.jpg"
+    },
+    "note": "검증: 소재_02(겨자색 꽈배기 니트 남자) → 1200x805"
+   },
+   {
+    "do": "원본 보존 복제",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "색변경"
+    }
+   },
+   {
+    "do": "대상 주변만 가두기(목·손은 다각형으로 빼고)",
+    "cmd": "select.lasso",
+    "params": {
+     "points": [
+      [
+       140,
+       390
+      ],
+      [
+       340,
+       322
+      ],
+      [
+       420,
+       410
+      ],
+      [
+       500,
+       322
+      ],
+      [
+       620,
+       370
+      ],
+      [
+       745,
+       580
+      ],
+      [
+       700,
+       690
+      ],
+      [
+       530,
+       690
+      ],
+      [
+       515,
+       640
+      ],
+      [
+       470,
+       640
+      ],
+      [
+       385,
+       700
+      ],
+      [
+       380,
+       805
+      ],
+      [
+       130,
+       805
+      ]
+     ],
+     "feather": 0
+    },
+    "note": "V넥 안 목·컵 쥔 손을 올가미에서 빼야 함 — fuzziness로는 피부가 같이 바뀜"
+   },
+   {
+    "do": "색 바꾸기(겨자 → 파랑)",
+    "cmd": "image.adjustments.replaceColor",
+    "params": {
+     "points": [
+      [
+       300,
+       500
+      ],
+      [
+       450,
+       450
+      ],
+      [
+       220,
+       700
+      ],
+      [
+       600,
+       520
+      ],
+      [
+       420,
+       600
+      ],
+      [
+       280,
+       620
+      ],
+      [
+       180,
+       560
+      ]
+     ],
+     "subtractPoints": [
+      [
+       420,
+       360
+      ]
+     ],
+     "fuzziness": 60,
+     "hue": 170,
+     "saturation": -10,
+     "lightness": 0
+    },
+    "note": "샘플 7점(밝은·중간·그늘). 채도 높은 니트는 fuzziness 60까지 올려야 결 사이 노란 점이 안 남음. 원본 26은 얼룩 남음"
+   },
+   {
+    "do": "남은 테두리(소매 끝 등) 손보기",
+    "cmd": "select.lasso",
+    "params": {
+     "points": [
+      [
+       381,
+       694
+      ],
+      [
+       468,
+       638
+      ],
+      [
+       484,
+       652
+      ],
+      [
+       394,
+       726
+      ]
+     ],
+     "feather": 1
+    },
+    "then": [
+     {
+      "cmd": "image.adjustments.hueSaturation",
+      "params": {
+       "hue": 170,
+       "saturation": -10
+      }
+     }
+    ],
+    "note": "replaceColor가 놓친 좁은 띠는 좁은 올가미 + hueSaturation 같은 hue로"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {}
+   }
+  ]
+ },
+ "pitfalls": [
+  "올가미 없이 쓰면 같은 계열 색(입술·벽돌·머리카락)까지 바뀜 — 원본 강조점",
+  "샘플을 한 점만 찍으면 그림자·밝은 면이 안 바뀌어 얼룩 — 톤별로 여러 점",
+  "Fuzziness를 너무 올리면 피부·배경이 번지고, 낮추면 경계가 거칠어짐(원본 19~26)",
+  "Hue만 돌리므로 '채도 낮은 색'(회색·검정)은 색이 잘 안 바뀜 → saturation +20~40 함께, 흰색/검정→유채색은 replaceColor보다 hueSaturation colorize가 낫다",
+  "좌표(points)는 실제 사진에서 대상 위 픽셀을 보고 정해야 함 — 미리보기를 Read로 확인 후 지정",
+  "base_canvas는 검증 캔버스(1200x805) 기준으로 바꿈 — 튜토리얼 원본은 630x860",
+  "검증: fuzziness 40 + 올가미가 목·손을 포함하면 피부가 청록으로 바뀜 → 올가미에서 피부를 빼는 게 fuzziness 조절보다 확실",
+  "검증: 손 주변을 두 번째 replaceColor(fuzziness 35)로 다시 하면 손가락까지 파래짐 → 좁은 띠는 hueSaturation으로",
+  "소매 끝·그늘 가장자리에 아주 얇은 원래 색 선이 남을 수 있음(1px 수준)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_recolor_object.jpg",
+  "match": "원본과 비슷 — 니트 결·명암 유지한 채 겨자→파랑, 피부·배경 그대로. 소매 가장자리에 얇은 노란 선 약간 남음"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221234848007/15.png"
+}

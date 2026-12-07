@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>릴스 참고 갤러리</title>
+<style>
+:root{--bg:#f4f3ef;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e2e0da;--acc:#d9480f;--chip:#efede7}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#ecebe7;--mut:#9a9893;--card:#212120;--line:#34332f;--acc:#ff8a4c;--chip:#2c2b28}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Pretendard","Malgun Gothic",sans-serif}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.bar{max-width:1500px;margin:0 auto;display:flex;gap:10px;align-items:center}.bar+.bar{margin-top:8px}.sels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1}.sels select{width:100%;min-width:0;text-overflow:ellipsis}@media (max-width:760px){.sels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h1{font-size:18px;margin:0 12px 0 0;white-space:nowrap}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+input[type=search]{flex:1;min-width:0}
+.count{color:var(--mut);font-size:13px;white-space:nowrap;min-width:84px;text-align:right}
+main{max-width:1500px;margin:0 auto;padding:14px 16px 60px}
+details.memos{margin-bottom:14px} details.memos>summary{cursor:pointer;color:var(--mut)}
+details.memos details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin-top:6px}
+details.memos pre{white-space:pre-wrap;font:13px/1.6 inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .12s}
+.card:hover{transform:translateY(-2px)}
+.thumb{position:relative;aspect-ratio:9/14;background:#000;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.badge{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;border-radius:20px;padding:2px 8px}
+.badge.r{left:auto;right:8px;top:8px;bottom:auto}
+.num{position:absolute;left:8px;top:8px;background:#ffeb3b;color:#000;font-weight:800;font-size:13px;padding:2px 7px;border-radius:6px}
+.body{padding:9px 11px 11px;display:flex;flex-direction:column;gap:4px}
+.hook{font-weight:700;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acct{color:var(--mut);font-size:12px}
+.stats{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.tags{font-size:11.5px;color:var(--mut);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tags span{color:#3a7bd5}
+.chip{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:12px}
+mark{background:#ffe066;color:#000;border-radius:2px}
+.empty{grid-column:1/-1;color:var(--mut);padding:40px;text-align:center}
+#dv{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;z-index:10;color:#fff}
+#dv.on{display:flex}
+#dv .head{padding:12px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+#dv .head a{color:#fff;font-weight:700} #dv .go{background:#ff2d55;color:#fff;border-radius:8px;padding:6px 14px;font-weight:700;text-decoration:none} #dv .go.web{background:#1a73e8} .go2{font-size:12px;color:var(--acc);text-decoration:none;font-weight:600} #dv .head .x{margin-left:auto;cursor:pointer;font-size:22px;background:none;border:0;color:#fff}
+#dv .cap{padding:0 18px 8px;color:#bbb;font-size:13px;max-height:7em;overflow:auto;white-space:pre-wrap}
+#dv .big{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#dv .big img{max-height:100%;max-width:92vw;border-radius:8px}
+#dv .strip{display:flex;gap:6px;overflow-x:auto;padding:10px 18px 16px}
+#dv .strip figure{margin:0;flex:0 0 auto;text-align:center;font-size:12px;color:#bbb;cursor:pointer}
+#dv .strip img{width:74px;aspect-ratio:9/16;object-fit:cover;border-radius:5px;border:2px solid transparent;display:block}
+#dv .strip figure.on img{border-color:var(--acc)}
+</style></head><body>
+<header class="top"><div class="bar">
+  <h1>릴스 참고 갤러리</h1>
+  <input type="search" id="q" placeholder="검색: 번호(예: 40) · 해시태그(예: #속눈썹펌) · 훅 문구 · 캡션 · 계정">
+  <span class="count" id="cnt"></span>
+</div><div class="bar"><div class="sels">
+  <select id="fGroup"></select>
+  <select id="fTopic"></select>
+  <select id="fForm"></select>
+  <select id="fMake"></select>
+  <select id="sort"><option value="num">번호순</option><option value="nComments">댓글 많은순</option><option value="nLikes">좋아요 많은순</option><option value="nShares">공유 많은순</option><option value="dur">짧은순</option><option value="cuts">컷 많은순</option></select>
+</div></div></header>
+<main>
+<details class="memos"><summary>기준표 (수집 폴더별)</summary><!--MEMOS--></details>
+<div class="grid" id="grid"></div>
+</main>
+<div id="dv"><div class="head"><b id="dNo"></b><a id="dGo" class="go" target="_blank" rel="noopener">▶ 인스타에서 보기</a><a id="dWeb" class="go web" href="#">🌐 웹으로 열기</a><a id="dAcct" target="_blank" rel="noopener"></a><span id="dMeta"></span><button class="x" id="dX" title="닫기(Esc)">✕</button></div>
+<div class="cap" id="dCap"></div><div class="big"><img id="dImg"></div><div class="strip" id="dStrip"></div></div>
+<script>
+history.scrollRestoration='manual'; // 새로고침해도 예전 스크롤 위치로 돌아가지 않음
+const D=/*DATA*/[];const ORDER=/*ORDER*/{};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const live=u=>String(u||'').replace(/\/(reel|p)\//,'/reels/'); // /reel/ 주소는 흰 화면 → /reels/ 로 연다
+function openWeb(u){fetch('/__open?url='+encodeURIComponent(live(u))).catch(()=>window.open(live(u),'_blank'))} // 크롬으로 열기 (serve.py)
+const rank={'◎◎':3,'◎':2,'○':1,'△':0,'':-1};
+D.forEach(r=>{if(!r.group){r.group='카드뉴스 샘플';r.topic=r.topic||'카드뉴스 샘플'}}); // 분야 없이 처음 모은 샘플
+const MK=[['◎◎','◎◎ 그대로 가능'],['◎','◎ 이상'],['○','○ 이상']];
+const groupsOrder=[...Object.keys(ORDER),...new Set(D.map(r=>r.group).filter(g=>!(g in ORDER)))];
+const sel=id=>$(id).value;
+function opts(id,allLabel,items){ // items: [value,label,count]
+  const cur=sel(id),el=$(id);
+  el.innerHTML=`<option value="">${allLabel}</option>`+items.filter(([v,,n])=>n||v===cur).map(([v,l,n])=>`<option value="${esc(v)}"${n?'':' disabled'}>${esc(l)} (${n})</option>`).join('');
+  el.value=items.some(([v,,n])=>v===cur&&n)?cur:'';
+}
+function match(r,skip){
+  if(skip!=='g'&&sel('#fGroup')&&r.group!==sel('#fGroup'))return false;
+  if(skip!=='t'&&sel('#fTopic')&&r.topic!==sel('#fTopic'))return false;
+  if(skip!=='f'&&sel('#fForm')&&r.form!==sel('#fForm'))return false;
+  if(skip!=='m'&&sel('#fMake')&&rank[r.make]<rank[sel('#fMake')])return false;
+  return true;
+}
+function refreshOptions(){
+  opts('#fGroup','그룹 전체',groupsOrder.map(g=>[g,g,D.filter(r=>r.group===g&&match(r,'g')).length]).filter(x=>D.some(r=>r.group===x[0])));
+  const g=sel('#fGroup');
+  const topics=g?(ORDER[g]||[...new Set(D.filter(r=>r.group===g).map(r=>r.topic))]):groupsOrder.flatMap(x=>ORDER[x]||[...new Set(D.filter(r=>r.group===x).map(r=>r.topic))]);
+  opts('#fTopic',g?g+' 전체':'분야 전체',topics.filter(t=>D.some(r=>r.topic===t)).map(t=>[t,t,D.filter(r=>r.topic===t&&match(r,'t')).length]));
+  const forms=Object.entries(D.reduce((a,r)=>{if(r.form)a[r.form]=(a[r.form]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  opts('#fForm','틀 전체',forms.map(f=>[f,f,D.filter(r=>r.form===f&&match(r,'f')).length]).sort((a,b)=>(b[2]>0)-(a[2]>0)));
+  opts('#fMake','만들 수 있나 전체',MK.map(([m,l])=>[m,l,D.filter(r=>rank[r.make]>=rank[m]&&match(r,'m')).length]));
+}
+function hl(text,terms){let t=esc(text);terms.forEach(w=>{if(!w)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>`<mark>${m}</mark>`)});return t}
+function render(){
+  refreshOptions();
+  const terms=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),sort=sel('#sort');
+  const numQ=terms.filter(w=>/^#?\d+$/.test(w)).map(w=>+w.replace('#','')); // 번호 검색(여러 개 가능)은 다른 선택과 상관없이 그 릴스들을 바로 보여 준다
+  let L=numQ.length?numQ.map(n=>D.find(r=>r.num===n)).filter(Boolean):D.filter(r=>match(r)&&terms.every(w=>/^#?\d+$/.test(w)?r.num===+w.replace('#',''):[r.hook,r.caption,r.account,r.form,r.topic,r.group,(r.tags||[]).join(' ')].join(' ').toLowerCase().includes(w)));
+  if(!numQ.length)L.sort((a,b)=>sort==='num'?a.num-b.num:sort==='dur'?a.dur-b.dur:(b[sort]-a[sort]));
+  $('#cnt').textContent=`${L.length} / ${D.length}개`;
+  scrollTo(0,0); // 조건이 바뀌면 항상 맨 위부터 보이게
+  $('#grid').innerHTML=L.length?L.map(r=>{const i=D.indexOf(r);return `<article class="card" data-i="${i}">
+    <div class="thumb"><img loading="lazy" src="${esc(r.shots[0]?.src)}"><span class="num">${r.num}</span><span class="badge">${r.durApprox?'약 ':''}${r.dur}s · 컷 ${r.cuts}</span>${r.make?`<span class="badge r">${esc(r.make)}</span>`:''}</div>
+    <div class="body"><div class="hook">${hl(r.hook||r.caption.slice(0,60),terms)}</div>
+    <div class="acct">@${hl(r.account,terms)} · <a class="go2" href="${esc(live(r.url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ 원본 보기</a> · <a class="go2" href="#" onclick="event.stopPropagation();event.preventDefault();openWeb('${esc(r.url)}')">🌐 웹으로</a></div>
+    <div class="stats">♥ ${esc(r.likes||'–')} · 💬 ${esc(r.comments||'–')} · ↗ ${esc(r.shares||'–')}</div>
+    <div class="chips">${r.form?`<span class="chip">${hl(r.form,terms)}</span>`:''}${r.topic?`<span class="chip">${hl(r.topic,terms)}</span>`:''}${r.nk?'<span class="chip">한글 없음</span>':''}</div><div class="tags">${(r.tags||[]).slice(0,6).map(x=>`<span>${hl(x,terms)}</span>`).join(' ')}</div></div></article>`}).join(''):'<div class="empty">조건에 맞는 릴스가 없습니다</div>';
+}
+let cur=null,k=0;
+function open(i){cur=D[i];k=0;$('#dNo').textContent='릴스 '+cur.num+' · '+(cur.hook||'');$('#dAcct').textContent='@'+cur.account;$('#dAcct').href=live(cur.url);$('#dGo').href=live(cur.url);$('#dWeb').onclick=e=>{e.preventDefault();openWeb(cur.url)};
+  $('#dMeta').textContent=`${cur.col} · ${cur.durApprox?'약 ':''}${cur.dur}s · 컷 ${cur.cuts} · ♥ ${cur.likes||'–'} · 💬 ${cur.comments||'–'} · ↗ ${cur.shares||'–'} · ${cur.form} ${cur.make}`;
+  $('#dCap').textContent=cur.caption+((cur.tags||[]).length?'\n'+cur.tags.join(' '):'');
+  $('#dStrip').innerHTML=cur.shots.map((s,j)=>`<figure data-j="${j}"><img src="${esc(s.src)}">${s.t}s</figure>`).join('');
+  show(0);$('#dv').classList.add('on')}
+function show(j){k=(j+cur.shots.length)%cur.shots.length;$('#dImg').src=cur.shots[k].src;
+  document.querySelectorAll('#dStrip figure').forEach((f,x)=>f.classList.toggle('on',x===k));
+  document.querySelector('#dStrip figure.on')?.scrollIntoView({inline:'center',block:'nearest'})}
+$('#grid').onclick=ev=>{const c=ev.target.closest('.card');if(c)open(+c.dataset.i)};
+$('#dStrip').onclick=ev=>{const f=ev.target.closest('figure');if(f)show(+f.dataset.j)};
+$('#dX').onclick=()=>$('#dv').classList.remove('on');
+addEventListener('keydown',ev=>{if(!$('#dv').classList.contains('on'))return;if(ev.key==='Escape')$('#dv').classList.remove('on');if(ev.key==='ArrowRight')show(k+1);if(ev.key==='ArrowLeft')show(k-1)});
+$('#fGroup').addEventListener('input',()=>{$('#fTopic').value='';render()});
+['#q','#fTopic','#fForm','#fMake','#sort'].forEach(s=>$(s).addEventListener('input',render));
+const q0=new URLSearchParams(location.search).get('q');if(q0)$('#q').value=q0; // 주소에 ?q=543 212 로 열면 바로 검색
+render();
+</script></body></html>

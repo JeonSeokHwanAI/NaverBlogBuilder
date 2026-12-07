@@ -1,0 +1,131 @@
+{
+ "id": "game_capture_clarity",
+ "name": "게임 캡처 선명하게 (뿌연 기 빼기 + 하이패스 겹치기)",
+ "category": "photo",
+ "looks_like": [
+  "검정이 회색으로 들뜬 뿌연 게임 화면(사막 모래바람·동굴 안개)이 또렷해짐",
+  "몬스터 비늘·바위 결 같은 가장자리가 살아남, 전체 밝기는 그대로",
+  "1080 녹화본은 압축 깍두기가 안 보일 만큼만 약하게"
+ ],
+ "use_for": [
+  "게임 블로그 캡처·영상 프레임",
+  "움짤(GIF) 프레임 하나하나",
+  "흐리게 찍힌 풍경 사진"
+ ],
+ "source": [
+  {
+   "title": "포토샵 사진 선명하게 3가지 (하이패스·언샵 마스크)",
+   "url": "https://blog.naver.com/yuilmc77/222055736237"
+  },
+  {
+   "title": "하이패스를 사용한 선택적 선명 효과",
+   "url": "https://blog.naver.com/japark2524/223297467624"
+  },
+  {
+   "title": "디헤이즈 = 뿌연 느낌 제거 (+10~20)",
+   "url": "https://blog.naver.com/8kongji8/224314270511"
+  }
+ ],
+ "base_canvas": [
+  3840,
+  2160
+ ],
+ "key_idea": "포토크래프트엔 디헤이즈가 없어 레벨(검은점·흰점을 사진마다 1%·99.7% 지점으로)로 들뜬 검정을 내리고, 곡선 S로 대비, 활기 조금. 그다음 복제 레이어를 흑백 → 하이패스 → 오버레이로 겹쳐 가장자리만 세우고, 합친 뒤 언샵 마스크로 마무리.",
+ "photoshop_original": [
+  "레벨(또는 Camera Raw 디헤이즈 +15)",
+  "곡선 S",
+  "활기 +12",
+  "Ctrl+J → 채도 감소 → 필터>기타>하이패스 반경 3(4K)/1.2(1080) → 오버레이 75%/50%",
+  "병합 → 언샵 마스크 양 45/30 · 반경 1.2/0.6 · 한계값 3/6"
+ ],
+ "photocraft": {
+  "script": "references/examples/game_clarity.py <출력폴더> <사진들 또는 프레임폴더> [--strength 1.0]",
+  "steps": [
+   {
+    "command": "image.adjustments.levels",
+    "params": {
+     "inBlack": "사진마다 0.8% 지점×0.9",
+     "inWhite": "99.7% 지점 쪽으로 85%",
+     "gamma": 1.0
+    }
+   },
+   {
+    "command": "image.adjustments.curves",
+    "params": {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       64,
+       54
+      ],
+      [
+       192,
+       201
+      ],
+      [
+       255,
+       255
+      ]
+     ]
+    }
+   },
+   {
+    "command": "image.adjustments.vibrance",
+    "params": {
+     "vibrance": 12,
+     "saturation": 0
+    }
+   },
+   {
+    "command": "layer.duplicate",
+    "params": {
+     "name": "하이패스"
+    }
+   },
+   {
+    "command": "image.adjustments.desaturate",
+    "params": {}
+   },
+   {
+    "command": "filter.other.highPass",
+    "params": {
+     "radius": "4K 3.0 / 1080 1.2"
+    }
+   },
+   {
+    "command": "layer.setProps",
+    "params": {
+     "blend": "Overlay",
+     "opacity": "4K 0.75 / 1080 0.5"
+    }
+   },
+   {
+    "command": "layer.flattenImage",
+    "params": {}
+   },
+   {
+    "command": "filter.sharpen.unsharpMask",
+    "params": {
+     "amount": "45/30",
+     "radius": "1.2/0.6",
+     "threshold": "3/6"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "몬스터가 카메라에 붙은 장면은 게임이 격자무늬(디더)로 그려서 선명하게 하면 격자가 더 튐 → 그런 프레임은 고르지 않는다",
+  "활기를 20 넘게 주면 사막 화면이 누렇게 뜸",
+  "1080 녹화본에 4K 값을 쓰면 압축 깍두기가 살아남",
+  "움짤은 프레임마다 처리한 뒤 팔레트를 새로 뽑아 GIF로 — 720px·10fps·8초 ≈ 18MB"
+ ],
+ "verified": {
+  "date": "2026-12-04",
+  "result": "docs/30.output/31.posts/images/20261203_페르소나21화/선명_*.jpg · 선명_움짤_상쇄베어올리기.gif",
+  "match": "동굴·사막 뿌연 기 빠짐, 비늘 결 살아남"
+ },
+ "preview_source": "docs/30.output/31.posts/images/20261203_페르소나21화/선명_01_첫만남_동굴.jpg"
+}

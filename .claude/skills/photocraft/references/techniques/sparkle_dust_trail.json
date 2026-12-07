@@ -1,0 +1,195 @@
+{
+ "no": 18,
+ "id": "sparkle_dust_trail",
+ "name": "반짝이 가루 빛내림 (흩뿌린 금빛 점 + 광채)",
+ "category": "light",
+ "looks_like": [
+  "작은 금빛·노란 점들이 물체(커피잔 등) 위로 위로 흩어지며 피어오르는 줄기 모양",
+  "점 크기가 제각각(큰 점 몇 개, 작은 점 다수), 점마다 주변이 주황빛으로 번지며 빛남",
+  "아래(물체 쪽)는 점이 빽빽하고 위로 갈수록 성기고 가늘어짐",
+  "어두운 배경(갈색·남색)에서 점이 밝게 '타는' 느낌(Color Dodge 특유의 쨍함)",
+  "글자 위에도 같은 점이 몇 줄 흩뿌려진 경우가 많음"
+ ],
+ "use_for": [
+  "커피·차·향수·촛불 등 따뜻한 물건 연출",
+  "마법·축하·반짝 강조 썸네일",
+  "제목 글자 위 장식"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제10) 브러쉬 활용한 커피잔 꾸며보기",
+   "url": "https://blog.naver.com/jhk8967/221298164231"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  744
+ ],
+ "key_idea": "점은 손으로 하나씩 찍지 않는다: 아주 작은(6px) 부드러운 원 브러시에 Spacing 138%(점끼리 떨어지게) + Size Jitter 46%(크기 제각각) + Scatter 438%(줄기 좌우로 흩뿌림)을 주고 한 번 긋는다. 그 레이어를 Color Dodge + Outer Glow로 빛나게.",
+ "photoshop_original": {
+  "brush": {
+   "tipShape": {
+    "size": 6,
+    "hardness": 0,
+    "angle": 0,
+    "roundness": 100,
+    "spacing": 138
+   },
+   "shapeDynamics": {
+    "sizeJitter": 46,
+    "control": "Pen Pressure",
+    "minimumDiameter": 0,
+    "angleJitter": 0,
+    "roundnessJitter": 0
+   },
+   "scattering": {
+    "scatter": 438,
+    "bothAxes": false,
+    "count": 1,
+    "countJitter": 0
+   }
+  },
+  "stroke": "새 레이어에 금빛(밝은 노랑)으로 물체 위로 구불구불 위로 그음, 브러시 크기를 바꿔가며 여러 번",
+  "layer": {
+   "blend": "colorDodge",
+   "opacity": 79,
+   "fillOpacity": 100
+  },
+  "outerGlow": "체크됨(세부 수치 스크린샷 없음 — 결과상 주황빛 부드러운 번짐)",
+  "text_variant": "글자('김c의 3d그래픽', 주황) 위에도 같은 브러시로 짧게 몇 줄 + Drop Shadow"
+ },
+ "photocraft": {
+  "needs": [
+   "점 좌표 생성: 파이썬으로 줄기 경로를 따라 점을 만들고 좌우로 랜덤 산포(아래 note)"
+  ],
+  "steps": [
+   {
+    "do": "어두운 배경 + 물체",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "style": "radial",
+     "stops": [
+      [
+       0,
+       "#3B2418"
+      ],
+      [
+       1,
+       "#140C08"
+      ]
+     ],
+     "scale": 150
+    },
+    "note": "검증: 1200x744 새 캔버스, 머그(소재_04, 85% 축소)를 왼쪽 아래에 + brightnessContrast -35 clipToPrevious로 어둡게"
+   },
+   {
+    "do": "반짝이 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "반짝이"
+    }
+   },
+   {
+    "do": "브러시 동역학으로 한 번에 긋기(원본 수치 그대로)",
+    "cmd": "paint.stroke",
+    "params": {
+     "points": "줄기 중심선 41점: [x0 + amp·sin(t/40·3π + ph), y0 - t/40·H] (t=0..40)",
+     "color": "#FFD45A",
+     "seed": 7,
+     "brush": {
+      "size": 11,
+      "hardness": 0,
+      "spacing": 1.38,
+      "tip": "round",
+      "shapeDynamics": {
+       "enabled": true,
+       "size": {
+        "control": "off",
+        "jitter": 0.46,
+        "minimum": 0
+       }
+      },
+      "scattering": {
+       "enabled": true,
+       "bothAxes": false,
+       "count": 1,
+       "scatter": {
+        "control": "off",
+        "jitter": 4.38,
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "note": "줄기 3개: (x0,H,amp,ph,size) = (285,380,45,0,11) (300,330,60,1.6,8) (275,260,35,3.0,14), y0 = 컵 입구(430). 점을 하나씩 찍을 필요 없음 — paint.stroke의 brush에 BrushSettings(spacing 1.38 / shapeDynamics.size.jitter 0.46 / scattering.scatter.jitter 4.38)가 그대로 먹음"
+   },
+   {
+    "do": "빛나게: Color Dodge 79%",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Color Dodge",
+     "opacity": 0.79
+    }
+   },
+   {
+    "do": "주황 광채",
+    "cmd": "layer.layerStyle.outerGlow",
+    "params": {
+     "color": "#FFA040",
+     "blend": "screen",
+     "opacity": 75,
+     "technique": "softer",
+     "spread": 0,
+     "size": 8
+    }
+   },
+   {
+    "do": "(선택) 제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 820,
+     "y": 400,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "size": 110,
+     "color": "#F08A3C",
+     "align": "center"
+    },
+    "then": [
+     {
+      "cmd": "type.setStyle",
+      "params": {
+       "weight": 800
+      }
+     },
+     {
+      "cmd": "layer.layerStyle.dropShadow",
+      "params": {
+       "color": "#000000",
+       "opacity": 50,
+       "distance": 6,
+       "size": 10
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "pitfalls": [
+  "Color Dodge는 아래가 어두울수록 약하고 밝을수록 타버림 — 중간~어두운 배경에서 쓸 것. 흰 배경에선 거의 안 보임",
+  "점 간격이 너무 좁으면(spacing<100%) 점이 이어져 선이 됨 — 원본 핵심은 138%",
+  "모든 점을 같은 크기로 찍으면 인위적 → 크기 지터 필수, 큰 점은 소수만",
+  "Pen Pressure 제어는 마우스/스크립트에서 의미 없음 — 랜덤 크기로 대체",
+  "paint.stroke를 점마다 호출하면 수백 번이 될 수 있음 — 썸네일엔 60~120개면 충분",
+  "base_canvas는 검증 캔버스(1200x744) 기준으로 바꿈 — 튜토리얼 원본은 658x408",
+  "검증: brush.get으로 필드 확인 — paint.stroke {brush:{spacing, shapeDynamics:{enabled, size:{jitter}}, scattering:{enabled, scatter:{jitter}}}}로 Photoshop 브러시 동역학이 그대로 재현됨(점 루프 불필요, 획 3번이면 끝)",
+  "spacing·jitter는 % 대신 비율(138% → 1.38, 438% → 4.38)",
+  "seed를 주면 같은 흩뿌림이 재현됨"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_sparkle_dust_trail.jpg",
+  "match": "원본과 같음 — 컵 위로 피어오르는 크기 제각각 금빛 점 줄기 + 주황 광채"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221298164231/19.png"
+}

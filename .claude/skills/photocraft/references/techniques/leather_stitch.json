@@ -1,0 +1,486 @@
+{
+ "id": "leather_stitch",
+ "name": "가죽(레더) 질감 + 스티치",
+ "category": "texture",
+ "looks_like": [
+  "짙은 초콜릿 갈색 가죽 — 불규칙한 다각형(벌집·자갈 모양) 주름 셀이 촘촘히 덮이고 셀 사이 골이 어둡게 파임",
+  "셀 표면에 미세한 오톨도톨 모공(노이즈), 금속광처럼 살짝 번들거리는 은은한 하이라이트",
+  "가운데·모서리 몇 군데가 둥글게 살짝 밝아 조명받은 소파·지갑 가죽처럼 보임, 가장자리는 어두움",
+  "(스티치) 가장자리 안쪽에 황토·금색 실 점선이 쿠션처럼 볼록하게 박혀 있음",
+  "(글자) 가죽에 눌러 찍은 듯 음각(어두운 오목) 또는 금박"
+ ],
+ "use_for": [
+  "가죽 라벨·명함·다이어리 커버 느낌 제목",
+  "남성·클래식·명품·공방 썸네일 배경",
+  "프리미엄 배지/패치"
+ ],
+ "source": [
+  {
+   "title": "Quick Tip: How to Create a Leather Texture in Photoshop (Envato Tuts+, Mohammad Jeprie)",
+   "url": "https://design.tutsplus.com/tutorials/quick-tip-create-your-own-leather-texture-using-filters--psd-8669"
+  },
+  {
+   "title": "How to Make a Photoshop Action to Create a Stitched Jeans Text Effect (Envato Tuts+) — 스티치 스타일",
+   "url": "https://design.tutsplus.com/tutorials/how-to-make-a-photoshop-action-to-create-a-stitched-jeans-text-effect--cms-32577"
+  }
+ ],
+ "base_canvas": [
+  860,
+  860
+ ],
+ "key_idea": "스테인드 글라스(셀 9·테두리 4·빛 3)를 두 번(두 번째는 흰 레이어 50%) 겹쳐 셀 그물 → 노이즈 20% → 그걸 알파 채널로 복사해 '높이 맵'으로 쓰고, 본판은 #464646 회색으로 칠한 뒤 조명 효과(금속성 69, 높이 20)로 요철 → 색조/채도 색상화(21/27/-6)로 갈색.",
+ "photoshop_original": {
+  "new": {
+   "width": 860,
+   "height": 860,
+   "ppi": 72,
+   "mode": "RGB"
+  },
+  "outline": {
+   "colors": "기본 전경 검정/배경 흰색(D)",
+   "stainedGlass_1": {
+    "menu": "필터 갤러리 > 텍스처 > 스테인드 글라스",
+    "cellSize": 9,
+    "borderThickness": 4,
+    "lightIntensity": 3
+   },
+   "layer2": "새 레이어 흰색 칠, 레이어 불투명도 50%, 같은 스테인드 글라스 9/4/3",
+   "merge": "Ctrl+E",
+   "addNoise": {
+    "amount": 20,
+    "distribution": "uniform",
+    "monochromatic": true
+   }
+  },
+  "lighting": {
+   "alpha": "전체 선택 복사 → 채널 패널 새 채널(Alpha 1)에 붙여넣기",
+   "fill_rgb": "#464646 (R70 G70 B70), Normal 100%",
+   "smartObject": true,
+   "spot": {
+    "intensity": 10,
+    "hotspot": 50,
+    "colorize": "#FFFFFF",
+    "exposure": 0,
+    "gloss": 0,
+    "metallic": 69,
+    "ambience": 8,
+    "texture": "Alpha 1",
+    "height": 20,
+    "position": "화면 가운데에서 오른쪽 아래로 긴 타원"
+   },
+   "point1": {
+    "intensity": 10,
+    "scale": 300,
+    "position": "오른쪽 위",
+    "metallic": 69,
+    "ambience": 8,
+    "height": 20
+   },
+   "point2": {
+    "intensity": 16,
+    "scale": 300,
+    "position": "왼쪽 아래",
+    "metallic": 69,
+    "ambience": 8,
+    "height": 20
+   },
+   "point3": {
+    "intensity": 10,
+    "scale": 480,
+    "position": "가운데",
+    "metallic": 69,
+    "ambience": 8,
+    "height": 20
+   }
+  },
+  "coloring": {
+   "highlights": "새 레이어에 흰색→투명 원형 그라데이션 여러 번, 레이어 불투명도 3%",
+   "hueSaturation_adjLayer": {
+    "colorize": true,
+    "hue": 21,
+    "saturation": 27,
+    "lightness": -6
+   },
+   "trim": "캔버스 크기를 몇 px 줄여 가장자리 정리(수치 없음)"
+  },
+  "stitch(Tuts 청바지 스티치 스타일)": {
+   "path": "바탕 선택 24px 축소 → 패스 → 스티치 브러시 획",
+   "bevelEmboss": {
+    "style": "pillow",
+    "technique": "smooth",
+    "depth": 200,
+    "direction": "up",
+    "size": 9,
+    "soften": 5,
+    "useGlobalLight": false,
+    "angle": 90,
+    "altitude": 30,
+    "highlight": "Linear Dodge #FFFFFF 24%",
+    "shadow": "Linear Burn #000000 18%"
+   },
+   "colorOverlay": "#d19f5f"
+  }
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 문서",
+    "cmd": "file.new",
+    "params": {
+     "width": 860,
+     "height": 860,
+     "background": "white"
+    }
+   },
+   {
+    "do": "셀 그물 1",
+    "cmd": "filter.gallery.stainedGlass",
+    "params": {
+     "cellSize": 9,
+     "borderThickness": 4,
+     "lightIntensity": 3,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "두 번째 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "셀2"
+    },
+    "then": [
+     {
+      "do": "",
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#FFFFFF"
+      }
+     }
+    ]
+   },
+   {
+    "do": "셀 그물 2",
+    "cmd": "filter.gallery.stainedGlass",
+    "params": {
+     "cellSize": 9,
+     "borderThickness": 4,
+     "lightIntensity": 3,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    },
+    "note": "seed가 없어 1과 똑같은 셀이 나옴(검증) → 다음 단계에서 90° 회전"
+   },
+   {
+    "do": "셀2를 90° 돌려 다른 배치로",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<셀2 id>",
+     "rect": [
+      0,
+      0,
+      860,
+      860
+     ],
+     "rotate": 90
+    }
+   },
+   {
+    "do": "50% 겹쳐 합치기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<셀2 id>",
+     "opacity": 0.5
+    },
+    "then": [
+     {
+      "do": "",
+      "cmd": "layer.mergeDown",
+      "params": {}
+     }
+    ]
+   },
+   {
+    "do": "모공 노이즈",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 20,
+     "distribution": "uniform",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "높이 맵 = 알파 채널",
+    "cmd": "channel.duplicate",
+    "params": {
+     "channel": "red",
+     "name": "Alpha 1"
+    },
+    "note": "동작(검증) — 대상은 RGB 그대로 남음"
+   },
+   {
+    "do": "본판 회색",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#464646"
+    }
+   },
+   {
+    "do": "조명(텍스처 없이) — 빛 4개",
+    "cmd": "filter.render.lightingEffects",
+    "params": {
+     "lights": [
+      {
+       "kind": "spot",
+       "x": 0.5,
+       "y": 0.5,
+       "z": 0.6,
+       "targetX": 0.85,
+       "targetY": 0.85,
+       "intensity": 30,
+       "hotspot": 50,
+       "cone": 45,
+       "color": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "point",
+       "x": 0.8,
+       "y": 0.2,
+       "z": 0.6,
+       "radius": 0.8,
+       "intensity": 30,
+       "color": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "point",
+       "x": 0.2,
+       "y": 0.8,
+       "z": 0.6,
+       "radius": 0.8,
+       "intensity": 48,
+       "color": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "kind": "point",
+       "x": 0.5,
+       "y": 0.5,
+       "z": 0.6,
+       "radius": 1.2,
+       "intensity": 30,
+       "color": [
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "metallic": 69,
+     "ambience": 25,
+     "texture": "none"
+    },
+    "note": "lights 배열 필드: kind(spot|point|infinite)·x·y·z·targetX·targetY·intensity·hotspot·cone·radius·color[0~1] (결과에 그대로 되돌려 줌). 원본 intensity 10/16은 너무 어두움 → 3배"
+   },
+   {
+    "do": "요철 레이어: 알파 채널을 흰색으로 되살리기",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "요철"
+    },
+    "note": "lightingEffects의 texture:'alpha'는 알파 채널이 아니라 레이어 투명도 — 그래서 Alpha 1을 엠보스로 대신",
+    "then": [
+     {
+      "do": "",
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#000000"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.loadSelection",
+      "params": {
+       "channel": "Alpha 1"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#FFFFFF"
+      }
+     },
+     {
+      "do": "",
+      "cmd": "select.deselect",
+      "params": {}
+     }
+    ]
+   },
+   {
+    "do": "살짝 흐림",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 1.2
+    }
+   },
+   {
+    "do": "엠보스로 요철",
+    "cmd": "filter.stylize.emboss",
+    "params": {
+     "angle": 135,
+     "height": 2,
+     "amount": 70
+    },
+    "note": "amount 120이면 패인 금속처럼 과함"
+   },
+   {
+    "do": "Overlay 60%",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<요철 id>",
+     "blend": "Overlay",
+     "opacity": 0.6
+    }
+   },
+   {
+    "do": "갈색 색상화(진하게)",
+    "cmd": "layer.newAdjustmentLayer.hueSaturation",
+    "params": {
+     "colorize": true,
+     "hue": 21,
+     "saturation": 27,
+     "lightness": -22,
+     "name": "가죽색"
+    },
+    "note": "원본 -6은 밀크초콜릿 → '짙은 초콜릿'은 -22"
+   },
+   {
+    "do": "스티치 점선(가죽색 레이어 선택 후)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "roundedRect",
+     "rect": [
+      30,
+      30,
+      800,
+      800
+     ],
+     "radii": 36,
+     "fill": null,
+     "stroke": {
+      "width": 6,
+      "color": "#d19f5f",
+      "cap": "round",
+      "dashes": [
+       2.5,
+       1.5
+      ]
+     },
+     "name": "스티치"
+    }
+   },
+   {
+    "do": "스티치 쿠션 볼록",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "layer": "<스티치 id>",
+     "style": "pillow",
+     "technique": "smooth",
+     "depth": 200,
+     "direction": "up",
+     "size": 9,
+     "soften": 5,
+     "angle": 90,
+     "altitude": 30,
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "스티치 금색",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "layer": "<스티치 id>",
+     "color": "#d19f5f",
+     "opacity": 100,
+     "add": true
+    }
+   },
+   {
+    "do": "스티치 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "layer": "<스티치 id>",
+     "opacity": 60,
+     "angle": 90,
+     "useGlobalLight": false,
+     "distance": 2,
+     "size": 2,
+     "add": true
+    }
+   },
+   {
+    "do": "눌러 찍은 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 430,
+     "y": 470,
+     "align": "center",
+     "text": "NaverBlog",
+     "size": 120,
+     "color": "#2A1A10",
+     "font": "Pretendard",
+     "weight": 800,
+     "name": "NaverBlog"
+    }
+   },
+   {
+    "do": "음각",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "layer": "<글자 id>",
+     "style": "inner",
+     "technique": "smooth",
+     "depth": 100,
+     "direction": "down",
+     "size": 4,
+     "soften": 2,
+     "angle": 120,
+     "altitude": 30,
+     "useGlobalLight": false
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "조명 효과를 텍스처 없이(혹은 알파 대신 RGB 휘도) 쓰면 흰 그물 무늬가 그대로 보여 가죽이 아닌 '거미줄' — 본판을 #464646으로 칠하고 높이는 알파에서만",
+  "스테인드 글라스 셀 9는 860px 기준 — 1080px 이상이면 셀이 작아 '도마뱀 비늘'처럼 보일 수 있음 → cellSize 11~12(추정)",
+  "높이(height) 20을 넘기면 셀이 돌처럼 솟음",
+  "튜토리얼 결과는 타일이 이어지지 않음(seamless 아님) — 큰 캔버스는 패턴 등록 대신 캔버스 크기로 직접 생성",
+  "lightingEffects texture는 none|red|green|blue|alpha|luminance뿐이고 'alpha'는 레이어 투명도(알파 채널 아님) — 'Alpha 1'·인덱스는 거부(검증). 높이 맵은 엠보스 Overlay로 대신",
+  "stainedGlass를 두 번 걸어도 seed가 없어 셀 배치가 똑같음 → 두 번째 레이어를 90° 회전",
+  "조명 intensity 10(원본값)은 거의 검정 — PhotoCraft에선 30~50"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_leather_stitch.jpg",
+  "match": "짙은 갈색 자갈 무늬 가죽 + 조명 얼룩 + 금색 쿠션 스티치 + 음각 글자 — 원본과 가까움(요철은 조명 텍스처 대신 엠보스)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/tex_leather/LeatherPattern0.jpg"
+}

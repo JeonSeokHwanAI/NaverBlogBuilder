@@ -1,0 +1,122 @@
+{
+ "id": "patch_tool",
+ "name": "패치 (영역 끌어다 덮기)",
+ "category": "feature",
+ "looks_like": [
+  "종이컵처럼 덩어리진 물건을 한 번에",
+  "무늬 없는 바닥(아스팔트·흙·천)에 좋음",
+  "블록·타일처럼 원근 격자가 있는 바닥은 줄눈이 어긋남 → 96번 소실점"
+ ],
+ "use_for": [
+  "바닥 쓰레기",
+  "넓은 얼룩",
+  "벽 얼룩"
+ ],
+ "photoshop_menu": "도구 모음 반창고 아이콘(J) > 패치 도구",
+ "what_it_does": "지울 곳을 올가미처럼 선택한 뒤 깨끗한 곳으로 끌면 그 자리 질감으로 메움(경계는 자연스럽게 섞임)",
+ "source": [
+  {
+   "title": "포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224341678040"
+  },
+  {
+   "title": "포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224418534239"
+  },
+  {
+   "title": "포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224399656247"
+  },
+  {
+   "title": "포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224395905217"
+  },
+  {
+   "title": "포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)",
+   "url": "https://blog.naver.com/mueon_on/224486624287"
+  },
+  {
+   "title": "[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)",
+   "url": "https://blog.naver.com/ssyong201/221618089472"
+  },
+  {
+   "title": "Adobe: Content-Aware Patch / Move (Structure 1~7, Color)",
+   "url": "https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html"
+  },
+  {
+   "title": "Expert Photography: Content-Aware Fill / Patch Color 0~10",
+   "url": "https://expertphotography.com/content-aware-fill-photoshop"
+  }
+ ],
+ "options": [
+  {
+   "name": "[패치] 소스(Source) / 대상(Destination)",
+   "meaning": "소스 = 지울 곳을 선택해 깨끗한 곳으로 끌면 그곳 질감으로 덮임. 대상 = 깨끗한 곳을 선택해 흠 위로 끌어 덮음",
+   "typical_value": "소스",
+   "from": "eum_ja/224395905217"
+  },
+  {
+   "name": "[패치] 내용 인식 모드: 구조(Structure)",
+   "meaning": "1~7. 높을수록 원래 패턴을 그대로 유지, 낮을수록 느슨하게 섞음. 물체 가장자리 근처면 낮게",
+   "typical_value": "기본 4 (튜토리얼 값 없음)",
+   "from": "Adobe content-aware-patch-move"
+  },
+  {
+   "name": "[패치] 내용 인식 모드: 색상(Color)",
+   "meaning": "0~10. 색·밝기를 주변에 얼마나 맞출지. 0 = 안 섞음, 10 = 최대",
+   "typical_value": "미확인(튜토리얼 값 없음)",
+   "from": "Expert Photography"
+  },
+  {
+   "name": "[패치] 확산(Diffusion, 일반 모드)",
+   "meaning": "패치 가장자리가 얼마나 부드럽게 섞일지(브러시 경도와 비슷)",
+   "typical_value": "3~5 권장(제3자 가이드)",
+   "from": "WebSearch 요약(출처 신뢰도 중간)"
+  }
+ ],
+ "practice_lessons": [
+  "도로 종이컵: select.lasso(컵보다 살짝 크게) → paint.patch {offset:[280,0], mode:'source', contentAware:false} — 일반 모드가 가장자리를 자연스럽게 섞음",
+  "contentAware:true는 아스팔트에서 네모난 흐림 자국이 남았고, 끌어간 자리의 다른 물체(파란 뚜껑)까지 복사됨 → 끌어갈 곳은 아무것도 없는 깨끗한 곳",
+  "보도블록 기름 얼룩에 패치를 쓰면 줄눈이 계단처럼 어긋남(원근으로 줄눈이 한 점으로 모이기 때문) — 줄마다 블록 간격을 재서 옮겨도 해결 안 됨 → 96번 소실점 복제"
+ ],
+ "photocraft": {
+  "commands": [
+   "paint.spotHealing",
+   "paint.healingBrush",
+   "paint.cloneStamp",
+   "paint.patch",
+   "paint.contentAwareMove",
+   "paint.remove",
+   "edit.fill",
+   "edit.contentAwareFill",
+   "select.lasso",
+   "select.rect",
+   "select.inverse",
+   "select.deselect",
+   "layer.new.layer"
+  ],
+  "unsupported": [
+   "복구 브러시 '소스: 패턴'(샘플 대신 패턴으로 복구) — paint.healingBrush에 pattern 파라미터 없음",
+   "복구 브러시 '확산(Diffusion)' 슬라이더 — 파라미터 없음",
+   "패치 '일반 모드 확산(Diffusion)'·'투명(Transparent)' — paint.patch에 없음 (structure/color는 내용 인식 모드만)",
+   "복제 도장 '조정 레이어 무시' 버튼·복제 원본 패널(회전·크기 조절된 샘플) — 파라미터 없음",
+   "스팟 복구 '확산' — 파라미터 없음(브러시 size/hardness로 대신)"
+  ]
+ },
+ "pitfalls": [
+  "브러시가 잡티보다 너무 크면 주변 질감까지 뭉개진다 — 살짝만 크게",
+  "넓게 한 번에 문지르지 말고 작게 나눠서. 원단 결·주름이 있으면 특히",
+  "같은 샘플 위치만 쓰면 무늬 반복 → 복사 흔적. 샘플을 계속 옮긴다",
+  "경계선(옷 밑단, 벽-바닥 경계) 근처는 아무 곳이나 샘플하면 선이 끊기거나 색이 섞인다 → 같은 라인을 샘플",
+  "패치·내용 인식은 배경이 복잡하거나 지울 대상이 넓으면 엉뚱한 물체를 가져온다 → 샘플링 영역에서 빼거나 복제 도장으로 마무리",
+  "PhotoCraft: patch/contentAwareFill/contentAwareMove/remove는 백그라운드 작업 — 기본 대기, 오래 걸리면 wait:false + jobs.list",
+  "PhotoCraft: 빈 레이어에 작업하려면 healing/clone은 sampleLayer, spotHealing은 sampleAllLayers를 꼭 켠다(안 켜면 빈 레이어에서 아무것도 안 가져옴)",
+  "PhotoCraft 좌표는 눈대중이 10~15px 틀림(recipes §10) → PIL로 50px 격자를 그려 Read로 확인 후 points 지정"
+ ],
+ "from": "_묶음/retouch_healing_clone.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/patch_tool.jpg",
+  "match": "도로 종이컵 제거(일반 패치)"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "perspective_crop",
+ "name": "원근 자르기 (비스듬한 종이 펴기)",
+ "category": "feature",
+ "looks_like": [
+  "좌상·우상·우하·좌하 순서, 종이 끝에 정확히",
+  "실제 비율(A4 700×990)을 주면 글자가 반듯",
+  "좌표는 격자로 재기"
+ ],
+ "use_for": [
+  "메뉴판·가격표",
+  "서류·영수증",
+  "간판·액자"
+ ],
+ "photoshop_menu": "자르기 도구(C) 길게 누르기 > 원근 자르기 도구",
+ "what_it_does": "네 모서리를 찍으면 그 사각형을 정면 직사각형으로 펴서 잘라냄",
+ "source": [
+  {
+   "title": "비뚤어진 문서·간판, 한 방에 정리! '원근 자르기 도구' 사용하는 법 (davidsbook)",
+   "url": "https://blog.naver.com/davidsbook/223979174428"
+  },
+  {
+   "title": "Photoshop Essentials: The Perspective Crop Tool in Photoshop",
+   "url": "https://www.photoshopessentials.com/?p=1105"
+  },
+  {
+   "title": "[포토샵 샅샅이] 내용 인식(content-aware) - 2. 비율 (Adobe 도움말 번역 포함)",
+   "url": "https://blog.naver.com/ssyong201/221619771455"
+  },
+  {
+   "title": "[포토샵] 사진의 '배경'만 자연스럽게 늘리기 (brusher3063)",
+   "url": "https://blog.naver.com/brusher3063/221338494418"
+  },
+  {
+   "title": "[포토샵 - 1주차] Select > Save Selection 이미지 늘림없이 이미지 늘리기 (bijin1107)",
+   "url": "https://blog.naver.com/bijin1107/224140036588"
+  }
+ ],
+ "options": [
+  {
+   "name": "[원근 자르기] 네 모서리 찍기",
+   "meaning": "일반 자르기와 달리 테두리가 자동으로 생기지 않음. 왜곡된 사각형의 네 귀퉁이(문서·간판 모서리)를 정확히 찍고 Enter",
+   "typical_value": "확대해서 모서리를 정확히",
+   "from": "davidsbook/223979174428 · photoshopessentials"
+  },
+  {
+   "name": "[원근 자르기] 격자 표시(Show Grid)",
+   "meaning": "옵션 막대 체크박스. 격자를 대상의 가로·세로 선(글줄, 테두리)에 맞춰 보며 모서리를 조정",
+   "typical_value": "체크",
+   "from": "photoshopessentials"
+  },
+  {
+   "name": "[원근 자르기] 폭·높이·해상도",
+   "meaning": "결과 크기를 직접 지정. 비우면 사각형 비율대로",
+   "typical_value": "미확인(튜토리얼 값 없음 — 비워 두는 게 보통)",
+   "from": "PhotoCraft image.perspectiveCrop 파라미터 (Photoshop 옵션 막대 표기는 이번 조사에서 확인 못 함)"
+  },
+  {
+   "name": "[원근 자르기] 적용 대상",
+   "meaning": "사각형(네 모서리) 모양에만. 원형·복잡한 모양은 다른 도구",
+   "typical_value": "-",
+   "from": "davidsbook"
+  }
+ ],
+ "practice_lessons": [
+  "원근 자르기: 격자로 네 모서리 측정 → image.perspectiveCrop {corners:[좌상,우상,우하,좌하], width:700, height:990} — 실제 종이 비율(A4 1:1.414)을 주면 글자가 반듯",
+  "모서리를 테이프 위가 아니라 종이 끝에 찍어야 가장자리가 안 잘림"
+ ],
+ "photocraft": {
+  "commands": [
+   "image.perspectiveCrop",
+   "image.canvasSize",
+   "select.lasso",
+   "select.subject",
+   "select.saveSelection",
+   "select.deselect",
+   "select.all",
+   "edit.contentAwareScale",
+   "image.imageSize",
+   "image.crop"
+  ],
+  "unsupported": [
+   "원근 자르기 '격자 표시'·모서리 핸들 미세 조정(화면 조작) — 좌표를 직접 주므로 해당 없음, 대신 격자 이미지로 좌표 측정",
+   "원근 자르기 '앞면 이미지(Front Image)'(다른 문서 크기·해상도 가져오기) — 파라미터 없음(width/height/resolution 직접 지정으로 대신)",
+   "내용 인식 비율 '참조점의 상대 위치 사용' 토글 — x/y 절대 좌표만",
+   "내용 인식 비율 Shift+모서리 비례 드래그 — scaleX=scaleY로 같은 효과"
+  ]
+ },
+ "pitfalls": [
+  "원근 자르기는 사각형에만 — 모서리가 가려진(손·그림자) 사진은 모서리를 추정해야 해서 기울어짐",
+  "모서리를 대충 찍으면 반듯해지지 않음 → 확대(PhotoCraft는 격자 이미지로 좌표 측정)",
+  "결과 비율은 실제 종이 비율을 모름 → 알면 width/height로 지정",
+  "PhotoCraft perspectiveCrop은 문서 전체·모든 레이어에 적용, 글자·스마트 오브젝트는 래스터화 — 합성 전에 먼저",
+  "내용 인식 비율에서 보호를 안 하면 인물·건물도 늘어남 → 알파 채널 + 피부 톤 보호",
+  "Photoshop: 조정 레이어·레이어 마스크·스마트 오브젝트·레이어 그룹·여러 레이어에는 안 됨 → 픽셀 레이어 1장으로",
+  "배경에 무늬·사물이 많으면 늘어난 자국이 보임 → 3배처럼 크게 늘릴 땐 하늘·바다처럼 단조로운 사진, 아니면 두 번에 나눠 늘리거나 내용 인식 채우기로 보충",
+  "image.crop은 캔버스 밖 픽셀을 지움(recipes §10) — 늘리기 전 위치를 다 잡은 뒤 마지막에 자르기"
+ ],
+ "from": "_묶음/perspective_crop_content_aware_scale.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/perspective_crop.jpg",
+  "match": "비스듬한 메뉴판을 정면 A4로",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/72_원근자르기_내용인식비율.jpg"
+ }
+}

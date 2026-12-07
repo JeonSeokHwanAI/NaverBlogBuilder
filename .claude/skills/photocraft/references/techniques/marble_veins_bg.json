@@ -1,0 +1,206 @@
+{
+ "id": "marble_veins_bg",
+ "name": "대리석 질감 배경 (차이 구름 + 레벨 + 스크린)",
+ "category": "texture",
+ "looks_like": [
+  "흰색~연회색 바탕에 검은·회색 가는 실금(혈관 같은 결)이 불규칙하게 갈라져 이어짐",
+  "실금 주변은 구름처럼 뿌옇게 번진 회색 얼룩, 군데군데 실금이 뭉쳐 작은 고리 모양",
+  "방향성 없이 사방으로 퍼짐(두 겹을 90° 돌려 Screen으로 합침)",
+  "색을 입히면 네이비·하늘색 대리석, 로즈골드 텍스처를 Lighten으로 얹으면 금맥"
+ ],
+ "use_for": [
+  "뷰티·화장품·고급 제품 배경",
+  "미니멀 정보 카드 바탕",
+  "카페·인테리어 썸네일"
+ ],
+ "source": [
+  {
+   "title": "How to create marble textures in Photoshop (Big Cat Creative)",
+   "url": "https://bigcatcreative.com/blog/create-marble-textures-in-photoshop"
+  },
+  {
+   "title": "How to Create a Marble Texture Effect in Photoshop (Envato Tuts+)",
+   "url": "https://design.tutsplus.com/tutorials/how-to-create-a-marble-texture-effect-in-photoshop--cms-93733"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "기본 흑백색으로 차이 구름 2번(어둡게) → 평활화(Equalize)로 대비 극대화 → 레벨 중간값을 거의 왼쪽 끝까지(실금만 남고 바탕은 흰색) → 복제·90° 회전·Screen으로 두 겹 실금.",
+ "photoshop_original": {
+  "document(bigcat)": {
+   "width": 2000,
+   "height": 2000,
+   "mode": "RGB",
+   "background": "white"
+  },
+  "colors": "기본(D) 흑/백",
+  "differenceClouds": "2회 — 문서가 꽤 어두워질 때까지",
+  "equalize": "Image > Adjustments > Equalize",
+  "levels": "가운데(감마) 핸들을 거의 왼쪽 끝까지 → 다른 핸들 조정(수치 없음). 참고: Skillshare 강좌는 검정점 ≈4, 흰점 ≈200",
+  "duplicate_rotate": "복제 → Edit > Transform > Rotate 90° → 위 레이어 Screen",
+  "color(bigcat)": "Solid Color 조정 레이어 + Multiply(연하늘) 또는 Screen(네이비)",
+  "color(tuts+)": "Gradient Map 왼쪽(어두운) 스톱 #0B2A67 → 파란 대리석",
+  "metal(bigcat)": "로즈골드 텍스처 Lighten",
+  "finish": "병합 후 Brightness/Contrast(수치 없음)"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "정사각 캔버스(90° 회전 때 빈틈 없게)",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 1200,
+     "background": "white"
+    },
+    "note": "CPU 고려 1200². 마지막에 1200x800으로 크롭"
+   },
+   {
+    "do": "새 레이어 + 검정 채움",
+    "cmd": "layer.new.layer + edit.fill",
+    "params": {
+     "name": "대리석",
+     "contents": "color",
+     "color": "#000000"
+    },
+    "note": "검증 핵심: 빈(투명) 레이어에 차이 구름을 걸면 아무것도 안 생김(bounds 0) → 먼저 채움"
+   },
+   {
+    "do": "차이 구름 1",
+    "cmd": "filter.render.differenceClouds",
+    "params": {
+     "seed": 11,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "차이 구름 2",
+    "cmd": "filter.render.differenceClouds",
+    "params": {
+     "seed": 12,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "평활화",
+    "cmd": "image.adjustments.equalize",
+    "params": {},
+    "note": "검증: 이 단계에서 이미 검은 실금 + 회색 구름"
+   },
+   {
+    "do": "레벨: 바탕 하얗게, 실금만 검게",
+    "cmd": "image.adjustments.levels",
+    "params": {
+     "inBlack": 4,
+     "gamma": 3.0,
+     "inWhite": 200
+    },
+    "note": "검증: gamma 3.0 = 실금 주변에 회색 번짐이 조금 남아 대리석다움. 4.0은 더 하얗고 실금만"
+   },
+   {
+    "do": "복제",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "대리석2"
+    }
+   },
+   {
+    "do": "90° 회전",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<대리석2 id>",
+     "rotate": 90
+    },
+    "note": "검증: edit.transform {layer, rotate:90} ✅ (rotate90Cw는 빈 레이어 때 실패한 뒤 다시 시험 안 함)"
+   },
+   {
+    "do": "두 겹 합치기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "대리석2",
+     "blend": "Screen"
+    },
+    "note": "검증: Screen = 흰 바탕에 가는 실금(정답). Multiply는 실금이 두 배로 빽빽해 거북등처럼 지저분"
+   },
+   {
+    "do": "가로 썸네일로 자르기",
+    "cmd": "image.crop",
+    "params": {
+     "x": 0,
+     "y": 200,
+     "width": 1200,
+     "height": 800
+    }
+   },
+   {
+    "do": "제목(맨 위)",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 445,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 130,
+     "color": "#2B2B2B"
+    },
+    "note": "app.select(대리석2) 후"
+   },
+   {
+    "do": "(선택) 색 — 연하늘",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#BFD9EA"
+    },
+    "then": [
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "blend": "Multiply"
+      }
+     }
+    ],
+    "note": "미검증 추정"
+   },
+   {
+    "do": "(선택) 색 — 네이비(Tuts+)",
+    "cmd": "layer.newAdjustmentLayer.gradientMap",
+    "params": {
+     "stops": [
+      [
+       0,
+       "#0B2A67"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ]
+    },
+    "note": "미검증 추정"
+   }
+  ]
+ },
+ "pitfalls": [
+  "레벨 감마를 덜 올리면 회색 구름만 보이고 실금이 안 생김 — '중간 핸들을 거의 왼쪽 끝까지'가 핵심",
+  "Screen 대신 Normal이면 위 레이어만 보임",
+  "구름이 흐리멍덩하면 해상도 문제(Adobe 커뮤니티) — 2000px 이상에서 만들고 줄여 씀",
+  "가로세로 다른 캔버스에서 90° 회전하면 모서리가 빔 → 정사각에서 만들고 잘라 쓰기",
+  "레벨 수치 원문 없음 — gamma 추정",
+  "검증: 차이 구름(differenceClouds)은 빈 투명 레이어에선 결과가 비어 있음 → 레이어를 먼저 검정(또는 아무 색)으로 채움",
+  "검증: 복제 직후 edit.transform.rotate90Cw / transform 실패('nothing to transform')는 레이어가 비어서였음 — 채운 뒤엔 edit.transform {rotate:90} 정상",
+  "base_canvas는 검증 캔버스(1200x1200에서 만들어 1200x800 크롭) 기준 — 튜토리얼 원본은 2000x2000"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_marble_veins_bg.jpg",
+  "match": "원본과 거의 같음 — 흰 바탕에 검은 실금이 사방으로 갈라지고 주변이 회색으로 번진 흰 대리석"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/prev/marble_bigcat.png"
+}

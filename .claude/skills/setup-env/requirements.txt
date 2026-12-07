@@ -1,0 +1,25 @@
+requests>=2.28.0
+beautifulsoup4>=4.11.0
+# Python 3.7에서는 1.35.0이 최대 (playwright 1.36+는 Python 3.8+ 필요). Python 3.8+ 사용 시 최신 버전 자동 설치.
+playwright>=1.35.0
+
+# /autopost 스킬 (Python 3.10+ 권장)
+selenium>=4.15
+webdriver-manager>=4.0
+pyperclip>=1.8
+pyautogui>=0.9.54
+python-frontmatter>=1.0
+
+# /write-photo 스킬 (실제 사진 EXIF 정렬 + jpg→png 변환)
+Pillow>=9.5
+
+# reels-ref / photocraft scripts (reel_scenes.py, dedupe_thumbs.py, make_burlap.py)
+numpy>=1.24
+opencv-python>=4.8
+
+# yt_script.py (keyword): youtube transcript for research
+yt-dlp>=2025.1
+PyMuPDF
+
+# start-tabs 탭 고정·닫기 (Windows UI Automation, 2026-12-07) — Mac 은 VS Code 확장 링크라 필요 없음
+pywinauto>=0.6.8; sys_platform == "win32"

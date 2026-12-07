@@ -1,0 +1,99 @@
+{
+ "id": "vibrance",
+ "name": "활기 (색만 생기 있게)",
+ "category": "feature",
+ "looks_like": [
+  "활기 +25, 채도는 +5 정도만",
+  "보정의 마지막 단계",
+  "채도만 올리면 피부·빨강이 탐"
+ ],
+ "use_for": [
+  "음식 색 살리기",
+  "풍경 사진",
+  "인물 사진 색"
+ ],
+ "photoshop_menu": "이미지 > 조정 > 활기 / 조정 레이어 '활기'",
+ "what_it_does": "채도가 낮은 색 위주로 올려 과하지 않게 색을 살림(피부는 덜 붉어짐)",
+ "source": [
+  {
+   "title": "[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)",
+   "url": "https://blog.naver.com/ithopenanum/220772079204"
+  },
+  {
+   "title": "음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)",
+   "url": "https://blog.naver.com/wnwnhani/220300242644"
+  },
+  {
+   "title": "포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)",
+   "url": "https://blog.naver.com/dolldolle/224240423728"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '활기' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224330489046"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '선택 색상' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224418580276"
+  },
+  {
+   "title": "2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)",
+   "url": "https://blog.naver.com/blueonme91/224450754730"
+  }
+ ],
+ "options": [
+  {
+   "name": "[활기] 활기",
+   "meaning": "채도 낮은 색은 많이, 이미 진한 색은 조금만 올림 → 피부톤 왜곡 방지",
+   "typical_value": "슬라이더를 오른쪽으로(수치 없음)",
+   "from": "bigbrushart/224330489046"
+  },
+  {
+   "name": "[활기] 채도",
+   "meaning": "모든 색을 똑같이 올림. 활기로 부족할 때 '아주 살짝'만",
+   "typical_value": "소량(수치 없음)",
+   "from": "bigbrushart/224330489046"
+  }
+ ],
+ "practice_lessons": [
+  "보정 순서 = 밝기(곡선) → 색 온도(색상 균형) → 채널 정리(빨강 곡선) → 채도(활기). 조정 레이어로 쌓으면 원본은 그대로, 단계마다 켜고 끄며 비교 가능",
+  "layer.newAdjustmentLayer.vibrance {vibrance:25, saturation:5} — 곡선·색상 균형 뒤에 마지막으로",
+  "견본은 차이가 보이게 vibrance 60 · saturation 8 (실제 보정은 25 안팎)",
+  "(11-26 재실습) 활기는 '덜 진한 색만' 올리고 피부톤을 보호 → 인물 사진에서 채도(hueSaturation saturation 60)와 나란히 놓으면 차이가 한눈에 보임. 이미 진한 음식 사진(김치찌개)에선 활기 효과가 거의 안 보임"
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.newAdjustmentLayer.curves",
+   "layer.newAdjustmentLayer.colorBalance",
+   "layer.newAdjustmentLayer.selectiveColor",
+   "layer.newAdjustmentLayer.vibrance",
+   "image.adjustments.curves",
+   "image.adjustments.colorBalance",
+   "image.adjustments.selectiveColor",
+   "image.adjustments.shadowsHighlights",
+   "image.adjustments.vibrance"
+  ],
+  "unsupported": [
+   "곡선 대화상자의 '자동'·'옵션(자동 색상 보정 알고리즘)' 버튼 — 대응 파라미터 없음(eyedropper로 검정/회색/흰색 점 지정은 가능)",
+   "곡선 '사전 설정'(대비 증가 등 프리셋 목록) — 없음, points로 직접",
+   "선택 색상 '사전 설정' 저장/불러오기 — 없음",
+   "어두운 영역/밝은 영역 조정 레이어 — Photoshop에도 없음(스마트 필터로 대신). PhotoCraft의 스마트 필터 적용 여부는 미확인",
+   "어두운 영역/밝은 영역 '기본값으로 저장' — 없음"
+  ]
+ },
+ "pitfalls": [
+  "음식 사진에 인물·풍경용 필터를 쓰면 오히려 맛없어 보임 — 빨강·노랑 쪽으로",
+  "색상 균형으로 빨강·노랑을 올리면 초록(피클·채소)까지 붉어짐 → 빨강 채널 곡선 또는 선택 색상 녹색 계열로 되돌림",
+  "어두운 영역/밝은 영역: 톤을 너무 올리면 전체가 뿌옇게 뜨고, 반경이 낮으면 경계가 보여 합성 티",
+  "채도(Saturation)를 크게 올리면 피부가 붉어지고 색이 뭉침 → 활기 먼저, 채도는 아주 살짝",
+  "선택 색상 '절대치'는 변화가 셈 — 기본은 상대치",
+  "PhotoCraft: image.adjustments.*는 픽셀을 직접 바꿈(되돌리기 어려움) → 되도록 layer.newAdjustmentLayer.*. shadowsHighlights는 조정 레이어가 없으니 layer.duplicate 사본에",
+  "PhotoCraft: 조정 레이어를 한 레이어에만 걸려면 clipToPrevious:true (recipes §7)"
+ ],
+ "from": "_묶음/color_correction_basics.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/vibrance.jpg",
+  "match": "활기 100은 피부는 두고 스웨터·식물만 진하게 / 채도 60은 피부까지 주황",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/70_보정기본_단계별.jpg"
+ }
+}

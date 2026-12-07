@@ -1,0 +1,290 @@
+{
+ "id": "device_screen_mockup",
+ "name": "스마트폰·태블릿 화면에 캡처 끼워 넣기 (원근 목업)",
+ "category": "composite",
+ "looks_like": [
+  "손에 든(또는 책상 위) 기울어진 스마트폰 액정에 블로그·앱 화면이 비스듬히 원근대로 들어가 있음",
+  "화면 모서리가 기기처럼 둥글고 베젤 밖으로 삐져나오지 않음",
+  "액정 위에 사선 방향 은은한 유리 반사(위쪽 밝은 삼각 띠) + 가장자리 흰 반짝임",
+  "정면 목업이면 폰·태블릿 화면에 캡처가 꽉 차고 화면 테두리에 아주 얇은 연회색 선"
+ ],
+ "use_for": [
+  "블로그·앱·스마트스토어 화면 소개 이미지",
+  "'모바일에서는 이렇게 보여요' 설명 컷",
+  "썸네일에 결과 화면 보여주기"
+ ],
+ "source": [
+  {
+   "title": "포토샵으로 핸드폰 배경화면 목업하기 재질합성하기(Free transform) (굿디쌤 유니꼬)",
+   "url": "https://blog.naver.com/gdunikko/222462969638"
+  },
+  {
+   "title": "포토샵 클리핑마스크로 휴대폰화면/액자/컴퓨터 속에 이미지 넣기 (꽁순이의 기억창고)",
+   "url": "https://blog.naver.com/j00274j/221608391750"
+  }
+ ],
+ "base_canvas": [
+  900,
+  600
+ ],
+ "key_idea": "화면 크기 둥근 사각형(틀) + 그 위 캡처를 클리핑 → 둘을 한 덩어리로 Distort(네 모서리를 액정 꼭짓점에) → 위에 검정 사선 삼각형 Soft Light 80%와 흰 반짝임 60~80%를 클리핑해 '유리'를 입힌다. 합성의 핵심은 재질과 음영.",
+ "photoshop_original": {
+  "screenFrame": {
+   "tool": "Rectangle(Shape 모드) + Live Corner로 모서리 둥글게 (CC2020 이하는 Rounded Rectangle)",
+   "then": "스마트 오브젝트로 변환"
+  },
+  "insideSmartObject": "배경화면(캡처)을 틀 위에 놓고 Alt+클릭으로 클리핑마스크 → Ctrl+S 저장 후 탭 닫기",
+  "perspective": "Ctrl+T → 우클릭 Distort → 네 꼭짓점을 하나씩 기울어진 액정 모서리에",
+  "glass": {
+   "shape": "펜툴(Shape)로 검정 사선 삼각형(액정 위쪽 경사면)",
+   "clip": "배경화면 레이어에 클리핑",
+   "blend": "softLight",
+   "opacity": 80
+  },
+  "sparkle": {
+   "layer": "새 레이어 '빤짝이'(클리핑)",
+   "brush": "하드 라운드, 흰색, 액정 가장자리를 따라 스윽",
+   "opacity": "60% (최종 화면은 80%)",
+   "eraser": "지우개 불투명도 30%로 삐져나온 부분 살살"
+  },
+  "flatVariant_j00274j": {
+   "mask": "마술봉으로 흰 화면 선택 → 새 레이어 검정 채우기 → 캡처를 클리핑 → Ctrl+T Shift로 크기 맞춤",
+   "edgeStroke": {
+    "position": "inside",
+    "size": 1,
+    "color": "연회색"
+   },
+   "innerShadow": "부드러운 원형 브러시 검정 100%로 수평선 → 클리핑 → Ctrl+T로 얇게 → 불투명도 74%",
+   "highlight": "검정→흰 선형 그라데이션을 사선으로, 클리핑, Screen, 불투명도 82%"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "폰 사진(배경)과 액정 네 꼭짓점 좌표 [왼위, 오위, 오아래, 왼아래]",
+   "캡처 이미지(화면 비율에 맞게 미리 자르기: image.crop)"
+  ],
+  "steps": [
+   {
+    "do": "화면 내용(세로) 따로 만들기",
+    "cmd": "file.new + shape/type + layer.copyToDocument + layer.flattenImage",
+    "params": {
+     "width": 600,
+     "height": 1260,
+     "background": "white"
+    },
+    "note": "검증: 폰이 세로라 가로 썸네일을 그대로 넣으면 안 맞음 → 600×1260(액정 비율) 문서에 초록 헤더 NaverBlog + 썸네일(600×400) + 본문 회색 줄로 블로그 화면을 만든 뒤 평탄화"
+   },
+   {
+    "do": "폰 사진 열기·크기",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_13.jpg",
+     "crop": [
+      0,
+      100,
+      1856,
+      1800
+     ],
+     "size": [
+      928,
+      900
+     ]
+    },
+    "note": "검증: 소재_13(손에 든 검은 화면 폰). 별 표시는 크롭으로 제거"
+   },
+   {
+    "do": "화면 문서 → 폰 문서로 복사",
+    "cmd": "layer.copyToDocument",
+    "params": {
+     "document": "<폰 문서 idx>",
+     "source": 0,
+     "layers": [
+      "<평탄화 레이어 id>"
+     ],
+     "name": "화면"
+    },
+    "note": "그 뒤 file.closeOthers {document:<폰 문서 idx>} — 남은 문서가 0번"
+   },
+   {
+    "do": "네 모서리를 액정 꼭짓점에(Distort)",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<화면 id>",
+     "rect": [
+      0,
+      0,
+      600,
+      1260
+     ],
+     "quad": [
+      [
+       291,
+       213
+      ],
+      [
+       568,
+       204
+      ],
+      [
+       685,
+       790
+      ],
+      [
+       387,
+       859
+      ]
+     ]
+    },
+    "note": "검증: 꼭짓점은 사진에 50px 격자를 그려 재야 정확 — 눈대중 값은 왼쪽 변이 15px 안쪽으로 들어가 검은 띠가 남음"
+   },
+   {
+    "do": "둥근 액정 틀(같은 네 점 + 모서리 r=34 베지어)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "fill": "#000000",
+     "name": "액정틀",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": "꼭짓점 C마다 앞뒤 변 방향으로 r만큼 떨어진 두 점 A·B: {anchor:A,in:A,out:A+0.55(C−A)}, {anchor:B,in:B+0.55(C−B),out:B}"
+       }
+      ]
+     }
+    },
+    "note": "검증: in/out 핸들로 둥근 모서리 정확히 맞음"
+   },
+   {
+    "do": "틀을 화면 아래로 + 클리핑",
+    "cmd": "layer.moveTo → layer.createClippingMask",
+    "params": {
+     "layer": "<액정틀 id>",
+     "target": "<화면 id>",
+     "position": "below"
+    },
+    "note": "이어서 createClippingMask {layer:<화면 id>}"
+   },
+   {
+    "do": "유리 반사: 검정 삼각형",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "fill": "#000000",
+     "name": "액정효과",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": [
+         [
+          294,
+          210
+         ],
+         [
+          571,
+          204
+         ],
+         [
+          360,
+          560
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    "then": [
+     {
+      "cmd": "layer.createClippingMask",
+      "params": {
+       "layer": "<액정효과 id>"
+      }
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "blend": "SoftLight",
+       "opacity": 0.8
+      },
+      "note": "검증: SoftLight 표기로 적용됨(레이어 표시는 Soft Light)"
+     }
+    ]
+   },
+   {
+    "do": "가장자리 흰 반짝임",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "빤짝이"
+    },
+    "then": [
+     {
+      "cmd": "layer.createClippingMask",
+      "params": {
+       "layer": "<빤짝이 id>"
+      },
+      "note": "클리핑 여러 장이 같은 틀에 체인으로 붙음(검증)"
+     },
+     {
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         297,
+         217
+        ],
+        [
+         562,
+         208
+        ]
+       ],
+       "size": 5,
+       "hardness": 1,
+       "color": "#FFFFFF"
+      }
+     },
+     {
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         565,
+         210
+        ],
+        [
+         680,
+         785
+        ]
+       ],
+       "size": 5,
+       "hardness": 1,
+       "color": "#FFFFFF"
+      }
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "opacity": 0.6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "pitfalls": [
+  "캡처는 화면(마스크) 영역보다 커야 함 — 작으면 가장자리가 빈다(j00274j)",
+  "틀(마스크 도형)을 따로 그려야 함 — 기기 사진 레이어 자체에 클리핑하면 안 됨(j00274j '가장 많이 하는 실수')",
+  "Photoshop은 틀+화면을 스마트 오브젝트 하나로 묶어 Distort하지만, PhotoCraft는 quad 변형한 화면과 같은 꼭짓점의 path 틀로 대신함(데스크톱 스마트 오브젝트 넣기 제한) — 모서리 둥글림은 path 핸들로 근사(추정)",
+  "흰 화면 + 흰 기기 경계면은 흐릿해 보임 → 안쪽 1px 연회색 선",
+  "반사·반짝임이 강하면 합성 티 — Soft Light 80%, 반짝임 60%로 '지우고 있나?' 싶을 만큼 은은하게",
+  "quad 순서: 왼위·오위·오아래·왼아래(시계 방향)",
+  "검증: 세로 폰에 가로 이미지를 quad로 넣으면 심하게 늘어남 → 화면 비율(약 1:2.1) 문서에 내용을 먼저 구성",
+  "손가락이 액정 가장자리를 덮는 사진이면 화면이 손가락 위로 올라옴 — 손가락이 화면 밖에 있는 사진을 고르거나 손가락만 오려 위에 얹기(미검증)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_device_screen_mockup.jpg",
+  "match": "원본과 비슷함 — 손에 든 폰 액정에 블로그 화면이 원근대로 들어가고 둥근 모서리·은은한 유리 반사. 반사가 원본보다 약함"
+ },
+ "preview_source": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\1eda31ab87532d78\\123cbd92-f8da-44fc-8dd3-555d2e51e6cc\\scratchpad\\learn2\\prac_4\\01.png"
+}

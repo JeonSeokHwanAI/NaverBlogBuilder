@@ -1,0 +1,88 @@
+{
+ "id": "custom_shape",
+ "name": "사용자 정의 모양 (만든 모양 등록·재사용)",
+ "category": "feature",
+ "looks_like": [
+  "리본·쿠폰·톱니별을 'NaverBlog' 그룹에 등록",
+  "등록 전 연산을 구워 두기",
+  "꺼낼 때 색만 바꿔 재사용"
+ ],
+ "use_for": [
+  "자주 쓰는 리본·배지",
+  "블로그 고정 장식"
+ ],
+ "photoshop_menu": "편집 > 사용자 정의 모양 정의 → 사용자 정의 모양 도구(U)로 꺼내기",
+ "what_it_does": "만든 도형을 모양 목록에 등록해 두고 크기·색만 바꿔 다시 씀",
+ "source": [
+  {
+   "title": "포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법",
+   "url": "https://blog.naver.com/leeseok_place/224338354709"
+  },
+  {
+   "title": "[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)",
+   "url": "https://blog.naver.com/roundart/222205116530"
+  },
+  {
+   "title": "포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)",
+   "url": "https://blog.naver.com/shy6298/223879455000"
+  }
+ ],
+ "options": [
+  {
+   "name": "다각형 별 옵션 (Star / 비율)",
+   "meaning": "다각형 도구 톱니바퀴의 별 옵션. Symmetric 체크하면 상자 안에 맞춤",
+   "typical_value": "튜토리얼 수치 없음 — 별 비율은 실습으로",
+   "from": "shy6298 본문(Symmetric)"
+  },
+  {
+   "name": "사용자 정의 모양 정의 > 이름",
+   "meaning": "등록할 모양 이름. 모양 패널·사용자 정의 모양 도구에 추가됨",
+   "typical_value": "예: '리본_V홈', '쿠폰_반원홈', '배지_톱니별'",
+   "from": "shy6298 본문"
+  }
+ ],
+ "practice_lessons": [
+  "톱니 배지: kind:'star', sides 16, starRatio 0.85 / 뾰족한 별은 sides 5, starRatio 0.45",
+  "모양 등록: 도형 레이어 선택 → shape.presets.new {name, group:'NaverBlog'} (등록 전 path.mergeShapeComponents로 연산을 구워 둠) → 다른 곳에서 shape.presets.place {preset, group, rect, keepAspect:false, fill}로 색만 바꿔 재사용"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "shape.edit",
+   "path.set",
+   "path.setOperation",
+   "path.mergeShapeComponents",
+   "path.toShape",
+   "edit.defineCustomShape",
+   "shape.presets.new",
+   "shape.presets.place",
+   "shape.presets.list",
+   "shape.presets.edit",
+   "layer.vectorMask.add",
+   "layer.vectorMask.fromPath",
+   "layer.vectorMask.edit",
+   "layer.vectorMask.info",
+   "layer.rasterize.vectorMask"
+  ],
+  "unsupported": [
+   "Shift/Alt 드래그 같은 대화형 연산 단축키 없음 — op 파라미터로 지정",
+   "다각형 도구 'Symmetric' 옵션 대응 파라미터 확인 못함(star는 rect 안 starRatio만)",
+   "사용자 정의 모양 '모양 피커'·대화상자 UI 없음 — 이름으로 place",
+   "벡터 마스크 '현재 패스'는 layer.vectorMask.fromPath/ add {name} 로 대응(지원)"
+  ]
+ },
+ "pitfalls": [
+  "구멍 subpath에 op를 안 주면 두 모양이 그냥 합쳐짐 — 감는 방향 반대로도 안 됨, \"op\":\"subtract\" 필수(recipes 10번)",
+  "벡터 마스크에 붙인 패스가 반대로(구멍) 나오면 패스 작업(연산)을 바꾼다(leeseok_place)",
+  "레이어 패널 마스크 버튼은 비트맵 마스크를 먼저 만든다 — 벡터만 필요하면 메뉴(=layer.vectorMask.add)",
+  "빈 벡터 마스크는 일반 마스크와 구분이 안 된다 — layer.vectorMask.info로 확인(leeseok_place)",
+  "모양 등록 전 path.mergeShapeComponents로 연산을 구워 두면 다른 앱/다른 크기에서 연산이 꼬이지 않음",
+  "등록할 땐 사용자 정의 모양 도구가 아니라 일반 도형 도구로 만든 모양을 선택한 상태(shy6298)"
+ ],
+ "from": "_묶음/vector_mask_custom_shape.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/custom_shape.jpg",
+  "match": "톱니별 등록 + 리본 재사용(초록)"
+ }
+}

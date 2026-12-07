@@ -1,0 +1,123 @@
+{
+ "id": "cement_wall_bg",
+ "name": "시멘트·도장 벽 질감 배경 (텍스처화 사암)",
+ "category": "texture",
+ "looks_like": [
+  "밝은 회색(살짝 푸른 기) 단색 벽 — 가까이 보면 오돌토돌한 모래알·흙손 자국 같은 잔요철이 화면 전체에 고르게",
+  "요철은 작고 불규칙(사암), 빛이 오른쪽 아래에서 와서 알갱이마다 아주 옅은 밝은 테·그림자",
+  "얼룩·균열은 없음 — 페인트 칠한 시멘트벽/스타코 느낌, 같은 방법으로 남색 벽도 가능",
+  "글자·로고에도 같은 질감을 씌우면 벽에 페인트로 그린 듯 요철이 비침"
+ ],
+ "use_for": [
+  "미니멀·인테리어·카페 썸네일 배경",
+  "벽에 칠한 로고/제목 연출",
+  "정보형 카드 뒤 무채색 바탕"
+ ],
+ "source": [
+  {
+   "title": "시멘트 벽 질감 무료 사진 파일 공유 및 포토샵으로 제작하는 법 (moon11267)",
+   "url": "https://blog.naver.com/moon11267/223258485034"
+  }
+ ],
+ "base_canvas": [
+  700,
+  700
+ ],
+ "key_idea": "단색으로 칠한 뒤 필터 갤러리 > 텍스처 > 텍스처화(사암, 비율 136%, 부조 3, 조명 오른쪽 아래, 반전) 한 번. 같은 필터를 로고·글자 레이어에도 걸어 벽에 칠한 듯.",
+ "photoshop_original": {
+  "fill": "배경색으로 칠하기(Option+Delete) — 밝은 회색(화면 추출 ≈ #C9CCD1, 추정). 파란 버전은 남색(≈ #1F3A63, 추정)",
+  "texturizer": {
+   "menu": "필터 > 필터 갤러리 > 텍스처 > 텍스처화",
+   "texture": "사암(sandstone) — 4종(벽돌·삼베·캔버스·사암) 중 시멘트에 가장 가까움",
+   "scaling": 136,
+   "relief": 3,
+   "light": "오른쪽 아래(bottomRight)",
+   "invert": true
+  },
+  "logo_text": "로고 사진 레이어에도 같은 필터 갤러리 적용, 텍스트는 고급 필터(스마트 오브젝트)로 변환 후 적용"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 문서",
+    "cmd": "file.new",
+    "params": {
+     "width": 1080,
+     "height": 1080,
+     "background": "white"
+    }
+   },
+   {
+    "do": "벽색 칠",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#C9CCD1"
+    },
+    "note": "파란 벽 #1F3A63(미검증)"
+   },
+   {
+    "do": "사암 질감",
+    "cmd": "filter.gallery.texturizer",
+    "params": {
+     "texture": "sandstone",
+     "scaling": 170,
+     "relief": 5,
+     "light": "bottomRight",
+     "invert": true
+    },
+    "note": "원본 136/3은 1080px에서 거의 안 보임(검증) → scaling 170·relief 5"
+   },
+   {
+    "do": "제목 글자(중간 톤)",
+    "cmd": "type.create",
+    "params": {
+     "x": 540,
+     "y": 600,
+     "align": "center",
+     "text": "NaverBlog",
+     "size": 160,
+     "color": "#3E5573",
+     "font": "Pretendard",
+     "weight": 800,
+     "name": "NaverBlog"
+    },
+    "note": "아주 어두운 글자(#2B2F36)는 질감이 안 비침 → 중간 톤 남색"
+   },
+   {
+    "do": "글자를 픽셀로",
+    "cmd": "layer.rasterize.layer",
+    "params": {
+     "layer": "<글자 id>"
+    },
+    "note": "PSD 보존이 필요하면 먼저 layer.duplicate"
+   },
+   {
+    "do": "글자에도 같은 질감",
+    "cmd": "filter.gallery.texturizer",
+    "params": {
+     "texture": "sandstone",
+     "scaling": 170,
+     "relief": 5,
+     "light": "bottomRight",
+     "invert": true
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "원본은 700px 완성본 기준 — 1080px 이상 캔버스면 알갱이가 상대적으로 작아 보임 → scaling 150~200(추정)",
+  "부조(relief)를 크게(10↑) 하면 오톨도톨이 아니라 우툴두툴 스티로폼처럼 됨 — 3 근처 유지",
+  "진짜 노출 콘크리트(얼룩·거푸집 구멍)가 필요하면 이 방법으론 부족 — 구름(foreground/background 명시) Multiply 저불투명도로 얼룩을 더하는 건 추정 보완",
+  "텍스트에 직접 필터 불가 → rasterize 필요(Photoshop의 고급 필터 대응 없음, 추정)",
+  "원본 값(scaling 136, relief 3)은 1080px에서 요철이 거의 안 보임 — 170/5로 올려야 페인트 벽 느낌(검증)",
+  "글자를 아주 어둡게 하면 texturizer 요철이 묻힘 → 중간 톤(#3E5573 등)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_cement_wall_bg.jpg",
+  "match": "옅은 회색 페인트 시멘트벽 잔요철 + 벽에 칠한 듯한 글자 — 원본과 같음(수치는 1080px에 맞게 올림)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/tex_cement/02.png"
+}

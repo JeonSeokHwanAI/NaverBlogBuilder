@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 네이버 이미지 서버는 localhost Referer를 거부(403) → Referer 없이 요청 -->
+  <meta name="referrer" content="no-referrer">
+  <title>네이버 검색</title>
+  <link rel="stylesheet" href="search.css">
+</head>
+<body>
+  <div class="topbar">
+    <header>
+      <h1><span class="logo">N</span> 네이버 검색</h1>
+      <nav>
+        <a id="captureBtn" href="#">🖼 캡처</a>
+        <a id="bookmarkToggle" href="#">★ 북마크</a>
+        <a id="openOptions" href="#">설정</a>
+      </nav>
+    </header>
+
+    <form id="searchForm" class="search-bar">
+      <select id="type" title="검색 종류"></select>
+      <input id="query" type="text" placeholder="검색어 입력 (여러 단어는 +로 구분 = 모두 포함)" autocomplete="off" list="history" autofocus>
+      <datalist id="history"></datalist>
+      <select id="display" title="결과 개수">
+        <option value="10">10개</option>
+        <option value="20">20개</option>
+        <option value="30">30개</option>
+        <option value="50">50개</option>
+        <option value="100">100개</option>
+      </select>
+      <button type="submit">검색</button>
+    </form>
+
+    <div class="filter-bar">
+      <select id="sort" title="정렬">
+        <option value="sim">정확도순</option>
+        <option value="date">최신순</option>
+      </select>
+      <select id="period" title="기간">
+        <option value="all">전체 기간</option>
+        <option value="week">최근 1주</option>
+        <option value="month">최근 1개월</option>
+        <option value="year">최근 1년</option>
+      </select>
+      <span id="bloggerChip" class="chip" style="display:none"></span>
+    </div>
+
+    <div class="filter-bar" id="trendBar" style="display:none">
+      <select id="trendPreset" title="기간 프리셋">
+        <option value="3m">최근 3개월</option>
+        <option value="6m">최근 6개월</option>
+        <option value="1y" selected>최근 1년</option>
+        <option value="3y">최근 3년</option>
+        <option value="custom">직접 지정</option>
+      </select>
+      <input id="startDate" type="date" title="시작일" min="2016-01-01">
+      <span class="dash">~</span>
+      <input id="endDate" type="date" title="종료일" min="2016-01-01">
+      <select id="timeUnit" title="구간 단위">
+        <option value="date">일별</option>
+        <option value="week">주별</option>
+        <option value="month" selected>월별</option>
+      </select>
+    </div>
+
+    <div class="filter-bar demo-bar" id="demoBar" style="display:none">
+      <span class="demo-group"><b>기기</b>
+        <label><input type="checkbox" class="demo" data-g="device" value="" checked>전체</label>
+        <label><input type="checkbox" class="demo" data-g="device" value="pc">PC</label>
+        <label><input type="checkbox" class="demo" data-g="device" value="mo">모바일</label>
+      </span>
+      <span class="demo-sep">|</span>
+      <span class="demo-group"><b>성별</b>
+        <label><input type="checkbox" class="demo" data-g="gender" value="" checked>전체</label>
+        <label><input type="checkbox" class="demo" data-g="gender" value="f">여성</label>
+        <label><input type="checkbox" class="demo" data-g="gender" value="m">남성</label>
+      </span>
+      <span class="demo-sep">|</span>
+      <span class="demo-group"><b>연령</b>
+        <label><input type="checkbox" class="demo" data-g="age" value="" checked>전체</label>
+        <label><input type="checkbox" class="demo" data-g="age" value="10">10대</label>
+        <label><input type="checkbox" class="demo" data-g="age" value="20">20대</label>
+        <label><input type="checkbox" class="demo" data-g="age" value="30">30대</label>
+        <label><input type="checkbox" class="demo" data-g="age" value="40">40대</label>
+        <label><input type="checkbox" class="demo" data-g="age" value="50">50대</label>
+        <label><input type="checkbox" class="demo" data-g="age" value="60">60대 이상</label>
+      </span>
+    </div>
+
+    <div class="shop-cat-bar" id="shopCatBar" style="display:none">
+      <span class="shop-cat-label">분야 (최대 3):</span>
+      <span id="shopCats"></span>
+      <a id="shopCatSettings" href="#">분야 편집</a>
+    </div>
+
+    <div class="shop-cat-bar" id="weeklyCatBar" style="display:none">
+      <span class="shop-cat-label">분야:</span>
+      <span id="weeklyCats"></span>
+      <a id="weeklyAll" href="#">전체</a>
+      <a id="weeklyNone" href="#">해제</a>
+    </div>
+  </div>
+
+  <div id="meta" class="meta"></div>
+  <div id="results" class="results"></div>
+  <div id="moreWrap" class="more-wrap" style="display:none">
+    <button id="moreBtn" type="button">더보기</button>
+  </div>
+
+  <script src="shim.js"></script>
+  <script src="lib/html2canvas.min.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

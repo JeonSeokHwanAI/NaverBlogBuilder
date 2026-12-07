@@ -1,0 +1,220 @@
+{
+ "no": 8,
+ "id": "text_thumbnail_multistroke",
+ "name": "유튜브 썸네일식 굵은 글자 (여러 겹 테두리 + 딱딱한 그림자)",
+ "category": "text",
+ "looks_like": [
+  "아주 굵은 고딕 글자(노랑·흰색·빨강)가 화면을 크게 차지",
+  "글자 둘레에 색이 다른 테두리가 2~3겹(예: 안쪽 검정, 바깥 흰색 또는 바깥 노랑)",
+  "테두리 사이에 배경이 비치는 얇은 틈이 있는 경우도 있음(스티커 느낌)",
+  "오른쪽 아래로 번짐 없이 딱 잘린 진한 그림자(덩어리 그림자)",
+  "사진·인물 위에 얹혀도 작은 화면에서 또렷이 읽힘"
+ ],
+ "use_for": [
+  "유튜브·블로그 썸네일 메인 제목",
+  "충격·질문형 문구('이게 된다고?!')",
+  "숫자·가격 강조"
+ ],
+ "source": [
+  {
+   "title": "Photoshop Essentials — Add multiple strokes to text in Photoshop (스트로크 크기 누적 규칙)",
+   "url": "https://www.photoshopessentials.com/photoshop-text/text-effects/add-multiple-strokes-to-text-in-photoshop"
+  },
+  {
+   "title": "Layers Magazine — Create a Multi-Stroke Text Effect Using Photoshop's New Layer Style Functionality",
+   "url": "https://layersmagazine.com/?p=29087"
+  },
+  {
+   "title": "Envato Tuts+ — 10 Useful Layer Style Text Effects (8. Retro: Drop Shadow Spread 100)",
+   "url": "https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372"
+  }
+ ],
+ "base_canvas": [
+  1280,
+  720
+ ],
+ "font_basis": "Layers Magazine 135pt 글자 기준 테두리 1~10px. 썸네일(1280x720, 글자 140~160px)에서는 원문 크기 그대로면 너무 얇아 보여 ×2~3 권장(추정). 비율 규칙: 바깥 테두리 총폭 ≈ 글자 높이의 8~12%(추정).",
+ "key_idea": "Stroke 효과를 한 레이어에 여러 개 쌓되, 위에 오는 것이 작고 아래(뒤)로 갈수록 크게: 각 겹 크기 = 이전 크기 + 원하는 두께(12→24→36). 불투명도 0% 스트로크(overprint 끔)를 사이에 끼우면 그 폭만큼 '틈'이 뚫림. 마지막에 spread 100 드롭섀도로 딱딱한 덩어리 그림자.",
+ "photoshop_original": {
+  "rule_photoshopessentials": {
+   "position": "outside",
+   "stack": "Stroke 옆 + 버튼으로 추가, 순서상 작은 것이 위",
+   "example_sizes": [
+    12,
+    24,
+    36
+   ],
+   "rule": "두 번째 스트로크가 보이려면 이전 크기 + 원래 두께(12+12=24)"
+  },
+  "layersmagazine_example": {
+   "text": {
+    "font": "Anja Eliane",
+    "size_pt": 135,
+    "caps": "all",
+    "color": "#e7bd4f",
+    "tracking": 150
+   },
+   "strokes_top_to_bottom": [
+    {
+     "size": 5,
+     "color": "#cd4949",
+     "opacity": 100
+    },
+    {
+     "size": 3,
+     "opacity": 0,
+     "overprint": false,
+     "role": "틈"
+    },
+    {
+     "size": 8,
+     "opacity": 0,
+     "role": "틈"
+    },
+    {
+     "size": 10,
+     "color": "#16a2b3",
+     "opacity": 100
+    },
+    {
+     "size": 1,
+     "position": "inside",
+     "opacity": 0
+    },
+    {
+     "size": 4,
+     "position": "inside",
+     "color": "#c28c36",
+     "opacity": 100
+    }
+   ]
+  },
+  "hard_shadow_tutsplus_retro": {
+   "blend": "normal",
+   "opacity": 100,
+   "distance": 10,
+   "spread": 100,
+   "size": 5
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "굵은 고딕: Pretendard weight 900 또는 NanumSquare Neo 900"
+  ],
+  "steps": [
+   {
+    "do": "굵은 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 380,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "weight": 900,
+     "size": 170,
+     "color": "#FFE600",
+     "align": "center"
+    },
+    "note": "검증: 1200x630, 170px(k=1.13) → 테두리 14/27/34, 그림자 distance 16"
+   },
+   {
+    "do": "1겹: 안쪽 검정 테두리(제일 작음, 맨 위)",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 14,
+     "position": "outside",
+     "color": "#111111"
+    },
+    "note": "검증: add:true로 추가한 순서대로 '먼저 넣은 것이 위'에 그려짐 → 작은 것부터 넣으면 됨"
+   },
+   {
+    "do": "2겹: 흰 테두리 = 12 + 12",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 27,
+     "position": "outside",
+     "color": "#FFFFFF",
+     "add": true
+    }
+   },
+   {
+    "do": "3겹: 바깥 검정 = 24 + 6",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 34,
+     "position": "outside",
+     "color": "#111111",
+     "add": true
+    },
+    "note": "3겹 없이 2겹(검정+흰)만 써도 썸네일 표준"
+   },
+   {
+    "do": "덩어리 그림자(번짐 없음)",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "normal",
+     "color": "#000000",
+     "opacity": 100,
+     "angle": 135,
+     "distance": 16,
+     "spread": 100,
+     "size": 34,
+     "add": true
+    },
+    "note": "검증: PhotoCraft 그림자는 글자 모양 기준(테두리 효과 미포함) → size를 바깥 테두리 폭(34)과 같게 + spread 100으로 테두리 크기의 딱딱한 그림자. size 5면 테두리에 가려 안 보임"
+   },
+   {
+    "do": "(선택) 틈 있는 스티커형: 1겹과 2겹 사이에 불투명도 0 스트로크",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 18,
+     "position": "outside",
+     "color": "#000000",
+     "opacity": 0,
+     "overprint": false,
+     "add": true
+    },
+    "note": "검증 실패: 불투명도 0 스트로크는 그냥 안 보일 뿐 아래 큰 테두리를 뚫지 않음(틈 안 생김, replace로 순서 지정해도 동일)"
+   }
+  ],
+  "fallback_duplicate": [
+   {
+    "do": "add:true로 스트로크가 겹쳐 쌓이지 않으면: 글자 복제",
+    "cmd": "layer.duplicate",
+    "params": {}
+   },
+   {
+    "do": "아래 사본에 큰 테두리 + 그림자",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 30,
+     "position": "outside",
+     "color": "#111111"
+    }
+   },
+   {
+    "do": "위 원본에 작은 테두리",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 12,
+     "position": "outside",
+     "color": "#FFFFFF"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "순서가 거꾸로면(큰 스트로크가 위) 작은 테두리가 가려져 1겹만 보임 — 작은 것이 위, 큰 것이 아래",
+  "레이어 효과 스트로크는 두꺼울수록 모서리가 각지거나 뭉툭해짐(Photoshop Essentials 언급) — 바깥 총폭을 글자 높이의 12% 이하로(추정)",
+  "썸네일 기준 px(12/24/30, 그림자 14)는 원문 135pt 예시를 150px 글자에 맞춰 키운 값 — 추정",
+  "글자색·테두리 대비: 노랑 글자+검정/흰 테두리가 사진 어디서든 읽힘(일반 썸네일 관행, 추정)",
+  "검증(2026-11-24): stroke 여러 개는 add:true로 쌓임. 그리는 순서 = 넣은 순서(첫 번째가 맨 위) → 작은 것부터 넣기",
+  "dropShadow는 레이어 효과 스트로크를 포함하지 않음 → 그림자 size=테두리 총폭, spread 100으로 키워야 보임",
+  "틈(스티커) 효과: 불투명도 0 스트로크로는 안 뚫림 — 필요하면 다른 방법(복제 레이어 + 레이어 마스크 등) 별도 검증 필요"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_thumbnail_multistroke.jpg",
+  "match": "원본과 거의 같음 — 노랑 글자+검정·흰·검정 3겹 테두리+딱딱한 그림자. 테두리 사이 '틈' 변형은 미구현 (견본 글자 NaverBlog로 재저장)"
+ }
+}

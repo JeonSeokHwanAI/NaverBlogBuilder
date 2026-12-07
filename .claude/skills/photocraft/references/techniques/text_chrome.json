@@ -1,0 +1,284 @@
+{
+ "id": "text_chrome",
+ "name": "크롬·메탈 글자 (흰/은색 줄무늬 반사 + 쿠션 엠보스)",
+ "category": "text",
+ "looks_like": [
+  "글자 면이 흰색과 회색(은색)이 위아래로 번갈아 띠처럼 반사되는 금속 질감",
+  "글자 가장자리가 둥글게 부풀고 안쪽으로 밝은 하이라이트 테(쿠션 엠보스)",
+  "글자 윤곽 안쪽에 아주 얇은 흰 선이 반짝 — 3D 크롬 느낌",
+  "표면에 구겨진 금속 같은 잔 질감(텍스처)이 살짝 보이기도 함",
+  "검정·짙은 회색 배경 + 가운데만 은은하게 밝은 빛, 고운 노이즈 입자",
+  "Y2K·아이돌 로고·힙합 느낌의 날카로운 글꼴과 자주 쓰임"
+ ],
+ "use_for": [
+  "Y2K·테크·게임·음악 분위기 썸네일 제목",
+  "제품(가전·자동차·시계) 리뷰 강조 단어",
+  "어두운 배경 위 고급스러운 로고형 제목"
+ ],
+ "source": [
+  {
+   "title": "부룸스 — [Photoshop] 포토샵 폰트 텍스트 3D 크롬 메탈 효과",
+   "url": "https://blog.naver.com/bulums/223474870785"
+  }
+ ],
+ "base_canvas": [
+  966,
+  966
+ ],
+ "font_basis": "원본 캔버스·글자 크기 미표기 — 결과 이미지(966px) 기준 글자 높이 약 200px로 추정. 다른 크기면 bevel size·innerShadow distance/size·dropShadow를 (글자높이/200)배.",
+ "key_idea": "흰-회색-흰-회색 '줄무늬' 그라데이션 오버레이(각도 90)가 금속 반사의 본체, 쿠션 엠보스(Pillow, depth 709, size 8)로 둥근 입체, 흰 내부 그림자(distance 17)로 위쪽 반사광, 안쪽 흰 획 2px로 가장자리 반짝임.",
+ "photoshop_original": {
+  "background": {
+   "color": "#000000",
+   "center_light": "래스터화 후 흰 브러시(크게, 불투명도 낮춤)로 글자 가운데 한 번 찍어 방사형 빛",
+   "addNoise": {
+    "amount": 11.59,
+    "distribution": "uniform",
+    "monochromatic": true
+   }
+  },
+  "text": {
+   "font": "그래피티·캘리 계열(날카로운 글꼴)",
+   "color": "임의(그라데이션이 덮음)"
+  },
+  "gradientOverlay": {
+   "blend": "normal",
+   "opacity": 100,
+   "angle": 90,
+   "style": "linear",
+   "stops": [
+    [
+     0,
+     "#ffffff"
+    ],
+    [
+     0.27,
+     "#878787"
+    ],
+    [
+     0.52,
+     "#ffffff"
+    ],
+    [
+     0.85,
+     "#878787"
+    ],
+    [
+     1,
+     "#878787"
+    ]
+   ],
+   "stops_note": "흰 #ffffff / 실버 #878787 번갈아. 위치 85는 스크린샷에서 읽음, 0.27·0.52는 편집기 화면에서 눈대중(추정)"
+  },
+  "bevelEmboss": {
+   "style": "pillow",
+   "technique": "smooth",
+   "depth": 709,
+   "direction": "up",
+   "size": 8,
+   "soften": 0,
+   "angle": 90,
+   "useGlobalLight": true,
+   "altitude": 30,
+   "glossContour": "Linear",
+   "highlight": "normal #ffffff 75",
+   "shadow": "multiply #000000 54",
+   "contour_texture": "윤곽선·텍스처 체크(값은 '취향', 스크린샷에 수치 없음)"
+  },
+  "innerShadow": {
+   "blend": "normal",
+   "color": "#ffffff",
+   "opacity": 100,
+   "angle": 90,
+   "distance": 17,
+   "choke": 0,
+   "size": 8,
+   "contour": "Linear"
+  },
+  "stroke": {
+   "size": 2,
+   "position": "inside",
+   "blend": "normal",
+   "opacity": 100,
+   "color": "#ffffff"
+  },
+  "dropShadow": {
+   "blend": "multiply",
+   "color": "#000000",
+   "opacity": 75,
+   "angle": 90,
+   "distance": 6,
+   "spread": 33,
+   "size": 8
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "글꼴: 굵고 각진 글꼴일수록 금속답다 — Pretendard 900(설치됨). 원본은 그래피티 글꼴"
+  ],
+  "steps": [
+   {
+    "do": "검정 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 630,
+     "background": "black"
+    }
+   },
+   {
+    "do": "가운데 은은한 빛",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "style": "radial",
+     "stops": [
+      [
+       0,
+       "#3a3a3a"
+      ],
+      [
+       1,
+       "#000000"
+      ]
+     ],
+     "scale": 120
+    }
+   },
+   {
+    "do": "배경을 픽셀로",
+    "cmd": "layer.rasterize.fillContent",
+    "params": {}
+   },
+   {
+    "do": "고운 노이즈 입자",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 11.59,
+     "distribution": "uniform",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 390,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "size": 200,
+     "color": "#ffffff",
+     "align": "center",
+     "weight": 900
+    },
+    "note": "검증: 글자 높이 ≈140px → 원본(200px 추정) 대비 k=0.7로 px 값 축소"
+   },
+   {
+    "do": "금속 줄무늬 반사",
+    "cmd": "layer.layerStyle.gradientOverlay",
+    "params": {
+     "stops": [
+      [
+       0,
+       "#ffffff"
+      ],
+      [
+       0.27,
+       "#878787"
+      ],
+      [
+       0.52,
+       "#ffffff"
+      ],
+      [
+       0.85,
+       "#878787"
+      ],
+      [
+       1,
+       "#878787"
+      ]
+     ],
+     "style": "linear",
+     "angle": 90,
+     "scale": 100,
+     "opacity": 100,
+     "blend": "normal"
+    }
+   },
+   {
+    "do": "쿠션 입체",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "pillow",
+     "technique": "smooth",
+     "depth": 709,
+     "direction": "up",
+     "size": 6,
+     "soften": 0,
+     "angle": 90,
+     "altitude": 30,
+     "glossContour": "Linear",
+     "add": true,
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "위쪽 흰 반사광",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "normal",
+     "color": "#ffffff",
+     "opacity": 100,
+     "angle": 90,
+     "distance": 12,
+     "choke": 0,
+     "size": 6,
+     "add": true,
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "안쪽 얇은 흰 테",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 2,
+     "position": "inside",
+     "color": "#ffffff",
+     "opacity": 100,
+     "blend": "normal",
+     "add": true
+    }
+   },
+   {
+    "do": "짧은 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#000000",
+     "opacity": 75,
+     "angle": 90,
+     "distance": 4,
+     "spread": 33,
+     "size": 6,
+     "add": true,
+     "useGlobalLight": false
+    },
+    "note": "검정 배경이면 거의 안 보임"
+   }
+  ]
+ },
+ "pitfalls": [
+  "그라데이션이 핵심 — 흰/회색 2색 단순 그라데이션이면 플라스틱처럼 보임. 반드시 흰-회-흰-회 줄무늬(4~5 스톱)",
+  "원본의 bevel 텍스처(구겨진 금속)는 패턴 미상 — 필요하면 bevelEmboss texture에 라이브러리 패턴(예: Paper Noise)을 넣어 시험(추정, 미검증)",
+  "PhotoCraft bevel은 하이라이트/그림자 모드·불투명도 지정 불가(fabric_label 확인) → 원본보다 그림자가 진하거나 약할 수 있음",
+  "얇은 글꼴은 쿠션 엠보스 size 8에 면이 다 먹혀 회색 덩어리가 됨 → size를 획 두께의 1/3 이하로",
+  "검증(2026-11-24): 단계 그대로 한 번에 동작. 각도 90을 지키려면 bevel·innerShadow·dropShadow에 useGlobalLight:false"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_chrome.jpg",
+  "match": "원본과 비슷 — 흰/은 줄무늬 반사·쿠션 엠보스·안쪽 흰 테 재현. 원본 그래피티 글꼴·구겨진 금속 텍스처는 없음(Pretendard 900)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/text_chrome1/21.png"
+}

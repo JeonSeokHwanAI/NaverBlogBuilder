@@ -1,0 +1,15 @@
+{
+  "name": "vscode-tab",
+  "displayName": "vscode-tab (Claude 탭 열기)",
+  "description": "vscode://local.vscode-tab/open?url=...&name=... 로 주소를 VS Code 내장 브라우저 탭(기본) 또는 웹뷰(mode=webview)로 연다 · vscode://local.vscode-tab/focus-terminal 로 터미널에 포커스 · /pin 앞 탭 고정 · /reset 탭 모두 닫기(저장 안 된 것 남김)",
+  "publisher": "local",
+  "version": "1.3.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onUri", "onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "vscodeTab.open", "title": "vscode-tab: 주소를 탭으로 열기" }
+    ]
+  }
+}

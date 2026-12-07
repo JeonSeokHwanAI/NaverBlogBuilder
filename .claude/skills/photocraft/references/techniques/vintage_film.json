@@ -1,0 +1,120 @@
+{
+ "id": "vintage_film",
+ "name": "빈티지·레트로 필름 사진 (물 빠진 톤 + 그레인 + 비네팅)",
+ "category": "photo",
+ "looks_like": [
+  "전체가 밝고 대비가 낮아 검정이 들뜬 회색(물 빠진 듯한 페이드)",
+  "필름 LUT 특유의 따뜻한 노랑·주황 또는 시안 기운 톤",
+  "가까이 보면 자글자글한 입자(그레인)",
+  "네 모서리가 어둑하게 가라앉는 비네팅",
+  "옛날 디카·필름카메라·추억 사진 느낌"
+ ],
+ "use_for": [
+  "추억·회고 글 사진",
+  "여행·카페 감성 썸네일",
+  "레트로 콘셉트 이미지",
+  "AI 생성 사진의 '너무 깨끗한' 티 줄이기"
+ ],
+ "source": [
+  {
+   "title": "포토샵 '빈티지' 레트로 느낌 이미지 보정하기 옛날감성 필름사진 디카사진 (해피밀)",
+   "url": "https://blog.naver.com/happymeal0225/224222179752"
+  }
+ ],
+ "base_canvas": [
+  490,
+  630
+ ],
+ "key_idea": "명도↑ 대비↓(대비를 명도의 2배만큼 내림: +20/−40) → 색상 검색 3D LUT(필름) → Camera Raw 효과에서 그레인 +25, 비네팅 −25.",
+ "photoshop_original": {
+  "duplicate": "레이어 복제 후 작업",
+  "brightnessContrast": {
+   "brightness": 20,
+   "contrast": -40,
+   "legacy": false,
+   "rule": "대비는 명도의 두 배 정도로 내림"
+  },
+  "colorLookup": {
+   "3DLUT": "Kodak 5205 Fuji 3510",
+   "note": "3D LUT 목록에서 취향대로"
+  },
+  "cameraRaw_effects": {
+   "grain": 25,
+   "vignetting": -25
+  },
+  "cameraRaw_hsl": "보정 탭에서 강조할 색(예: 빨강·초록) 채도만 올림(수치 없음)"
+ },
+ "photocraft": {
+  "needs": [
+   "Kodak 5205 Fuji 3510 LUT가 내장 목록에 없음 → colorLookup의 'fadedFilm'(또는 'warm')으로 대체. .cube 파일이 있으면 {file} 또는 {data}로 로드 가능"
+  ],
+  "steps": [
+   {
+    "do": "사진 열기·크기",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_02.jpg",
+     "crop": [
+      0,
+      0,
+      2400,
+      1610
+     ],
+     "size": [
+      1200,
+      805
+     ]
+    },
+    "note": "검증: 소재_02(카페 니트 남자). 크롭으로 제미나이 별 제거"
+   },
+   {
+    "do": "명도↑ 대비↓ (페이드)",
+    "cmd": "layer.newAdjustmentLayer.brightnessContrast",
+    "params": {
+     "brightness": 20,
+     "contrast": -40,
+     "legacy": false,
+     "name": "페이드"
+    }
+   },
+   {
+    "do": "필름 LUT",
+    "cmd": "layer.newAdjustmentLayer.colorLookup",
+    "params": {
+     "lut": "fadedFilm",
+     "name": "필름 LUT"
+    },
+    "note": "원본 Kodak 5205 Fuji 3510 대체 — 살짝 바랜 톤으로 충분(검증)"
+   },
+   {
+    "do": "보이는 것 합친 새 레이어",
+    "cmd": "layer.stampVisible",
+    "params": {}
+   },
+   {
+    "do": "그레인 + 비네팅",
+    "cmd": "filter.cameraRaw",
+    "params": {
+     "grainAmount": 25,
+     "grainSize": 45,
+     "vignetteAmount": -25
+    },
+    "note": "검증: 1200px에선 grainSize 기본(25)이면 입자가 거의 안 보임 → 45"
+   }
+  ]
+ },
+ "pitfalls": [
+  "대비를 너무 내리면(−50 근처) 사진이 뿌옇게 떠서 흐리게 보임 — 원본 규칙 '대비 = 명도×2'를 지킬 것",
+  "fadedFilm은 원본 LUT와 색이 다름 → 결과가 차갑거나 노랗게 치우치면 photoFilter warming85 density 15~25로 보정(추정)",
+  "그레인은 원본 해상도(약 490px) 기준 25 — 1080px 이상이면 grainSize를 조금 키우지 않으면 입자가 안 보임(추정)",
+  "cameraRaw는 조정 레이어가 아니라 픽셀에 굽힘 → 반드시 stampVisible로 만든 레이어에",
+  "빛샘(라이트릭)은 이 튜토리얼에 없음 — 필요하면 주황 radial gradient 레이어를 Screen으로 모서리에 얹는 식(추정, 미검증)",
+  "검증: 비네팅 −25는 아주 은은함(있는 듯 없는 듯) — 더 필름답게 하려면 −35~−45(추정)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_vintage_film.jpg",
+  "match": "원본과 비슷함 — 들뜬 검정·낮은 대비·바랜 색 + 고운 입자. 원본 LUT와 색감은 조금 다름"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_15/15.png"
+}

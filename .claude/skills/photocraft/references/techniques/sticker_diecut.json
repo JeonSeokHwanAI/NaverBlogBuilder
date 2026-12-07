@@ -1,0 +1,193 @@
+{
+ "id": "sticker_diecut",
+ "name": "스티커 효과 (누끼 + 흰 테두리 다이컷 + 그림자)",
+ "category": "shape",
+ "looks_like": [
+  "누끼 딴 물건·인물·글자 바깥으로 균일한 두께의 흰 테두리가 둘러져 있음",
+  "흰 테두리 모양이 원래 윤곽을 따라 둥글게 부풀어 있음(구멍·좁은 틈은 메워짐)",
+  "배경 위에 살짝 떠 있는 듯 오른쪽 아래로 부드러운 회색 그림자",
+  "글자 스티커는 굵고 둥근 폰트 + 노랑·주황 같은 쨍한 색",
+  "(선택) 한쪽 모서리가 접혀 들려 있고 접힌 뒷면이 회색/어두운 톤"
+ ],
+ "use_for": [
+  "썸네일 속 물건·인물 강조",
+  "OGQ 스티커처럼 귀여운 포인트",
+  "제목 글자 스티커",
+  "다꾸·콜라주 느낌 본문 이미지"
+ ],
+ "source": [
+  {
+   "title": "포토샵으로 스티커 효과 넣기 (daitzy_)",
+   "url": "https://blog.naver.com/daitzy_/223247898021"
+  },
+  {
+   "title": "네이버 OGQ 스티커 포토샵으로 흰색 테두리 만들기",
+   "url": "https://blog.naver.com/ohujjeum/224407529194"
+  },
+  {
+   "title": "(댕이의포토샵강좌) 스티커 떼진 것 같은 글씨 만들기",
+   "url": "https://blog.naver.com/dbfk078612/220295796606"
+  }
+ ],
+ "base_canvas": [
+  900,
+  470
+ ],
+ "key_idea": "레이어 스타일 두 개면 끝: 획(바깥쪽·흰색·표준·100%) + 드롭 섀도(곱하기 52%, 거리≈크기). 테두리는 획 '바깥쪽'이라야 윤곽 따라 둥글게 부푼다.",
+ "photoshop_original": {
+  "stroke": {
+   "size": 18,
+   "position": "outside",
+   "blend": "normal",
+   "opacity": 100,
+   "fillType": "color",
+   "color": "#FFFFFF",
+   "note": "daitzy 글자 스티커. OGQ 스티커(ohujjeum)는 같은 설정에 size 9px"
+  },
+  "dropShadow": {
+   "blend": "multiply",
+   "color": "#000000",
+   "opacity": 52,
+   "angle": 120,
+   "useGlobalLight": true,
+   "distance": 29,
+   "spread": 0,
+   "size": 27,
+   "contour": "Linear",
+   "antiAlias": false,
+   "noise": 0,
+   "knocksOut": true
+  },
+  "text_example": {
+   "font": "굵고 둥근 고딕",
+   "color": "노랑 #FFBE1E 근처(완성 이미지에서 본 색)",
+   "background": "회보라 #C2BFCB 근처"
+  },
+  "peel_corner": "댕이 강좌: 텍스트 복제 → 래스터화 → Ctrl+T에서 Ctrl 누른 채 아래 두 모서리를 오른쪽으로 끌어 기울임 → 원본(아래) 레이어 색을 같은 톤의 더 어둡거나 밝은 색으로 바꿔 '떼진 뒷면' 표현(수치 없음)"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "배경",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#C2BFCB"
+    },
+    "note": "검증: 1200x800 새 캔버스(px ×1.33)"
+   },
+   {
+    "do": "소재 열어 대상만 자르기",
+    "cmd": "app.open + image.crop",
+    "params": {
+     "path": "소재_04.jpg",
+     "x": 1650,
+     "y": 450,
+     "width": 700,
+     "height": 800
+    },
+    "note": "검증: 소재_04의 곰 인형만 잘라서(머그·화분 제외) 배경 제거하면 깨끗"
+   },
+   {
+    "do": "배경 제거 + 마스크 확정",
+    "cmd": "layer.removeBackground → layer.layerMask.apply",
+    "params": {
+     "layer": "<소재 레이어 id>"
+    }
+   },
+   {
+    "do": "메인 문서로 복사",
+    "cmd": "layer.copyToDocument",
+    "params": {
+     "document": 0,
+     "source": "<소재 문서 idx>",
+     "layers": [
+      "<id>"
+     ],
+     "name": "곰 스티커",
+     "at": [
+      330,
+      400
+     ]
+    },
+    "note": "그 뒤 file.closeOthers {document:0}"
+   },
+   {
+    "do": "크기 줄이기",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<곰 스티커 id>",
+     "rect": [
+      -20,
+      0,
+      680,
+      800
+     ],
+     "scaleX": 72,
+     "scaleY": 72,
+     "dx": 30,
+     "dy": 20
+    },
+    "note": "효과(획)를 넣기 전에 줄여야 테두리 두께가 그대로"
+   },
+   {
+    "do": "흰 다이컷 테두리",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 24,
+     "position": "outside",
+     "color": "#FFFFFF",
+     "blend": "normal",
+     "opacity": 100
+    },
+    "note": "900px 기준 18 → 1200px 24. 윤곽 따라 둥글게 부풂(검증)"
+   },
+   {
+    "do": "떠 있는 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#000000",
+     "blend": "multiply",
+     "opacity": 52,
+     "angle": 120,
+     "distance": 39,
+     "spread": 0,
+     "size": 36,
+     "noise": 0,
+     "add": true
+    },
+    "note": "29/27 ×1.33. 그림자가 흰 테두리 모양까지 포함해 떨어짐(검증)"
+   },
+   {
+    "do": "글자 스티커",
+    "cmd": "type.create + 같은 stroke·dropShadow",
+    "params": {
+     "x": 850,
+     "y": 440,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "weight": 900,
+     "size": 112,
+     "color": "#FFBE1E",
+     "align": "center"
+    },
+    "note": "app.text(...) 후 stroke 24 outside 흰색 + dropShadow 동일 → edit.transform {rotate:-6}. 글자 사이 틈도 흰색으로 메워져 한 장 스티커처럼 보임"
+   }
+  ]
+ },
+ "pitfalls": [
+  "획 위치가 '안쪽/가운데'면 소재 가장자리를 먹어 들어가 다이컷처럼 안 보임 — 반드시 outside",
+  "소재 가장자리에 반투명 머리카락·잔털이 있으면 획이 지저분하게 뜸 → recipes 3번처럼 마스크를 줄이고(contract) apply_mask로 확정한 뒤 획",
+  "거리 29·크기 27 그림자는 글자 스티커(약 900px)에서 '확 뜬' 느낌. 사진 위 작은 스티커는 거리·크기를 절반으로(추정)",
+  "더 매끈한 다이컷이 필요하면 select.loadSelection(mask/transparency) → select.modify.expand 18 → select.modify.smooth → 새 레이어에 흰색 edit.fill → 소재 아래로 (추정 대안, 튜토리얼에는 없음)",
+  "떼진 모서리 단계와 뒷면 색(#9A9A9A)은 수치 없는 강좌를 옮긴 것 — 추정",
+  "검증: 떼진 모서리(선택) 단계는 미검증 — 기본 스티커(획+그림자)만 확인"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_sticker_diecut.jpg",
+  "match": "원본과 거의 같음 — 곰 누끼·글자 둘레 균일한 흰 다이컷 테두리 + 오른쪽 아래로 뜬 그림자. 떼진 모서리는 미검증"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_11/10.png"
+}

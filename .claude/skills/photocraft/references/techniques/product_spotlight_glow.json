@@ -1,0 +1,306 @@
+{
+ "no": 19,
+ "id": "product_spotlight_glow",
+ "name": "제품 스포트라이트 연출 (뒷광 + 접지 그림자 + 안쪽 발광 + 김)",
+ "category": "composite",
+ "looks_like": [
+  "단색 어두운 배경(갈색·와인색 등) 위에 누끼 딴 물체 하나(커피잔 등)가 한쪽에 놓임",
+  "물체 뒤 위쪽 배경만 둥글게 밝아져 은은한 스포트라이트처럼 보임(가장자리 부드러움)",
+  "물체 바로 아래 납작한 타원형 검은 그림자가 흐릿하게 깔림",
+  "컵 속 음료가 안에서 빛나는 듯 쨍한 주황·빨강으로 타오름(Color Dodge)",
+  "컵 위로 반투명 흰 김(연기)이 흐릿하게 피어오름, 옆에 장식 글자"
+ ],
+ "use_for": [
+  "음식·음료·제품 소개 썸네일",
+  "누끼 사진을 분위기 있는 광고 컷으로",
+  "카페·리뷰 글 대표 이미지"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제10) 브러쉬 활용한 커피잔 꾸며보기",
+   "url": "https://blog.naver.com/jhk8967/221298164231"
+  }
+ ],
+ "base_canvas": [
+  1316,
+  816
+ ],
+ "key_idea": "분위기는 물체가 아니라 '물체 아래·위의 빈 레이어'에서 만든다: 배경보다 밝은 큰 소프트 브러시 한 번(뒷광, 두 번 겹치면 진하게) + 검정 타원 가우시안(그림자) + 물체 위 밝은 점 Color Dodge(발광) + 페더 20 올가미 회백 Color Dodge 24%(김).",
+ "photoshop_original": {
+  "cutout": "Quick Selection으로 컵 선택 → Select and Mask(Remember Settings) → 레이어 마스크로 배경 제거, Ctrl+T로 축소, Crop으로 와이드 캔버스",
+  "background": "컵 아래 새 레이어, 단색 채움(스크린샷 기준 약 #5E2722 적갈색)",
+  "back_light": "컵 아래 새 레이어, 배경보다 밝은 색(약 #9A6A66)으로 큰 소프트 브러시 한 번 찍기 → 약하면 새 레이어에 같은 자리 한 번 더 → Ctrl+E 병합",
+  "contact_shadow": "원형 마키로 컵 밑 타원 → 검정 채움 → Filter › Blur › Gaussian Blur(수치 미표기)",
+  "inner_glow": "컵 위 새 레이어, 커피보다 밝은 색(주황빨강 #E8502A 근처)으로 커피 표면에 브러시 콕 → 블렌드 Color Dodge(레이어 100%)",
+  "smoke": "올가미로 김 모양 → Feather 20 → 흰색~약간 회색 채움 → 블렌드 Color Dodge, Opacity 24%",
+  "text": "주황 글자 + Drop Shadow, 영문 부제 진한 주황",
+  "sparkles": "sparkle_dust_trail 기법 참조"
+ },
+ "photocraft": {
+  "needs": [
+   "누끼 딸 물체 사진(흰 배경이면 bring cutout 깨끗함)"
+  ],
+  "steps": [
+   {
+    "do": "와이드 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1316,
+     "height": 816,
+     "background": "white"
+    },
+    "note": "검증 후 저장 직전 image.imageSize 1200x744"
+   },
+   {
+    "do": "배경 단색",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#5E2722"
+    }
+   },
+   {
+    "do": "뒷광: 큰 소프트 점 2번",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "뒷광"
+    },
+    "then": [
+     {
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         360,
+         330
+        ]
+       ],
+       "size": 700,
+       "hardness": 0,
+       "opacity": 0.6,
+       "color": "#A87570"
+      }
+     },
+     {
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         360,
+         330
+        ]
+       ],
+       "size": 520,
+       "hardness": 0,
+       "opacity": 0.45,
+       "color": "#A87570"
+      }
+     }
+    ],
+    "note": "같은 레이어에 두 번 = 원본의 두 레이어 병합"
+   },
+   {
+    "do": "물체 넣기(누끼)",
+    "cmd": "app.bring",
+    "params": {
+     "path": "머그.jpg",
+     "name": "컵",
+     "cutout": true
+    },
+    "note": "흰 배경 위 흰 머그는 removeBackground·select.subject 모두 몸통 절반을 잃음 → 따로 열어 select.subject + 몸통 원통(타원+사각형+타원)을 select.rect mode:add로 더하고 아래 여백 subtract → layerMask.revealSelection → apply → copyToDocument. 컵 420x357, edit.transform dx 150 dy 400"
+   },
+   {
+    "do": "접지 그림자(컵 아래 레이어)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "그림자"
+    },
+    "then": [
+     {
+      "cmd": "select.rect",
+      "params": {
+       "x": 150,
+       "y": 715,
+       "width": 420,
+       "height": 60,
+       "ellipse": true
+      }
+     },
+     {
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#000000"
+      }
+     },
+     {
+      "cmd": "select.deselect",
+      "params": {}
+     },
+     {
+      "cmd": "filter.blur.gaussianBlur",
+      "params": {
+       "radius": 18
+      }
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "blend": "Multiply",
+       "opacity": 0.7
+      }
+     }
+    ],
+    "note": "뒷광 레이어를 선택한 상태에서 new.layer → 컵 아래에 생김"
+   },
+   {
+    "do": "발광(컵 위, 입구)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "발광"
+    },
+    "then": [
+     {
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         297,
+         450
+        ]
+       ],
+       "size": 200,
+       "hardness": 0,
+       "color": "#E8502A"
+      }
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "blend": "Color Dodge"
+      }
+     }
+    ],
+    "note": "layer.new.layer의 mode 파라미터 대신 setProps blend로"
+   },
+   {
+    "do": "김(연기)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "김"
+    },
+    "then": [
+     {
+      "cmd": "select.lasso",
+      "params": {
+       "points": [
+        [
+         260,
+         420
+        ],
+        [
+         225,
+         340
+        ],
+        [
+         275,
+         250
+        ],
+        [
+         245,
+         150
+        ],
+        [
+         300,
+         90
+        ],
+        [
+         290,
+         170
+        ],
+        [
+         330,
+         250
+        ],
+        [
+         300,
+         340
+        ],
+        [
+         330,
+         420
+        ]
+       ],
+       "feather": 40
+      }
+     },
+     {
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#E6E6E6"
+      }
+     },
+     {
+      "cmd": "select.deselect",
+      "params": {}
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "blend": "Color Dodge",
+       "opacity": 0.4
+      }
+     }
+    ],
+    "note": "원본 24%는 이 배경에서 거의 안 보여 40%로"
+   },
+   {
+    "do": "제목 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 960,
+     "y": 400,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "size": 120,
+     "color": "#F08A3C",
+     "align": "center"
+    },
+    "then": [
+     {
+      "cmd": "type.setStyle",
+      "params": {
+       "weight": 800
+      }
+     },
+     {
+      "cmd": "layer.layerStyle.dropShadow",
+      "params": {
+       "color": "#000000",
+       "opacity": 50,
+       "distance": 6,
+       "size": 10
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "pitfalls": [
+  "뒷광 색이 배경과 너무 차이 나면 '얼룩'처럼 보임 — 배경과 같은 색상(H)에서 명도만 올린 색",
+  "Color Dodge 김을 흰 100%로 두면 하얗게 타버림 — 24% 정도로 '있는 듯 없는 듯'",
+  "그림자 타원은 물체 폭보다 약간 넓고 아주 납작하게, 물체 바닥에 살짝 겹치게(떠 보이지 않게)",
+  "원본 px(브러시 크기, 페더 20)는 658px 폭 기준 → 캔버스 비율대로 키움",
+  "물체를 누끼 딸 때 흰 테두리가 남으면 어두운 배경에서 도드라짐 → recipes.md 3번(마스크 줄이기)",
+  "base_canvas는 검증 캔버스(1316x816, 저장 시 1200x744로 축소) 기준으로 바꿈 — 튜토리얼 원본은 658x408",
+  "검증: 흰 배경의 '흰 물체'(머그)는 removeBackground·select.subject 둘 다 밝은 면을 배경으로 오인해 잘라 먹음 → 단순한 모양이면 select.rect(타원·사각형) mode:add로 몸통을 직접 더함",
+  "빈 흰 머그에 Color Dodge 발광을 얹으면 '음료가 빛남'이 아니라 입구가 하얗게 탐 — 원본 효과는 어두운 음료가 담긴 컵에서 나옴",
+  "김 Color Dodge 24%는 적갈색 배경에서 거의 안 보임 → 35~45%"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_product_spotlight_glow.jpg",
+  "match": "원본과 비슷 — 뒷광·접지 그림자·김·주황 제목 재현. 빈 흰 머그라 '음료 발광'은 입구 빛으로만 보임"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221298164231/19.png"
+}

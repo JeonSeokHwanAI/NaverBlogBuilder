@@ -1,0 +1,389 @@
+{
+ "id": "holographic_liquid_gradient",
+ "name": "홀로그램 파스텔 무지개 광택 (그라디언트 + 픽셀 유동화 소용돌이)",
+ "category": "light",
+ "looks_like": [
+  "하늘색·연분홍·연보라·살구·연두·레몬 파스텔이 물감처럼 소용돌이치며 섞인 무지개 광택면",
+  "색 경계가 전혀 없이 부드럽게 녹아 흐르고, 가운데로 말려 들어가는 소용돌이·물결 무늬",
+  "가장자리가 완벽한 원이 아니라 살짝 울퉁불퉁 찌그러진 젤리·비눗방울 같은 원판",
+  "그 위에 얇은 흰 손글씨 글자 + 아래로 옅은 회색 그림자(원판도 바닥에 살짝 그림자)",
+  "홀로그램 스티커·오로라 포일처럼 반짝이는 몽환적인 느낌"
+ ],
+ "use_for": [
+  "블로그 로고·프로필 원형 배지",
+  "Y2K·감성 썸네일 배경, 굿즈·스티커 시안",
+  "제목 뒤 동그란 강조 배경"
+ ],
+ "source": [
+  {
+   "title": "따라 하기 쉬운 '포토샵으로 홀로그램 효과' 만들기",
+   "url": "https://blog.naver.com/wlsek1217/222457150142"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  1000
+ ],
+ "key_idea": "파스텔 7색 선형 그라디언트를 대각선으로 한 번 긋고 → 픽셀 유동화 '뒤틀기(손가락)' 브러시로 휙휙 저어 소용돌이 → 원 도형에 클리핑 후 병합 → 한 번 더 유동화로 원 가장자리를 밀어 찌그러뜨림 → 흰 글자 + 그림자.",
+ "photoshop_original": {
+  "canvas": "새 문서 1000×1000",
+  "gradient": {
+   "type": "단색(Solid), 매끄러움 100%",
+   "stops_measured": [
+    [
+     0,
+     "#66EEFF"
+    ],
+    [
+     0.17,
+     "#FFCDFF"
+    ],
+    [
+     0.33,
+     "#A0A0FF"
+    ],
+    [
+     0.51,
+     "#FFD0D2"
+    ],
+    [
+     0.67,
+     "#B7FDB7"
+    ],
+    [
+     0.84,
+     "#FFFFAF"
+    ],
+    [
+     1,
+     "#3BDCFC"
+    ]
+   ],
+   "stops_note": "그라디언트 편집기 스크린샷의 색 막대를 픽셀 측정(위치는 정지점 아이콘 위치 비율). '연한 파스텔톤이 예쁘게 나온다'",
+   "direction": "새 레이어에 대각선으로 쭉(완성 화면상 왼쪽 위 하늘색 → 오른쪽 아래 하늘색)"
+  },
+  "liquify_1": {
+   "tool": "Forward Warp(손가락 모양, 왼쪽 위 첫 도구)",
+   "brush": "크기·압력은 원하는 대로(수치 미기재)",
+   "motion": "원하는 방향으로 휙휙 저어 소용돌이"
+  },
+  "circle": "Shift 누르고 원(타원 도구) → Alt 클릭으로 그라디언트 레이어를 원에 클리핑 → 두 레이어 Ctrl+E 병합",
+  "liquify_2": "다시 픽셀 유동화로 원 사이드를 원하는 만큼 밀어 찌그러뜨림",
+  "text": "원하는 폰트로 텍스트(흰색 손글씨) + 그림자 효과(오른쪽 예시는 엠보스도) — 수치 미기재"
+ },
+ "photocraft": {
+  "needs": [
+   "사진 불필요(순수 그래픽)",
+   "글꼴: NanumBarunpen(얇은 손글씨, 설치됨)"
+  ],
+  "steps": [
+   {
+    "do": "새 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1000,
+     "height": 1000,
+     "background": "white"
+    }
+   },
+   {
+    "do": "그라디언트 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "홀로그램"
+    }
+   },
+   {
+    "do": "파스텔 7색 대각선",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      1000,
+      1000
+     ],
+     "style": "linear",
+     "stops": [
+      [
+       0,
+       "#66EEFF"
+      ],
+      [
+       0.17,
+       "#FFCDFF"
+      ],
+      [
+       0.33,
+       "#A0A0FF"
+      ],
+      [
+       0.51,
+       "#FFD0D2"
+      ],
+      [
+       0.67,
+       "#B7FDB7"
+      ],
+      [
+       0.84,
+       "#FFFFAF"
+      ],
+      [
+       1,
+       "#3BDCFC"
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       100
+      ]
+     ]
+    }
+   },
+   {
+    "do": "유동화 소용돌이",
+    "cmd": "filter.liquify",
+    "params": {
+     "strokes": [
+      {
+       "tool": "forwardWarp",
+       "size": 300,
+       "pressure": 60,
+       "points": [
+        [
+         250,
+         350
+        ],
+        [
+         400,
+         220
+        ],
+        [
+         620,
+         240
+        ],
+        [
+         760,
+         420
+        ],
+        [
+         700,
+         640
+        ],
+        [
+         480,
+         720
+        ],
+        [
+         300,
+         600
+        ],
+        [
+         330,
+         430
+        ],
+        [
+         480,
+         380
+        ],
+        [
+         580,
+         480
+        ]
+       ]
+      },
+      {
+       "tool": "forwardWarp",
+       "size": 350,
+       "pressure": 50,
+       "points": [
+        [
+         100,
+         820
+        ],
+        [
+         400,
+         780
+        ],
+        [
+         700,
+         860
+        ],
+        [
+         950,
+         800
+        ]
+       ]
+      },
+      {
+       "tool": "twirlCw",
+       "size": 400,
+       "rate": 60,
+       "points": [
+        [
+         500,
+         480
+        ]
+       ]
+      }
+     ]
+    },
+    "note": "필드 이름 그대로 동작(검증) — 결과 maxDisplacement ≈199px, 0.1초"
+   },
+   {
+    "do": "원판 도형",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      70,
+      70,
+      860,
+      860
+     ],
+     "fill": "#000000",
+     "name": "원"
+    }
+   },
+   {
+    "do": "원을 그라디언트 아래로",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "<원 id>",
+     "target": "<홀로그램 id>",
+     "position": "below"
+    }
+   },
+   {
+    "do": "그라디언트를 원에 클리핑",
+    "cmd": "layer.createClippingMask",
+    "params": {
+     "layer": "<홀로그램 id>"
+    }
+   },
+   {
+    "do": "병합(Merge Down)",
+    "cmd": "layer.mergeLayers",
+    "params": {},
+    "note": "홀로그램을 app.select 후. 합쳐진 레이어는 아래 레이어의 id·이름('원')을 이어받는 픽셀 레이어"
+   },
+   {
+    "do": "원 가장자리 찌그러뜨리기",
+    "cmd": "filter.liquify",
+    "params": {
+     "layer": "<원 id>",
+     "strokes": [
+      {
+       "tool": "forwardWarp",
+       "size": 220,
+       "pressure": 50,
+       "points": [
+        [
+         120,
+         330
+        ],
+        [
+         170,
+         300
+        ]
+       ]
+      },
+      {
+       "tool": "forwardWarp",
+       "size": 220,
+       "pressure": 50,
+       "points": [
+        [
+         880,
+         620
+        ],
+        [
+         860,
+         700
+        ]
+       ]
+      },
+      {
+       "tool": "forwardWarp",
+       "size": 260,
+       "pressure": 40,
+       "points": [
+        [
+         500,
+         930
+        ],
+        [
+         560,
+         900
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "do": "원판 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "layer": "<원 id>",
+     "color": "#000000",
+     "opacity": 20,
+     "angle": 90,
+     "useGlobalLight": false,
+     "distance": 12,
+     "size": 20
+    }
+   },
+   {
+    "do": "흰 손글씨 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 500,
+     "y": 545,
+     "text": "NaverBlog",
+     "font": "NanumBarunpen",
+     "size": 150,
+     "color": "#FFFFFF",
+     "align": "center",
+     "tracking": 100,
+     "name": "NaverBlog"
+    }
+   },
+   {
+    "do": "글자 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "layer": "<글자 id>",
+     "color": "#6A5ACD",
+     "opacity": 35,
+     "angle": 120,
+     "useGlobalLight": false,
+     "distance": 4,
+     "size": 8
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "색이 진하면 '무지개'가 되고 홀로그램 느낌이 안 남 — 반드시 채도 낮은 파스텔(측정값처럼 밝기 높은 색)",
+  "유동화를 한 방향으로만 밀면 단순 물결 — 소용돌이(원 그리듯) + 반대 방향 몇 번 섞어야 '녹아 섞인' 무늬",
+  "그라디언트가 캔버스 밖까지 안 닿으면 유동화로 끌려온 가장자리에 흰색이 섞임 → 그라디언트를 캔버스 전체 크기로",
+  "클리핑만 하고 병합 안 하면 2차 유동화가 원 모양을 못 바꿈 — 병합(또는 layer.rasterize) 후 유동화",
+  "filter.liquify 스트로크 점이 너무 성기면 끊긴 듯 밀림 — 점 간격을 브러시 크기의 1/4 이하로",
+  "클리핑 후 layer.mergeLayers 결과는 아래(원) 레이어 id·이름을 이어받음 — 홀로그램 id는 사라짐"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_holographic_liquid_gradient.jpg",
+  "match": "파스텔 소용돌이 원판 + 흰 손글씨 + 옅은 그림자 — 원본과 같음(유동화 수치 그대로 동작)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/light_6/18.png"
+}

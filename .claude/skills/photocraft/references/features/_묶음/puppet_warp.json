@@ -1,0 +1,237 @@
+{
+ "id": "puppet_warp",
+ "name": "퍼펫 뒤틀기(Puppet Warp) — 핀으로 팔·물체 자세 바꾸기",
+ "area": "변형",
+ "photoshop_menu": "편집(Edit) > 퍼펫 뒤틀기(Puppet Warp)",
+ "what_it_does": "레이어의 불투명한 부분 위에 삼각형 메시를 깔고, 클릭한 곳에 '핀'을 꽂는다. 고정할 관절에 핀을 두고 움직일 핀을 끌면 그 사이 메시가 '최대한 단단하게(as-rigid-as-possible)' 휘어 팔·다리·꼬리·물체 곡선이 자연스럽게 구부러진다. Alt+드래그로 핀 주변을 회전. 스마트 오브젝트에 걸면 스마트 필터가 되어 다시 고칠 수 있다.",
+ "when_to_use_blog": [
+  "제미나이 소재 인물의 팔을 들어 올려 썸네일 글자를 가리키게",
+  "점프샷·단체 사진의 어색한 팔다리 포즈 수정(adobe_kr)",
+  "누끼 딴 동물 꼬리·귀, 리본·끈·빨대 같은 물체 곡선 다듬기",
+  "글자/도형을 물결처럼 휘게(텍스트 레이어를 래스터화하거나 스마트 오브젝트로)"
+ ],
+ "source": [
+  {
+   "title": "졸업 사진, 단체 사진 포즈가 어색할 때, 포토샵 보정으로 해결하기 (adobe_kr 공식 블로그)",
+   "url": "https://blog.naver.com/adobe_kr/223786869988"
+  },
+  {
+   "title": "포토샵 퍼펫 뒤틀기(Puppet Warp)로 이미지 자유자재로 변형하기 (syndgate)",
+   "url": "https://blog.naver.com/syndgate/224037996495"
+  },
+  {
+   "title": "퍼펫뒤틀기 (dudalf)",
+   "url": "https://blog.naver.com/dudalf/224327654041"
+  },
+  {
+   "title": "Puppet Warp Menu Options: Mode, Density, and Expansion (Photoshop Training Channel)",
+   "url": "https://photoshoptrainingchannel.com/tips/puppet-warp-menu-options-mode-density-expansion/"
+  }
+ ],
+ "options": [
+  {
+   "name": "모드(Mode): 강성 / 표준 / 왜곡 (Rigid / Normal / Distort)",
+   "meaning": "메시가 얼마나 잘 늘어나는지. 강성 = 핀 사이를 최대한 곧게(팔다리 뼈처럼), 표준 = 대부분의 작업, 왜곡 = 고무처럼 크게 늘어남(광각 사진·텍스처 맵)",
+   "typical_value": "표준 (adobe_kr 스크린샷 옵션 막대)",
+   "from": "adobe_kr 스크린샷, PTC·Adobe 도움말 검색 요약"
+  },
+  {
+   "name": "밀도(Density): 적은 점 / 표준 / 많은 점",
+   "meaning": "메시 점 간격. 많은 점 = 정밀하지만 느림",
+   "typical_value": "표준 (adobe_kr 스크린샷)",
+   "from": "adobe_kr 스크린샷, PTC"
+  },
+  {
+   "name": "확장(Expansion)",
+   "meaning": "메시 바깥 테두리를 대상보다 넓히거나(+) 좁힘(-). 가장자리 픽셀이 메시에서 빠지지 않게",
+   "typical_value": "2픽셀 (adobe_kr 스크린샷 = 기본값)",
+   "from": "adobe_kr 스크린샷, PTC"
+  },
+  {
+   "name": "메시 표시(Show Mesh)",
+   "meaning": "삼각형 메시 보이기 — 끄면 핀만 보임(dudalf)",
+   "typical_value": "체크 (adobe_kr)",
+   "from": "adobe_kr 스크린샷, dudalf"
+  },
+  {
+   "name": "핀 깊이(Pin Depth)",
+   "meaning": "겹친 부분(팔이 몸 앞/뒤)에서 어느 쪽이 위로 올지",
+   "typical_value": "튜토리얼에 수치 없음",
+   "from": "adobe_kr 옵션 막대에 '핀 깊이' 아이콘만 보임"
+  },
+  {
+   "name": "회전(Rotate): 자동 / 고정",
+   "meaning": "선택한 핀 주변 회전 각도. 화면에선 Alt 누른 채 핀 근처를 돌림",
+   "typical_value": "자동(기본, 수치 없음)",
+   "from": "adobe_kr('핀 클릭 후 ALT 누르고 돌리기'), syndgate"
+  },
+  {
+   "name": "핀 위치",
+   "meaning": "고정할 관절(어깨·팔꿈치·허리·무릎)과 중심점에 꽂음. 너무 많으면 오히려 부자연스러움. Delete로 핀 삭제, Enter로 확정",
+   "typical_value": "",
+   "from": "adobe_kr·syndgate·dudalf"
+  },
+  {
+   "name": "사전 준비",
+   "meaning": "피사체를 배경에서 분리(피사체 선택 → Ctrl+J), 빈 배경 자리는 선택 확대 10px 후 내용 인식/생성형 채우기, 인물 레이어는 고급 개체로 변환",
+   "typical_value": "선택 > 수정 > 확대 10 (adobe_kr)",
+   "from": "adobe_kr"
+  }
+ ],
+ "steps_photoshop": [
+  "1. 피사체 선택 → Ctrl+J로 인물만 새 레이어. 배경 레이어에서 선택을 10px 확대 후 인물 자리를 지움(내용 인식/생성형 채우기) — 팔을 옮긴 뒤 원래 팔이 배경에 남지 않게.",
+  "2. 인물 레이어 우클릭 > 고급 개체로 변환(비파괴).",
+  "3. 편집 > 퍼펫 뒤틀기. 옵션 막대: 모드 표준, 밀도 표준, 확장 2px, 메시 표시.",
+  "4. 관절·중심점에 핀(어깨, 팔꿈치, 손목, 허리, 무릎…).",
+  "5. 움직일 핀(손목)을 드래그, Alt로 회전. 필요 없는 핀은 Delete.",
+  "6. Enter로 확정. 고급 개체면 스마트 필터로 남아 다시 수정 가능."
+ ],
+ "photocraft": {
+  "commands": [
+   "select.subject",
+   "layer.duplicate",
+   "edit.contentAwareFill",
+   "layer.smartObjects.convertToSmartObject",
+   "edit.puppetWarp",
+   "layer.smartObjects.puppetWarp",
+   "layer.smartFilter.setParams"
+  ],
+  "steps": [
+   {
+    "do": "소재 열기(투명 배경 PNG 인물 권장)",
+    "cmd": "app.open",
+    "params": {
+     "path": "인물_팔내림.png"
+    },
+    "note": "메시는 '불투명한 영역' 위에만 생김 → 누끼 소재가 가장 쉬움"
+   },
+   {
+    "do": "(배경 있는 사진일 때) 인물만 분리",
+    "cmd": "select.subject",
+    "params": {},
+    "note": "→ 인물 레이어로 복사. 원래 자리는 select.modify.expand 10 + edit.contentAwareFill로 메움 (adobe_kr 흐름, 명령 이름은 pcraft.py find로 확인)"
+   },
+   {
+    "do": "(선택) 비파괴로",
+    "cmd": "layer.smartObjects.convertToSmartObject",
+    "params": {
+     "layer": "<인물 id>"
+    },
+    "note": "명령 설명: 스마트 오브젝트에선 스마트 필터가 됨 → layer.smartFilter.setParams로 핀 재조정 가능(미검증)"
+   },
+   {
+    "do": "핀 좌표 재기",
+    "cmd": "(PIL 50px 격자 그려 Read)",
+    "params": {},
+    "note": "recipes §10: 눈대중 좌표는 10~15px 틀림 → 격자로 어깨·팔꿈치·손목·허리·발 좌표 측정"
+   },
+   {
+    "do": "팔 들어 올리기",
+    "cmd": "edit.puppetWarp",
+    "params": {
+     "layer": "<인물 id>",
+     "mode": "normal",
+     "density": "normal",
+     "expansion": 2,
+     "pins": [
+      {
+       "src": [
+        "<어깨x>",
+        "<어깨y>"
+       ],
+       "dst": [
+        "<어깨x>",
+        "<어깨y>"
+       ]
+      },
+      {
+       "src": [
+        "<허리x>",
+        "<허리y>"
+       ],
+       "dst": [
+        "<허리x>",
+        "<허리y>"
+       ]
+      },
+      {
+       "src": [
+        "<반대 어깨x>",
+        "<y>"
+       ],
+       "dst": [
+        "<같음>",
+        "<같음>"
+       ]
+      },
+      {
+       "src": [
+        "<팔꿈치x>",
+        "<팔꿈치y>"
+       ],
+       "dst": [
+        "<위로 옮긴 x>",
+        "<y>"
+       ]
+      },
+      {
+       "src": [
+        "<손목x>",
+        "<손목y>"
+       ],
+       "dst": [
+        "<글자를 가리킬 x>",
+        "<y>"
+       ]
+      }
+     ]
+    },
+    "note": "고정 핀은 src = dst. 옮길 핀만 dst를 바꿈. 팔뚝이 휘어 보이면 mode:'rigid'. 회전은 핀의 rotate(도), 겹침 순서는 depth"
+   },
+   {
+    "do": "글자 넣기",
+    "cmd": "type.create",
+    "params": {
+     "x": "<손끝 옆>",
+     "y": "<y>",
+     "text": "NaverBlog",
+     "size": "<pt>",
+     "color": "#03C75A"
+    },
+    "note": "손이 글자를 가리키는지 캡처로 확인"
+   }
+  ],
+  "unsupported": [
+   "핀을 하나씩 끌며 실시간으로 보는 대화형 조작 — PhotoCraft는 핀 목록(src→dst)을 한 번에 넘김. 결과 캡처 → 값 수정 → 되돌리기(undo) 후 재실행으로 반복",
+   "메시 표시(Show Mesh) 켜고 끄기 — 시각 보조라 파라미터 없음(필요 없음)",
+   "회전 '자동/고정' 선택 — 핀별 rotate(도)만 있음, 자동 여부 옵션 없음",
+   "핀 깊이는 depth:n(숫자)로 있으나 앞/뒤 의미(큰 값이 위인지)는 미확인",
+   "블로그 후기(black_dot): '퍼펫 뒤틀기 기능은 포함돼 있지만 작동이 잘 안 되기도' — 실습에서 안정성 확인 필요"
+  ]
+ },
+ "exercise": {
+  "task": "팔을 내리고 서 있는 누끼 인물의 오른팔을 퍼펫 뒤틀기로 들어 올려 옆의 'NaverBlog' 글자를 손가락으로 가리키게 만든다. 같은 핀으로 mode normal과 rigid를 한 번씩 해서 팔뚝이 덜 휘는 쪽을 기록.",
+  "material": "Gemini prompt: \"A photorealistic full-body photo of a friendly young Korean man in a plain white t-shirt and blue jeans, standing straight and facing the camera, both arms hanging relaxed at his sides with a small gap between arms and torso, right hand with the index finger extended, neutral smile, evenly lit studio light, isolated on a pure white background, sharp edges, no shadows on the background, no text, 2:3 aspect ratio\"",
+  "success_check": "① 팔이 어깨에서 자연스럽게 올라가고 어깨·몸통·다리는 그대로(고정 핀이 제 역할). ② 팔뚝·위팔이 고무처럼 휘지 않고 곧다(안 되면 rigid). ③ 팔과 몸 사이에 찢김·늘어난 픽셀 줄무늬가 없다. ④ 손가락 끝이 글자 쪽을 향한다. ⑤ 원래 팔이 있던 자리에 흔적이 없다(누끼 소재라 해당 없음, 배경 사진이면 채우기 확인)."
+ },
+ "pitfalls": [
+  "팔이 몸통에 붙어 있으면 메시가 하나로 이어져 팔을 들 때 옆구리까지 끌려감 — 소재를 팔과 몸 사이 틈이 있게 생성",
+  "핀이 너무 많으면 오히려 부자연스러움(syndgate) — 관절마다 하나",
+  "배경 사진째로 걸면 배경까지 휨 → 인물을 먼저 분리하고, 배경의 원래 팔 자리는 채워야 함(adobe_kr: 선택 확대 10 → 삭제·채우기)",
+  "핀 좌표 눈대중은 10~15px 틀림 → 격자 이미지로 측정(recipes §10)",
+  "고정 핀을 빠뜨리면 몸 전체가 같이 움직임 — 움직일 핀 외에 어깨·허리·반대쪽 팔에 src=dst 핀",
+  "크게 비틀면 해상도가 늘어난 부분이 흐려짐 — 30~60° 정도 이내로 연습"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/80_퍼펫뒤틀기_비교.jpg",
+  "match": "동작하지만 팔 들기엔 부적합 — 팔·몸이 한 메시라 다리까지 끌려감(윗줄), 엉덩이·허벅지 고정 핀을 늘리면 다리는 고정되나 팔-몸 사이가 피부색 막처럼 늘어남(아랫줄)"
+ },
+ "practice_lessons": [
+  "edit.puppetWarp {layer, pins:[{src,dst}…], mode, density, expansion} — 한 번 호출에 모든 핀. 고정 핀은 src=dst, 옮길 핀만 dst 변경",
+  "메시는 불투명 영역 전체에 한 장 → 팔이 몸에 닿아 있으면 팔을 끌 때 몸·다리까지 끌려감. 닿는 부분 주변(엉덩이·허벅지)에 고정 핀을 촘촘히",
+  "그래도 팔과 몸 사이 공간이 메시로 이어져 '막'처럼 늘어남 → 큰 동작(팔 들기)은 팔을 올가미로 따로 레이어 분리 → 회전/퍼펫 → 원래 팔 자리는 리터칭(69번)으로 메우기",
+  "모드 비교: rigid가 팔뚝이 덜 휨, distort는 고무처럼 과하게 늘어남(거의 쓸 일 없음)",
+  "퍼펫이 잘 맞는 용도: 이어진 모양을 살짝 구부리기(리본 끝, 꼬리, 머리카락 한 가닥, 소재의 기울기)"
+ ]
+}

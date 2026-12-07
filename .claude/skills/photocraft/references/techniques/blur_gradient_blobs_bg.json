@@ -1,0 +1,264 @@
+{
+ "id": "blur_gradient_blobs_bg",
+ "name": "블러 그라디언트 배경 (메시 느낌 색 번짐)",
+ "category": "background",
+ "looks_like": [
+  "파스텔 2~4색(노랑·민트·핑크)이 모서리마다 자리 잡고 가운데서 부드럽게 섞임",
+  "직선 그라데이션처럼 한 방향이 아니라 구름처럼 불규칙한 경계 — 메시 그라디언트 느낌",
+  "경계선이 전혀 없을 만큼 크게 흐림, 몽환적·밝은 톤",
+  "위에 흰 원 테두리·회색 굵은 글자를 얹는 블로그 타이틀 배경"
+ ],
+ "use_for": [
+  "블로그 타이틀·썸네일 배경",
+  "감성·뷰티·라이프 글",
+  "글자가 주인공인 카드 배경"
+ ],
+ "source": [
+  {
+   "title": "포토샵으로 그라디언트없이 그라데이션 배경만들기 (대구영상편집학원 고실장)",
+   "url": "https://blog.naver.com/pshlove3160/221996279058"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "그라디언트 도구 대신 브러시로 색 덩어리를 대충 칠하고 가우시안 흐림을 아주 크게(500px 캔버스에 84px) → 유동화로 경계를 밀어 섞음.",
+ "photoshop_original": {
+  "document": {
+   "width": 500,
+   "height": 500
+  },
+  "paint": "브러시(모양 무관)로 영역별 색칠 — 왼위 노랑, 오위·왼아래 민트, 오아래 핑크",
+  "colors(스크린샷 픽셀에서 추출)": [
+   "#F5FFB3",
+   "#B3FFEA",
+   "#FFB3F3"
+  ],
+  "gaussianBlur": {
+   "radius_compare": 20,
+   "radius_used": 84.1
+  },
+  "liquify": "Forward Warp(첫 아이콘) 큰 브러시로 꾹꾹 눌러 경계 풀기 — 수치 없음",
+  "finish": "흰 원 테두리 + 회색 굵은 제목"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 800,
+     "background": "white"
+    }
+   },
+   {
+    "do": "새 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "색번짐"
+    }
+   },
+   {
+    "do": "바탕 민트로 채움",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#B3FFEA"
+    }
+   },
+   {
+    "do": "노랑 덩어리(왼위, 불규칙)",
+    "cmd": "select.lasso",
+    "params": {
+     "polygonal": true,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       648,
+       0
+      ],
+      [
+       720,
+       192
+      ],
+      [
+       576,
+       368
+      ],
+      [
+       288,
+       320
+      ],
+      [
+       0,
+       304
+      ]
+     ]
+    },
+    "then": [
+     {
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#F5FFB3"
+      }
+     }
+    ],
+    "note": "500px 원본 좌표 × (1200/500, 800/500)"
+   },
+   {
+    "do": "핑크 덩어리(오아래)",
+    "cmd": "select.lasso",
+    "params": {
+     "polygonal": true,
+     "points": [
+      [
+       384,
+       304
+      ],
+      [
+       1200,
+       272
+      ],
+      [
+       1200,
+       800
+      ],
+      [
+       720,
+       800
+      ],
+      [
+       528,
+       528
+      ]
+     ]
+    },
+    "then": [
+     {
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#FFB3F3"
+      }
+     }
+    ]
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {},
+    "note": "soft=True (fill이 선택을 소비했을 수 있음)"
+   },
+   {
+    "do": "크게 흐리기",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 180
+    },
+    "note": "검증: 1200px에 180 → 경계 없는 메시 그라데이션"
+   },
+   {
+    "do": "경계 밀어 섞기",
+    "cmd": "filter.liquify",
+    "params": {
+     "strokes": [
+      {
+       "tool": "forwardWarp",
+       "size": 500,
+       "pressure": 60,
+       "points": [
+        [
+         500,
+         380
+        ],
+        [
+         620,
+         330
+        ],
+        [
+         740,
+         300
+        ]
+       ]
+      },
+      {
+       "tool": "forwardWarp",
+       "size": 500,
+       "pressure": 60,
+       "points": [
+        [
+         700,
+         560
+        ],
+        [
+         600,
+         600
+        ],
+        [
+         480,
+         620
+        ]
+       ]
+      }
+     ]
+    },
+    "note": "검증 ✅ 동작. 효과는 은은함(경계를 살짝 휘게)"
+   },
+   {
+    "do": "흰 원 테두리(채우기 없음)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      380,
+      180,
+      440,
+      440
+     ],
+     "fill": null,
+     "stroke": {
+      "width": 6,
+      "color": "#FFFFFF"
+     },
+     "name": "흰 원"
+    },
+    "note": "app.ex로 직접(app.shape는 fill None을 빼버림)"
+   },
+   {
+    "do": "회색 굵은 제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 435,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 104,
+     "color": "#5A5A5A"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "흐림이 작으면(20px) 색 경계가 얼룩처럼 남음 — 원문 비교: 20 vs 84, 84가 그라데이션처럼 보임",
+  "가장자리는 흐림 때 바깥이 섞여 옅어질 수 있음 → 캔버스보다 넓게 칠하거나 흐림 후 살짝 잘라냄(추정)",
+  "채도 높은 원색을 쓰면 섞이는 곳이 탁해짐 — 원문처럼 밝기 높은 파스텔 사용",
+  "색 hex는 원문에 '아래 기입'이라 했으나 본문에 없음 → 스크린샷 픽셀에서 추출",
+  "검증: 레시피 그대로 잘 됨 — 흐림 반경은 캔버스 짧은 변의 약 22%(800→180)",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 500x500"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_blur_gradient_blobs_bg.jpg",
+  "match": "원본과 같음 — 노랑·민트·핑크가 경계 없이 섞인 파스텔 메시 배경 + 흰 원 테두리·회색 제목"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/bg_mesh/01.png"
+}

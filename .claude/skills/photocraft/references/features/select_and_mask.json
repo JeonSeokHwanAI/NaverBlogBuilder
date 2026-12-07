@@ -1,0 +1,165 @@
+{
+ "id": "select_and_mask",
+ "name": "선택 및 마스크 (머리카락 경계 다듬기)",
+ "category": "feature",
+ "looks_like": [
+  "반경 10 · 매끄럽게 3 · 페더 1 · 대비 15 · 이동 -5",
+  "색상 정화를 켜면 새 레이어(마스크 포함)로 출력",
+  "배경이 복잡하면 피사체 선택부터 정리"
+ ],
+ "use_for": [
+  "인물 누끼(머리카락)",
+  "털 있는 동물"
+ ],
+ "photoshop_menu": "선택 > 선택 및 마스크(Ctrl+Alt+R)",
+ "what_it_does": "선택 경계를 반경·매끄럽게·대비·가장자리 이동으로 다듬고, 색상 정화로 배경색 번짐을 뺌",
+ "source": [
+  {
+   "title": "포토샵 누끼 따는 법 (펜 툴·선택 및 마스크·가장자리 이동·색상 정화)",
+   "url": "https://blog.naver.com/ai_master_/224453037641"
+  },
+  {
+   "title": "[Adobe Photoshop] 헤어 누끼 자연스럽게 하는 방법 (선택 및 마스크 추천값 스크린샷)",
+   "url": "https://blog.naver.com/mueon_on/224290080682"
+  },
+  {
+   "title": "포토샵 누끼 따기 머리카락까지 자연스럽게 배경 지우는 방법 (보기 모드 검정 바탕·출력 위치)",
+   "url": "https://blog.naver.com/hunsih9/224476950849"
+  },
+  {
+   "title": "<포토샵> pen tool을 이용한 인물합성 (선택 영역 만들기 대화상자 페더 0.5)",
+   "url": "https://blog.naver.com/hubble1219/220667090832"
+  },
+  {
+   "title": "[영상편집 도전!?] 포토샵 - 펜 툴 2/3 (패스→영역 전환 4가지, Ctrl/Alt/Shift+썸네일 더하기·빼기)",
+   "url": "https://blog.naver.com/dorllove0827/222327178245"
+  },
+  {
+   "title": "[사진 생각] 포토샵 퀵 마스크(Quick Mask) 활용하기",
+   "url": "https://blog.naver.com/ssonflower/224472348595"
+  },
+  {
+   "title": "Adobe — Make precise selections in Select and Mask (Smart Radius, Shift Edge, Decontaminate Colors)",
+   "url": "https://helpx.adobe.com/lt/photoshop/how-to/make-precise-selections-in-select-mask.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "보기 모드 > 보기 / 불투명도",
+   "meaning": "다듬는 동안의 미리보기 배경(어니언 스킨·검정 바탕·흰 바탕·오버레이 등). 결과에는 영향 없음",
+   "typical_value": "검정 바탕 + 불투명도 100% (밝은 배경색 테두리 확인), 흰 바탕으로 한 번 더 확인",
+   "from": "hunsih9 스크린샷 · ai_master_ 본문"
+  },
+  {
+   "name": "다듬기 모드 (색상 인식 / 개체 인식)",
+   "meaning": "가장자리 판단 방식. 색상 인식=배경이 단순·대비 클 때, 개체 인식=머리카락·털이 복잡한 배경일 때",
+   "typical_value": "색상 인식 (두 튜토리얼 모두 이 상태)",
+   "from": "mueon_on·hunsih9 스크린샷 (의미 설명은 Adobe 도움말 기억, 웹 확인 못함)"
+  },
+  {
+   "name": "가장자리 감지 > 반경 (Radius)",
+   "meaning": "선택 경계 주변에서 다듬기를 수행할 띠의 폭(px). 클수록 머리카락처럼 넓은 경계 처리",
+   "typical_value": "10 px (추천 3~10)",
+   "from": "mueon_on 스크린샷(10 픽셀)·본문(3~10)"
+  },
+  {
+   "name": "가장자리 감지 > 고급 반경 (Smart Radius)",
+   "meaning": "경계 종류에 따라 반경을 자동 조절(단순한 곳은 좁게, 머리카락은 넓게)",
+   "typical_value": "끔 (mueon_on 스크린샷)",
+   "from": "mueon_on 스크린샷 · Adobe how-to"
+  },
+  {
+   "name": "전역 다듬기 > 매끄럽게 (Smooth)",
+   "meaning": "울퉁불퉁한 경계선을 부드럽게",
+   "typical_value": "3",
+   "from": "mueon_on 스크린샷"
+  },
+  {
+   "name": "전역 다듬기 > 페더 (Feather)",
+   "meaning": "경계를 흐리게 번지게. 너무 높으면 머리카락이 흐려짐",
+   "typical_value": "1.0 px (추천 0.5~1)",
+   "from": "mueon_on 스크린샷·본문"
+  },
+  {
+   "name": "전역 다듬기 > 대비 (Contrast)",
+   "meaning": "경계를 또렷하게",
+   "typical_value": "15% (추천 10~20%)",
+   "from": "mueon_on 스크린샷·본문"
+  },
+  {
+   "name": "전역 다듬기 > 가장자리 이동 (Shift Edge)",
+   "meaning": "선택 경계를 안쪽(-)/바깥쪽(+)으로 %만큼 이동. 음수로 남은 배경색 테두리 제거",
+   "typical_value": "-5% ('조금 음수로')",
+   "from": "mueon_on 본문 · ai_master_ 본문"
+  },
+  {
+   "name": "가장자리 다듬기 브러시 (Refine Edge Brush, R)",
+   "meaning": "머리카락 경계만 문질러 그 부분을 이미지에서 다시 판단",
+   "typical_value": "작은 크기로 잔머리 부분만 (hunsih9 화면의 옵션 막대 크기 13). 너무 크게·전체를 문지르지 말 것",
+   "from": "hunsih9 스크린샷 · mueon_on 본문"
+  },
+  {
+   "name": "가는 선 다듬기 (Refine Hair) 버튼",
+   "meaning": "옵션 막대 버튼. 머리카락 경계를 자동으로 다시 계산",
+   "typical_value": "값 없음(버튼)",
+   "from": "hunsih9 스크린샷(옵션 막대) — 효과 값 미확인"
+  },
+  {
+   "name": "출력 설정 > 색상 정화 (Decontaminate Colors) + 양",
+   "meaning": "부드러운 경계에 묻은 원래 배경색을 근처 완전 선택 픽셀 색으로 바꿈. 켜면 출력 위치에서 '레이어 마스크'가 사라짐(새 레이어로만 출력)",
+   "typical_value": "켬, 양 값은 미확인(튜토리얼에 숫자 없음)",
+   "from": "mueon_on·ai_master_ 본문 · Adobe how-to"
+  },
+  {
+   "name": "출력 설정 > 출력 위치 (Output To)",
+   "meaning": "선택 / 레이어 마스크 / 새 레이어 / 레이어 마스크가 있는 새 레이어 / 새 문서 / 레이어 마스크가 있는 새 문서",
+   "typical_value": "레이어 마스크가 있는 새 레이어 (원본 보존, 수정 가능). 색상 정화 끄면 '레이어 마스크'도 가능",
+   "from": "mueon_on·hunsih9 본문"
+  }
+ ],
+ "practice_lessons": [
+  "select.subject는 배경이 복잡하면(카페 화분·사람) 배경까지 잡음 → 올가미 subtract나 빠른 마스크로 먼저 정리한 뒤 refineEdge",
+  "select.refineEdge {radius:10, smooth:3, feather:1, contrast:15, shiftEdge:-5, decontaminate:true} → 색상 정화를 켜면 output을 layerMask로 줘도 newLayerWithMask로 바뀜(Photoshop과 같음)"
+ ],
+ "photocraft": {
+  "commands": [
+   "path.set",
+   "path.toSelection",
+   "path.addToSelection",
+   "path.subtractFromSelection",
+   "path.rename",
+   "select.subject",
+   "select.refineEdge",
+   "select.editInQuickMaskMode",
+   "paint.stroke",
+   "channel.options",
+   "layer.layerMask.revealSelection",
+   "select.toWorkPath",
+   "select.loadSelection"
+  ],
+  "unsupported": [
+   "선택 및 마스크의 '다듬기 모드(색상 인식/개체 인식)' 선택 파라미터 없음",
+   "'가는 선 다듬기(Refine Hair)' 버튼 직접 대응 명령 없음 — refineStrokes(가장자리 다듬기 브러시)로 대신",
+   "보기 모드(검정 바탕·불투명도)는 미리보기 전용이라 명령 없음 — 결과 확인은 아래에 검정/흰 칠 레이어를 깔고 ui.screenshot",
+   "'설정 저장'·사전 설정(프리셋) 저장 파라미터 없음",
+   "펜 도구 클릭·드래그 자체(러버 밴드 등)는 없음 — 좌표를 path.set으로 직접 지정해야 함"
+  ]
+ },
+ "pitfalls": [
+  "패스를 저장(path.rename)하지 않고 새 작업 패스를 그리면 이전 패스가 지워진다(hubble1219)",
+  "페더를 너무 높이면 머리카락이 흐려진다 — 1px 안팎(mueon_on)",
+  "가장자리 다듬기 브러시를 크게·전체 경계에 쓰면 머리카락이 지워지거나 부자연스러움 — 잔머리 부분만(mueon_on·hunsih9)",
+  "Photoshop에서는 색상 정화를 켜면 출력 위치 '레이어 마스크'가 사라진다(Adobe) → 새 레이어(마스크 포함)로 출력",
+  "밝은 배경에서는 테두리가 안 보여 놓친다 → 검정·흰 배경 둘 다에서 확인(ai_master_)",
+  "JPG 저장 시 투명이 흰색으로 — PNG + PSD 저장",
+  "마스크로 오린 레이어의 선택을 다시 불러올 땐 channel:'mask' (transparency 아님, recipes 3·10번)",
+  "피사체 선택이 그림자까지 잡으면 빠른 마스크/빠른 선택 Alt로 빼기"
+ ],
+ "from": "_묶음/pen_path_cutout_refine_edge.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/select_and_mask.jpg",
+  "match": "머리카락 경계 부드럽게(복잡한 배경은 남음)",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/73_펜누끼_가장자리다듬기.jpg"
+ }
+}

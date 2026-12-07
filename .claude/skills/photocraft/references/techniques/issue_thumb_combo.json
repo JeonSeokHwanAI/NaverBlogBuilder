@@ -1,0 +1,187 @@
+{
+ "id": "issue_thumb_combo",
+ "name": "이슈형 정보 썸네일 조합 (찢긴 띠 + 여러 겹 제목 + 집중선·스포트라이트 주인공 + 원형 확대컷 + 말풍선)",
+ "category": "composite",
+ "looks_like": [
+  "16:9, 어두운 현장 사진 배경 위에 은은한 방사형 집중선이 주인공 물체로 모임",
+  "왼쪽 위: 투박하게 찢긴 빨간 종이 띠(흰 섬유 가장자리) 안에 '분야 + 핵심어'(핵심어만 노랑)",
+  "왼쪽 가운데: 아주 큰 2줄 제목 — 흰 글자(검정·빨강·검정 테두리), 노란 글자(검정·흰·검정 테두리), 번짐 없는 덩어리 그림자",
+  "오른쪽: 누끼 딴 주인공 물체 뒤로 주황 뒷광, 아래 접지 그림자 — 떠 있는 제품 사진처럼",
+  "오른쪽 위: 빨강+흰 두 겹 테두리의 원형 확대컷 + 소리·진동 번개 표시, 빨간 '!!'",
+  "아래: 흰 말풍선(검정 테두리, 꼬리가 주인공을 가리킴) 안에 질문 문구, 마지막 말에 노란 형광펜"
+ ],
+ "use_for": [
+  "고장 증상·원인·비용 같은 이슈형 정보 글 썸네일 (자동차·가전·건강·시술)",
+  "'○○ 증상과 ○○ 비용' / '○○하면 생기는 일' 류 유튜브식 썸네일",
+  "제품·부품 하나가 주인공인 정보 글"
+ ],
+ "source": [
+  {
+   "title": "토픽별 썸네일 #2405 자동차 휠베어링 고장 증상과 교체 비용 (HS의 자동차 사용설명서) — 문구·배치 참고, 구성은 견본 조합으로 새로",
+   "url": "https://blog.naver.com/hellper0929/224481495683"
+  }
+ ],
+ "base_canvas": [
+  1920,
+  1080
+ ],
+ "key_idea": "검증된 견본 7개를 한 장에 조합: #53 집중선(반전 → Screen 18%) · #19 뒷광(큰 소프트 점 2번 Screen)+접지 그림자 · #37 원형 프레임(틀 도형에 사진 클리핑, 테두리는 틀에) · #8 여러 겹 테두리+spread 100 그림자 · #26 투박하게 찢긴 띠(섬유 띠 아래) · #38 말풍선(꼬리 → 주인공) · #23 형광펜(Multiply, -1.5°). 소재는 제미나이 3장(현장 배경·흰 배경 주인공·확대컷).",
+ "photoshop_original": {
+  "note": "원본 강좌 없음 — 우리 견본 조합(2026-11-24 사용자와 함께 만든 새 형태)"
+ },
+ "photocraft": {
+  "needs": [
+   "제미나이 소재 3장: 01 현장 배경(16:9, 오른쪽 아래 별 표시 → 배경을 키워 밖으로), 02 주인공 흰 배경 1:1, 03 확대컷 1:1",
+   "아이콘_소음.png(PIL 번개 3개, 흰 선+검정 테두리)"
+  ],
+  "steps": [
+   {
+    "do": "배경 + 어둡게",
+    "cmd": "app.bring + edit.transform + shape rect",
+    "params": {
+     "scale": "캔버스보다 크게(별 표시 밖으로)",
+     "dark_opacity": 0.45
+    }
+   },
+   {
+    "do": "#53 집중선",
+    "cmd": "file.new(1000², black) → addNoise 400 → crop 띠 → imageSize → polarCoordinates → 흰 원 그라데이션 → radialBlur 100 → threshold 96 → radialBlur 30 → invert → copyToDocument",
+    "params": {
+     "scale": 320,
+     "center": "주인공 가운데",
+     "blend": "Screen",
+     "opacity": 0.18
+    },
+    "note": "260%면 왼쪽 끝이 안 덮여 세로 경계가 보임 → 320%"
+   },
+   {
+    "do": "#19 뒷광·접지 그림자",
+    "cmd": "layer.new.layer + paint.stroke",
+    "params": {
+     "glow": [
+      [
+       "#FF5A1F",
+       1100,
+       0.55
+      ],
+      [
+       "#FFB347",
+       600,
+       0.6
+      ]
+     ],
+     "blend": "Screen",
+     "shadow": "검정 size 120 가로 획 400px, opacity 0.85"
+    }
+   },
+   {
+    "do": "주인공 누끼",
+    "cmd": "app.bring(cutout=True) + layer.layerStyle.outerGlow",
+    "params": {
+     "glow": "#FF8A3D 45% size 40"
+    }
+   },
+   {
+    "do": "#37 원형 확대컷",
+    "cmd": "shape ellipse → bring 사진 → layer.moveTo above → layer.createClippingMask → 틀에 stroke 빨강 10 + 흰 20(add) + dropShadow",
+    "params": {
+     "center": [
+      1690,
+      210
+     ],
+     "r": 170
+    },
+    "note": "⚠ 클리핑 뒤 틀을 선택한 채 다음 레이어를 만들면 전부 원 안에 갇힘 → app.select(사진) 후 계속(검증에서 실제로 겪음)"
+   },
+   {
+    "do": "#8 '!!'",
+    "cmd": "type.create + stroke 흰 8·검정 14 + spread 100 그림자 + rotate 12",
+    "params": {
+     "size": 180,
+     "color": "#E3161B"
+    }
+   },
+   {
+    "do": "#26 찢긴 띠",
+    "cmd": "shape path ×2 (섬유 띠 #F4EFE6 아래 + 빨강 위)",
+    "params": {
+     "rect": [
+      80,
+      86,
+      880,
+      206
+     ],
+     "end": 34,
+     "edge": 8,
+     "tilt": -14
+    },
+    "note": "torn_paper.json variant_torn_banner 공식"
+   },
+   {
+    "do": "#8 큰 제목 2줄",
+    "cmd": "type.create + multistroke",
+    "params": {
+     "line1": {
+      "size": 205,
+      "color": "#FFFFFF",
+      "strokes": [
+       [
+        12,
+        "#111"
+       ],
+       [
+        24,
+        "#E3161B"
+       ],
+       [
+        30,
+        "#111"
+       ]
+      ],
+      "tracking": -20
+     },
+     "line2": {
+      "size": 230,
+      "color": "#FFE21A",
+      "strokes": [
+       [
+        13,
+        "#111"
+       ],
+       [
+        26,
+        "#FFF"
+       ],
+       [
+        33,
+        "#111"
+       ]
+      ],
+      "tracking": 0
+     }
+    },
+    "note": "테두리가 두꺼우면 tracking -50에선 글자가 붙음 → 0~-20"
+   },
+   {
+    "do": "#38 말풍선 + #23 형광펜",
+    "cmd": "bubble_path(560, 885, 470, 145, tail→주인공) + stroke 6 + 덩어리 그림자 / 마지막 줄 아래 노란 rect Multiply -1.5°",
+    "params": {
+     "text1": "72px 800",
+     "text2": "92px 900 빨강"
+    }
+   }
+  ],
+  "script": "references/examples/issue_thumb_combo.py <소재 폴더> <결과 폴더> (배율 BG/HUB/INSET_SCALE·INSET_PT만 소재에 맞게)"
+ },
+ "pitfalls": [
+  "#37 클리핑 묶음: 틀 선택 상태에서 만든 레이어는 묶음에 들어가 원 밖이 안 보임 → 사진 레이어 선택 후 진행",
+  "집중선이 너무 진하면 글자를 방해 → Screen 15~20%",
+  "제미나이 배경이 화면 크기(1024px)로 오면 215% 키움 — 어두운 배경·집중선에 묻혀 티가 덜 남. 주인공이 작으면 Real-ESRGAN",
+  "App.launch는 쓰기 폴더를 만들어 버림 → 지운 결과 폴더 경로로 다시 실행하지 않기"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/combo/out/이슈썸네일.png",
+  "match": "사용자와 함께 만든 새 형태 — 휠베어링 고장 증상과 교체 비용"
+ }
+}

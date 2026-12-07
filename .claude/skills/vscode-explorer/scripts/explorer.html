@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업창 탐색기</title>
+<style>
+:root {
+  --bg: #ffffff; --panel: #f6f7f9; --line: #e3e6ea; --text: #1f2328; --muted: #6a737d;
+  --hover: #eef3fb; --sel: #dbe8fb; --accent: #2f6fde; --chip: #eef0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1e1f22; --panel: #26282c; --line: #34373c; --text: #e6e7e9; --muted: #9aa0a6;
+          --hover: #2b3340; --sel: #2d4266; --accent: #6ea2ff; --chip: #303338; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 13px/1.45 "Segoe UI", "Malgun Gothic", sans-serif; }
+.app { display: grid; grid-template-rows: auto auto 1fr auto; height: 100vh; }
+.selbar { display: none; gap: 8px; align-items: center; padding: 6px 12px; flex-wrap: wrap;
+  background: var(--sel); border-bottom: 1px solid var(--line); }
+.selbar.on { display: flex; }
+#selMsg { color: var(--muted); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.danger { color: #c62828; border-color: #e5a3a3; }
+button.danger.armed { background: #c62828; color: #fff; border-color: #c62828; }
+td.chk, th.chk { width: 30px; padding-right: 0; }
+input[type=checkbox] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--accent); }
+tr.row.checked { background: var(--hover); }
+header { display: flex; gap: 8px; align-items: center; padding: 8px 12px;
+  border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+button { font: inherit; color: var(--text); background: var(--chip); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .4; cursor: default; }
+.roots { display: flex; gap: 4px; flex-wrap: wrap; }
+.roots button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.home .chk > input { visibility: hidden; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; order: 9; flex: 1 0 100%; font-size: 14px; }
+.crumbs .here { color: var(--muted); font-size: 12px; margin-right: 4px; }
+.crumbs a.cur { font-weight: 700; color: var(--accent); }
+.crumbs a { color: var(--text); text-decoration: none; padding: 2px 6px; border-radius: 4px; }
+.crumbs a:hover { background: var(--hover); }
+.crumbs span { color: var(--muted); }
+#q { margin-left: auto; width: 220px; max-width: 100%; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: inherit; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 0; min-height: 0; }
+main.preview-on { grid-template-columns: minmax(0, 1fr) minmax(320px, 45%); }
+.list { overflow: auto; min-height: 0; }
+table { width: 100%; border-collapse: collapse; }
+th { position: sticky; top: 0; background: var(--bg); text-align: left; font-weight: 600; color: var(--muted);
+  padding: 6px 10px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap; }
+th.num, td.num { text-align: right; }
+td { padding: 5px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.name { white-space: normal; word-break: break-all; }
+tr.row:hover { background: var(--hover); }
+tr.row.sel { background: var(--sel); }
+tr.row { cursor: default; }
+.ico { display: inline-block; width: 22px; text-align: center; margin-right: 4px; }
+.where { color: var(--muted); font-size: 12px; }
+.acts { opacity: 0; } tr.row:hover .acts, tr.row.sel .acts { opacity: 1; }
+.acts button { padding: 1px 7px; font-size: 12px; }
+.preview { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
+main:not(.preview-on) .preview { display: none; }
+.pv-head { display: flex; gap: 6px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.pv-head b { flex: 1; word-break: break-all; }
+.pv-body { flex: 1; overflow: auto; min-height: 0; }
+.pv-body img { max-width: 100%; display: block; margin: 0 auto; }
+.pv-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.pv-body pre { margin: 0; padding: 10px 12px; white-space: pre-wrap; word-break: break-all; font: 12px/1.5 Consolas, "D2Coding", monospace; }
+.pv-empty { padding: 20px; color: var(--muted); }
+footer { padding: 4px 12px; border-top: 1px solid var(--line); color: var(--muted); background: var(--panel); font-size: 12px; }
+@media (max-width: 700px) {
+  main.preview-on { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .preview { border-left: 0; border-top: 1px solid var(--line); }
+  .col-date { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button id="up" title="상위 폴더">↑ 위로</button>
+    <div class="roots" id="roots"></div>
+    <nav class="crumbs" id="crumbs"></nav>
+    <input id="q" type="search" placeholder="이 폴더 아래에서 이름 검색 (Enter)">
+  </header>
+  <div class="selbar" id="selbar">
+    <b id="selCount"></b>
+    <button id="copyBtn" class="primary"></button>
+    <button id="delBtn" class="danger">휴지통으로 삭제</button>
+    <button id="selShow">선택 목록</button>
+    <button id="selClear">선택 해제</button>
+    <span id="selMsg"></span>
+  </div>
+  <main id="main">
+    <div class="list"><table>
+      <thead><tr>
+        <th class="chk"><input type="checkbox" id="chkAll" title="이 목록 전체 선택"></th>
+        <th data-k="name">이름</th><th data-k="mtime" class="col-date">수정한 날짜</th>
+        <th data-k="size" class="num">크기</th><th></th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <aside class="preview">
+      <div class="pv-head"><b id="pvName"></b>
+        <button id="pvOpen">열기</button><button id="pvReveal">탐색기</button><button id="pvClose">✕</button></div>
+      <div class="pv-body" id="pvBody"></div>
+    </aside>
+  </main>
+  <footer id="status">불러오는 중…</footer>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const TEXT = new Set(".md .txt .py .ps1 .js .ts .json .yaml .yml .csv .css .log .ini .toml .bat .sh .xml .sql .tsx .jsx".split(" "));
+const OFFICE = new Set(".xlsx .xls .xlsm .csv .docx .doc .pptx .ppt".split(" "));
+const IMG = new Set(".png .jpg .jpeg .gif .webp .bmp .svg".split(" "));
+const ICON = { dir: "📁", ".pdf": "📕", ".xlsx": "📊", ".xls": "📊", ".csv": "📊", ".docx": "📘", ".doc": "📘", ".hwp": "📘", ".hwpx": "📘",
+  ".pptx": "📙", ".ppt": "📙", ".zip": "🗜️", ".7z": "🗜️", ".md": "📝", ".txt": "📝", ".html": "🌐", ".py": "🐍", ".mp4": "🎞️", ".mov": "🎞️", ".mp3": "🎵" };
+let state = { path: "", items: [], sortK: "name", sortDir: 1, sel: null, search: null };
+
+const fmtSize = n => n == null ? "" : n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(0) + " KB" : (n / 1048576).toFixed(1) + " MB";
+const fmtDate = t => { if (!t) return ""; const d = new Date(t * 1000), p = x => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const icon = it => it.dir ? ICON.dir : (IMG.has(it.ext) ? "🖼️" : ICON[it.ext] || "📄");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+
+async function api(url, body) {
+  const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Explorer": "1" }, body: JSON.stringify(body) } : {});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
+}
+
+async function load(path) {
+  state.search = null; $("#q").value = ""; closePreview();
+  $("#status").textContent = "불러오는 중…";
+  try {
+    const j = await api("/api/list?path=" + encodeURIComponent(path));
+    state.path = j.path; state.items = j.items;
+    render();
+  } catch (e) { $("#status").textContent = "열 수 없음: " + e.message; }
+}
+
+function crumbs() {
+  const parts = state.path ? state.path.split("/") : [];
+  let html = `<span class="here">현재 위치</span><a href="#" class="${parts.length ? "" : "cur"}">내 PC</a>`, acc = "";
+  for (const p of parts) { acc += (acc ? "/" : "") + p; html += `<span>›</span><a href="#${enc(acc)}" class="${acc === state.path ? "cur" : ""}">${esc(acc === p ? rootLabel(p) : p)}</a>`; }
+  if (state.search !== null) html += `<span>›</span><span>검색: “${esc(state.search)}”</span>`;
+  $("#crumbs").innerHTML = html; $("#up").disabled = !state.path && state.search === null;
+  $("#main").classList.toggle("home", !state.path);   // 맨 위(드라이브 목록)에서는 체크 없음
+  $("#q").disabled = !state.path;
+  $("#roots").innerHTML = roots.map(r => `<button data-r="${esc(r.path)}" title="${esc(r.where)}" class="${parts[0] === r.path ? "on" : ""}">${esc(r.name)}</button>`).join("") +
+    (start.path ? `<button data-r="${esc(enc(start.path))}" title="지금 VS Code 프로젝트 폴더">★ ${esc(start.name)}</button>` : "");
+}
+let roots = [], start = { path: "", name: "" };
+const rootLabel = k => (roots.find(r => r.path === k) || { name: k }).name;
+
+function render() {
+  crumbs();
+  const k = state.sortK, d = state.sortDir;
+  const items = [...state.items].sort((a, b) => (b.dir - a.dir) ||
+    (k === "name" ? a.name.localeCompare(b.name, "ko") * d : ((a[k] ?? -1) - (b[k] ?? -1)) * d));
+  document.querySelectorAll("th[data-k]").forEach(th => th.textContent = th.textContent.replace(/ [▲▼]$/, "") + (th.dataset.k === k ? (d > 0 ? " ▲" : " ▼") : ""));
+  $("#tb").innerHTML = items.map((it, i) => `<tr class="row${checked.has(it.path) ? " checked" : ""}" data-i="${i}">
+    <td class="chk"><input type="checkbox" ${checked.has(it.path) ? "checked" : ""}></td>
+    <td class="name"><span class="ico">${icon(it)}</span>${esc(it.name)}${it.where !== undefined ? `<div class="where">${esc(it.where || "/")}</div>` : ""}</td>
+    <td class="col-date">${fmtDate(it.mtime)}</td><td class="num">${fmtSize(it.size)}</td>
+    <td class="acts">${it.dir ? "" : `<button data-a="vscode" title="VS Code 작업창 탭에서 열기 (엑셀·워드도 보임)">작업창</button> <button data-a="open" title="기본 프로그램으로 열기">열기</button> `}<button data-a="reveal">탐색기</button></td></tr>`).join("");
+  state.view = items;
+  updateSel();
+  const nd = items.filter(x => x.dir).length;
+  $("#status").textContent = (state.search !== null ? `검색 결과 ${items.length}개${state.cut ? " (일부만 — 검색어를 좁혀 주세요)" : ""}` : `폴더 ${nd}개 · 파일 ${items.length - nd}개`) +
+    "  ·  한 번 클릭 = 미리보기, 두 번 클릭 = 폴더 열기 / 파일 기본 프로그램으로 열기";
+}
+
+function selectRow(tr) {
+  document.querySelectorAll("tr.sel").forEach(x => x.classList.remove("sel"));
+  tr.classList.add("sel"); state.sel = state.view[+tr.dataset.i];
+}
+
+function preview(it) {
+  if (it.dir) return closePreview();
+  $("#main").classList.add("preview-on"); $("#pvName").textContent = it.name;
+  const url = "/raw/" + enc(it.path), body = $("#pvBody");
+  if (IMG.has(it.ext)) body.innerHTML = `<img src="${url}" alt="">`;
+  else if (it.ext === ".pdf") pdfPreview(it, body);
+  else if (it.ext === ".html" || it.ext === ".htm") body.innerHTML = `<iframe src="${url}"></iframe>`;
+  else if (TEXT.has(it.ext)) {
+    if (it.size > 2e6) { body.innerHTML = `<div class="pv-empty">파일이 커서(${fmtSize(it.size)}) 미리보기를 생략합니다. 「열기」를 누르세요.</div>`; return; }
+    body.innerHTML = `<div class="pv-empty">읽는 중…</div>`;
+    fetch(url).then(r => r.text()).then(t => { if (state.sel === it) body.innerHTML = `<pre>${esc(t)}</pre>`; });
+  } else if (OFFICE.has(it.ext)) {
+    body.innerHTML = `<div class="pv-empty">엑셀·워드·파워포인트는 여기서 바로 못 봅니다.<br><br>
+      <button class="primary" id="pvVs">작업창 탭에서 열기</button> &nbsp; VS Code 탭으로 열려 기본 탐색기처럼 보입니다.</div>`;
+    $("#pvVs").onclick = () => act("vscode", it);
+  } else body.innerHTML = `<div class="pv-empty">이 형식은 미리보기가 없습니다. 「작업창」이나 「열기」를 누르세요.</div>`;
+}
+// PDF: 서버가 쪽마다 PNG 로 바꿔 준다. 처음 10쪽까지, 스크롤로 이어 봄
+async function pdfPreview(it, body) {
+  body.innerHTML = `<div class="pv-empty">PDF 쪽을 그리는 중…</div>`;
+  const src = n => `/api/pdfpage?path=${encodeURIComponent(it.path)}&n=${n}`;
+  try {
+    const r = await fetch(src(0)); if (!r.ok) throw new Error(r.status);
+    const pages = +r.headers.get("X-Pages") || 1, first = URL.createObjectURL(await r.blob());
+    if (state.sel !== it) return;
+    const shown = Math.min(pages, 10);
+    body.innerHTML = `<div class="where" style="padding:6px 10px">${pages}쪽${pages > 10 ? " (앞 10쪽만 — 전체는 「열기」)" : ""}</div>` +
+      Array.from({ length: shown }, (_, n) => `<img loading="lazy" style="margin-bottom:8px" src="${n ? src(n) : first}" alt="">`).join("");
+  } catch (e) { body.innerHTML = `<div class="pv-empty">PDF 미리보기 실패(${esc(String(e.message))}). 「열기」를 누르세요.</div>`; }
+}
+function closePreview() { $("#main").classList.remove("preview-on"); $("#pvBody").innerHTML = ""; }
+
+async function act(a, it) {
+  try { await api("/api/" + a, { path: it.path });
+    $("#status").textContent = ({ open: "기본 프로그램으로 열었습니다: ", vscode: "작업창 탭으로 열었습니다: ", reveal: "탐색기에서 보여 줍니다: " })[a] + it.name; }
+  catch (e) { $("#status").textContent = "실패: " + e.message; }
+}
+
+// ── 체크박스 선택 → 복사 (선택은 폴더를 옮겨 다녀도 유지) ──
+const checked = new Map();   // path -> item
+let copyLabel = "10_input";
+api("/api/config", {}).then(j => {
+  roots = j.roots; start = { path: j.start, name: j.start_name };
+  if (!location.hash && start.path) { history.replaceState(null, "", "#" + enc(start.path)); load(start.path); }   // 처음 열면 프로젝트 폴더에서 시작
+  else crumbs();
+  if (j.copy_label) copyLabel = j.copy_label; else $("#copyBtn").style.display = "none";   // 복사 대상이 없으면 버튼 숨김
+  updateSel(); }).catch(() => {});
+let lastSync = null;   // null = 새로 열면 빈 목록부터 알림 (옛 탭의 체크가 남아 있지 않게)
+function syncSel() {   // 체크 목록을 서버에 알려 둔다 → Claude 가 「체크한 것」을 알 수 있게
+  const paths = [...checked.keys()], key = paths.join("\n");
+  if (key === lastSync) return; lastSync = key;
+  api("/api/selection", { paths }).catch(() => { lastSync = null; });
+}
+function updateSel() {
+  syncSel();
+  const n = checked.size;
+  $("#selbar").classList.toggle("on", n > 0);
+  $("#selCount").textContent = `${n}개 선택`;
+  $("#copyBtn").textContent = `${copyLabel} 으로 복사`;
+  const v = state.view || [];
+  $("#chkAll").checked = v.length > 0 && v.every(it => checked.has(it.path));
+}
+function toggle(it, on) { on ? checked.set(it.path, it) : checked.delete(it.path); }
+$("#chkAll").addEventListener("change", e => { if (!state.path) return; (state.view || []).forEach(it => toggle(it, e.target.checked)); render(); });
+$("#selClear").onclick = () => { checked.clear(); $("#selMsg").textContent = ""; render(); };
+$("#selShow").onclick = () => { $("#selMsg").textContent = [...checked.keys()].join(", "); };
+$("#copyBtn").onclick = async () => {
+  const paths = [...checked.keys()]; if (!paths.length) return;
+  $("#copyBtn").disabled = true; $("#selMsg").textContent = "복사 중…";
+  try {
+    const j = await api("/api/copy", { paths });
+    let m = `복사 ${j.done.length}개 완료 → ${j.to}`;
+    if (j.skipped.length) m += ` · 같은 이름이 있어 건너뜀 ${j.skipped.length}개: ${j.skipped.join(", ")}`;
+    if (j.failed.length) m += ` · 실패: ${j.failed.join(", ")}`;
+    j.done_paths.forEach(p => checked.delete(p));
+    render(); $("#selbar").classList.add("on"); $("#selCount").textContent = `${checked.size}개 선택`;
+    $("#selMsg").textContent = m;
+  } catch (e) { $("#selMsg").textContent = "복사 실패: " + e.message; }
+  $("#copyBtn").disabled = false;
+};
+
+// 삭제: 첫 클릭 = 확인 상태(빨간 버튼에 개수 표시), 5초 안에 한 번 더 = 휴지통으로
+let delTimer = null;
+function disarm() { clearTimeout(delTimer); delTimer = null; const b = $("#delBtn"); b.classList.remove("armed"); b.textContent = "휴지통으로 삭제"; }
+$("#delBtn").onclick = async () => {
+  const items = [...checked.values()]; if (!items.length) return;
+  const b = $("#delBtn");
+  if (!b.classList.contains("armed")) {
+    b.classList.add("armed"); b.textContent = `한 번 더 누르면 ${items.length}개 삭제`;
+    $("#selMsg").textContent = "삭제할 것: " + items.map(x => x.path + (x.dir ? " (폴더 통째로)" : "")).join(", ");
+    delTimer = setTimeout(() => { disarm(); $("#selMsg").textContent = "삭제 취소됨"; }, 5000);
+    return;
+  }
+  disarm(); b.disabled = true; $("#selMsg").textContent = "휴지통으로 보내는 중…";
+  try {
+    const j = await api("/api/delete", { paths: items.map(x => x.path) });
+    j.done_paths.forEach(p => checked.delete(p));
+    let m = `휴지통으로 ${j.done.length}개 보냄`;
+    if (j.failed.length) m += ` · 실패: ${j.failed.join(", ")}`;
+    const r = await api("/api/list?path=" + encodeURIComponent(state.path));
+    if (state.search === null) state.items = r.items;
+    render(); $("#selbar").classList.add("on"); $("#selCount").textContent = `${checked.size}개 선택`; $("#selMsg").textContent = m;
+  } catch (e) { $("#selMsg").textContent = "삭제 실패: " + e.message; }
+  b.disabled = false;
+};
+
+$("#tb").addEventListener("click", e => {
+  const tr = e.target.closest("tr.row"); if (!tr) return;
+  if (e.target.matches("input[type=checkbox]")) {
+    const it = state.view[+tr.dataset.i]; toggle(it, e.target.checked);
+    tr.classList.toggle("checked", e.target.checked); updateSel(); return;
+  }
+  selectRow(tr); const it = state.sel, b = e.target.closest("button");
+  if (b) return act(b.dataset.a, it);
+  preview(it);
+});
+$("#tb").addEventListener("dblclick", e => {
+  const tr = e.target.closest("tr.row"); if (!tr || e.target.closest("button, input")) return;
+  const it = state.view[+tr.dataset.i];
+  if (it.dir) location.hash = enc(it.path); else act(OFFICE.has(it.ext) ? "vscode" : "open", it);
+});
+document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
+  if (state.sortK === th.dataset.k) state.sortDir *= -1; else { state.sortK = th.dataset.k; state.sortDir = th.dataset.k === "name" ? 1 : -1; }
+  render();
+}));
+$("#up").addEventListener("click", () => {
+  if (state.search !== null) return load(state.path);
+  location.hash = enc(state.path.split("/").slice(0, -1).join("/"));
+});
+$("#roots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (location.hash.slice(1) === b.dataset.r) load(decodeURIComponent(b.dataset.r)); else location.hash = b.dataset.r; });
+$("#q").addEventListener("keydown", async e => {
+  if (e.key === "Escape") return load(state.path);
+  if (e.key !== "Enter") return;
+  const w = $("#q").value.trim(); if (!w) return load(state.path);
+  $("#status").textContent = "검색 중…"; closePreview();
+  try { const j = await api(`/api/search?path=${encodeURIComponent(state.path)}&q=${encodeURIComponent(w)}`);
+    state.items = j.items; state.cut = j.cut; state.search = w; render(); }
+  catch (er) { $("#status").textContent = "검색 실패: " + er.message; }
+});
+$("#pvClose").onclick = closePreview;
+$("#pvOpen").onclick = () => state.sel && act("open", state.sel);
+$("#pvReveal").onclick = () => state.sel && act("reveal", state.sel);
+// 자동 새로고침: 3초마다 지금 폴더를 다시 읽어 바뀌었으면 다시 그린다(검색 중엔 안 함).
+// 없어진 파일은 체크 목록에서도 뺀다.
+const sig = items => items.map(i => i.name + "|" + i.size + "|" + i.mtime).sort().join("\n");
+setInterval(async () => {
+  if (state.search !== null || document.hidden) return;
+  try {
+    const j = await api("/api/list?path=" + encodeURIComponent(state.path));
+    if (j.path !== state.path || sig(j.items) === sig(state.items)) return;
+    const names = new Set(j.items.map(i => i.path));
+    for (const p of [...checked.keys()]) if (p.startsWith(state.path + "/") && !p.slice(state.path.length + 1).includes("/") && !names.has(p)) checked.delete(p);
+    state.items = j.items; render(); $("#selCount").textContent = `${checked.size}개 선택`;
+  } catch (e) {}
+}, 3000);
+window.addEventListener("hashchange", () => load(decodeURIComponent(location.hash.slice(1))));
+load(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>

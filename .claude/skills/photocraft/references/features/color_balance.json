@@ -1,0 +1,104 @@
+{
+ "id": "color_balance",
+ "name": "색상 균형 (따뜻하게·차갑게)",
+ "category": "feature",
+ "looks_like": [
+  "중간 영역 +22 / 0 / -29 = 음식 '따뜻하게'",
+  "광도 유지 켜기",
+  "형광등 푸른 기 잡을 때"
+ ],
+ "use_for": [
+  "음식·카페 사진",
+  "형광등 푸른 기",
+  "노을 느낌"
+ ],
+ "photoshop_menu": "이미지 > 조정 > 색상 균형(Ctrl+B) / 조정 레이어",
+ "what_it_does": "어두운·중간·밝은 영역별로 녹청↔빨강, 마젠타↔녹색, 노랑↔파랑을 옮김",
+ "source": [
+  {
+   "title": "[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)",
+   "url": "https://blog.naver.com/ithopenanum/220772079204"
+  },
+  {
+   "title": "음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)",
+   "url": "https://blog.naver.com/wnwnhani/220300242644"
+  },
+  {
+   "title": "포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)",
+   "url": "https://blog.naver.com/dolldolle/224240423728"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '활기' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224330489046"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '선택 색상' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224418580276"
+  },
+  {
+   "title": "2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)",
+   "url": "https://blog.naver.com/blueonme91/224450754730"
+  }
+ ],
+ "options": [
+  {
+   "name": "[색상 균형] 색조 균형 영역",
+   "meaning": "어두운 영역 / 중간 영역 / 밝은 영역 중 고쳐 줄 밝기대. 기본 중간 영역",
+   "typical_value": "중간 영역",
+   "from": "ithopenanum IMG11"
+  },
+  {
+   "name": "[색상 균형] 색상 레벨 (녹청↔빨강, 마젠타↔녹색, 노랑↔파랑)",
+   "meaning": "음식은 빨강·노랑 쪽으로 치우치게 하면 맛있어 보인다",
+   "typical_value": "+22 / 0 / -29 (햄버거) · +10 / 0 / -20 (피자, '보통 이 값을 중심으로')",
+   "from": "ithopenanum IMG11 · wnwnhani 본문"
+  },
+  {
+   "name": "[색상 균형] 광도 유지",
+   "meaning": "색을 바꿔도 밝기는 그대로",
+   "typical_value": "체크",
+   "from": "ithopenanum IMG11"
+  }
+ ],
+ "practice_lessons": [
+  "색상 균형: {midtones:[빨강+, 0, 파랑−]} = [녹청↔빨강, 마젠타↔녹색, 노랑↔파랑]. +22/0/−29가 음식 '따뜻하게'의 기준값",
+  "견본 값: shadows [10,0,-15] · midtones [35,0,-40] · highlights [8,0,-12] — 중간 영역만 +22/0/-29로는 변화가 약함. 세 영역 모두 같은 방향으로 조금씩",
+  "(11-26 값 키움) midtones [60,5,-65] + shadows [15,0,-25] + highlights [15,0,-20], preserveLuminosity — 확실히 따뜻해짐. [35,0,-40]은 줄인 카드에서 약함"
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.newAdjustmentLayer.curves",
+   "layer.newAdjustmentLayer.colorBalance",
+   "layer.newAdjustmentLayer.selectiveColor",
+   "layer.newAdjustmentLayer.vibrance",
+   "image.adjustments.curves",
+   "image.adjustments.colorBalance",
+   "image.adjustments.selectiveColor",
+   "image.adjustments.shadowsHighlights",
+   "image.adjustments.vibrance"
+  ],
+  "unsupported": [
+   "곡선 대화상자의 '자동'·'옵션(자동 색상 보정 알고리즘)' 버튼 — 대응 파라미터 없음(eyedropper로 검정/회색/흰색 점 지정은 가능)",
+   "곡선 '사전 설정'(대비 증가 등 프리셋 목록) — 없음, points로 직접",
+   "선택 색상 '사전 설정' 저장/불러오기 — 없음",
+   "어두운 영역/밝은 영역 조정 레이어 — Photoshop에도 없음(스마트 필터로 대신). PhotoCraft의 스마트 필터 적용 여부는 미확인",
+   "어두운 영역/밝은 영역 '기본값으로 저장' — 없음"
+  ]
+ },
+ "pitfalls": [
+  "음식 사진에 인물·풍경용 필터를 쓰면 오히려 맛없어 보임 — 빨강·노랑 쪽으로",
+  "색상 균형으로 빨강·노랑을 올리면 초록(피클·채소)까지 붉어짐 → 빨강 채널 곡선 또는 선택 색상 녹색 계열로 되돌림",
+  "어두운 영역/밝은 영역: 톤을 너무 올리면 전체가 뿌옇게 뜨고, 반경이 낮으면 경계가 보여 합성 티",
+  "채도(Saturation)를 크게 올리면 피부가 붉어지고 색이 뭉침 → 활기 먼저, 채도는 아주 살짝",
+  "선택 색상 '절대치'는 변화가 셈 — 기본은 상대치",
+  "PhotoCraft: image.adjustments.*는 픽셀을 직접 바꿈(되돌리기 어려움) → 되도록 layer.newAdjustmentLayer.*. shadowsHighlights는 조정 레이어가 없으니 layer.duplicate 사본에",
+  "PhotoCraft: 조정 레이어를 한 레이어에만 걸려면 clipToPrevious:true (recipes §7)"
+ ],
+ "from": "_묶음/color_correction_basics.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/color_balance.jpg",
+  "match": "색상 균형 중간톤 빨강+60·파랑-65 — 푸른 사진을 따뜻하게",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/70_보정기본_단계별.jpg"
+ }
+}

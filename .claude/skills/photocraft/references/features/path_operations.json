@@ -1,0 +1,108 @@
+{
+ "id": "path_operations",
+ "name": "패스 연산 (모양 빼기로 홈·구멍)",
+ "category": "feature",
+ "looks_like": [
+  "리본 끝 V홈 = 삼각형 빼기",
+  "쿠폰 좌우 반원 홈 = 원 빼기",
+  "점선 획으로 절취선"
+ ],
+ "use_for": [
+  "리본 띠 제목",
+  "쿠폰·티켓",
+  "구멍 뚫린 도형"
+ ],
+ "photoshop_menu": "도형 도구 옵션 막대 '패스 작업' — 모양 결합 / 전면 모양 빼기 / 교차 / 제외",
+ "what_it_does": "두 모양을 합치거나 빼서 새 모양을 만듦",
+ "source": [
+  {
+   "title": "포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법",
+   "url": "https://blog.naver.com/leeseok_place/224338354709"
+  },
+  {
+   "title": "[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)",
+   "url": "https://blog.naver.com/roundart/222205116530"
+  },
+  {
+   "title": "포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)",
+   "url": "https://blog.naver.com/shy6298/223879455000"
+  }
+ ],
+ "options": [
+  {
+   "name": "모양 결합 (Combine Shapes)",
+   "meaning": "새 모양을 기존 모양에 합침",
+   "typical_value": "Shift+드래그",
+   "from": "roundart · shy6298"
+  },
+  {
+   "name": "전면 모양 빼기 (Subtract Front Shape)",
+   "meaning": "기존 모양에서 새 모양 영역을 뺌 — 반원 홈·V자 홈",
+   "typical_value": "Alt+드래그",
+   "from": "roundart · shy6298"
+  },
+  {
+   "name": "모양 영역 교차 (Intersect Shape Areas)",
+   "meaning": "겹친 부분만 남김",
+   "typical_value": "Shift+Alt+드래그",
+   "from": "roundart · shy6298"
+  },
+  {
+   "name": "모양 오버랩 제외 (Exclude Overlapping Shapes)",
+   "meaning": "겹치지 않은 부분만 남김",
+   "typical_value": "-",
+   "from": "roundart"
+  },
+  {
+   "name": "모양 획 유형 (Stroke Type, 실선/점선)",
+   "meaning": "도형 테두리를 점선으로 — 쿠폰 절취선",
+   "typical_value": "점선 (간격 값은 튜토리얼에 없음)",
+   "from": "roundart 본문"
+  }
+ ],
+ "practice_lessons": [
+  "구멍·홈은 한 path 안 subpath에 op:'subtract' (리본 양 끝 V홈 = 삼각형 2개 빼기). 홈 삼각형은 본체보다 위아래로 크게 그려 찌꺼기 방지",
+  "기존 도형에 모양을 빼기: shape.create {kind:'ellipse', rect, addTo:본체 id, op:'subtract'} — 동작 확인(조사 때 '확인 필요'였던 것)",
+  "점선: shape.create {kind:'line', stroke:{width:3, dashes:[2,2], cap:'round'}} → 절취선"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "shape.edit",
+   "path.set",
+   "path.setOperation",
+   "path.mergeShapeComponents",
+   "path.toShape",
+   "edit.defineCustomShape",
+   "shape.presets.new",
+   "shape.presets.place",
+   "shape.presets.list",
+   "shape.presets.edit",
+   "layer.vectorMask.add",
+   "layer.vectorMask.fromPath",
+   "layer.vectorMask.edit",
+   "layer.vectorMask.info",
+   "layer.rasterize.vectorMask"
+  ],
+  "unsupported": [
+   "Shift/Alt 드래그 같은 대화형 연산 단축키 없음 — op 파라미터로 지정",
+   "다각형 도구 'Symmetric' 옵션 대응 파라미터 확인 못함(star는 rect 안 starRatio만)",
+   "사용자 정의 모양 '모양 피커'·대화상자 UI 없음 — 이름으로 place",
+   "벡터 마스크 '현재 패스'는 layer.vectorMask.fromPath/ add {name} 로 대응(지원)"
+  ]
+ },
+ "pitfalls": [
+  "구멍 subpath에 op를 안 주면 두 모양이 그냥 합쳐짐 — 감는 방향 반대로도 안 됨, \"op\":\"subtract\" 필수(recipes 10번)",
+  "벡터 마스크에 붙인 패스가 반대로(구멍) 나오면 패스 작업(연산)을 바꾼다(leeseok_place)",
+  "레이어 패널 마스크 버튼은 비트맵 마스크를 먼저 만든다 — 벡터만 필요하면 메뉴(=layer.vectorMask.add)",
+  "빈 벡터 마스크는 일반 마스크와 구분이 안 된다 — layer.vectorMask.info로 확인(leeseok_place)",
+  "모양 등록 전 path.mergeShapeComponents로 연산을 구워 두면 다른 앱/다른 크기에서 연산이 꼬이지 않음",
+  "등록할 땐 사용자 정의 모양 도구가 아니라 일반 도형 도구로 만든 모양을 선택한 상태(shy6298)"
+ ],
+ "from": "_묶음/vector_mask_custom_shape.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/path_operations.jpg",
+  "match": "리본 V홈·쿠폰 반원 홈·절취선"
+ }
+}

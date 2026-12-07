@@ -1,0 +1,97 @@
+{
+ "id": "warp_text",
+ "name": "문자 뒤틀기 (아치·깃발·부풀리기)",
+ "category": "feature",
+ "looks_like": [
+  "부채꼴 50 = 크게 휨, 아치 30 = 완만",
+  "깃발 = 물결, 돌출 = 가운데 커짐",
+  "휜 뒤 옆 요소와 겹치는지 확인"
+ ],
+ "use_for": [
+  "썸네일 제목 강조",
+  "로고형 제목",
+  "이벤트 문구"
+ ],
+ "photoshop_menu": "문자 도구 옵션 막대 '뒤틀어진 텍스트 만들기' 아이콘",
+ "what_it_does": "글자 레이어를 정해진 모양(부채꼴·아치·깃발·돌출 등 15종)으로 휨 — 글자는 계속 편집 가능",
+ "source": [
+  {
+   "title": "포토샵 기초 강좌 53 < 그려준 패스위에 자유롭게 폰트,글쓰기 > (펜 물결·원형 도형 위 글쓰기)",
+   "url": "https://blog.naver.com/designgoood/90092574759"
+  },
+  {
+   "title": "포토샵 글자 왜곡 자유자재로! Warp Text 설정값 완벽 가이드 (텍스트 뒤틀기 대화상자 + 15개 스타일 결과)",
+   "url": "https://blog.naver.com/dreamdestar2/223446301607"
+  },
+  {
+   "title": "Adobe Community — Typing in a circle / text flip (위·아래 글자를 다른 패스로, 드래그로 뒤집기, 기준선 이동)",
+   "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/typing-in-a-circle/m-p/9466920"
+  },
+  {
+   "title": "Adobe Help — Warp and unwarp text",
+   "url": "https://helpx.adobe.com/lv/photoshop/desktop/text-typography/text-on-paths-shapes/warp-and-unwarp-text.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "텍스트 뒤틀기 > 스타일",
+   "meaning": "부채꼴(Arc) · 아래 부채꼴(Arc Lower) · 위 부채꼴(Arc Upper) · 아치(Arch) · 돌출(Bulge) · 아래가 넓은 조개(Shell Lower) · 위가 넓은 조개(Shell Upper) · 깃발(Flag) · 파형(Wave) · 물고기(Fish) · 상승(Rise) · 어안(Fisheye) · 부풀리기(Inflate) · 양쪽 누르기(Squeeze) · 비틀기(Twist) — 15개",
+   "typical_value": "아치형 제목 = 부채꼴(글자 높이 유지하며 휨) 또는 아치(아래쪽도 함께 휨)",
+   "from": "dreamdestar2 스타일별 결과 이미지"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 가로 / 세로",
+   "meaning": "휘는 축 방향",
+   "typical_value": "가로",
+   "from": "dreamdestar2 대화상자 스크린샷"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 구부리기 (Bend)",
+   "meaning": "휘는 정도 -100~+100%. +는 위로 볼록, -는 아래로 볼록",
+   "typical_value": "+50% (대화상자 기본·튜토리얼 예시)",
+   "from": "dreamdestar2 대화상자 스크린샷"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 가로 왜곡 / 세로 왜곡 (Horizontal/Vertical Distortion)",
+   "meaning": "원근처럼 한쪽을 크게/작게(-100~+100%)",
+   "typical_value": "0% / 0%",
+   "from": "dreamdestar2 대화상자 스크린샷"
+  }
+ ],
+ "practice_lessons": [
+  "문자 뒤틀기: type.warpText {style, bend} — arc 50은 크게 휨, arch 30은 완만, flag는 물결, bulge는 가운데가 커짐. 글자는 계속 편집 가능(텍스트 레이어 유지)",
+  "뒤틀기 arc는 위로 솟아 옆 요소와 겹칠 수 있음 → 휜 뒤 bounds로 다시 배치"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "path.set",
+   "type.create",
+   "type.attachToPath",
+   "type.setPathPlacement",
+   "type.setStyle",
+   "type.warpText",
+   "type.createWorkPath",
+   "type.convertToShape"
+  ],
+  "unsupported": [
+   "문자 도구 커서로 패스를 클릭하는 동작은 없음 — attachToPath의 at/start 좌표로 대신",
+   "패스 선택 도구로 글자를 드래그하는 대화형 조작은 없음 — setPathPlacement start/end/flip 수치로",
+   "Photoshop 자체에도 Illustrator식 '패스 위 문자 옵션(정렬 기준 Ascender 등)'은 없음(Adobe Community) — PhotoCraft도 해당 파라미터 없음"
+  ]
+ },
+ "pitfalls": [
+  "원형 도구를 '모양' 모드로 그리면 칠 레이어가 생김 — 글자용 원은 칠·획 없음(designgoood: 칠 없는 모드)",
+  "원 패스의 시작점·방향 때문에 글자가 엉뚱한 곳에서 시작 — at 좌표로 12시를 지정",
+  "아래 글자를 같은 원에 붙이면 거꾸로 뒤집혀 읽힘 — flip + 기준선 이동 또는 별도 원",
+  "문자 레이어를 선택하지 않으면 패스가 안 보임 — 정상(designgoood)",
+  "Adobe 도움말 기억: 가짜 굵게(Faux Bold) 서식이 있거나 윤곽 데이터 없는 비트맵 글꼴은 뒤틀 수 없음 — 웹 확인 못함(helpx 403). PhotoCraft에서는 weight로 굵기 지정",
+  "뒤틀기는 레이어 단위 — 글자 일부만 휘게 할 수 없음"
+ ],
+ "from": "_묶음/type_on_path_warp_text.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/warp_text.jpg",
+  "match": "부채꼴·아치·깃발·돌출"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "no": 3,
+ "id": "object_cast_shadow_minimal",
+ "name": "단색 배경 위 물체 + 드리운 그림자 (미니멀 강좌형)",
+ "category": "composite",
+ "looks_like": [
+  "단색(주황 등) 배경에 오려낸 물체 하나(과일·제품)",
+  "물체 뒤로 비스듬히 눕힌 부드러운 그림자 + 바닥 닿는 곳 진한 접지 그림자",
+  "얇은 흰 사각 테두리 선",
+  "가운데 흰 가는 손글씨/둥근 글자를 띄어쓰기 넓게 세로 3줄"
+ ],
+ "use_for": [
+  "강좌·방법 글 썸네일",
+  "제품 소개 미니멀 썸네일"
+ ],
+ "source": [
+  {
+   "title": "자체 제작(PhotoCraft 학습) 2026-11-23",
+   "url": ""
+  }
+ ],
+ "base_canvas": [
+  1080,
+  1080
+ ],
+ "key_idea": "그림자 = 물체 복제 → 검정 채우기(투명 유지) → quad로 바닥에 눕힘 → 흐림 → Multiply 38%. 접지 그림자 = 바닥 타원 선택 feather 14 검정 Multiply 55%.",
+ "photoshop_original": null,
+ "photocraft": {
+  "example": null,
+  "recipes": [
+   "recipes.md §4 (b)드리운 그림자 (c)접지 그림자",
+   "§7 반투명 덮개"
+  ],
+  "steps": [
+   {
+    "do": "물체 오려 넣기(픽셀 확정)",
+    "cmd": "app.bring",
+    "params": {
+     "cutout": true,
+     "apply_mask": true
+    }
+   },
+   {
+    "do": "드리운 그림자",
+    "cmd": "edit.transform",
+    "params": {
+     "quad": "[[L+430,B-330],[R+430,B-330],[R,B],[L,B]]"
+    },
+    "note": "복제→edit.fill 검정 preserveTransparency→quad→gaussianBlur 9→Multiply 0.38. 빛이 왼쪽 위면 그림자는 오른쪽 위로"
+   },
+   {
+    "do": "접지 그림자",
+    "cmd": "select.rect",
+    "params": {
+     "ellipse": true,
+     "feather": 14
+    },
+    "note": "바닥 닿는 곳 얇은 타원 → 검정 → Multiply 0.55"
+   },
+   {
+    "do": "흰 테두리 선",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "rect",
+     "fill": null,
+     "stroke": {
+      "width": 4,
+      "color": "#FFFFFF"
+     }
+    }
+   },
+   {
+    "do": "세로 3줄 글자",
+    "cmd": "type.create",
+    "params": {
+     "font": "NanumBarunpen",
+     "size": 150,
+     "color": "#FFFFFF",
+     "align": "center",
+     "leading": 180
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "그림자 방향은 소재 사진의 빛 방향과 반대로"
+ ],
+ "verified": {
+  "date": "2026-11-23",
+  "result": "docs/30.output/31.posts/images/20261123_파인애플/썸네일_포토샵그림자.jpg",
+  "match": "사용자 확인 완료"
+ }
+}

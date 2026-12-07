@@ -1,0 +1,1513 @@
+[
+ {
+  "no": 1,
+  "id": "surprised_phone_composite",
+  "name": "놀란 사람 + 휴대폰 합성 (풍경 배경, 화면 속 사진)",
+  "category": "composite",
+  "looks_like": [
+   "풍경(초원·노을) 배경 한 장 위에 옆모습으로 놀란 사람(입 벌림)을 오려 붙임",
+   "사람이 들거나 손에 든 휴대폰 화면 안에 배경과 같은/다른 사진이 들어가 있음",
+   "비스듬히 기운 금색(노랑+갈색 테두리) 외침 글자 '이게 진짜 된다고?!'",
+   "16:9 가로, 사람은 한쪽 끝에 크게 잘려 들어감"
+  ],
+  "file": "surprised_phone_composite.json",
+  "verified": true,
+  "preview": "previews1200/surprised_phone_composite.jpg"
+ },
+ {
+  "no": 2,
+  "id": "desk_flatlay_polaroid",
+  "name": "책상 위 플랫레이 (폴라로이드·포스트잇·테이프 라벨·형광펜 제목)",
+  "category": "composite",
+  "looks_like": [
+   "나무 책상을 위에서 내려다본 사진 배경(종이·동전·컵 등 소품)",
+   "흰 테두리 폴라로이드 사진이 비스듬히 놓이고 그림자",
+   "노랑/분홍 포스트잇에 손글씨",
+   "마스킹테이프 같은 베이지 띠 위 작은 라벨 글자",
+   "굵은 검정 제목 뒤로 노란 형광펜 줄, 제목 주변 밝은 번짐(가독성)"
+  ],
+  "file": "desk_flatlay_polaroid.json",
+  "verified": true,
+  "preview": "previews1200/desk_flatlay_polaroid.jpg"
+ },
+ {
+  "no": 3,
+  "id": "object_cast_shadow_minimal",
+  "name": "단색 배경 위 물체 + 드리운 그림자 (미니멀 강좌형)",
+  "category": "composite",
+  "looks_like": [
+   "단색(주황 등) 배경에 오려낸 물체 하나(과일·제품)",
+   "물체 뒤로 비스듬히 눕힌 부드러운 그림자 + 바닥 닿는 곳 진한 접지 그림자",
+   "얇은 흰 사각 테두리 선",
+   "가운데 흰 가는 손글씨/둥근 글자를 띄어쓰기 넓게 세로 3줄"
+  ],
+  "file": "object_cast_shadow_minimal.json",
+  "verified": true,
+  "preview": "previews1200/object_cast_shadow_minimal.jpg"
+ },
+ {
+  "no": 4,
+  "id": "info_card_grid",
+  "name": "정보형 카드 2×2 + 인물 (네 가지 체크리스트)",
+  "category": "composite",
+  "looks_like": [
+   "왼쪽 위 아주 굵은 남색 제목",
+   "노란 알약(둥근 띠) 부제 + 옆에 짧은 강조선(불꽃선)",
+   "민트색 둥근 카드 2×2, 카드마다 선 아이콘 + 짧은 이름",
+   "오른쪽 인물 사진(왼쪽은 벽색으로 페이드), 모서리 원/물결 도형"
+  ],
+  "file": "info_card_grid.json",
+  "verified": true,
+  "preview": "previews1200/info_card_grid.jpg",
+  "learn": {
+   "role": "레시피",
+   "note": "배치·레이아웃 레시피. 포토샵 기능 학습으로는 약함"
+  }
+ },
+ {
+  "no": 5,
+  "id": "fabric_label",
+  "name": "바느질 천 이름표 (삼베 질감 + 점선 바느질)",
+  "category": "texture",
+  "looks_like": [
+   "갈색·황토색 천(삼베·캔버스) 질감의 라벨/패치",
+   "가장자리가 지우개로 깎은 듯 불규칙, 주황빛 테두리",
+   "안쪽에 크림색 점선 바느질(실처럼 약간 입체)",
+   "글자가 천에 찍힌 듯 질감이 비침",
+   "아래로 노이즈 섞인 부드러운 그림자"
+  ],
+  "file": "fabric_label.json",
+  "verified": true,
+  "preview": "previews1200/fabric_label.jpg"
+ },
+ {
+  "no": 6,
+  "id": "text_neon",
+  "name": "네온사인 글자 (보라·분홍 빛 번짐, 어두운 배경)",
+  "category": "text",
+  "looks_like": [
+   "아주 어두운 남보라·검정 배경(벽돌 질감이 살짝 비치기도) 위 글자",
+   "글자 속(가운데)이 거의 흰색에 가깝게 밝고, 가장자리로 갈수록 분홍·보라색",
+   "글자 둘레로 같은 색 빛이 넓게 번짐(2겹: 가까운 진한 빛 + 먼 옅은 빛)",
+   "유리관처럼 가는 하이라이트 줄이 글자 가운데를 따라감",
+   "얇은 손글씨·라인 글꼴일수록 네온관 느낌이 강함"
+  ],
+  "file": "text_neon.json",
+  "verified": true,
+  "preview": "previews1200/text_neon.jpg"
+ },
+ {
+  "no": 7,
+  "id": "text_gold",
+  "name": "금색 입체 글자 (금속 광택 + 두께감)",
+  "category": "text",
+  "looks_like": [
+   "글자 면이 노랑~황토~진갈색으로 위아래 띠처럼 바뀌는 금속 그라데이션",
+   "글자 가장자리가 둥글게 부풀어 보이고 밝은 하이라이트 띠가 있음(경사·엠보스 큼)",
+   "글자 뒤로 살짝 좁고 어두운 금속 '옆면'이 한 겹 더 보여 두께감",
+   "어두운(검정·짙은 패턴) 배경, 아래로 짧고 진한 그림자",
+   "축하·프리미엄·VIP·랭킹 느낌"
+  ],
+  "file": "text_gold.json",
+  "verified": true,
+  "preview": "previews1200/text_gold.jpg"
+ },
+ {
+  "no": 8,
+  "id": "text_thumbnail_multistroke",
+  "name": "유튜브 썸네일식 굵은 글자 (여러 겹 테두리 + 딱딱한 그림자)",
+  "category": "text",
+  "looks_like": [
+   "아주 굵은 고딕 글자(노랑·흰색·빨강)가 화면을 크게 차지",
+   "글자 둘레에 색이 다른 테두리가 2~3겹(예: 안쪽 검정, 바깥 흰색 또는 바깥 노랑)",
+   "테두리 사이에 배경이 비치는 얇은 틈이 있는 경우도 있음(스티커 느낌)",
+   "오른쪽 아래로 번짐 없이 딱 잘린 진한 그림자(덩어리 그림자)",
+   "사진·인물 위에 얹혀도 작은 화면에서 또렷이 읽힘"
+  ],
+  "file": "text_thumbnail_multistroke.json",
+  "verified": true,
+  "preview": "previews1200/text_thumbnail_multistroke.jpg"
+ },
+ {
+  "no": 9,
+  "id": "text_long_shadow",
+  "name": "롱 섀도우 글자 (45° 대각선으로 길게 뻗은 평면 그림자)",
+  "category": "text",
+  "looks_like": [
+   "흰 글자에서 오른쪽 아래 45° 방향으로 길게 뻗은 그림자 띠(플랫 디자인)",
+   "그림자는 흐림 없이 딱딱한 모서리, 글자 모양 그대로 비스듬히 늘어난 기둥",
+   "그림자가 멀어질수록 옅어지며(검정→투명) 배경색에 녹아듦",
+   "단색 배경(빨강·파랑·민트 등) 또는 둥근 사각 카드 위, 그림자가 카드 밖으로는 안 나감(클리핑)",
+   "아이콘·플랫 UI 풍"
+  ],
+  "file": "text_long_shadow.json",
+  "verified": true,
+  "preview": "previews1200/text_long_shadow.jpg"
+ },
+ {
+  "no": 10,
+  "id": "text_retro_3d",
+  "name": "레트로 3D 입체 글자 (색 글자 + 회색 돌출 옆면)",
+  "category": "text",
+  "looks_like": [
+   "앞면은 선명한 색(빨강 #f65252 등) 글자 + 얇은 흰 테두리",
+   "글자 바로 뒤 아래쪽으로 밝은 회색 두께(돌출 옆면)가 붙어 있어 블록/스티커처럼 두꺼움",
+   "옆면 모서리가 각지게 깎여(Chisel) 빛·그늘 면이 나뉨",
+   "옆면 아래로 짧은 그림자가 여러 겹(가까이 진하고 멀리 옅게)",
+   "민트·파스텔 원형 그라데이션 배경, 장난감·복고 느낌"
+  ],
+  "file": "text_retro_3d.json",
+  "verified": true,
+  "preview": "previews1200/text_retro_3d.jpg"
+ },
+ {
+  "no": 11,
+  "id": "clothesline_hanging_photos",
+  "name": "벽돌벽 빨랫줄에 매단 사진 (매듭·흰 테두리 사진·피규어 배치)",
+  "category": "composite",
+  "looks_like": [
+   "흰색/연회색 벽돌벽 + 아래쪽 알록달록 나무 바닥 배경",
+   "벽 위쪽을 가로지르는 처진 곡선 빨랫줄(푸른 회색, 꼬인 밧줄 질감, 아래로 부드러운 그림자)",
+   "줄에 묶인 작은 매듭(고리 모양) 아래로 흰 테두리 사진 2~3장이 비스듬히 매달림",
+   "사진 위쪽 가운데에 매듭이 지나가는 작은 구멍(벽이 비쳐 보임)",
+   "사진마다 오른쪽 아래로 퍼지는 그림자, 바닥엔 피규어·화분이 서 있고 발밑이 어둡게 눌림",
+   "벽 위에 속이 빈(테두리만 있는) 회색 글자"
+  ],
+  "file": "clothesline_hanging_photos.json",
+  "verified": true,
+  "preview": "previews1200/clothesline_hanging_photos.jpg"
+ },
+ {
+  "no": 12,
+  "id": "outline_hollow_text",
+  "name": "속이 빈 테두리 글자 (Fill 0% + Stroke)",
+  "category": "text",
+  "looks_like": [
+   "글자 안쪽이 투명해서 뒤 배경(벽돌·사진)이 그대로 비침",
+   "글자 윤곽만 회색/흰색 선으로 또렷하게 남음",
+   "배경 위에 스텐실·네온 간판처럼 얹힌 가벼운 제목"
+  ],
+  "file": "outline_hollow_text.json",
+  "verified": true,
+  "preview": "previews1200/outline_hollow_text.jpg",
+  "learn": {
+   "role": "응용",
+   "core": 8,
+   "note": "획 여러 겹과 같은 기능. 새로 배우는 것은 '칠 0% + 획' 개념 하나"
+  }
+ },
+ {
+  "no": 13,
+  "id": "coin_3d_button_icon",
+  "name": "동전처럼 두께 있는 입체 원형 버튼 아이콘 (그라데이션 + 뒤로 밀린 복제 원)",
+  "category": "shape",
+  "looks_like": [
+   "어두운 회색 배경, 오른쪽 위 구석에서 흰빛이 퍼지는 원형 그라데이션 조명",
+   "진한 색(초록·분홍·파랑) 원형 버튼: 오른쪽 위가 어둡고 왼쪽 아래가 밝은 대각선 그라데이션",
+   "버튼 오른쪽 위로 살짝 비어져 나온 초승달 모양 옆면(두께) — 가운데가 밝은 하이라이트, 위아래가 어두움",
+   "버튼 왼쪽 아래로 크고 흐린 검은 그림자",
+   "가운데에 블로그·카톡·유튜브 같은 로고, 로고에도 같은 방향의 어둑한 음영",
+   "여러 버튼이 흩어져 있는 SNS 아이콘 세트"
+  ],
+  "file": "coin_3d_button_icon.json",
+  "verified": true,
+  "preview": "previews1200/coin_3d_button_icon.jpg"
+ },
+ {
+  "no": 14,
+  "id": "rain_glass_written_text",
+  "name": "비 오는 날 김 서린 유리창에 손가락으로 쓴 글씨 (오버레이 블렌드 + 리퀴파이 흘러내림)",
+  "category": "composite",
+  "looks_like": [
+   "빗방울·물줄기가 맺힌 뿌연 유리창 너머로 풍경(해·산·바다)이 흐릿하게 비침",
+   "유리 위에 손가락으로 쓴 듯한 손글씨 '사랑해'와 하트 — 글자 속으로 물방울 질감이 그대로 보임",
+   "글자·하트 끝이 빗물처럼 아래로 가늘게 흘러내림",
+   "앞쪽(창틀 쪽)에 화분·다육이 같은 소품이 또렷하게 서 있음",
+   "전체적으로 회색·푸른빛, 감성적인 비 오는 날 분위기"
+  ],
+  "file": "rain_glass_written_text.json",
+  "verified": true,
+  "preview": "previews1200/rain_glass_written_text.jpg"
+ },
+ {
+  "no": 15,
+  "id": "cylinder_product_3d",
+  "name": "포토샵 2D로 그린 3D 원통 제품 (타원 반복 복제 + 그라데이션 오버레이)",
+  "category": "shape",
+  "looks_like": [
+   "연한 하늘색(민트) 배경, 오른쪽 위가 하얗게 밝음",
+   "세로로 선 원통형 제품(립밤·보조배터리 같은 모양): 회색 위·아래 몸통 + 가운데 좁은 색 띠(주황/초록)",
+   "몸통 윗면은 조금 더 진한 회색 타원, 띠 위·아래로 얇은 회색 테 링",
+   "몸통 왼쪽이 어둡고 가운데~오른쪽이 밝은 세로 명암(원통 음영)",
+   "몸통에 세로로 쓴 글자('김c의 3D그래픽', PHOTOSHOP, blog)와 아래 칸 큰 숫자 '01'",
+   "발밑 왼쪽으로 퍼진 흐린 청록 그림자, 같은 제품이 색만 바뀌어 두 개 나란히"
+  ],
+  "file": "cylinder_product_3d.json",
+  "verified": true,
+  "preview": "previews1200/cylinder_product_3d.jpg"
+ },
+ {
+  "no": 16,
+  "id": "water_droplets",
+  "name": "이슬 물방울 (투명한 물방울을 사진 위에)",
+  "category": "photo",
+  "looks_like": [
+   "나뭇잎·유리·과일 사진 위에 맺힌 동그란 투명 물방울 여러 개(크기 제각각, 일부는 타원으로 눌림)",
+   "물방울 안쪽은 바탕 색이 비치되 한쪽(왼쪽 위)은 밝고 반대쪽(오른쪽 아래)은 어둡게 그라데이션",
+   "물방울 가장자리 한쪽에 작고 또렷한 흰 점 하이라이트(반사광) 하나",
+   "물방울 오른쪽 아래로 짧고 흐릿한 그림자가 잎 위에 떨어짐",
+   "물방울 아래 잎맥이 렌즈처럼 살짝 부풀어 휘어 보임(굴절)"
+  ],
+  "file": "water_droplets.json",
+  "verified": true,
+  "preview": "previews1200/water_droplets.jpg"
+ },
+ {
+  "no": 17,
+  "id": "sky_clouds_replace",
+  "name": "하늘 바꾸고 뭉게구름 얹기 (구름 브러시)",
+  "category": "background",
+  "looks_like": [
+   "풍경 사진의 하늘이 균일하고 짙은 청색(약간 청록 기운의 #126BA0 근처) 단색에 가까움",
+   "그 위에 하얀 뭉게구름(적운) 덩어리가 위쪽 절반에 띄엄띄엄, 아래쪽은 회청색 그늘",
+   "구름마다 불투명도가 달라 멀리 있는 건 반투명하게 하늘에 녹아듦",
+   "지평선(나무줄·건물) 경계는 원래 사진 그대로 또렷",
+   "실제 사진보다 하늘 색이 진하고 단정해 '보정한 풍경' 느낌"
+  ],
+  "file": "sky_clouds_replace.json",
+  "verified": true,
+  "preview": "previews1200/sky_clouds_replace.jpg"
+ },
+ {
+  "no": 18,
+  "id": "sparkle_dust_trail",
+  "name": "반짝이 가루 빛내림 (흩뿌린 금빛 점 + 광채)",
+  "category": "light",
+  "looks_like": [
+   "작은 금빛·노란 점들이 물체(커피잔 등) 위로 위로 흩어지며 피어오르는 줄기 모양",
+   "점 크기가 제각각(큰 점 몇 개, 작은 점 다수), 점마다 주변이 주황빛으로 번지며 빛남",
+   "아래(물체 쪽)는 점이 빽빽하고 위로 갈수록 성기고 가늘어짐",
+   "어두운 배경(갈색·남색)에서 점이 밝게 '타는' 느낌(Color Dodge 특유의 쨍함)",
+   "글자 위에도 같은 점이 몇 줄 흩뿌려진 경우가 많음"
+  ],
+  "file": "sparkle_dust_trail.json",
+  "verified": true,
+  "preview": "previews1200/sparkle_dust_trail.jpg"
+ },
+ {
+  "no": 19,
+  "id": "product_spotlight_glow",
+  "name": "제품 스포트라이트 연출 (뒷광 + 접지 그림자 + 안쪽 발광 + 김)",
+  "category": "composite",
+  "looks_like": [
+   "단색 어두운 배경(갈색·와인색 등) 위에 누끼 딴 물체 하나(커피잔 등)가 한쪽에 놓임",
+   "물체 뒤 위쪽 배경만 둥글게 밝아져 은은한 스포트라이트처럼 보임(가장자리 부드러움)",
+   "물체 바로 아래 납작한 타원형 검은 그림자가 흐릿하게 깔림",
+   "컵 속 음료가 안에서 빛나는 듯 쨍한 주황·빨강으로 타오름(Color Dodge)",
+   "컵 위로 반투명 흰 김(연기)이 흐릿하게 피어오름, 옆에 장식 글자"
+  ],
+  "file": "product_spotlight_glow.json",
+  "verified": true,
+  "preview": "previews1200/product_spotlight_glow.jpg"
+ },
+ {
+  "no": 20,
+  "id": "shape_window_photo",
+  "name": "모양 창으로 사진 보여주기 (하트·원 레이어마스크)",
+  "category": "composite",
+  "looks_like": [
+   "흰색(또는 단색) 바탕에 사진이 하트·원 같은 모양 안에만 보임(모양 밖은 바탕색)",
+   "모양 가장자리는 또렷한 벡터 윤곽, 사진은 모양 안에서 잘려 있음",
+   "여러 모양(하트+원)이 겹쳐 사진의 다른 부분이 각각 드러나기도 함",
+   "모양 테두리·그림자는 없거나 아주 약함"
+  ],
+  "file": "shape_window_photo.json",
+  "verified": true,
+  "preview": "previews1200/shape_window_photo.jpg",
+  "learn": {
+   "role": "응용",
+   "core": 41,
+   "note": "클리핑 마스크와 같은 기능(모양만 다름)"
+  }
+ },
+ {
+  "no": 21,
+  "id": "color_pop_desaturate",
+  "name": "부분 흑백 / 컬러 포인트 (조정 레이어 + 마스크)",
+  "category": "photo",
+  "looks_like": [
+   "사진 속 한 대상(꽃·사람·물건)만 흑백이고 주변은 컬러 — 또는 그 반대(대상만 컬러, 주변 흑백 = 컬러 포인트)",
+   "흑백/컬러 경계가 대상 윤곽을 정확히 따라감",
+   "흑백 부분도 명암·디테일은 그대로(채도만 0)",
+   "자연스러운 원본 사진에 시선이 한 곳으로 쏠림"
+  ],
+  "file": "color_pop_desaturate.json",
+  "verified": true,
+  "preview": "previews1200/color_pop_desaturate.jpg"
+ },
+ {
+  "no": 22,
+  "id": "recolor_object",
+  "name": "옷·물건 색 바꾸기 (Replace Color)",
+  "category": "photo",
+  "looks_like": [
+   "사진 속 옷·모자·소품의 색만 자연스럽게 다른 색(예: 빨강→겨자, 갈색→짙은 초록, 회색→초록)",
+   "니트 결·주름·그림자 명암은 그대로 살아 있음(덧칠한 느낌 없음)",
+   "피부·배경·머리카락 색은 원본 그대로",
+   "가장자리 털·술(fringe) 끝까지 색이 따라 바뀜"
+  ],
+  "file": "recolor_object.json",
+  "verified": true,
+  "preview": "previews1200/recolor_object.jpg"
+ },
+ {
+  "no": 23,
+  "id": "text_highlighter",
+  "name": "형광펜 강조 글자 (단어 뒤 노란 띠)",
+  "category": "text",
+  "looks_like": [
+   "검정·진한 글자 중 한 단어/구절 뒤에만 노란(또는 형광 분홍·연두) 띠",
+   "띠가 글자 높이 전체 또는 아래 절반만 덮음(밑줄형 형광펜)",
+   "띠 끝이 살짝 비뚤거나 기울어 손으로 칠한 느낌인 경우도 있음",
+   "띠 아래 글자가 그대로 선명(띠가 글자 뒤에 있음)",
+   "흰 배경·노트·카드뉴스 스타일"
+  ],
+  "file": "text_highlighter.json",
+  "verified": true,
+  "preview": "previews1200/text_highlighter.jpg",
+  "learn": {
+   "role": "레시피",
+   "note": "도형 띠 + 글자 배치 레시피. 새 기능 없음"
+  }
+ },
+ {
+  "no": 24,
+  "id": "text_pressed_emboss",
+  "name": "눌린(음각) / 튀어나온(양각) 글자 — 종이·배경에 찍힌 느낌",
+  "category": "text",
+  "looks_like": [
+   "글자가 따로 색이 없고 배경과 같은 색·질감 — 모양만 그늘과 빛으로 보임",
+   "음각: 글자 안쪽 위 가장자리에 그늘, 아래 가장자리에 가는 흰 하이라이트 → 파인 홈",
+   "양각: 글자 바깥 둘레가 부풀고 아래로 옅은 그림자 → 도장처럼 솟음",
+   "대비가 낮고 고급스러운 톤(민트·크림·회색 단색 배경)",
+   "명함·청첩장·레터프레스 인쇄물 느낌"
+  ],
+  "file": "text_pressed_emboss.json",
+  "verified": true,
+  "preview": "previews1200/text_pressed_emboss.jpg"
+ },
+ {
+  "no": 25,
+  "id": "sticker_diecut",
+  "name": "스티커 효과 (누끼 + 흰 테두리 다이컷 + 그림자)",
+  "category": "shape",
+  "looks_like": [
+   "누끼 딴 물건·인물·글자 바깥으로 균일한 두께의 흰 테두리가 둘러져 있음",
+   "흰 테두리 모양이 원래 윤곽을 따라 둥글게 부풀어 있음(구멍·좁은 틈은 메워짐)",
+   "배경 위에 살짝 떠 있는 듯 오른쪽 아래로 부드러운 회색 그림자",
+   "글자 스티커는 굵고 둥근 폰트 + 노랑·주황 같은 쨍한 색",
+   "(선택) 한쪽 모서리가 접혀 들려 있고 접힌 뒷면이 회색/어두운 톤"
+  ],
+  "file": "sticker_diecut.json",
+  "verified": true,
+  "preview": "previews1200/sticker_diecut.jpg"
+ },
+ {
+  "no": 26,
+  "id": "torn_paper",
+  "name": "찢어진 종이 (사진 일부를 찢어낸 흰 종이 가장자리)",
+  "category": "composite",
+  "looks_like": [
+   "사진의 한쪽이 손으로 찢긴 듯 들쭉날쭉한 경계로 잘려 있음",
+   "찢긴 경계를 따라 얇은(5px 안팎) 불규칙한 흰 종이 섬유 띠",
+   "찢긴 구멍 너머로 다른 사진·배경이 보임(콜라주)",
+   "흰 띠 아래로 옅고 짧은 그림자(곱하기 50%, 5px)",
+   "스크랩북·다이어리·잡지 콜라주 분위기"
+  ],
+  "file": "torn_paper.json",
+  "verified": true,
+  "preview": "previews1200/torn_paper.jpg"
+ },
+ {
+  "no": 27,
+  "id": "masking_tape",
+  "name": "마스킹 테이프 (반투명 무늬 테이프 + 찢긴 양 끝)",
+  "category": "texture",
+  "looks_like": [
+   "가로로 길쭉한 띠 모양, 양 끝이 손으로 뜯은 듯 톱니·지그재그로 들쭉날쭉",
+   "물방울(도트)·사선 줄무늬 같은 잔무늬가 비침",
+   "살짝 반투명해서 아래 사진·종이가 은은하게 비침(곱하기 또는 불투명도 80%)",
+   "파스텔 단색(분홍·노랑·하늘) 또는 색 덮개 52% 정도의 진한 색",
+   "아주 얇은 그림자(1~4px)로 종이에 붙은 느낌, 보통 살짝 기울어져 사진 모서리·위쪽에 붙어 있음"
+  ],
+  "file": "masking_tape.json",
+  "verified": true,
+  "preview": "previews1200/masking_tape.jpg"
+ },
+ {
+  "no": 28,
+  "id": "kraft_paper_bg",
+  "name": "크래프트지·종이 질감 배경 (+ 모눈종이)",
+  "category": "background",
+  "looks_like": [
+   "베이지·황토·연갈색 단색처럼 보이지만 가까이 보면 울퉁불퉁 구겨진 듯한 요철",
+   "요철이 구름처럼 불규칙(규칙적인 격자·직물 결 없음), 빛이 한쪽(왼쪽 위)에서 오는 엠보스 음영",
+   "채도 낮은 갈색(쇼핑백·택 종이) — 색조를 노랗게 올리면 크라프트, 회갈색이면 재생지",
+   "(모눈) 그 위에 아주 얇은 1px 격자선이 일정 간격으로 반복"
+  ],
+  "file": "kraft_paper_bg.json",
+  "verified": true,
+  "preview": "previews1200/kraft_paper_bg.jpg"
+ },
+ {
+  "no": 29,
+  "id": "vintage_film",
+  "name": "빈티지·레트로 필름 사진 (물 빠진 톤 + 그레인 + 비네팅)",
+  "category": "photo",
+  "looks_like": [
+   "전체가 밝고 대비가 낮아 검정이 들뜬 회색(물 빠진 듯한 페이드)",
+   "필름 LUT 특유의 따뜻한 노랑·주황 또는 시안 기운 톤",
+   "가까이 보면 자글자글한 입자(그레인)",
+   "네 모서리가 어둑하게 가라앉는 비네팅",
+   "옛날 디카·필름카메라·추억 사진 느낌"
+  ],
+  "file": "vintage_film.json",
+  "verified": true,
+  "preview": "previews1200/vintage_film.jpg"
+ },
+ {
+  "no": 30,
+  "id": "duotone_gradient_map",
+  "name": "듀오톤 사진 (그라디언트 맵 2~3색)",
+  "category": "photo",
+  "looks_like": [
+   "사진이 원래 색을 잃고 두 가지(또는 세 가지) 색만으로 칠해져 있음",
+   "어두운 부분 = 진한 색(진핑크·남색), 밝은 부분 = 밝은 색(노랑·민트)",
+   "명암·형태는 그대로인데 포스터처럼 강렬한 색감(스포티파이·힙한 그래픽 느낌)",
+   "여러 사진이 같은 2색으로 통일되어 있음"
+  ],
+  "file": "duotone_gradient_map.json",
+  "verified": true,
+  "preview": "previews1200/duotone_gradient_map.jpg"
+ },
+ {
+  "no": 31,
+  "id": "glass_card",
+  "name": "글래스모피즘 유리 카드 (뒤가 흐리게 비치는 반투명 판 + 글자)",
+  "category": "light",
+  "looks_like": [
+   "둥근 모서리 사각 카드 안쪽만 뒤 배경이 뿌옇게 흐려져 비침(바깥은 선명)",
+   "카드 테두리에 얇은 흰 선, 한쪽 모서리(왼쪽 위)에서 밝고 반대쪽으로 사라지는 그라데이션 테두리",
+   "카드 면이 아주 살짝 하얗게 뜸(흰 색 덮기 3% 수준)",
+   "카드 아래 은은하고 넓게 퍼진 배경색 계열 그림자",
+   "뒤에 진한 그라데이션·원형 블롭이 있어야 유리감이 살고, 그 위에 흰 글자"
+  ],
+  "file": "glass_card.json",
+  "verified": true,
+  "preview": "previews1200/glass_card.jpg"
+ },
+ {
+  "no": 32,
+  "id": "halftone_pop",
+  "name": "하프톤 도트 팝아트 (망점 2색 사진)",
+  "category": "photo",
+  "looks_like": [
+   "사진 전체가 크고 작은 둥근 점(망점)으로만 이루어짐 — 어두운 곳은 점이 크고 촘촘, 밝은 곳은 점이 작거나 없음",
+   "점이 사선(약 108°/45°) 격자로 정렬",
+   "색은 두 가지뿐: 쨍한 배경색(마젠타·노랑) + 거의 검정 점",
+   "옛날 인쇄물·만화·레트로 포스터 느낌"
+  ],
+  "file": "halftone_pop.json",
+  "verified": true,
+  "preview": "previews1200/halftone_pop.jpg"
+ },
+ {
+  "no": 33,
+  "id": "privacy_mosaic_blur",
+  "name": "개인정보 가리기 (모자이크·블러·검은 띠)",
+  "category": "photo",
+  "looks_like": [
+   "얼굴·번호판·송장 부분만 큼직한 네모 픽셀(정사각형 칸)로 뭉개짐 — 나머지 사진은 선명",
+   "또는 해당 부분만 뿌옇게 번진 타원/사각 영역(가장자리가 부드럽게 원본과 이어짐)",
+   "또는 글자 위에 불투명 검정(또는 단색) 사각 띠·둥근 박스",
+   "가린 영역이 대상보다 조금 넉넉함(얼굴 윤곽 전체, 번호판 전체)"
+  ],
+  "file": "privacy_mosaic_blur.json",
+  "verified": true,
+  "preview": "previews1200/privacy_mosaic_blur.jpg"
+ },
+ {
+  "no": 34,
+  "id": "device_screen_mockup",
+  "name": "스마트폰·태블릿 화면에 캡처 끼워 넣기 (원근 목업)",
+  "category": "composite",
+  "looks_like": [
+   "손에 든(또는 책상 위) 기울어진 스마트폰 액정에 블로그·앱 화면이 비스듬히 원근대로 들어가 있음",
+   "화면 모서리가 기기처럼 둥글고 베젤 밖으로 삐져나오지 않음",
+   "액정 위에 사선 방향 은은한 유리 반사(위쪽 밝은 삼각 띠) + 가장자리 흰 반짝임",
+   "정면 목업이면 폰·태블릿 화면에 캡처가 꽉 차고 화면 테두리에 아주 얇은 연회색 선"
+  ],
+  "file": "device_screen_mockup.json",
+  "verified": true,
+  "preview": "previews1200/device_screen_mockup.jpg"
+ },
+ {
+  "no": 35,
+  "id": "screenshot_callout_spotlight",
+  "name": "캡처 강조 (손그림 빨간 동그라미·화살표·박스 + 나머지 어둡게)",
+  "category": "shape",
+  "looks_like": [
+   "캡처·문서 위 강조할 부분을 빨간 펜으로 휘갈긴 듯한 타원 — 살짝 기울고, 끝이 시작점을 지나 겹치며 열려 있음",
+   "선 굵기가 일정하지 않음(굵었다 가늘어짐), 가장자리가 붓처럼 약간 거침",
+   "빨간 화살표·빨간 사각 박스가 함께 쓰이기도 함",
+   "강조 영역 바깥은 반투명 검정으로 어둡고, 강조 부분만 원래 밝기(가장자리 부드러운 스포트라이트)"
+  ],
+  "file": "screenshot_callout_spotlight.json",
+  "verified": true,
+  "preview": "previews1200/screenshot_callout_spotlight.jpg"
+ },
+ {
+  "no": 36,
+  "id": "before_after_split",
+  "name": "전후 비교 (좌우 분할·사선 분할 + BEFORE/AFTER 라벨)",
+  "category": "composite",
+  "looks_like": [
+   "한 장 안에 같은 장면의 전(왼쪽)·후(오른쪽)가 정확히 반반 이어 붙어 있음(사이 틈 없음)",
+   "왼쪽 위 'BEFORE', 오른쪽 아래 'AFTER' — 얇은 대문자 산세리프, 짙은 회색, 사진 위에 직접",
+   "또는 사선(약 40°)으로 잘린 분할 + 진회색 얇은 띠(약 8px)가 경계선",
+   "가로로 긴 SNS 비율(1200×630)"
+  ],
+  "file": "before_after_split.json",
+  "verified": true,
+  "preview": "previews1200/before_after_split.jpg",
+  "learn": {
+   "role": "응용",
+   "core": 26,
+   "note": "마스크 + 거친 가장자리와 같은 기능. 블로그 실용도 높아 레시피로 유지"
+  }
+ },
+ {
+  "no": 37,
+  "id": "circle_photo_frame",
+  "name": "원형 사진 프레임 (동그라미 안에 사진 + 테두리·그림자)",
+  "category": "shape",
+  "looks_like": [
+   "사진이 정원(동그라미) 모양으로 잘려 있고 바깥은 배경색",
+   "원 둘레에 일정한 굵기의 테두리(검정 5px 정도, 또는 흰색 링)",
+   "선택적으로 원 아래로 부드러운 그림자",
+   "상세페이지·카드뉴스에서 동그라미 2~3개가 나란히(재료·확대 컷)"
+  ],
+  "file": "circle_photo_frame.json",
+  "verified": true,
+  "preview": "previews1200/circle_photo_frame.jpg",
+  "learn": {
+   "role": "응용",
+   "core": 41,
+   "note": "클리핑 마스크와 같은 기능(원형 + 테두리)"
+  }
+ },
+ {
+  "no": 38,
+  "id": "speech_bubble_check",
+  "name": "말풍선 (타원 + 뾰족 꼬리, 파스텔 채움·테두리) + 체크 아이콘",
+  "category": "shape",
+  "looks_like": [
+   "가로로 약간 긴 둥근 타원 말풍선, 오른쪽(또는 왼쪽) 아래로 짧은 삼각 꼬리가 몸통과 한 덩어리로 이어짐",
+   "연분홍 같은 파스텔 채움 + 조금 더 진한 같은 계열 테두리(약 3px)",
+   "흑백 버전은 흰 바탕에 검정 2px 외곽선만",
+   "여러 원을 겹쳐 뭉게구름 모양 말풍선도 가능",
+   "옆에 초록·파랑 원 안 흰 체크(✔) 아이콘으로 '정답·완료' 강조"
+  ],
+  "file": "speech_bubble_check.json",
+  "verified": true,
+  "preview": "previews1200/speech_bubble_check.jpg",
+  "learn": {
+   "role": "응용",
+   "core": 8,
+   "note": "도형 + 획 레시피. 새 기능 없음"
+  }
+ },
+ {
+  "no": 39,
+  "id": "text_chrome",
+  "name": "크롬·메탈 글자 (흰/은색 줄무늬 반사 + 쿠션 엠보스)",
+  "category": "text",
+  "looks_like": [
+   "글자 면이 흰색과 회색(은색)이 위아래로 번갈아 띠처럼 반사되는 금속 질감",
+   "글자 가장자리가 둥글게 부풀고 안쪽으로 밝은 하이라이트 테(쿠션 엠보스)",
+   "글자 윤곽 안쪽에 아주 얇은 흰 선이 반짝 — 3D 크롬 느낌",
+   "표면에 구겨진 금속 같은 잔 질감(텍스처)이 살짝 보이기도 함",
+   "검정·짙은 회색 배경 + 가운데만 은은하게 밝은 빛, 고운 노이즈 입자",
+   "Y2K·아이돌 로고·힙합 느낌의 날카로운 글꼴과 자주 쓰임"
+  ],
+  "file": "text_chrome.json",
+  "verified": true,
+  "preview": "previews1200/text_chrome.jpg"
+ },
+ {
+  "no": 40,
+  "id": "text_glitch",
+  "name": "글리치 글자 (RGB 채널 어긋남 + 가로로 밀린 조각)",
+  "category": "text",
+  "looks_like": [
+   "검정 배경 위 흰 굵은 글자, 왼쪽 가장자리에 하늘색(시안)·오른쪽에 자홍색(마젠타) 테두리가 삐져나옴",
+   "글자가 가로 띠 몇 줄로 잘려 좌우로 어긋나 '화면이 깨진' 느낌",
+   "글자 주변에 하늘색·자주색 얇은 가로 막대(파편)가 흩어져 있음",
+   "배경에 TV 잡음 같은 가로로 끌린 노이즈, 글자 쪽이 살짝 밝음",
+   "글자가 살짝 기울어(이탤릭) 있기도 함"
+  ],
+  "file": "text_glitch.json",
+  "verified": true,
+  "preview": "previews1200/text_glitch.jpg"
+ },
+ {
+  "no": 41,
+  "id": "text_photo_fill",
+  "name": "글자 안에 사진 (클리핑 마스크 텍스트)",
+  "category": "text",
+  "looks_like": [
+   "아주 굵은 글자 모양 안에만 사진(단풍·하늘·바다·음식 등)이 보이고 바깥은 단색/투명",
+   "글자마다 사진의 다른 부분이 이어져 보임(한 장의 사진이 글자 창 너머로 보이는 느낌)",
+   "흰·밝은 회색 단순 배경, 글자가 크게 화면을 가득 채움",
+   "글자 자체 색·테두리는 거의 없음 — 사진이 곧 글자 색"
+  ],
+  "file": "text_photo_fill.json",
+  "verified": true,
+  "preview": "previews1200/text_photo_fill.jpg"
+ },
+ {
+  "no": 42,
+  "id": "text_stamp_seal",
+  "name": "도장·낙관 스탬프 글자 (빨간 인주 + 거친 가장자리)",
+  "category": "text",
+  "looks_like": [
+   "빨간(주홍) 인주색 글자와 둥근 모서리 사각 테두리 — 전서체·붓글씨 낙관",
+   "글자·테두리 가장자리가 찢긴 듯 오돌토돌, 획 중간중간 잉크가 덜 묻어 희끗희끗",
+   "세로쓰기 한자/한글 2~4자가 사각 안에 꽉 참",
+   "음각(빨간 바탕에 흰 글자) 또는 양각(흰 바탕에 빨간 글자)",
+   "사진·종이 위에 곱하기로 얹혀 바탕 질감이 비침"
+  ],
+  "file": "text_stamp_seal.json",
+  "verified": true,
+  "preview": "previews1200/text_stamp_seal.jpg"
+ },
+ {
+  "no": 43,
+  "id": "text_chalkboard",
+  "name": "칠판 분필 글씨 (+녹색 칠판 배경)",
+  "category": "text",
+  "looks_like": [
+   "짙은 녹색 칠판(가운데가 조금 밝은 원형 그라데이션) 위 흰 글씨",
+   "글씨 획이 꽉 차지 않고 자잘한 점으로 부서져 가루처럼 희끗희끗, 가장자리가 까슬까슬",
+   "손글씨(필기체) 글꼴이 많음",
+   "칠판 바탕에 고운 노이즈 + 덜 지운 분필 자국이 뿌옇게 번져 있음",
+   "가는 흠집(스크래치) 선이 군데군데"
+  ],
+  "file": "text_chalkboard.json",
+  "verified": true,
+  "preview": "previews1200/text_chalkboard.jpg"
+ },
+ {
+  "no": 44,
+  "id": "text_wood_burn",
+  "name": "나무 음각 각인·그을린 글씨 (바람 필터 나뭇결 + 외부 경사)",
+  "category": "text",
+  "looks_like": [
+   "밝은 나무판 위 글자·로고가 짙은 갈색으로 타 들어간(인두·레이저 각인) 모습",
+   "글자 안에도 나뭇결 줄무늬가 그대로 비치고, 가장자리가 가로결 방향으로 살짝 번져 그을림",
+   "글자가 판보다 살짝 파여 들어간 음각 — 위쪽 가장자리에 그림자, 아래쪽에 밝은 턱",
+   "검정이 아니라 탄 갈색(오버레이로 나무색과 섞인 색)"
+  ],
+  "file": "text_wood_burn.json",
+  "verified": true,
+  "preview": "previews1200/text_wood_burn.jpg"
+ },
+ {
+  "no": 45,
+  "id": "text_jelly",
+  "name": "젤리·아쿠아 글자 (말랑한 반투명 3D)",
+  "category": "text",
+  "looks_like": [
+   "통통하고 둥근 글자가 젤리·구미처럼 말랑하게 부풀어 보임",
+   "글자 위·안쪽 가장자리에 흰 광택 하이라이트 줄, 반대쪽은 같은 계열 진한 색(빨강·분홍) 그늘",
+   "단색이 아니라 가장자리 진하고 안쪽 밝은 색 그라데이션 — 속이 비치는 듯 반투명",
+   "가장자리에 얇은 진한 색 테두리, 아래로 같은 색 옅은 그림자",
+   "파스텔 배경(연분홍 등)과 잘 어울림"
+  ],
+  "file": "text_jelly.json",
+  "verified": true,
+  "preview": "previews1200/text_jelly.jpg",
+  "learn": {
+   "role": "응용",
+   "core": 10,
+   "note": "베벨 + 내부 광선 조합과 같은 기능. 등고선 값 차이로 질감만 다름"
+  }
+ },
+ {
+  "no": 46,
+  "id": "double_exposure_silhouette",
+  "name": "이중노출 (인물 실루엣 안에 풍경)",
+  "category": "composite",
+  "looks_like": [
+   "흰(또는 아주 밝은) 배경 위에 인물 옆모습·상반신 실루엣 하나",
+   "실루엣 바깥은 깨끗한 흰색, 안쪽에만 풍경(숲·안개·도시·사람 실루엣)이 비쳐 보임",
+   "얼굴(눈·코·입)은 흑백 인물 사진이 또렷이 남고, 어깨·몸통 쪽으로 갈수록 풍경이 진해짐",
+   "인물은 채도 없는 흑백, 풍경은 청록·민트 같은 은은한 색 → 전체가 물 빠진 파스텔 톤",
+   "경계가 칼같지 않고 풍경이 인물 위로 스며들듯 부드럽게 섞임(안개·연기 질감)"
+  ],
+  "file": "double_exposure_silhouette.json",
+  "verified": true,
+  "preview": "previews1200/double_exposure_silhouette.jpg"
+ },
+ {
+  "no": 47,
+  "id": "light_leak_lens_flare",
+  "name": "빛번짐·빛샘(라이트릭) + 렌즈플레어 (Screen 합성)",
+  "category": "light",
+  "looks_like": [
+   "사진 한쪽 가장자리(주로 왼쪽·위)에서 주황·빨강·노랑 빛이 크게 번져 들어옴",
+   "빛이 닿은 부분은 색이 바래고 뿌옇게 밝아짐(필름 카메라 빛샘 느낌)",
+   "검은 부분 없이 빛만 얹힌 듯 자연스러움 — 사진의 어두운 곳에도 빛 색이 물듦",
+   "(렌즈플레어) 밝은 광원 점 + 사선으로 이어진 작은 원·육각 고리들",
+   "전체적으로 따뜻하고 아련한 감성 톤"
+  ],
+  "file": "light_leak_lens_flare.json",
+  "verified": true,
+  "preview": "previews1200/light_leak_lens_flare.jpg"
+ },
+ {
+  "no": 48,
+  "id": "god_rays_light_beams",
+  "name": "빛줄기·빛내림 (구름 필터 → 한계값 → 방사형 흐림)",
+  "category": "light",
+  "looks_like": [
+   "화면 한쪽 위 모서리(해·창문)에서 부채꼴로 퍼져 내려오는 여러 갈래의 흰 빛줄기",
+   "줄기마다 굵기·밝기가 들쭉날쭉하고 끝으로 갈수록 흐려짐",
+   "광원 쪽은 하얗게 타서 뿌옇고, 빛줄기 사이로 원래 풍경이 비침",
+   "숲·실내·풍경 사진 위에 얹혀 아침 햇살·신비로운 분위기",
+   "(변형) 숲 사진 + 빛줄기 + 반딧불 같은 작은 빛 점"
+  ],
+  "file": "god_rays_light_beams.json",
+  "verified": true,
+  "preview": "previews1200/god_rays_light_beams.jpg"
+ },
+ {
+  "no": 49,
+  "id": "bokeh_background",
+  "name": "보케 배경 (흐린 빛망울)",
+  "category": "background",
+  "looks_like": [
+   "초점이 완전히 나간 흐린 배경 위에 크고 작은 동그란 빛망울이 여기저기 떠 있음",
+   "빛망울은 크기가 제각각(큰 것 몇 개 + 작은 것 다수), 일부는 테두리가 살짝 진한 링 모양",
+   "빛망울 색은 크림·노랑·주황 등 비슷한 계열에서 살짝씩 다름",
+   "겹친 곳은 더 밝고, 경계는 약간 부드러움(완전 선명하지 않음)",
+   "해질녘·야경·크리스마스 조명 같은 따뜻한 분위기"
+  ],
+  "file": "bokeh_background.json",
+  "verified": true,
+  "preview": "previews1200/bokeh_background.jpg"
+ },
+ {
+  "no": 50,
+  "id": "floor_reflection_fade",
+  "name": "바닥 반사 (거울처럼 비친 상 + 아래로 페이드)",
+  "category": "composite",
+  "looks_like": [
+   "제품·글자 바로 아래에 같은 모양이 위아래 뒤집혀 붙어 있음(바닥에 딱 맞닿음)",
+   "뒤집힌 상은 원본보다 연하고, 아래로 갈수록 점점 사라짐",
+   "깨끗한 흰색·밝은 회색 배경, 반짝이는 유리·광택 바닥 위에 놓인 느낌",
+   "원본과 반사 사이에 틈이 거의 없음",
+   "애플 제품 사진 같은 미니멀 고급스러움"
+  ],
+  "file": "floor_reflection_fade.json",
+  "verified": true,
+  "preview": "previews1200/floor_reflection_fade.jpg"
+ },
+ {
+  "no": 51,
+  "id": "tilt_shift_miniature",
+  "name": "미니어처·틸트시프트 효과",
+  "category": "photo",
+  "looks_like": [
+   "높은 곳에서 내려다본 도시·풍경이 장난감 모형(디오라마)처럼 보임",
+   "화면 가운데 가로(또는 살짝 기운) 띠만 선명하고 위·아래로 갈수록 점점 흐려짐",
+   "흐림이 서서히 증가 — 선명 띠와 흐린 부분 사이 전환이 부드러움",
+   "색이 쨍하고 대비가 강해 플라스틱 모형 같은 색감",
+   "(변형) 한 지점만 둥글게 선명하고 주변이 흐린 조리개 흐림"
+  ],
+  "file": "tilt_shift_miniature.json",
+  "verified": true,
+  "preview": "previews1200/tilt_shift_miniature.jpg"
+ },
+ {
+  "no": 52,
+  "id": "paper_cut_layers",
+  "name": "페이퍼컷 (겹겹이 오린 종이 + 층마다 그림자)",
+  "category": "shape",
+  "looks_like": [
+   "물결치는 창(구멍)이 여러 겹 겹쳐 안쪽으로 갈수록 깊어 보이는 액자형 구도",
+   "바깥 층은 진한 주황·빨강, 안쪽으로 갈수록 노랑 → 하늘색처럼 색이 한 단계씩 바뀜",
+   "층마다 아래쪽으로 짧고 부드러운 그림자(빛이 위에서) → 종이 두께만큼 떠 보임",
+   "가장자리에 아주 얇은 밝은 테(베벨 1px) — 종이 단면 느낌",
+   "면 전체에 고운 종이 결(샌드스톤 텍스처 + 미세 노이즈), 광택 없음",
+   "맨 앞에 흰 종이로 오린 야자수·풀 실루엣이 겹쳐 입체 디오라마처럼"
+  ],
+  "file": "paper_cut_layers.json",
+  "verified": true,
+  "preview": "previews1200/paper_cut_layers.jpg"
+ },
+ {
+  "no": 53,
+  "id": "manga_speed_lines_burst",
+  "name": "만화 집중선 (방사형 선 배경)",
+  "category": "background",
+  "looks_like": [
+   "가운데가 하얗게 비어 있고 바깥으로 갈수록 검은 가는 선이 빽빽하게 뻗어 나감",
+   "선 굵기·길이가 제각각(노이즈 기반) — 자로 그린 선버스트가 아니라 만화 효과선 느낌",
+   "선 끝이 바깥 모서리에서 굵고 안쪽으로 갈수록 가늘게 뾰족",
+   "사진 위에 Multiply로 얹으면 흰 곳은 사라지고 검은 선만 남아 '달려라!' 속도감"
+  ],
+  "file": "manga_speed_lines_burst.json",
+  "verified": true,
+  "preview": "previews1200/manga_speed_lines_burst.jpg"
+ },
+ {
+  "no": 54,
+  "id": "blur_gradient_blobs_bg",
+  "name": "블러 그라디언트 배경 (메시 느낌 색 번짐)",
+  "category": "background",
+  "looks_like": [
+   "파스텔 2~4색(노랑·민트·핑크)이 모서리마다 자리 잡고 가운데서 부드럽게 섞임",
+   "직선 그라데이션처럼 한 방향이 아니라 구름처럼 불규칙한 경계 — 메시 그라디언트 느낌",
+   "경계선이 전혀 없을 만큼 크게 흐림, 몽환적·밝은 톤",
+   "위에 흰 원 테두리·회색 굵은 글자를 얹는 블로그 타이틀 배경"
+  ],
+  "file": "blur_gradient_blobs_bg.json",
+  "verified": true,
+  "preview": "previews1200/blur_gradient_blobs_bg.jpg"
+ },
+ {
+  "no": 55,
+  "id": "chalkboard_bg",
+  "name": "칠판 배경 (구름 + 노이즈 + 흐림)",
+  "category": "background",
+  "looks_like": [
+   "거의 검정에 가까운 짙은 회색 판, 군데군데 조금 밝은 얼룩(지운 분필 자국 같은 구름 무늬)",
+   "가까이 보면 고운 입자(노이즈)가 흐려져 매트한 칠판 표면",
+   "광택·반사 없음, 가장자리 쪽이 약간 더 어두움(번 툴)",
+   "위에 흰 분필 손글씨·낙서·점선 테두리가 올라감"
+  ],
+  "file": "chalkboard_bg.json",
+  "verified": true,
+  "preview": "previews1200/chalkboard_bg.jpg"
+ },
+ {
+  "no": 56,
+  "id": "corkboard_frame_bg",
+  "name": "코르크 게시판 (코르크 질감 + 나무 테두리)",
+  "category": "background",
+  "looks_like": [
+   "황갈색(#B07033) 판에 밝고 어두운 작은 알갱이가 오톨도톨 뭉친 코르크 결",
+   "알갱이가 노이즈처럼 고르지 않고 유리 필터로 살짝 일그러져 덩어리진 느낌",
+   "가장자리를 두른 짙은 갈색 테두리, 안쪽 경사(베벨)로 액자처럼 볼록",
+   "메모지·사진·압정을 꽂는 게시판"
+  ],
+  "file": "corkboard_frame_bg.json",
+  "verified": true,
+  "preview": "previews1200/corkboard_frame_bg.jpg"
+ },
+ {
+  "no": 57,
+  "id": "wood_grain_fibers_bg",
+  "name": "나무 질감 배경 (섬유 필터 + 판자 명암)",
+  "category": "texture",
+  "looks_like": [
+   "밝은 원목(소나무·자작) 베이지~연갈색, 세로로 길게 흐르는 나뭇결",
+   "결이 직선에 가깝고 가늘며 부드럽게 번짐(모션 블러) — 옹이·물결 무늬 없음",
+   "세로 판자 몇 장이 나란히 붙은 듯 판자마다 밝기가 조금씩 다름(경계선이 은은)",
+   "광택 없는 매트한 마감"
+  ],
+  "file": "wood_grain_fibers_bg.json",
+  "verified": true,
+  "preview": "previews1200/wood_grain_fibers_bg.jpg"
+ },
+ {
+  "no": 58,
+  "id": "marble_veins_bg",
+  "name": "대리석 질감 배경 (차이 구름 + 레벨 + 스크린)",
+  "category": "texture",
+  "looks_like": [
+   "흰색~연회색 바탕에 검은·회색 가는 실금(혈관 같은 결)이 불규칙하게 갈라져 이어짐",
+   "실금 주변은 구름처럼 뿌옇게 번진 회색 얼룩, 군데군데 실금이 뭉쳐 작은 고리 모양",
+   "방향성 없이 사방으로 퍼짐(두 겹을 90° 돌려 Screen으로 합침)",
+   "색을 입히면 네이비·하늘색 대리석, 로즈골드 텍스처를 Lighten으로 얹으면 금맥"
+  ],
+  "file": "marble_veins_bg.json",
+  "verified": true,
+  "preview": "previews1200/marble_veins_bg.jpg"
+ },
+ {
+  "no": 59,
+  "id": "memphis_pattern_bg",
+  "name": "멤피스 패턴 배경 (작은 도형 반복)",
+  "category": "background",
+  "looks_like": [
+   "짙은 남색(#010C39) 바탕에 작은 도형이 일정 간격으로 반복",
+   "속 빈 원(분홍)·속 빈 마름모(마젠타)·속 빈 삼각형(보라)·점(노랑)·사선(파랑)·물결선(올리브)",
+   "줄마다 반 칸씩 엇갈린 벽돌식 배치 — 사선 방향으로 흐르는 리듬",
+   "가운데 흰 굵은 대문자 제목(MEMPHIS PATTERN)"
+  ],
+  "file": "memphis_pattern_bg.json",
+  "verified": true,
+  "preview": "previews1200/memphis_pattern_bg.jpg"
+ },
+ {
+  "no": 60,
+  "id": "neon_sign_brick_wall",
+  "name": "벽돌벽 네온사인 간판 (유리관 네온 + 벽에 번진 반사광)",
+  "category": "light",
+  "looks_like": [
+   "어둡게 눌린 벽돌벽(빨간 벽돌 또는 회색으로 탈색한 벽돌) 위에 필기체 글자가 비스듬히 걸린 간판",
+   "글자가 '속이 찬 글자'가 아니라 가는 유리관 한 줄(테두리만)로 그려짐 — 관 가운데는 거의 흰색, 가장자리는 파랑(또는 보라)",
+   "관 둘레로 같은 색 빛이 짧게 번지고, 관 바로 아래·옆에 살짝 떨어진 그림자가 있어 벽에서 떠 있는 느낌",
+   "간판 뒤 벽돌 표면이 넓게 파랗게(보라빛 섞여) 물듦 — 벽돌 줄눈이 빛 속에서도 보임",
+   "(변형) 실제 네온처럼 관 중간중간이 끊겨 불이 꺼진 틈이 있음"
+  ],
+  "file": "neon_sign_brick_wall.json",
+  "verified": true,
+  "preview": "previews1200/neon_sign_brick_wall.jpg"
+ },
+ {
+  "no": 61,
+  "id": "window_blind_shadow",
+  "name": "창문 블라인드 그림자 (줄무늬 그림자가 몸·물체 굴곡을 따라 휨)",
+  "category": "light",
+  "looks_like": [
+   "인물·물체와 흰 배경 위로 가로 줄무늬 그림자가 일정 간격(줄 두께 ≈ 간격의 절반)으로 지나감",
+   "줄 가장자리가 칼같지 않고 부드럽게 번짐(햇빛이 블라인드 틈으로 들어온 느낌)",
+   "배경에서는 줄이 곧은데, 인물 몸·얼굴 위에서는 굴곡을 따라 살짝 위아래로 휘어짐(입체감의 핵심)",
+   "그림자가 새까맣지 않고 반투명(약 40%) — 밑의 그림이 비침",
+   "그림자 색이 순검정이 아니라 올리브·카키빛(따뜻한 오후 햇살 느낌)"
+  ],
+  "file": "window_blind_shadow.json",
+  "verified": true,
+  "preview": "previews1200/window_blind_shadow.jpg"
+ },
+ {
+  "no": 62,
+  "id": "spotlight_cone_lamp",
+  "name": "조명 아래로 떨어지는 원뿔 빛 (펜던트 조명·무대 스포트라이트)",
+  "category": "light",
+  "looks_like": [
+   "어두운 실내(나무 벽·검은 무대) 천장의 갓 조명 아래로 사다리꼴(원뿔) 모양의 빛 기둥이 떨어짐",
+   "빛 기둥 위쪽(갓 바로 아래)은 밝고 아래로 갈수록 투명하게 사라짐",
+   "빛 기둥 양옆 가장자리가 흐릿하게 번져 경계가 안 보임(공기 중 빛처럼)",
+   "빛이 지나가는 자리만 배경(벽·액자)이 살짝 밝아지고 색이 따뜻해짐 — 흰 덩어리가 덮인 느낌이 아님",
+   "빛 기둥 윗변이 갓의 둥근 테두리 곡선과 맞물림"
+  ],
+  "file": "spotlight_cone_lamp.json",
+  "verified": true,
+  "preview": "previews1200/spotlight_cone_lamp.jpg"
+ },
+ {
+  "no": 63,
+  "id": "holographic_liquid_gradient",
+  "name": "홀로그램 파스텔 무지개 광택 (그라디언트 + 픽셀 유동화 소용돌이)",
+  "category": "light",
+  "looks_like": [
+   "하늘색·연분홍·연보라·살구·연두·레몬 파스텔이 물감처럼 소용돌이치며 섞인 무지개 광택면",
+   "색 경계가 전혀 없이 부드럽게 녹아 흐르고, 가운데로 말려 들어가는 소용돌이·물결 무늬",
+   "가장자리가 완벽한 원이 아니라 살짝 울퉁불퉁 찌그러진 젤리·비눗방울 같은 원판",
+   "그 위에 얇은 흰 손글씨 글자 + 아래로 옅은 회색 그림자(원판도 바닥에 살짝 그림자)",
+   "홀로그램 스티커·오로라 포일처럼 반짝이는 몽환적인 느낌"
+  ],
+  "file": "holographic_liquid_gradient.json",
+  "verified": true,
+  "preview": "previews1200/holographic_liquid_gradient.jpg"
+ },
+ {
+  "no": 64,
+  "id": "denim_twill_bg",
+  "name": "데님(청바지) 사선 능직 질감 배경 (+ 금색 스티치)",
+  "category": "texture",
+  "looks_like": [
+   "파란 청바지 천을 가까이 찍은 듯한 배경 — 45° 사선으로 촘촘한 줄(능직 결)이 화면 전체에 반복",
+   "줄마다 밝은 하늘색 실과 짙은 남색 골이 번갈아, 실 위로 흰 잔점(노이즈)이 자글자글",
+   "색은 채도 중간의 인디고·데님 블루(#4A6FB0 근처), 전체 톤이 고르게 평평함(조명·얼룩 거의 없음)",
+   "(선택) 가장자리 안쪽에 황토·금색 점선 스티치가 볼록하게 박혀 청바지 솔기처럼 보임"
+  ],
+  "file": "denim_twill_bg.json",
+  "verified": true,
+  "preview": "previews1200/denim_twill_bg.jpg"
+ },
+ {
+  "no": 65,
+  "id": "cement_wall_bg",
+  "name": "시멘트·도장 벽 질감 배경 (텍스처화 사암)",
+  "category": "texture",
+  "looks_like": [
+   "밝은 회색(살짝 푸른 기) 단색 벽 — 가까이 보면 오돌토돌한 모래알·흙손 자국 같은 잔요철이 화면 전체에 고르게",
+   "요철은 작고 불규칙(사암), 빛이 오른쪽 아래에서 와서 알갱이마다 아주 옅은 밝은 테·그림자",
+   "얼룩·균열은 없음 — 페인트 칠한 시멘트벽/스타코 느낌, 같은 방법으로 남색 벽도 가능",
+   "글자·로고에도 같은 질감을 씌우면 벽에 페인트로 그린 듯 요철이 비침"
+  ],
+  "file": "cement_wall_bg.json",
+  "verified": true,
+  "preview": "previews1200/cement_wall_bg.jpg"
+ },
+ {
+  "no": 66,
+  "id": "leather_stitch",
+  "name": "가죽(레더) 질감 + 스티치",
+  "category": "texture",
+  "looks_like": [
+   "짙은 초콜릿 갈색 가죽 — 불규칙한 다각형(벌집·자갈 모양) 주름 셀이 촘촘히 덮이고 셀 사이 골이 어둡게 파임",
+   "셀 표면에 미세한 오톨도톨 모공(노이즈), 금속광처럼 살짝 번들거리는 은은한 하이라이트",
+   "가운데·모서리 몇 군데가 둥글게 살짝 밝아 조명받은 소파·지갑 가죽처럼 보임, 가장자리는 어두움",
+   "(스티치) 가장자리 안쪽에 황토·금색 실 점선이 쿠션처럼 볼록하게 박혀 있음",
+   "(글자) 가죽에 눌러 찍은 듯 음각(어두운 오목) 또는 금박"
+  ],
+  "file": "leather_stitch.json",
+  "verified": true,
+  "preview": "previews1200/leather_stitch.jpg"
+ },
+ {
+  "no": 67,
+  "id": "brushed_metal_plate",
+  "name": "브러시드 메탈(헤어라인 금속판) 질감",
+  "category": "texture",
+  "looks_like": [
+   "은회색 금속판에 가로 방향 머리카락 같은 가는 결(헤어라인)이 빽빽하게 — 노트북 상판·스테인리스 같은 무광 금속",
+   "위쪽이 밝고(#F0F0F2 근처 거의 흰색) 아래로 갈수록 청회색(#85888F)으로 어두워지는 세로 그라데이션",
+   "결은 완전한 수평 직선, 군데군데 더 진하거나 밝은 결이 섞여 미세하게 반짝",
+   "네 모서리가 살짝 어둡게(비네팅) 눌려 가운데 위쪽이 빛을 받은 판처럼 보임",
+   "좌우 가장자리 몇 px는 결이 번져 끊김(원본 그대로 — 잘라내면 깔끔)"
+  ],
+  "file": "brushed_metal_plate.json",
+  "verified": true,
+  "preview": "previews1200/brushed_metal_plate.jpg"
+ },
+ {
+  "no": 68,
+  "id": "issue_thumb_combo",
+  "name": "이슈형 정보 썸네일 조합 (찢긴 띠 + 여러 겹 제목 + 집중선·스포트라이트 주인공 + 원형 확대컷 + 말풍선)",
+  "category": "composite",
+  "looks_like": [
+   "16:9, 어두운 현장 사진 배경 위에 은은한 방사형 집중선이 주인공 물체로 모임",
+   "왼쪽 위: 투박하게 찢긴 빨간 종이 띠(흰 섬유 가장자리) 안에 '분야 + 핵심어'(핵심어만 노랑)",
+   "왼쪽 가운데: 아주 큰 2줄 제목 — 흰 글자(검정·빨강·검정 테두리), 노란 글자(검정·흰·검정 테두리), 번짐 없는 덩어리 그림자",
+   "오른쪽: 누끼 딴 주인공 물체 뒤로 주황 뒷광, 아래 접지 그림자 — 떠 있는 제품 사진처럼",
+   "오른쪽 위: 빨강+흰 두 겹 테두리의 원형 확대컷 + 소리·진동 번개 표시, 빨간 '!!'",
+   "아래: 흰 말풍선(검정 테두리, 꼬리가 주인공을 가리킴) 안에 질문 문구, 마지막 말에 노란 형광펜"
+  ],
+  "file": "issue_thumb_combo.json",
+  "verified": true,
+  "preview": "previews1200/issue_thumb_combo.jpg"
+ },
+ {
+  "no": 69,
+  "id": "spot_healing_brush",
+  "name": "스팟 복구 브러시 (작은 점 지우기)",
+  "category": "feature",
+  "looks_like": [
+   "담배꽁초·먼지·잡티처럼 작은 점을 클릭 한 번으로",
+   "가는 선(벽 위 전선)은 '근접 일치'로 선을 따라 한 번에 긋기",
+   "브러시는 점보다 살짝 크게"
+  ],
+  "file": "spot_healing_brush.json",
+  "verified": true,
+  "preview": "previews1200/spot_healing_brush.jpg"
+ },
+ {
+  "no": 70,
+  "id": "healing_brush",
+  "name": "복구 브러시 (샘플 찍고 얼룩 지우기)",
+  "category": "feature",
+  "looks_like": [
+   "Alt+클릭으로 깨끗한 곳 샘플 → 얼룩 위를 칠함",
+   "아스팔트·피부처럼 질감 있는 곳의 얼룩에 좋음",
+   "밝은 물체(흰 별)는 유령처럼 남음 → 내용 인식 채우기로"
+  ],
+  "file": "healing_brush.json",
+  "verified": true,
+  "preview": "previews1200/healing_brush.jpg"
+ },
+ {
+  "no": 71,
+  "id": "clone_stamp",
+  "name": "복제 도장 (무늬 그대로 옮겨 덮기)",
+  "category": "feature",
+  "looks_like": [
+   "벽 낙서는 같은 벽의 깨끗한 곳에서 복사",
+   "연석·차선·배관처럼 이어지는 구조는 그 방향으로 offset",
+   "샘플 위치를 바꿔 가며(같은 무늬 반복 방지)"
+  ],
+  "file": "clone_stamp.json",
+  "verified": true,
+  "preview": "previews1200/clone_stamp.jpg"
+ },
+ {
+  "no": 72,
+  "id": "patch_tool",
+  "name": "패치 (영역 끌어다 덮기)",
+  "category": "feature",
+  "looks_like": [
+   "종이컵처럼 덩어리진 물건을 한 번에",
+   "무늬 없는 바닥(아스팔트·흙·천)에 좋음",
+   "블록·타일처럼 원근 격자가 있는 바닥은 줄눈이 어긋남 → 96번 소실점"
+  ],
+  "file": "patch_tool.json",
+  "verified": true,
+  "preview": "previews1200/patch_tool.jpg"
+ },
+ {
+  "no": 73,
+  "id": "content_aware_fill",
+  "name": "내용 인식 채우기 (전선·물체 지우기)",
+  "category": "feature",
+  "looks_like": [
+   "하늘·천처럼 넓고 단순한 배경의 전선·물체",
+   "여러 배경을 지나는 선은 영역별로 나눠, 샘플도 그 영역만",
+   "선택이 다른 구조를 건드리면 그것까지 지워짐"
+  ],
+  "file": "content_aware_fill.json",
+  "verified": true,
+  "preview": "previews1200/content_aware_fill.jpg"
+ },
+ {
+  "no": 74,
+  "id": "curves",
+  "name": "곡선 (밝기·대비, 채널별 색)",
+  "category": "feature",
+  "looks_like": [
+   "어두운 점 조금 내리고 밝은 점 올리기 = S자",
+   "빨강 채널만 내려 붉은 기 빼기",
+   "조정 레이어로 → 원본 보존"
+  ],
+  "file": "curves.json",
+  "verified": true,
+  "preview": "previews1200/curves.jpg"
+ },
+ {
+  "no": 75,
+  "id": "color_balance",
+  "name": "색상 균형 (따뜻하게·차갑게)",
+  "category": "feature",
+  "looks_like": [
+   "중간 영역 +22 / 0 / -29 = 음식 '따뜻하게'",
+   "광도 유지 켜기",
+   "형광등 푸른 기 잡을 때"
+  ],
+  "file": "color_balance.json",
+  "verified": true,
+  "preview": "previews1200/color_balance.jpg"
+ },
+ {
+  "no": 76,
+  "id": "vibrance",
+  "name": "활기 (색만 생기 있게)",
+  "category": "feature",
+  "looks_like": [
+   "활기 +25, 채도는 +5 정도만",
+   "보정의 마지막 단계",
+   "채도만 올리면 피부·빨강이 탐"
+  ],
+  "file": "vibrance.json",
+  "verified": true,
+  "preview": "previews1200/vibrance.jpg"
+ },
+ {
+  "no": 77,
+  "id": "shadows_highlights",
+  "name": "어두운 영역/밝은 영역 (역광 살리기)",
+  "category": "feature",
+  "looks_like": [
+   "양 50 · 톤 55 · 반경 60 = 자연스러움",
+   "과하면(100·100·반경 5) 머리가 회색으로 뜨고 뿌옇게",
+   "조정 레이어가 없음 → 사본 레이어에"
+  ],
+  "file": "shadows_highlights.json",
+  "verified": true,
+  "preview": "previews1200/shadows_highlights.jpg"
+ },
+ {
+  "no": 78,
+  "id": "action_record",
+  "name": "액션 기록·재생 (작업 순서 저장)",
+  "category": "feature",
+  "looks_like": [
+   "크기 줄이기 + 워터마크를 한 번 기록",
+   "글자 위치는 비율로 기록돼 사진 크기가 달라도 같은 자리",
+   "가로/세로는 조건 분기로"
+  ],
+  "file": "action_record.json",
+  "verified": true,
+  "preview": "previews1200/action_record.jpg"
+ },
+ {
+  "no": 79,
+  "id": "batch_process",
+  "name": "일괄 처리 (폴더 사진 한 번에)",
+  "category": "feature",
+  "looks_like": [
+   "PhotoCraft 데스크톱은 일괄 처리 명령 거부",
+   "대안: 파이썬으로 열기 → 액션 재생 → 저장 (6장 1초)",
+   "저장 경로는 '/'만"
+  ],
+  "file": "batch_process.json",
+  "verified": true,
+  "preview": "previews1200/batch_process.jpg"
+ },
+ {
+  "no": 80,
+  "id": "perspective_crop",
+  "name": "원근 자르기 (비스듬한 종이 펴기)",
+  "category": "feature",
+  "looks_like": [
+   "좌상·우상·우하·좌하 순서, 종이 끝에 정확히",
+   "실제 비율(A4 700×990)을 주면 글자가 반듯",
+   "좌표는 격자로 재기"
+  ],
+  "file": "perspective_crop.json",
+  "verified": true,
+  "preview": "previews1200/perspective_crop.jpg"
+ },
+ {
+  "no": 81,
+  "id": "content_aware_scale",
+  "name": "내용 인식 비율 (사람은 두고 배경만 늘리기)",
+  "category": "feature",
+  "looks_like": [
+   "세로 사진 → 가로 16:9 썸네일",
+   "보호할 곳을 알파 채널로 저장해 지정",
+   "캔버스는 왼쪽 기준으로 넓힌 뒤"
+  ],
+  "file": "content_aware_scale.json",
+  "verified": true,
+  "preview": "previews1200/content_aware_scale.jpg"
+ },
+ {
+  "no": 82,
+  "id": "pen_path_cutout",
+  "name": "펜 패스 누끼 (제품 정밀 따기)",
+  "category": "feature",
+  "looks_like": [
+   "모양을 부분(원·목·몸통)으로 나눠 그려 합치기",
+   "선택 영역 만들기 페더 0.5",
+   "유리는 원래 배경이 비침 → 따로 처리"
+  ],
+  "file": "pen_path_cutout.json",
+  "verified": true,
+  "preview": "previews1200/pen_path_cutout.jpg"
+ },
+ {
+  "no": 83,
+  "id": "select_and_mask",
+  "name": "선택 및 마스크 (머리카락 경계 다듬기)",
+  "category": "feature",
+  "looks_like": [
+   "반경 10 · 매끄럽게 3 · 페더 1 · 대비 15 · 이동 -5",
+   "색상 정화를 켜면 새 레이어(마스크 포함)로 출력",
+   "배경이 복잡하면 피사체 선택부터 정리"
+  ],
+  "file": "select_and_mask.json",
+  "verified": true,
+  "preview": "previews1200/select_and_mask.jpg"
+ },
+ {
+  "no": 84,
+  "id": "type_on_path",
+  "name": "패스 위 문자 (원 둘레 글자)",
+  "category": "feature",
+  "looks_like": [
+   "원형 배지 위쪽·아래쪽 둘레 글자",
+   "아래 글자는 뒤집고 원을 글자 높이만큼 크게",
+   "글자 폭/2 만큼 당겨 가운데 정렬"
+  ],
+  "file": "type_on_path.json",
+  "verified": true,
+  "preview": "previews1200/type_on_path.jpg"
+ },
+ {
+  "no": 85,
+  "id": "warp_text",
+  "name": "문자 뒤틀기 (아치·깃발·부풀리기)",
+  "category": "feature",
+  "looks_like": [
+   "부채꼴 50 = 크게 휨, 아치 30 = 완만",
+   "깃발 = 물결, 돌출 = 가운데 커짐",
+   "휜 뒤 옆 요소와 겹치는지 확인"
+  ],
+  "file": "warp_text.json",
+  "verified": true,
+  "preview": "previews1200/warp_text.jpg"
+ },
+ {
+  "no": 86,
+  "id": "vector_mask",
+  "name": "벡터 마스크 (사진을 모양 안에)",
+  "category": "feature",
+  "looks_like": [
+   "사진 위치·크기를 먼저 잡고 나서 마스크",
+   "마스크는 사진과 함께 움직임(연결)",
+   "속성에서 페더로 가장자리 부드럽게"
+  ],
+  "file": "vector_mask.json",
+  "verified": true,
+  "preview": "previews1200/vector_mask.jpg"
+ },
+ {
+  "no": 87,
+  "id": "path_operations",
+  "name": "패스 연산 (모양 빼기로 홈·구멍)",
+  "category": "feature",
+  "looks_like": [
+   "리본 끝 V홈 = 삼각형 빼기",
+   "쿠폰 좌우 반원 홈 = 원 빼기",
+   "점선 획으로 절취선"
+  ],
+  "file": "path_operations.json",
+  "verified": true,
+  "preview": "previews1200/path_operations.jpg"
+ },
+ {
+  "no": 88,
+  "id": "custom_shape",
+  "name": "사용자 정의 모양 (만든 모양 등록·재사용)",
+  "category": "feature",
+  "looks_like": [
+   "리본·쿠폰·톱니별을 'NaverBlog' 그룹에 등록",
+   "등록 전 연산을 구워 두기",
+   "꺼낼 때 색만 바꿔 재사용"
+  ],
+  "file": "custom_shape.json",
+  "verified": true,
+  "preview": "previews1200/custom_shape.jpg"
+ },
+ {
+  "no": 89,
+  "id": "match_color",
+  "name": "색상 일치 (합성 소재 톤 맞추기)",
+  "category": "feature",
+  "looks_like": [
+   "소스 = 같은 문서의 배경 레이어",
+   "기본값은 너무 셈 → 중화 + 페이드 30",
+   "광도 110 · 강도 90 = 은은"
+  ],
+  "file": "match_color.json",
+  "verified": true,
+  "preview": "previews1200/match_color.jpg"
+ },
+ {
+  "no": 90,
+  "id": "apply_image",
+  "name": "이미지 적용 (채널·명암을 마스크로)",
+  "category": "feature",
+  "looks_like": [
+   "칠 레이어 마스크엔 안 됨 → 픽셀 레이어 + 마스크",
+   "마스크는 모두 숨김 + 소재 영역 선택 후 적용",
+   "주파수 분리의 High도 이 기능"
+  ],
+  "file": "apply_image.json",
+  "verified": true,
+  "preview": "previews1200/apply_image.jpg"
+ },
+ {
+  "no": 91,
+  "id": "displacement_map",
+  "name": "변위 맵 (천 주름 따라 글자 휘기)",
+  "category": "feature",
+  "looks_like": [
+   "맵 = 바탕 사본을 흑백 + 흐림 5 두 번",
+   "변위 10~15 (40은 찢어짐)",
+   "곱하기 + 혼합 조건으로 인쇄된 느낌"
+  ],
+  "file": "displacement_map.json",
+  "verified": true,
+  "preview": "previews1200/displacement_map.jpg"
+ },
+ {
+  "no": 92,
+  "id": "frequency_separation",
+  "name": "주파수 분리 (피부 결 살린 보정)",
+  "category": "feature",
+  "looks_like": [
+   "Low 흐림 6, High = 빼기·비율 2·오프셋 128",
+   "다시 합치면 원본과 거의 같아야 정상",
+   "보정은 Low에서 영역 흐림"
+  ],
+  "file": "frequency_separation.json",
+  "verified": true,
+  "preview": "previews1200/frequency_separation.jpg"
+ },
+ {
+  "no": 93,
+  "id": "camera_raw_filter",
+  "name": "Camera Raw 필터 (노출·명료도·HSL)",
+  "category": "feature",
+  "looks_like": [
+   "실내: 온도 -25 · 노출 +0.6 · 밝은 -30 · 어두운 +35",
+   "누런 조명은 HSL 2번째 칸(주황) 채도·밝기",
+   "텍스처·명료도는 20 안팎"
+  ],
+  "file": "camera_raw_filter.json",
+  "verified": true,
+  "preview": "previews1200/camera_raw_filter.jpg"
+ },
+ {
+  "no": 94,
+  "id": "hdr_toning",
+  "name": "HDR 토닝 (디테일 강조)",
+  "category": "feature",
+  "looks_like": [
+   "새 문서에서 적용 → 원본 문서로 복사해 30~40%",
+   "튜토리얼 값(디테일 300·활기 50)은 매우 셈",
+   "누런 사진엔 활기 0"
+  ],
+  "file": "hdr_toning.json",
+  "verified": true,
+  "preview": "previews1200/hdr_toning.jpg"
+ },
+ {
+  "no": 95,
+  "id": "puppet_warp",
+  "name": "퍼펫 뒤틀기 (핀으로 모양 구부리기)",
+  "category": "feature",
+  "looks_like": [
+   "고정 핀은 그대로, 옮길 핀만 이동",
+   "팔 들기처럼 큰 동작은 팔을 따로 오려서",
+   "rigid가 덜 휨, distort는 과함"
+  ],
+  "file": "puppet_warp.json",
+  "verified": true,
+  "preview": "previews1200/puppet_warp.jpg"
+ },
+ {
+  "no": 96,
+  "id": "vanishing_point",
+  "name": "소실점 (원근 격자 따라 복제)",
+  "category": "feature",
+  "looks_like": [
+   "줄눈 선을 따라 평면 네 모서리 잡기",
+   "복제 원본도 평면 안에 있어야 찍힘",
+   "한 획으로 이어 그어야 줄무늬가 안 생김"
+  ],
+  "file": "vanishing_point.json",
+  "verified": true,
+  "preview": "previews1200/vanishing_point.jpg"
+ },
+ {
+  "no": 97,
+  "id": "game_capture_clarity",
+  "name": "게임 캡처 선명하게 (뿌연 기 빼기 + 하이패스 겹치기)",
+  "category": "photo",
+  "looks_like": [
+   "검정이 회색으로 들뜬 뿌연 게임 화면(사막 모래바람·동굴 안개)이 또렷해짐",
+   "몬스터 비늘·바위 결 같은 가장자리가 살아남, 전체 밝기는 그대로",
+   "1080 녹화본은 압축 깍두기가 안 보일 만큼만 약하게"
+  ],
+  "file": "game_capture_clarity.json",
+  "verified": true,
+  "preview": null
+ }
+]

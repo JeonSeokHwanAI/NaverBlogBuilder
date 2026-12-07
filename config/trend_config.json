@@ -1,0 +1,9 @@
+﻿{
+    "naver_datalab":  {
+                          "client_id":  "YOUR_CLIENT_ID",
+                          "client_secret":  "YOUR_CLIENT_SECRET"
+                      },
+    "source":  "both",
+    "default_category":  "IT",
+    "period":  "week"
+}

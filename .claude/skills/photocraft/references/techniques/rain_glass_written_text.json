@@ -1,0 +1,313 @@
+{
+ "no": 14,
+ "id": "rain_glass_written_text",
+ "name": "비 오는 날 김 서린 유리창에 손가락으로 쓴 글씨 (오버레이 블렌드 + 리퀴파이 흘러내림)",
+ "category": "composite",
+ "looks_like": [
+  "빗방울·물줄기가 맺힌 뿌연 유리창 너머로 풍경(해·산·바다)이 흐릿하게 비침",
+  "유리 위에 손가락으로 쓴 듯한 손글씨 '사랑해'와 하트 — 글자 속으로 물방울 질감이 그대로 보임",
+  "글자·하트 끝이 빗물처럼 아래로 가늘게 흘러내림",
+  "앞쪽(창틀 쪽)에 화분·다육이 같은 소품이 또렷하게 서 있음",
+  "전체적으로 회색·푸른빛, 감성적인 비 오는 날 분위기"
+ ],
+ "use_for": [
+  "감성·그리움 주제 썸네일",
+  "비 오는 날·장마 시즌 글",
+  "고백·기념일 메시지 이미지"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 배우기 강좌 예제13) 비오는날 유리에 글씨쓴 느낌 표현하기",
+   "url": "https://blog.naver.com/jhk8967/221329508928"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  670
+ ],
+ "key_idea": "유리·풍경·글씨를 모두 '오버레이(Overlay)' 블렌드로 겹친다 — 풍경을 Overlay로 얹으면 창밖처럼, 글씨를 Overlay로 얹으면 물방울 질감이 글자 속에 남아 '유리에 쓴' 느낌. 한 장이면 흐리니 Ctrl+J로 같은 Overlay 레이어를 한 번 더 겹쳐 진하게 한다.",
+ "photoshop_original": {
+  "layers": [
+   "빗방울배경(빗방울 맺힌 유리 사진, Normal)",
+   "풍경(Overlay)",
+   "사랑해 텍스트(Overlay) ×2",
+   "하트 쉐이프(Overlay) ×2",
+   "항아리·선인장 누끼(Normal, 맨 위)"
+  ],
+  "landscape": {
+   "blend": "overlay",
+   "opacity": 100
+  },
+  "text": {
+   "content": "사랑해",
+   "font": "필기체(붓글씨 느낌 손글씨)",
+   "color": "짙은 회색/검정",
+   "blend": "overlay",
+   "duplicate": "Ctrl+J로 1번 복제(Overlay 2겹)"
+  },
+  "heart": {
+   "tool": "Custom Shape 하트(테두리만 굵게 그린 손그림 느낌)",
+   "color": "파랑 계열(결과상 #2F64B4 근처)",
+   "blend": "overlay",
+   "duplicate": "Ctrl+J 1번"
+  },
+  "liquify": {
+   "tool": "Forward Warp",
+   "size": 90,
+   "density": 47,
+   "pressure": 100,
+   "rate": "비활성",
+   "how": "텍스트는 Rasterize 후, 획 끝을 아래로 끌어 빗물처럼 흘러내리게"
+  },
+  "foreground": "풍경 레이어에서 항아리·선인장을 따서 맨 위 Normal로 배치(유리 앞에 있는 듯)"
+ },
+ "photocraft": {
+  "needs": [
+   "빗방울 맺힌 유리 사진(원본 첨부 Foggy-rainy-window-pane.jpg) — 제미나이로 '김 서린 유리창, 굵고 작은 물방울 빽빽, 세로 물줄기 자국, 뒤는 흐린 회녹색' 생성 또는 사용자 제공",
+   "창밖 풍경 사진(해·산·바다, 역광이면 좋음)",
+   "손글씨 글꼴: NanumBarunpen(설치됨) 또는 붓글씨 계열 글꼴 type.fonts로 확인",
+   "앞쪽 소품 누끼(선택)"
+  ],
+  "steps": [
+   {
+    "do": "빗방울 유리 사진 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "빗방울유리.jpg"
+    },
+    "then": [
+     {
+      "cmd": "layer.new.layerFromBackground",
+      "params": {
+       "ifPresent": true
+      }
+     }
+    ],
+    "note": "검증: 소재_08(김 서린 창) 1200x670"
+   },
+   {
+    "do": "풍경 넣기(같은 크기로 맞춰서)",
+    "cmd": "app.bring",
+    "params": {
+     "path": "풍경.jpg",
+     "name": "풍경"
+    },
+    "note": "검증: 소재_05(노을 바다)를 따로 열어 1200x805 → image.crop y40 1200x670 → layer.copyToDocument"
+   },
+   {
+    "do": "풍경 오버레이(창밖처럼)",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Overlay",
+     "opacity": 1
+    }
+   },
+   {
+    "do": "손글씨",
+    "cmd": "type.create",
+    "params": {
+     "x": 470,
+     "y": 330,
+     "text": "사랑해",
+     "font": "NanumBarunpen",
+     "size": 170,
+     "color": "#2A2A2A",
+     "name": "사랑해"
+    },
+    "then": [
+     {
+      "cmd": "type.setStyle",
+      "params": {
+       "font": "NanumBarunpen",
+       "weight": 700
+      }
+     }
+    ],
+    "note": "결과 bounds [473,199,867,357]"
+   },
+   {
+    "do": "글자를 픽셀로",
+    "cmd": "layer.rasterize.type",
+    "params": {}
+   },
+   {
+    "do": "획 끝을 아래로 끌어 흘러내림",
+    "cmd": "filter.liquify",
+    "params": {
+     "strokes": [
+      {
+       "tool": "forwardWarp",
+       "size": 40,
+       "density": 47,
+       "pressure": 100,
+       "points": [
+        [
+         503,
+         300
+        ],
+        [
+         503,
+         330
+        ],
+        [
+         504,
+         365
+        ]
+       ]
+      },
+      {
+       "tool": "forwardWarp",
+       "size": 36,
+       "density": 47,
+       "pressure": 100,
+       "points": [
+        [
+         567,
+         330
+        ],
+        [
+         567,
+         360
+        ],
+        [
+         568,
+         390
+        ]
+       ]
+      },
+      {
+       "tool": "forwardWarp",
+       "size": 40,
+       "density": 47,
+       "pressure": 100,
+       "points": [
+        [
+         858,
+         330
+        ],
+        [
+         858,
+         362
+        ],
+        [
+         859,
+         400
+        ]
+       ]
+      }
+     ]
+    },
+    "note": "size는 획 굵기의 2~3배(40). 원본 90은 966px 캔버스의 굵은 붓글씨 기준 — 가는 펜 글꼴엔 너무 커서 글자 전체가 밀림"
+   },
+   {
+    "do": "글자 오버레이 2겹",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Overlay"
+    },
+    "then": [
+     {
+      "cmd": "layer.duplicate",
+      "params": {
+       "name": "사랑해 복사"
+      }
+     }
+    ]
+   },
+   {
+    "do": "하트(테두리만)",
+    "cmd": "shape.presets.place",
+    "params": {
+     "preset": "Heart",
+     "rect": [
+      905,
+      150,
+      190,
+      230
+     ],
+     "keepAspect": false,
+     "fill": null,
+     "stroke": {
+      "width": 16,
+      "color": "#2F64B4",
+      "cap": "round"
+     },
+     "name": "하트"
+    },
+    "note": "fill:None이 그대로 먹음(채우기 없음)"
+   },
+   {
+    "do": "하트 래스터화 + 흘러내림",
+    "cmd": "layer.rasterize.shape",
+    "params": {},
+    "then": [
+     {
+      "cmd": "filter.liquify",
+      "params": {
+       "strokes": [
+        {
+         "tool": "forwardWarp",
+         "size": 40,
+         "density": 47,
+         "pressure": 100,
+         "points": [
+          [
+           925,
+           290
+          ],
+          [
+           925,
+           320
+          ],
+          [
+           926,
+           355
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "do": "하트 오버레이 1겹",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Overlay"
+    },
+    "note": "밝은 노을 위에선 파랑 Overlay 2겹이 형광 파랑으로 튐 → 1겹"
+   },
+   {
+    "do": "앞쪽 소품(Normal, 맨 위)",
+    "cmd": "app.bring",
+    "params": {
+     "path": "화분.jpg",
+     "name": "화분",
+     "cutout": true
+    },
+    "note": "검증: 소재_04에서 다육이 화분만 crop(1000,420,600,720) → 250x300 → removeBackground → 복사, dx 120 dy 400. 새로 넣은 레이어는 맨 위로 들어와 bringToFront 불필요"
+   }
+  ]
+ },
+ "pitfalls": [
+  "빗방울 유리 사진 없이 노이즈·필터로 만들면 물방울 질감이 안 나옴 — 이 기법은 소재 사진이 반",
+  "Overlay는 아래가 회색(50%)에 가까울수록 효과가 잘 보임 — 유리 사진이 너무 밝거나 어두우면 글씨가 거의 안 보임 → 복제 겹수를 늘림",
+  "글자를 Normal로 두면 '유리 위 스티커'처럼 떠 보임 — 반드시 Overlay",
+  "filter.liquify는 텍스트 레이어에 직접 안 될 수 있음 → layer.rasterize.type 먼저",
+  "liquify points 좌표는 캔버스 좌표 — 글자 위치(type 결과 bounds) 확인 후 획 끝 아래쪽에 찍기",
+  "원본도 '좀 어색하다'고 함 — 흘러내림은 짧고 가늘게 2~4군데만",
+  "layer.arrange.bringToFront id가 다를 수 있음 → 없으면 layer.moveTo {ordinal:'Frnt'}",
+  "base_canvas는 검증 캔버스(1200x670, 견본은 제미나이 별 표시를 피해 1120x640로 잘라 저장) 기준으로 바꿈 — 튜토리얼 원본은 966x540",
+  "검증: 풍경 Overlay만으로 빗방울 유리 너머 노을이 자연스럽게 비침 — 원본 핵심 그대로",
+  "검증: 펜 글꼴(NanumBarunpen)은 획이 가늘어 '손가락으로 닦은' 굵기가 안 나옴 — 원본 같은 굵은 붓 손글씨 글꼴이 있으면 그걸로",
+  "liquify는 rasterize 후 layer 지정하면 바로 동작(maxDisplacement 반환)",
+  "Overlay 하트는 아래가 밝으면(노을) 원색이 쨍하게 뜸 — 겹 수를 밝기에 맞춰 1~2"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_rain_glass_written_text.jpg",
+  "match": "원본과 비슷 — 빗방울 창 너머 노을, 유리에 쓴 '사랑해'·하트(Overlay), 앞쪽 화분. 글씨가 원본 붓글씨보다 가늘고 흘러내림이 짧음"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221329508928/08.png"
+}

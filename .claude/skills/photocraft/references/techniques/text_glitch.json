@@ -1,0 +1,295 @@
+{
+ "id": "text_glitch",
+ "name": "글리치 글자 (RGB 채널 어긋남 + 가로로 밀린 조각)",
+ "category": "text",
+ "looks_like": [
+  "검정 배경 위 흰 굵은 글자, 왼쪽 가장자리에 하늘색(시안)·오른쪽에 자홍색(마젠타) 테두리가 삐져나옴",
+  "글자가 가로 띠 몇 줄로 잘려 좌우로 어긋나 '화면이 깨진' 느낌",
+  "글자 주변에 하늘색·자주색 얇은 가로 막대(파편)가 흩어져 있음",
+  "배경에 TV 잡음 같은 가로로 끌린 노이즈, 글자 쪽이 살짝 밝음",
+  "글자가 살짝 기울어(이탤릭) 있기도 함"
+ ],
+ "use_for": [
+  "IT·게임·테크·오류·해킹 주제 썸네일 제목",
+  "공포·미스터리·사이버펑크 분위기",
+  "SNS 감성 한 단어 강조"
+ ],
+ "source": [
+  {
+   "title": "찐감자 — 포토샵 글리치 효과 만드는 방법, 채널 분리로 감각적인 텍스트 완성하기",
+   "url": "https://blog.naver.com/dolldolle/224272368116"
+  },
+  {
+   "title": "승몽 — 포토샵 효과 - 글자·텍스트 글리치 효과",
+   "url": "https://blog.naver.com/deburden/221114023595"
+  }
+ ],
+ "base_canvas": [
+  500,
+  660
+ ],
+ "font_basis": "찐감자 원본 500x660, The Bold Font 38.75pt@300ppi ≈ 161px. 채널 어긋남 거리는 스크린샷 눈대중 약 5px(글자 높이의 ≈3%). 큰 글자면 비례.",
+ "key_idea": "같은 흰 글자 3장: 맨 아래 사본은 혼합옵션 채널 R 끔(→시안) 왼쪽 이동, 중간 사본은 G 끔(→마젠타) 오른쪽 이동, 맨 위 원본 93%. 병합 후 가로 띠 선택→좌우 이동으로 '깨짐', 얇은 시안·마젠타 막대로 파편.",
+ "photoshop_original": {
+  "background": {
+   "color": "#000000"
+  },
+  "text": {
+   "font": "굵은 고딕(The Bold Font)",
+   "color": "#ffffff",
+   "copies": 3
+  },
+  "bottom_copy": {
+   "blendingOptions_channels": "R 끔 (G,B만)",
+   "move": "왼쪽으로 살짝(약 5px, 추정)"
+  },
+  "middle_copy": {
+   "blendingOptions_channels": "G 끔 (R,B만)",
+   "move": "오른쪽으로 살짝(약 5px, 추정)"
+  },
+  "top_copy": {
+   "opacity": 93
+  },
+  "merge": "세 레이어 병합(Ctrl+E) — 승몽은 그룹 복제 후 그룹 병합(원본 그룹은 숨김 보관)",
+  "slices": "사각 선택으로 불규칙한 가로 띠 3줄 정도 → 이동도구로 왼쪽, 다른 띠는 오른쪽",
+  "particles": "사각형 도구로 얇은 막대(비율 링크 해제, 가로·세로 px 조절), 색은 스포이드로 시안/마젠타",
+  "italic": "마지막에 글자를 살짝 기울임(승몽)",
+  "noise_bg": {
+   "layer": "검정 배경 복제",
+   "addNoise": "양 미표기",
+   "motionBlur": {
+    "angle": 0,
+    "distance": 10
+   },
+   "opacity": 70
+  },
+  "light": {
+   "layer": "맨 위 새 레이어, 글자 부분에 흰 원",
+   "gaussianBlur": "반경 미표기",
+   "blend": "softLight"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "굵은 고딕: Pretendard 900"
+  ],
+  "steps": [
+   {
+    "do": "검정 배경",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 630,
+     "background": "black"
+    }
+   },
+   {
+    "do": "잡음 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "잡음"
+    }
+   },
+   {
+    "do": "잡음 레이어 검정 채우기",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#000000"
+    }
+   },
+   {
+    "do": "잡음",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 60,
+     "distribution": "uniform",
+     "monochromatic": false
+    },
+    "note": "30은 모션 흐림 뒤 거의 안 보임 → 60"
+   },
+   {
+    "do": "가로로 끌린 잡음",
+    "cmd": "filter.blur.motionBlur",
+    "params": {
+     "angle": 0,
+     "distance": 10
+    }
+   },
+   {
+    "do": "잡음 은은하게",
+    "cmd": "layer.setProps",
+    "params": {
+     "opacity": 0.7
+    }
+   },
+   {
+    "do": "흰 글자(맨 아래 = 시안)",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 390,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "size": 200,
+     "color": "#ffffff",
+     "align": "center",
+     "weight": 900,
+     "name": "시안"
+    },
+    "note": "글자 높이 ≈185px"
+   },
+   {
+    "do": "R 채널 끔 → 시안",
+    "cmd": "layer.setProps",
+    "params": {
+     "channels": [
+      false,
+      true,
+      true
+     ]
+    },
+    "note": "검증 ✓ 텍스트 레이어에서도 동작"
+   },
+   {
+    "do": "시안 왼쪽으로",
+    "cmd": "edit.transform",
+    "params": {
+     "dx": -6
+    }
+   },
+   {
+    "do": "사본(중간 = 마젠타)",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "마젠타"
+    }
+   },
+   {
+    "do": "G 채널 끔 → 마젠타",
+    "cmd": "layer.setProps",
+    "params": {
+     "channels": [
+      true,
+      false,
+      true
+     ]
+    }
+   },
+   {
+    "do": "마젠타 오른쪽으로(원위치+6)",
+    "cmd": "edit.transform",
+    "params": {
+     "dx": 12
+    }
+   },
+   {
+    "do": "사본(맨 위 = 흰 글자)",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "흰"
+    }
+   },
+   {
+    "do": "흰 글자 채널 전부 켬",
+    "cmd": "layer.setProps",
+    "params": {
+     "channels": [
+      true,
+      true,
+      true
+     ],
+     "opacity": 0.93
+    }
+   },
+   {
+    "do": "흰 글자 가운데로",
+    "cmd": "edit.transform",
+    "params": {
+     "dx": -6
+    }
+   },
+   {
+    "do": "세 글자 묶기",
+    "cmd": "layer.groupLayers",
+    "params": {
+     "name": "글리치"
+    },
+    "note": "layer.select 시안 → mode:'add'로 마젠타·흰 선택한 상태에서"
+   },
+   {
+    "do": "그룹 병합 → 픽셀 한 장",
+    "cmd": "layer.mergeGroup",
+    "params": {
+     "layer": "글리치 그룹"
+    },
+    "note": "검증 ✓ 채널 끔 색(시안·마젠타)이 병합 후에도 유지"
+   },
+   {
+    "do": "띠 사본",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "글리치",
+     "name": "띠1"
+    },
+    "note": "띠 3개: (y,높이,dx) = (276,12,-14) (318,18,+12) (384,10,-10) — 각 띠마다 아래 4단계 반복"
+   },
+   {
+    "do": "띠만 남기기",
+    "cmd": "select.rect",
+    "params": {
+     "x": 0,
+     "y": 276,
+     "width": 1200,
+     "height": 12
+    },
+    "note": "이어서 layer.layerMask.revealSelection {layer:띠} → layer.layerMask.apply"
+   },
+   {
+    "do": "띠 옆으로 밀기",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "띠1",
+     "dx": -14
+    }
+   },
+   {
+    "do": "원본에서 같은 띠 지우기",
+    "cmd": "edit.clear",
+    "params": {
+     "layer": "글리치"
+    },
+    "note": "같은 select.rect를 다시 잡고 clear → select.deselect. (layer.new.layerViaCut도 띠 레이어는 만들어짐)"
+   },
+   {
+    "do": "파편 막대",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "rect",
+     "rect": [
+      330,
+      250,
+      60,
+      4
+     ],
+     "fill": "#00FFFF"
+    },
+    "note": "가로 20~90, 세로 3~6px 10개 정도, 시안/마젠타 #FF00FF 번갈아. 글자 위·아래 가장자리 근처에"
+   }
+  ]
+ },
+ "pitfalls": [
+  "채널 끔 레이어가 '검정 배경' 위에서만 시안/마젠타로 보임 — 흰 배경에선 거의 안 보임",
+  "어긋남을 너무 크게 하면 글자가 겹쳐 읽기 어려움(승몽: '너무 많이 이동해서 잘 안 보임') — 글자 높이의 2~4%",
+  "PhotoCraft의 layer.setProps channels가 텍스트 레이어에서 동작하는지 미검증. 안 되면 사본에 colorOverlay #00FFFF / #FF00FF + blend 'Screen'으로 대체(밝은 쪽 합성 결과 같음)",
+  "layer.duplicate 후엔 사본이 활성 — 효과·이동 대상 확인(recipes §10)",
+  "검증(2026-11-24): 띠 5개·이동 ±30px(글자 높이의 16%)이면 글자가 두 겹으로 보여 못 읽음 → 띠 3개, 이동은 글자 높이의 5~8%(±10~14px)",
+  "기울임·조명(선택 단계)은 검증 생략"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_glitch.jpg",
+  "match": "원본과 비슷 — 시안/마젠타 채널 어긋남 + 가로 띠 깨짐 + 파편 막대 + 끌린 잡음. 기울임은 생략"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/text_glitch2/23.png"
+}

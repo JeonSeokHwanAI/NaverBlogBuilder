@@ -1,0 +1,229 @@
+{
+ "id": "floor_reflection_fade",
+ "name": "바닥 반사 (거울처럼 비친 상 + 아래로 페이드)",
+ "category": "composite",
+ "looks_like": [
+  "제품·글자 바로 아래에 같은 모양이 위아래 뒤집혀 붙어 있음(바닥에 딱 맞닿음)",
+  "뒤집힌 상은 원본보다 연하고, 아래로 갈수록 점점 사라짐",
+  "깨끗한 흰색·밝은 회색 배경, 반짝이는 유리·광택 바닥 위에 놓인 느낌",
+  "원본과 반사 사이에 틈이 거의 없음",
+  "애플 제품 사진 같은 미니멀 고급스러움"
+ ],
+ "use_for": [
+  "제품 소개·리뷰 썸네일",
+  "앱·로고·제목 글자 반사",
+  "쇼핑몰 상세 대표 컷"
+ ],
+ "source": [
+  {
+   "title": "포토샵 - 리플렉션(반사효과) (뚝사마)",
+   "url": "https://blog.naver.com/discovery37/222241425769"
+  },
+  {
+   "title": "How to Create Reflections in Photoshop (Light Stalking)",
+   "url": "https://www.lightstalking.com/how-to-create-reflections-in-photoshop/"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  900
+ ],
+ "key_idea": "복제(Ctrl+J) → 수직 뒤집기 → 원본 바닥선에 딱 붙임 → 반사 레이어에 마스크 + '위 흰 → 아래 검정' 그라데이션으로 페이드 → 불투명도 낮춤. gradientOverlay가 아니라 반드시 마스크로.",
+ "photoshop_original": {
+  "duplicate": "원본(글자/제품) 레이어 Ctrl+J 복사",
+  "flip": "Ctrl+T 후 위쪽 가운데 핸들을 Ctrl 누른 채 아래로 끌어 내림(= 수직 뒤집기, Edit › Transform › Flip Vertical). 이미지 메뉴 뒤집기는 모든 레이어가 뒤집히니 금지",
+  "align": "뒤집힌 상의 윗변 = 원본 아랫변 (틈 없이)",
+  "fade": "반사 레이어에 레이어 마스크 → 그라데이션 '검정-투명'으로 아래쪽을 흐릿하게 (Light Stalking: 전경 검정/배경 흰색, 반사 위에서 아래로 드래그)",
+  "opacity": "수치 미표기(뚝사마). 영문 튜토리얼들: 50% 이하가 일반적, 하나는 약 80%",
+  "water_variant": "물 반사면 복제 → 마스크 삭제 → Motion Blur 각도 0°, 거리 약 20px (Light Stalking)"
+ },
+ "photocraft": {
+  "needs": [
+   "제품 사진: 제미나이에 '순백 배경, 정면(눈높이) 구도, 제품 전체가 잘리지 않게, 바닥 그림자 없이' — 위에서 내려다본 사진은 바닥면 타원 때문에 단순 뒤집기 반사가 어긋남",
+   "검증 소재: 소재_04(머그·화분·곰)에서 머그만 크롭"
+  ],
+  "steps": [
+   {
+    "do": "새 캔버스 + 밝은 바닥 그라데이션",
+    "cmd": "file.new + layer.newFillLayer.gradient",
+    "params": {
+     "width": 1200,
+     "height": 900,
+     "background": "white",
+     "from": "#C3CAD2",
+     "to": "#F7F8FA",
+     "angle": 90
+    },
+    "note": "검증: 흰 머그면 바닥을 #C3CAD2까지 눌러야 반사가 보임(#E9ECEF→흰색은 반사가 거의 안 보임)"
+   },
+   {
+    "do": "제품 소재 열어 그 물건만 크롭",
+    "cmd": "app.open + image.crop",
+    "params": {
+     "path": "소재_04.jpg",
+     "x": 210,
+     "y": 550,
+     "width": 740,
+     "height": 680
+    },
+    "note": "머그·화분·곰 중 머그만. 이후 layer.new.layerFromBackground {ifPresent:true}"
+   },
+   {
+    "do": "배경 제거 + 흰 몸통 보충",
+    "cmd": "layer.removeBackground → select.loadSelection {channel:'mask'} → select.rect mode:add ×3",
+    "params": {
+     "rects": [
+      {
+       "x": 24,
+       "y": 50,
+       "width": 458,
+       "height": 570
+      },
+      {
+       "x": 24,
+       "y": 596,
+       "width": 458,
+       "height": 60,
+       "ellipse": true
+      },
+      {
+       "x": 22,
+       "y": 27,
+       "width": 464,
+       "height": 70,
+       "ellipse": true
+      }
+     ]
+    },
+    "note": "몸통 사각 + 바닥 타원 + 입구 타원을 더한 뒤 layerMask.delete → revealSelection → apply (recipes §10 흰 물체 누끼)"
+   },
+   {
+    "do": "소재 문서에서 줄인 뒤 복사",
+    "cmd": "image.imageSize + layer.copyToDocument",
+    "params": {
+     "width": 555,
+     "document": 0,
+     "source": 1,
+     "name": "머그"
+    },
+    "note": "그 뒤 file.closeOthers {document:0}"
+   },
+   {
+    "do": "제품 위치(바닥선 B=560)",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "머그",
+     "dx": 344,
+     "dy": 67
+    },
+    "note": "결과 상자 L,T,R,B = 360,87,871,560"
+   },
+   {
+    "do": "반사용 복제 → 원본 아래로",
+    "cmd": "layer.duplicate + layer.moveTo",
+    "params": {
+     "name": "반사",
+     "target": "머그",
+     "position": "below"
+    }
+   },
+   {
+    "do": "수직 뒤집기 + 바닥선에 붙이기(quad 한 번)",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "반사",
+     "rect": [
+      "L",
+      "T",
+      "R",
+      "B"
+     ],
+     "quad": [
+      [
+       "L",
+       "2B-T"
+      ],
+      [
+       "R",
+       "2B-T"
+      ],
+      [
+       "R",
+       "B"
+      ],
+      [
+       "L",
+       "B"
+      ]
+     ]
+    },
+    "note": "검증 ✅ 뒤집힘+이동이 한 번에, 틈 없음"
+   },
+   {
+    "do": "마스크",
+    "cmd": "layer.layerMask.revealAll",
+    "params": {
+     "layer": "반사"
+    }
+   },
+   {
+    "do": "아래로 페이드",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      "cx",
+      "B"
+     ],
+     "to": [
+      "cx",
+      "B+0.45*(B-T)"
+     ],
+     "colors": [
+      "#FFFFFF",
+      "#000000"
+     ],
+     "target": "mask"
+    }
+   },
+   {
+    "do": "불투명도 50%",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "반사",
+     "opacity": 0.5
+    }
+   },
+   {
+    "do": "접지선 그림자(몸통 폭만)",
+    "cmd": "layer.new.layer + select.rect + edit.fill",
+    "params": {
+     "name": "접지 그림자",
+     "x": 375,
+     "y": 552,
+     "width": 315,
+     "height": 16,
+     "ellipse": true,
+     "feather": 6,
+     "color": "#000000"
+    },
+    "note": "반사 위·머그 아래. Multiply 0.35. 손잡이까지 넓히면 그림자가 오른쪽으로 쏠려 보임"
+   }
+  ]
+ },
+ "pitfalls": [
+  "gradientOverlay 투명 스톱으로는 페이드가 안 됨(원래 픽셀이 비침) → 마스크 + paint.gradient target:'mask'",
+  "반사와 원본 사이 틈이 생기면 떠 보임 — 윗변을 원본 아랫변에 정확히(투명 여백이 있는 PNG면 실제 물체 하단 기준)",
+  "위에서 내려다본 원통(병·컵)은 바닥 타원 때문에 단순 뒤집기 반사가 어긋남 → 정면 사진을 쓰거나 아랫부분만 warp",
+  "레이어 bounds가 캔버스 전체면 flipVertical이 캔버스 중심 기준 → rect로 물체 상자 지정",
+  "불투명도 너무 높으면(70%+) 바닥이 아니라 거울 벽처럼 보임",
+  "검증: 흰 제품 + 아주 밝은 바닥이면 반사가 거의 안 보임 → 바닥 그라데이션 아래쪽을 #C3CAD2 정도로 어둡게, 반사 불투명도 0.5",
+  "검증: 살짝 내려다본 머그는 바닥 타원 양 끝에 작은 흰 틈이 남음 — 썸네일 크기에선 거의 안 보임",
+  "base_canvas는 검증 캔버스(1200x900) 기준으로 바꿈 — 튜토리얼 원본은 476x466"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_floor_reflection_fade.jpg",
+  "match": "원본과 거의 같음 — 흰 머그 아래 맞붙은 뒤집힌 상이 아래로 사라지는 광택 바닥 반사"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/photo_9/04.png"
+}

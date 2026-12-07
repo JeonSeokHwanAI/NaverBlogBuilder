@@ -1,0 +1,141 @@
+{
+ "id": "halftone_pop",
+ "name": "하프톤 도트 팝아트 (망점 2색 사진)",
+ "category": "photo",
+ "looks_like": [
+  "사진 전체가 크고 작은 둥근 점(망점)으로만 이루어짐 — 어두운 곳은 점이 크고 촘촘, 밝은 곳은 점이 작거나 없음",
+  "점이 사선(약 108°/45°) 격자로 정렬",
+  "색은 두 가지뿐: 쨍한 배경색(마젠타·노랑) + 거의 검정 점",
+  "옛날 인쇄물·만화·레트로 포스터 느낌"
+ ],
+ "use_for": [
+  "레트로·팝아트 썸네일",
+  "인물 사진 포스터화",
+  "제목 뒤 배경 장식",
+  "리뷰 글의 강렬한 표지"
+ ],
+ "source": [
+  {
+   "title": "포토샵 하프톤 효과 만들기: 색상하프톤 필터와 채널 활용하는 방법 (찐감자)",
+   "url": "https://blog.naver.com/dolldolle/224263484653"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  700
+ ],
+ "key_idea": "흑백 사진을 알파 채널에 붙여 '색상 하프톤'(최대 반경 4px) → 그 채널을 선택으로 불러 단색 칠 레이어 2장(위=쨍한 색 마스크, 아래=거의 검정)으로 2색 망점.",
+ "photoshop_original": {
+  "channel": "이미지 Ctrl+A, Ctrl+C → 채널 패널 새 채널(알파 1)에 Ctrl+V → Ctrl+D",
+  "colorHalftone": {
+   "maxRadius": 4,
+   "channel1": 108,
+   "channel2": 162,
+   "channel3": 90,
+   "channel4": 45,
+   "note": "단일 채널이므로 채널1 각도 108만 실제 사용. 반경↑ = 점 크고 강렬, ↓ = 촘촘하고 부드러움"
+  },
+  "load": "알파 채널 Ctrl+클릭으로 선택(밝은 부분 선택)",
+  "top_fill": "조정 레이어 > 단색, 원하는 색(마젠타 계열) → 선택이 마스크가 됨",
+  "bottom_fill": "그 아래 단색 #020200 (H60 S100 B1, '살짝 어둡게')",
+  "finish": "원본 레이어 눈 끄기, 전체 색감 조절"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "사진 열기·크기",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_01.jpg",
+     "crop": [
+      0,
+      500,
+      1856,
+      1237
+     ],
+     "size": [
+      1200,
+      800
+     ]
+    },
+    "note": "검증: 소재_01(흰 배경 옆얼굴)"
+   },
+   {
+    "do": "사진 복제",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "하프톤"
+    }
+   },
+   {
+    "do": "흑백으로",
+    "cmd": "image.adjustments.desaturate",
+    "params": {}
+   },
+   {
+    "do": "색상 하프톤(세 채널 각도 같게 = 흑백 점)",
+    "cmd": "filter.pixelate.colorHalftone",
+    "params": {
+     "maxRadius": 4,
+     "channel1": 108,
+     "channel2": 108,
+     "channel3": 108,
+     "channel4": 45
+    },
+    "note": "검증: 각도 통일로 모아레 없음. 1200px에서도 4가 맞음 — 6이면 점이 굵어 얼굴(눈·코)이 사라짐"
+   },
+   {
+    "do": "2색 입히기(어둠=거의 검정, 밝음=마젠타)",
+    "cmd": "layer.newAdjustmentLayer.gradientMap",
+    "params": {
+     "stops": [
+      [
+       0,
+       "#020200"
+      ],
+      [
+       1,
+       "#E600E6"
+      ]
+     ],
+     "clipToPrevious": true,
+     "name": "2색"
+    }
+   },
+   {
+    "do": "원본 사진 숨김",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<원본 id>",
+     "visible": false
+    }
+   },
+   {
+    "do": "(선택) 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 40,
+     "y": 140,
+     "text": "NaverBlog",
+     "size": 68,
+     "weight": 900,
+     "color": "#FFE600"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "RGB 레이어에 기본 각도(108/162/90/45)로 바로 걸면 빨강·초록·파랑 점이 엇갈려 무지개 모아레 — 흑백 후 각도 통일(추정 대응, 미검증)",
+  "반경 4px는 약 1000px 이미지 기준. 썸네일 축소 시 점이 뭉개져 회색으로 보이니 최종 크기에서 점이 5px 이상 보이게",
+  "대안: filter.gallery.halftonePattern {size, contrast, patternType:'dot'}도 있으나 원본 튜토리얼 방식 아님",
+  "원본처럼 채널 → 선택 → 단색 칠 레이어로 하려면 channel.new + select.loadSelection {channel:<알파>} + layer.newFillLayer.solidColor — 채널에 붙여넣기 경로는 미확인",
+  "검증: maxRadius는 캔버스 크기보다 '대상 크기'에 맞춤 — 1200px 사진 속 얼굴(약 400px)엔 4, 6 이상이면 실루엣만 남음"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_halftone_pop.jpg",
+  "match": "원본과 거의 같음 — 마젠타 바탕에 검정 망점 2색 팝아트. 모아레 없음"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_20/12.png"
+}

@@ -1,0 +1,164 @@
+{
+ "id": "privacy_mosaic_blur",
+ "name": "개인정보 가리기 (모자이크·블러·검은 띠)",
+ "category": "photo",
+ "looks_like": [
+  "얼굴·번호판·송장 부분만 큼직한 네모 픽셀(정사각형 칸)로 뭉개짐 — 나머지 사진은 선명",
+  "또는 해당 부분만 뿌옇게 번진 타원/사각 영역(가장자리가 부드럽게 원본과 이어짐)",
+  "또는 글자 위에 불투명 검정(또는 단색) 사각 띠·둥근 박스",
+  "가린 영역이 대상보다 조금 넉넉함(얼굴 윤곽 전체, 번호판 전체)"
+ ],
+ "use_for": [
+  "후기 사진 속 타인 얼굴 가리기",
+  "택배 송장·영수증·차량 번호판·전화번호 가리기",
+  "카톡·앱 캡처의 이름·프로필 사진 가리기"
+ ],
+ "source": [
+  {
+   "title": "[Photoshop] 포토샵 모자이크 효과 필터 설정 방법 (부룸스)",
+   "url": "https://blog.naver.com/bulums/224384629682"
+  },
+  {
+   "title": "포토샵 모자이크 방법: 픽셀화와 가우시안블러 활용 (찐감자)",
+   "url": "https://blog.naver.com/dolldolle/224242869365"
+  },
+  {
+   "title": "사진 모자이크·블러 처리하는 법｜얼굴·번호판·개인정보 (두유디자인)",
+   "url": "https://blog.naver.com/doyoudesign/224418887094"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  700
+ ],
+ "key_idea": "가릴 곳을 '넉넉하게' 선택(얼굴은 원형 선택)한 뒤 그 선택 안에만 필터 — 모자이크는 셀 크기 10(1000px 기준), 부드럽게는 가우시안 반경 4.4. 확실히 지워야 하는 개인정보는 불투명 도형으로 덮는다.",
+ "photoshop_original": {
+  "mosaic": {
+   "menu": "Filter > Pixelate > Mosaic",
+   "cellSize": 10,
+   "cellUnit": "정사각형(square)",
+   "selection": "원형 선택 윤곽(얼굴) 또는 올가미·사각 선택 → 선택 안에만 적용 → Ctrl+D",
+   "note": "셀이 클수록 형체가 안 보임. 셀 10은 1000×700 문서 기준 화면(dolldolle 상태줄)"
+  },
+  "smartFilter": "레이어 우클릭 > 스마트 오브젝트로 변환 후 필터 → 나중에 '모자이크' 더블클릭으로 셀 크기 수정·눈 아이콘으로 끄기",
+  "gaussianBlur": {
+   "menu": "Filter > Blur > Gaussian Blur",
+   "radius": 4.4,
+   "selection": "얼굴 타원 선택",
+   "note": "모자이크보다 부드럽게 가려짐. 선택에 페더를 주면 경계가 자연스러움(값 미기재)"
+  },
+  "opaqueCover": "이름·주소·전화번호처럼 확실히 지울 것은 검정 또는 불투명 도형으로 완전히 덮기(두유디자인 권장)"
+ },
+ "photocraft": {
+  "needs": [
+   "가릴 대상의 좌표(얼굴 상자·번호판 상자) — 대상보다 10~20% 넉넉하게"
+  ],
+  "steps": [
+   {
+    "do": "사진 열기·크기",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_02.jpg",
+     "crop": [
+      0,
+      0,
+      2400,
+      1610
+     ],
+     "size": [
+      1200,
+      805
+     ]
+    },
+    "note": "검증: 소재_02(카페 남자 + 뒤 손님)"
+   },
+   {
+    "do": "원본 보존용 사본",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "모자이크"
+    }
+   },
+   {
+    "do": "얼굴 원형 선택(넉넉하게: 머리카락·턱까지)",
+    "cmd": "select.rect",
+    "params": {
+     "x": 375,
+     "y": 75,
+     "width": 230,
+     "height": 300,
+     "ellipse": true
+    }
+   },
+   {
+    "do": "모자이크",
+    "cmd": "filter.pixelate.mosaic",
+    "params": {
+     "cellSize": 12
+    },
+    "note": "1000px 기준 10 → 1200px 12. 얼굴 못 알아봄(검증)"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {},
+    "note": "soft=True"
+   },
+   {
+    "do": "(블러 버전) 뒤 사람 얼굴 타원 + 페더",
+    "cmd": "select.rect",
+    "params": {
+     "x": 545,
+     "y": 270,
+     "width": 120,
+     "height": 150,
+     "ellipse": true,
+     "feather": 6
+    }
+   },
+   {
+    "do": "가우시안 블러",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 8
+    },
+    "note": "검증: 작은 배경 얼굴은 8이면 충분. 4.4는 1000px·큰 얼굴 기준"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {}
+   },
+   {
+    "do": "(확실히 가리기, 미검증) 검은 띠",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "roundedRect",
+     "rect": [
+      120,
+      520,
+      300,
+      44
+     ],
+     "radii": 8,
+     "fill": "#000000",
+     "name": "가림띠"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "선택을 대상에 딱 맞추면 얼굴 윤곽·번호판 테두리가 남아 알아볼 수 있음 → 넉넉하게(두유디자인)",
+  "약한 블러는 큰 글씨·짧은 번호·QR이 그대로 읽힘 → 개인정보는 모자이크 강하게 또는 불투명 도형. 저장 후 확대해서 확인",
+  "필터는 원본 픽셀을 바꿈 → 반드시 사본 레이어에(PhotoCraft에 스마트 필터 재편집이 되는지는 미확인)",
+  "셀 크기·블러 반경은 사진 해상도 비례 — 튜토리얼 값은 1000×700 기준",
+  "도형 띠는 PNG/JPG로 저장되면 아래 정보가 사라지지만 PSD에는 원본이 남음 → 공유는 PNG/JPG만",
+  "검증: 블러 타원이 옷까지 걸치면 옷 색(겨자)이 얼굴 쪽으로 번져 보임 — 얼굴만 들어가게 작게"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_privacy_mosaic_blur.jpg",
+  "match": "원본과 같음 — 주인공 얼굴은 큰 모자이크, 뒤 사람 얼굴은 부드러운 블러. 가림띠는 생략"
+ },
+ "preview_source": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\1eda31ab87532d78\\123cbd92-f8da-44fc-8dd3-555d2e51e6cc\\scratchpad\\learn2\\prac_2\\01.png"
+}

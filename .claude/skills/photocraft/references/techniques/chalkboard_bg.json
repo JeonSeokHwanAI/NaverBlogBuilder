@@ -1,0 +1,188 @@
+{
+ "id": "chalkboard_bg",
+ "name": "칠판 배경 (구름 + 노이즈 + 흐림)",
+ "category": "background",
+ "looks_like": [
+  "거의 검정에 가까운 짙은 회색 판, 군데군데 조금 밝은 얼룩(지운 분필 자국 같은 구름 무늬)",
+  "가까이 보면 고운 입자(노이즈)가 흐려져 매트한 칠판 표면",
+  "광택·반사 없음, 가장자리 쪽이 약간 더 어두움(번 툴)",
+  "위에 흰 분필 손글씨·낙서·점선 테두리가 올라감"
+ ],
+ "use_for": [
+  "메뉴판·공지·정리형 썸네일",
+  "공부·교육 글 배경",
+  "분필 글씨 타이틀 바탕"
+ ],
+ "source": [
+  {
+   "title": "How to Create a Chalkboard Background in Photoshop (PhotoshopBuzz)",
+   "url": "https://www.photoshopbuzz.com/?p=2029"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "전경 #7A7A7A / 배경 #000000으로 구름 효과 → 노이즈 20% 균일·단색 → 가우시안 9px로 입자를 뭉갬 → 번/닷지로 얼룩.",
+ "photoshop_original": {
+  "document": {
+   "width": 600,
+   "height": 800
+  },
+  "colors": {
+   "foreground": "#7A7A7A",
+   "background": "#000000",
+   "note": "댓글: 스크린샷은 #A7A7A7로 보임 — 밝은 칠판 원하면 #A7A7A7"
+  },
+  "clouds": "Filter > Render > Clouds",
+  "addNoise": {
+   "amount": 20,
+   "distribution": "uniform",
+   "monochromatic": true
+  },
+  "gaussianBlur": {
+   "radius": 9
+  },
+  "burnDodge": "큰 소프트 브러시, 노출 낮게(수치 없음)로 어둡게/밝게 얼룩"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 800,
+     "background": "white"
+    }
+   },
+   {
+    "do": "새 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "칠판"
+    }
+   },
+   {
+    "do": "구름(어두운 회색→거의 검정)",
+    "cmd": "filter.render.clouds",
+    "params": {
+     "seed": 3,
+     "foreground": "#5C5C5C",
+     "background": "#0E0E0E"
+    },
+    "note": "검증: 원문 #7A7A7A/#000000은 1200px에서 대비가 세서 연기·먹구름처럼 보임 → 범위를 좁힘. 색은 json 파라미터로 바로 먹음"
+   },
+   {
+    "do": "입자",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 20,
+     "distribution": "uniform",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "입자 뭉개기",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 6
+    },
+    "note": "검증: 14로 하면 노이즈가 다 사라져 매끈한 연기 → 6"
+   },
+   {
+    "do": "고운 결 다시 살짝",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 3,
+     "distribution": "gaussian",
+     "monochromatic": true
+    },
+    "note": "검증 추가: 매트한 분필 가루 표면"
+   },
+   {
+    "do": "가장자리 어둡게(번)",
+    "cmd": "paint.burn",
+    "params": {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1200,
+       0
+      ]
+     ],
+     "size": 700,
+     "hardness": 0,
+     "exposure": 40,
+     "range": "midtones"
+    },
+    "note": "아래 변도 [[1200,800],[0,800]]로 한 번 더. 노출은 opacity가 아니라 exposure"
+   },
+   {
+    "do": "가운데 밝은 얼룩(닷지)",
+    "cmd": "paint.dodge",
+    "params": {
+     "points": [
+      [
+       450,
+       380
+      ],
+      [
+       800,
+       420
+      ]
+     ],
+     "size": 500,
+     "hardness": 0,
+     "exposure": 20,
+     "range": "midtones"
+    }
+   },
+   {
+    "do": "분필색 제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 445,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 130,
+     "color": "#F4F4EE"
+    },
+    "note": "layer.setProps opacity 0.92 — 판이 살짝 비쳐 분필 느낌"
+   },
+   {
+    "do": "(선택) 초록 칠판",
+    "cmd": "layer.newAdjustmentLayer.hueSaturation",
+    "params": {
+     "colorize": true,
+     "hue": 150,
+     "saturation": 25,
+     "lightness": 0,
+     "name": "칠판색"
+    },
+    "note": "미검증 추정값"
+   }
+  ]
+ },
+ "pitfalls": [
+  "구름 전경색을 너무 밝게(#A7A7A7 이상) 하면 칠판이 아니라 회색 콘크리트처럼 보임",
+  "흐림을 생략하면 노이즈가 TV 지직거림처럼 보임 — 9px 흐림이 매트 표면의 핵심",
+  "분필 글씨는 별도 기법: 원문(elisaenpaz 223066923793)은 글자 선택 영역을 목탄 브러시로 칠하고 획 레이어 블렌드 Dissolve",
+  "검증: 원문 수치(#7A7A7A/#000000, 흐림 9)를 1200px에 그대로 쓰면 먹구름·연기 → 구름 색 범위 #5C5C5C~#0E0E0E, 흐림 6 + 노이즈 3 한 번 더",
+  "paint.burn/dodge의 세기는 opacity가 아니라 exposure(1~100)",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 600x800"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_chalkboard_bg.jpg",
+  "match": "원본과 거의 같음 — 지운 자국 같은 은은한 얼룩의 매트한 검정 칠판 + 분필색 제목"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/prev/chalk8.png"
+}

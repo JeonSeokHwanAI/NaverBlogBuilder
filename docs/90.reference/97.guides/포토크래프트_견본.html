@@ -1,0 +1,905 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포토크래프트 견본</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--sub:#667;--line:#e4e0d6;--accent:#e8590c;--ok:#2b8a3e;--no:#868e96}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#20242a;--ink:#e9ecef;--sub:#a0a7b0;--line:#30353d;--accent:#ff922b;--ok:#69db7c;--no:#adb5bd}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif}
+header{padding:28px 16px 8px;max-width:1200px;margin:auto}h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:var(--sub)}
+.bar{max-width:1200px;margin:12px auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+main{max-width:1200px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:4/3;background:#ddd;display:flex;align-items:center;justify-content:center}
+.pic img{width:100%;height:100%;object-fit:cover}.noimg{color:#777}
+.no{position:absolute;left:10px;top:10px;background:var(--accent);color:#fff;font-weight:800;font-size:22px;min-width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0 8px;box-shadow:0 2px 6px #0004}
+.body{padding:12px 14px 14px}h2{font-size:17px;margin:0 0 6px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.cat,.b{font-size:12px;border-radius:6px;padding:2px 8px;border:1px solid var(--line)}
+.b.ok{color:var(--ok);border-color:var(--ok)}.b.ap{color:var(--accent);border-color:var(--accent)}.b.no{color:var(--no)}
+ul{margin:0 0 8px;padding-left:18px;font-size:13.5px;line-height:1.5}.use,.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.src a{color:var(--sub);display:block}
+
+</style></head><body>
+<header><h1>포토크래프트 견본</h1><p>번호로 말해 주세요 — 예: “7번으로 썸네일 만들어줘”, “3번 느낌에 12번 글자”. 미검증은 강좌의 결과 그림이고, 처음 쓸 때 PhotoCraft로 검증해 바꿔 넣습니다. ‘포토샵 기능’은 모양이 아니라 사용법(리터칭·보정·누끼 등) — 사진은 왼쪽 ‘전’, 오른쪽 ‘후’. (97개)</p></header>
+<div class="bar"><button class="on" data-c="">전체</button><button data-c="background">배경</button><button data-c="composite">합성</button><button data-c="feature">포토샵 기능</button><button data-c="light">빛·광택</button><button data-c="photo">사진 보정</button><button data-c="shape">도형</button><button data-c="text">글자</button><button data-c="texture">질감</button><input id="q" placeholder="찾기: 금색, 종이, 그림자…"></div>
+<main><article class="card" data-cat="composite" data-text="놀란 사람 + 휴대폰 합성 (풍경 배경, 화면 속 사진) 풍경(초원·노을) 배경 한 장 위에 옆모습으로 놀란 사람(입 벌림)을 오려 붙임 사람이 들거나 손에 든 휴대폰 화면 안에 배경과 같은/다른 사진이 들어가 있음 비스듬히 기운 금색(노랑+갈색 테두리) 외침 글자 &#x27;이게 진짜 된다고?!&#x27; 16:9 가로, 사람은 한쪽 끝에 크게 잘려 들어감">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/surprised_phone_composite.jpg" alt=""><span class="no">1</span></div>
+  <div class="body">
+    <h2>놀란 사람 + 휴대폰 합성 (풍경 배경, 화면 속 사진)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>풍경(초원·노을) 배경 한 장 위에 옆모습으로 놀란 사람(입 벌림)을 오려 붙임</li><li>사람이 들거나 손에 든 휴대폰 화면 안에 배경과 같은/다른 사진이 들어가 있음</li><li>비스듬히 기운 금색(노랑+갈색 테두리) 외침 글자 &#x27;이게 진짜 된다고?!&#x27;</li><li>16:9 가로, 사람은 한쪽 끝에 크게 잘려 들어감</li></ul>
+    <p class="use">쓰임: 후기·신기한 기능 소개 썸네일, 유튜브식 리액션 썸네일</p>
+    
+  </div>
+</article><article class="card" data-cat="composite" data-text="책상 위 플랫레이 (폴라로이드·포스트잇·테이프 라벨·형광펜 제목) 나무 책상을 위에서 내려다본 사진 배경(종이·동전·컵 등 소품) 흰 테두리 폴라로이드 사진이 비스듬히 놓이고 그림자 노랑/분홍 포스트잇에 손글씨 마스킹테이프 같은 베이지 띠 위 작은 라벨 글자 굵은 검정 제목 뒤로 노란 형광펜 줄, 제목 주변 밝은 번짐(가독성)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/desk_flatlay_polaroid.jpg" alt=""><span class="no">2</span></div>
+  <div class="body">
+    <h2>책상 위 플랫레이 (폴라로이드·포스트잇·테이프 라벨·형광펜 제목)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>나무 책상을 위에서 내려다본 사진 배경(종이·동전·컵 등 소품)</li><li>흰 테두리 폴라로이드 사진이 비스듬히 놓이고 그림자</li><li>노랑/분홍 포스트잇에 손글씨</li><li>마스킹테이프 같은 베이지 띠 위 작은 라벨 글자</li></ul>
+    <p class="use">쓰임: 입시·일정·체크리스트 정보 썸네일, 공부·업무 관련 글</p>
+    
+  </div>
+</article><article class="card" data-cat="composite" data-text="단색 배경 위 물체 + 드리운 그림자 (미니멀 강좌형) 단색(주황 등) 배경에 오려낸 물체 하나(과일·제품) 물체 뒤로 비스듬히 눕힌 부드러운 그림자 + 바닥 닿는 곳 진한 접지 그림자 얇은 흰 사각 테두리 선 가운데 흰 가는 손글씨/둥근 글자를 띄어쓰기 넓게 세로 3줄">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/object_cast_shadow_minimal.jpg" alt=""><span class="no">3</span></div>
+  <div class="body">
+    <h2>단색 배경 위 물체 + 드리운 그림자 (미니멀 강좌형)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>단색(주황 등) 배경에 오려낸 물체 하나(과일·제품)</li><li>물체 뒤로 비스듬히 눕힌 부드러운 그림자 + 바닥 닿는 곳 진한 접지 그림자</li><li>얇은 흰 사각 테두리 선</li><li>가운데 흰 가는 손글씨/둥근 글자를 띄어쓰기 넓게 세로 3줄</li></ul>
+    <p class="use">쓰임: 강좌·방법 글 썸네일, 제품 소개 미니멀 썸네일</p>
+    
+  </div>
+</article><article class="card" data-cat="composite" data-text="정보형 카드 2×2 + 인물 (네 가지 체크리스트) 왼쪽 위 아주 굵은 남색 제목 노란 알약(둥근 띠) 부제 + 옆에 짧은 강조선(불꽃선) 민트색 둥근 카드 2×2, 카드마다 선 아이콘 + 짧은 이름 오른쪽 인물 사진(왼쪽은 벽색으로 페이드), 모서리 원/물결 도형">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/info_card_grid.jpg" alt=""><span class="no">4</span></div>
+  <div class="body">
+    <h2>정보형 카드 2×2 + 인물 (네 가지 체크리스트)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>왼쪽 위 아주 굵은 남색 제목</li><li>노란 알약(둥근 띠) 부제 + 옆에 짧은 강조선(불꽃선)</li><li>민트색 둥근 카드 2×2, 카드마다 선 아이콘 + 짧은 이름</li><li>오른쪽 인물 사진(왼쪽은 벽색으로 페이드), 모서리 원/물결 도형</li></ul>
+    <p class="use">쓰임: &#x27;○가지 따져볼 것&#x27; 정보형 글, 체크리스트·비교 썸네일</p>
+    
+  </div>
+</article><article class="card" data-cat="texture" data-text="바느질 천 이름표 (삼베 질감 + 점선 바느질) 갈색·황토색 천(삼베·캔버스) 질감의 라벨/패치 가장자리가 지우개로 깎은 듯 불규칙, 주황빛 테두리 안쪽에 크림색 점선 바느질(실처럼 약간 입체) 글자가 천에 찍힌 듯 질감이 비침 아래로 노이즈 섞인 부드러운 그림자">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/fabric_label.jpg" alt=""><span class="no">5</span></div>
+  <div class="body">
+    <h2>바느질 천 이름표 (삼베 질감 + 점선 바느질)</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>갈색·황토색 천(삼베·캔버스) 질감의 라벨/패치</li><li>가장자리가 지우개로 깎은 듯 불규칙, 주황빛 테두리</li><li>안쪽에 크림색 점선 바느질(실처럼 약간 입체)</li><li>글자가 천에 찍힌 듯 질감이 비침</li></ul>
+    <p class="use">쓰임: 블로그 이름·카테고리 배지, 빈티지·수공예 느낌 제목, 썸네일 제목 패치</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221260377795" target="_blank">김c 포토샵 기초 강좌 예제6) 레이어스타일 활용 1편</a><a href="https://blog.naver.com/jhk8967/221261036825" target="_blank">김c 포토샵 기초 강좌 예제6) 레이어스타일 활용 2편</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="네온사인 글자 (보라·분홍 빛 번짐, 어두운 배경) 아주 어두운 남보라·검정 배경(벽돌 질감이 살짝 비치기도) 위 글자 글자 속(가운데)이 거의 흰색에 가깝게 밝고, 가장자리로 갈수록 분홍·보라색 글자 둘레로 같은 색 빛이 넓게 번짐(2겹: 가까운 진한 빛 + 먼 옅은 빛) 유리관처럼 가는 하이라이트 줄이 글자 가운데를 따라감 얇은 손글씨·라인 글꼴일수록 네온관 느낌이 강함">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_neon.jpg" alt=""><span class="no">6</span></div>
+  <div class="body">
+    <h2>네온사인 글자 (보라·분홍 빛 번짐, 어두운 배경)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>아주 어두운 남보라·검정 배경(벽돌 질감이 살짝 비치기도) 위 글자</li><li>글자 속(가운데)이 거의 흰색에 가깝게 밝고, 가장자리로 갈수록 분홍·보라색</li><li>글자 둘레로 같은 색 빛이 넓게 번짐(2겹: 가까운 진한 빛 + 먼 옅은 빛)</li><li>유리관처럼 가는 하이라이트 줄이 글자 가운데를 따라감</li></ul>
+    <p class="use">쓰임: 밤·카페·술집·이벤트 분위기 썸네일 제목, 강조 한 단어(OPEN, SALE, 신상), 어두운 사진 위 제목</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372" target="_blank">Envato Tuts+ — 10 Useful Layer Style Text Effects (4. Neon Text Effect)</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="금색 입체 글자 (금속 광택 + 두께감) 글자 면이 노랑~황토~진갈색으로 위아래 띠처럼 바뀌는 금속 그라데이션 글자 가장자리가 둥글게 부풀어 보이고 밝은 하이라이트 띠가 있음(경사·엠보스 큼) 글자 뒤로 살짝 좁고 어두운 금속 &#x27;옆면&#x27;이 한 겹 더 보여 두께감 어두운(검정·짙은 패턴) 배경, 아래로 짧고 진한 그림자 축하·프리미엄·VIP·랭킹 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_gold.jpg" alt=""><span class="no">7</span></div>
+  <div class="body">
+    <h2>금색 입체 글자 (금속 광택 + 두께감)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>글자 면이 노랑~황토~진갈색으로 위아래 띠처럼 바뀌는 금속 그라데이션</li><li>글자 가장자리가 둥글게 부풀어 보이고 밝은 하이라이트 띠가 있음(경사·엠보스 큼)</li><li>글자 뒤로 살짝 좁고 어두운 금속 &#x27;옆면&#x27;이 한 겹 더 보여 두께감</li><li>어두운(검정·짙은 패턴) 배경, 아래로 짧고 진한 그림자</li></ul>
+    <p class="use">쓰임: 수상·1위·BEST·프리미엄 강조 제목, 연말·축하 썸네일, 가격·숫자 강조(금색 숫자)</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/how-to-create-a-3d-gold-text-effect-with-photoshop-layer-styles--cms-32597" target="_blank">Envato Tuts+ — How to Create a 3D Gold Text Effect With Photoshop Layer Styles</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="유튜브 썸네일식 굵은 글자 (여러 겹 테두리 + 딱딱한 그림자) 아주 굵은 고딕 글자(노랑·흰색·빨강)가 화면을 크게 차지 글자 둘레에 색이 다른 테두리가 2~3겹(예: 안쪽 검정, 바깥 흰색 또는 바깥 노랑) 테두리 사이에 배경이 비치는 얇은 틈이 있는 경우도 있음(스티커 느낌) 오른쪽 아래로 번짐 없이 딱 잘린 진한 그림자(덩어리 그림자) 사진·인물 위에 얹혀도 작은 화면에서 또렷이 읽힘">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_thumbnail_multistroke.jpg" alt=""><span class="no">8</span></div>
+  <div class="body">
+    <h2>유튜브 썸네일식 굵은 글자 (여러 겹 테두리 + 딱딱한 그림자)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>아주 굵은 고딕 글자(노랑·흰색·빨강)가 화면을 크게 차지</li><li>글자 둘레에 색이 다른 테두리가 2~3겹(예: 안쪽 검정, 바깥 흰색 또는 바깥 노랑)</li><li>테두리 사이에 배경이 비치는 얇은 틈이 있는 경우도 있음(스티커 느낌)</li><li>오른쪽 아래로 번짐 없이 딱 잘린 진한 그림자(덩어리 그림자)</li></ul>
+    <p class="use">쓰임: 유튜브·블로그 썸네일 메인 제목, 충격·질문형 문구(&#x27;이게 된다고?!&#x27;), 숫자·가격 강조</p>
+    <p class="src">출처: <a href="https://www.photoshopessentials.com/photoshop-text/text-effects/add-multiple-strokes-to-text-in-photoshop" target="_blank">Photoshop Essentials — Add multiple strokes to text in Photoshop (스트로크 크기 누적 규칙)</a><a href="https://layersmagazine.com/?p=29087" target="_blank">Layers Magazine — Create a Multi-Stroke Text Effect Using Photoshop&#x27;s New Layer Style Functionality</a><a href="https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372" target="_blank">Envato Tuts+ — 10 Useful Layer Style Text Effects (8. Retro: Drop Shadow Spread 100)</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="롱 섀도우 글자 (45° 대각선으로 길게 뻗은 평면 그림자) 흰 글자에서 오른쪽 아래 45° 방향으로 길게 뻗은 그림자 띠(플랫 디자인) 그림자는 흐림 없이 딱딱한 모서리, 글자 모양 그대로 비스듬히 늘어난 기둥 그림자가 멀어질수록 옅어지며(검정→투명) 배경색에 녹아듦 단색 배경(빨강·파랑·민트 등) 또는 둥근 사각 카드 위, 그림자가 카드 밖으로는 안 나감(클리핑) 아이콘·플랫 UI 풍">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_long_shadow.jpg" alt=""><span class="no">9</span></div>
+  <div class="body">
+    <h2>롱 섀도우 글자 (45° 대각선으로 길게 뻗은 평면 그림자)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>흰 글자에서 오른쪽 아래 45° 방향으로 길게 뻗은 그림자 띠(플랫 디자인)</li><li>그림자는 흐림 없이 딱딱한 모서리, 글자 모양 그대로 비스듬히 늘어난 기둥</li><li>그림자가 멀어질수록 옅어지며(검정→투명) 배경색에 녹아듦</li><li>단색 배경(빨강·파랑·민트 등) 또는 둥근 사각 카드 위, 그림자가 카드 밖으로는 안 나감(클리핑)</li></ul>
+    <p class="use">쓰임: 플랫 디자인 썸네일 제목, 숫자·아이콘 배지, 정보형 카드 뉴스 표지</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/4-ways-to-create-long-shadow-effects-in-photoshop--psd-30308" target="_blank">Envato Tuts+ — 4 Ways to Create Long Shadow Effects in Photoshop (Method 3: 복제+1px 이동)</a><a href="https://layersmagazine.com/create-a-long-shadow-text-effect-in-photoshop-using-layer-styles.html" target="_blank">Layers Magazine — Create a Long Shadow Text Effect in Photoshop Using Layer Styles</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="레트로 3D 입체 글자 (색 글자 + 회색 돌출 옆면) 앞면은 선명한 색(빨강 #f65252 등) 글자 + 얇은 흰 테두리 글자 바로 뒤 아래쪽으로 밝은 회색 두께(돌출 옆면)가 붙어 있어 블록/스티커처럼 두꺼움 옆면 모서리가 각지게 깎여(Chisel) 빛·그늘 면이 나뉨 옆면 아래로 짧은 그림자가 여러 겹(가까이 진하고 멀리 옅게) 민트·파스텔 원형 그라데이션 배경, 장난감·복고 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_retro_3d.jpg" alt=""><span class="no">10</span></div>
+  <div class="body">
+    <h2>레트로 3D 입체 글자 (색 글자 + 회색 돌출 옆면)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>앞면은 선명한 색(빨강 #f65252 등) 글자 + 얇은 흰 테두리</li><li>글자 바로 뒤 아래쪽으로 밝은 회색 두께(돌출 옆면)가 붙어 있어 블록/스티커처럼 두꺼움</li><li>옆면 모서리가 각지게 깎여(Chisel) 빛·그늘 면이 나뉨</li><li>옆면 아래로 짧은 그림자가 여러 겹(가까이 진하고 멀리 옅게)</li></ul>
+    <p class="use">쓰임: 귀여운·복고 썸네일 제목, 아이 교육·장난감·간식 글, 숫자 강조(TOP 3 등)</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372" target="_blank">Envato Tuts+ — 10 Useful Layer Style Text Effects (8. Retro Text Effect)</a><a href="https://design.tutsplus.com/tutorials/4-ways-to-create-long-shadow-effects-in-photoshop--psd-30308" target="_blank">Envato Tuts+ — 4 Ways to Create Long Shadow Effects (Method 3: 1px 복제 이동 = 다른 각도 돌출)</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="벽돌벽 빨랫줄에 매단 사진 (매듭·흰 테두리 사진·피규어 배치) 흰색/연회색 벽돌벽 + 아래쪽 알록달록 나무 바닥 배경 벽 위쪽을 가로지르는 처진 곡선 빨랫줄(푸른 회색, 꼬인 밧줄 질감, 아래로 부드러운 그림자) 줄에 묶인 작은 매듭(고리 모양) 아래로 흰 테두리 사진 2~3장이 비스듬히 매달림 사진 위쪽 가운데에 매듭이 지나가는 작은 구멍(벽이 비쳐 보임) 사진마다 오른쪽 아래로 퍼지는 그림자, 바닥엔 피규어·화분이 서 있고 발밑이 어둡게 눌림 벽 위에 속이 빈(테두리만 있는) 회색 글자">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/clothesline_hanging_photos.jpg" alt=""><span class="no">11</span></div>
+  <div class="body">
+    <h2>벽돌벽 빨랫줄에 매단 사진 (매듭·흰 테두리 사진·피규어 배치)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>흰색/연회색 벽돌벽 + 아래쪽 알록달록 나무 바닥 배경</li><li>벽 위쪽을 가로지르는 처진 곡선 빨랫줄(푸른 회색, 꼬인 밧줄 질감, 아래로 부드러운 그림자)</li><li>줄에 묶인 작은 매듭(고리 모양) 아래로 흰 테두리 사진 2~3장이 비스듬히 매달림</li><li>사진 위쪽 가운데에 매듭이 지나가는 작은 구멍(벽이 비쳐 보임)</li></ul>
+    <p class="use">쓰임: 여행·맛집 사진 모음 썸네일, 추억·앨범 분위기 본문 이미지, 여러 장 사진을 한 장에 정리</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221273990855" target="_blank">김c 포토샵 기초 배우기 강좌 예제7) 레이어스타일 오브젝트배치</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="속이 빈 테두리 글자 (Fill 0% + Stroke) 글자 안쪽이 투명해서 뒤 배경(벽돌·사진)이 그대로 비침 글자 윤곽만 회색/흰색 선으로 또렷하게 남음 배경 위에 스텐실·네온 간판처럼 얹힌 가벼운 제목">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/outline_hollow_text.jpg" alt=""><span class="no">12</span></div>
+  <div class="body">
+    <h2>속이 빈 테두리 글자 (Fill 0% + Stroke)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>글자 안쪽이 투명해서 뒤 배경(벽돌·사진)이 그대로 비침</li><li>글자 윤곽만 회색/흰색 선으로 또렷하게 남음</li><li>배경 위에 스텐실·네온 간판처럼 얹힌 가벼운 제목</li></ul>
+    <p class="use">쓰임: 사진 위에 가볍게 얹는 제목·워터마크, 배경을 가리지 않는 블로그명 표기, 굵은 제목 뒤의 보조 장식 글자</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221273990855" target="_blank">김c 포토샵 기초 배우기 강좌 예제7) 레이어스타일 오브젝트배치</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="동전처럼 두께 있는 입체 원형 버튼 아이콘 (그라데이션 + 뒤로 밀린 복제 원) 어두운 회색 배경, 오른쪽 위 구석에서 흰빛이 퍼지는 원형 그라데이션 조명 진한 색(초록·분홍·파랑) 원형 버튼: 오른쪽 위가 어둡고 왼쪽 아래가 밝은 대각선 그라데이션 버튼 오른쪽 위로 살짝 비어져 나온 초승달 모양 옆면(두께) — 가운데가 밝은 하이라이트, 위아래가 어두움 버튼 왼쪽 아래로 크고 흐린 검은 그림자 가운데에 블로그·카톡·유튜브 같은 로고, 로고에도 같은 방향의 어둑한 음영 여러 버튼이 흩어져 있는 SNS 아이콘 세트">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/coin_3d_button_icon.jpg" alt=""><span class="no">13</span></div>
+  <div class="body">
+    <h2>동전처럼 두께 있는 입체 원형 버튼 아이콘 (그라데이션 + 뒤로 밀린 복제 원)</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>어두운 회색 배경, 오른쪽 위 구석에서 흰빛이 퍼지는 원형 그라데이션 조명</li><li>진한 색(초록·분홍·파랑) 원형 버튼: 오른쪽 위가 어둡고 왼쪽 아래가 밝은 대각선 그라데이션</li><li>버튼 오른쪽 위로 살짝 비어져 나온 초승달 모양 옆면(두께) — 가운데가 밝은 하이라이트, 위아래가 어두움</li><li>버튼 왼쪽 아래로 크고 흐린 검은 그림자</li></ul>
+    <p class="use">쓰임: SNS 링크 아이콘(블로그·카톡·유튜브), 썸네일 안 &#x27;버튼&#x27; 강조 요소, 입체감 있는 숫자·뱃지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221325301915" target="_blank">김c 포토샵 기초 배우기 강좌 예제11) 입체 버튼아이콘 만들어보기</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="비 오는 날 김 서린 유리창에 손가락으로 쓴 글씨 (오버레이 블렌드 + 리퀴파이 흘러내림) 빗방울·물줄기가 맺힌 뿌연 유리창 너머로 풍경(해·산·바다)이 흐릿하게 비침 유리 위에 손가락으로 쓴 듯한 손글씨 &#x27;사랑해&#x27;와 하트 — 글자 속으로 물방울 질감이 그대로 보임 글자·하트 끝이 빗물처럼 아래로 가늘게 흘러내림 앞쪽(창틀 쪽)에 화분·다육이 같은 소품이 또렷하게 서 있음 전체적으로 회색·푸른빛, 감성적인 비 오는 날 분위기">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/rain_glass_written_text.jpg" alt=""><span class="no">14</span></div>
+  <div class="body">
+    <h2>비 오는 날 김 서린 유리창에 손가락으로 쓴 글씨 (오버레이 블렌드 + 리퀴파이 흘러내림)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>빗방울·물줄기가 맺힌 뿌연 유리창 너머로 풍경(해·산·바다)이 흐릿하게 비침</li><li>유리 위에 손가락으로 쓴 듯한 손글씨 &#x27;사랑해&#x27;와 하트 — 글자 속으로 물방울 질감이 그대로 보임</li><li>글자·하트 끝이 빗물처럼 아래로 가늘게 흘러내림</li><li>앞쪽(창틀 쪽)에 화분·다육이 같은 소품이 또렷하게 서 있음</li></ul>
+    <p class="use">쓰임: 감성·그리움 주제 썸네일, 비 오는 날·장마 시즌 글, 고백·기념일 메시지 이미지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221329508928" target="_blank">김c 포토샵 배우기 강좌 예제13) 비오는날 유리에 글씨쓴 느낌 표현하기</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="포토샵 2D로 그린 3D 원통 제품 (타원 반복 복제 + 그라데이션 오버레이) 연한 하늘색(민트) 배경, 오른쪽 위가 하얗게 밝음 세로로 선 원통형 제품(립밤·보조배터리 같은 모양): 회색 위·아래 몸통 + 가운데 좁은 색 띠(주황/초록) 몸통 윗면은 조금 더 진한 회색 타원, 띠 위·아래로 얇은 회색 테 링 몸통 왼쪽이 어둡고 가운데~오른쪽이 밝은 세로 명암(원통 음영) 몸통에 세로로 쓴 글자(&#x27;김c의 3D그래픽&#x27;, PHOTOSHOP, blog)와 아래 칸 큰 숫자 &#x27;01&#x27; 발밑 왼쪽으로 퍼진 흐린 청록 그림자, 같은 제품이 색만 바뀌어 두 개 나란히">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/cylinder_product_3d.jpg" alt=""><span class="no">15</span></div>
+  <div class="body">
+    <h2>포토샵 2D로 그린 3D 원통 제품 (타원 반복 복제 + 그라데이션 오버레이)</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>연한 하늘색(민트) 배경, 오른쪽 위가 하얗게 밝음</li><li>세로로 선 원통형 제품(립밤·보조배터리 같은 모양): 회색 위·아래 몸통 + 가운데 좁은 색 띠(주황/초록)</li><li>몸통 윗면은 조금 더 진한 회색 타원, 띠 위·아래로 얇은 회색 테 링</li><li>몸통 왼쪽이 어둡고 가운데~오른쪽이 밝은 세로 명암(원통 음영)</li></ul>
+    <p class="use">쓰임: 제품 소개·비교 썸네일(색상 옵션), 3D 느낌 인포그래픽 기둥·막대, 단계(01·02) 표시 오브젝트</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221327041461" target="_blank">김c 포토샵 기초 배우기 강좌 예제12) 3d제품 표현해보기</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="이슬 물방울 (투명한 물방울을 사진 위에) 나뭇잎·유리·과일 사진 위에 맺힌 동그란 투명 물방울 여러 개(크기 제각각, 일부는 타원으로 눌림) 물방울 안쪽은 바탕 색이 비치되 한쪽(왼쪽 위)은 밝고 반대쪽(오른쪽 아래)은 어둡게 그라데이션 물방울 가장자리 한쪽에 작고 또렷한 흰 점 하이라이트(반사광) 하나 물방울 오른쪽 아래로 짧고 흐릿한 그림자가 잎 위에 떨어짐 물방울 아래 잎맥이 렌즈처럼 살짝 부풀어 휘어 보임(굴절)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/water_droplets.jpg" alt=""><span class="no">16</span></div>
+  <div class="body">
+    <h2>이슬 물방울 (투명한 물방울을 사진 위에)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>나뭇잎·유리·과일 사진 위에 맺힌 동그란 투명 물방울 여러 개(크기 제각각, 일부는 타원으로 눌림)</li><li>물방울 안쪽은 바탕 색이 비치되 한쪽(왼쪽 위)은 밝고 반대쪽(오른쪽 아래)은 어둡게 그라데이션</li><li>물방울 가장자리 한쪽에 작고 또렷한 흰 점 하이라이트(반사광) 하나</li><li>물방울 오른쪽 아래로 짧고 흐릿한 그림자가 잎 위에 떨어짐</li></ul>
+    <p class="use">쓰임: 싱그러움·여름·청량 느낌 썸네일, 화장품·음료·과일 사진 연출, 비 오는 날·촉촉함 강조</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221286046195" target="_blank">김c 포토샵 기초 배우기 강좌 예제8) 이슬맺힌 나뭇잎 표현</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="하늘 바꾸고 뭉게구름 얹기 (구름 브러시) 풍경 사진의 하늘이 균일하고 짙은 청색(약간 청록 기운의 #126BA0 근처) 단색에 가까움 그 위에 하얀 뭉게구름(적운) 덩어리가 위쪽 절반에 띄엄띄엄, 아래쪽은 회청색 그늘 구름마다 불투명도가 달라 멀리 있는 건 반투명하게 하늘에 녹아듦 지평선(나무줄·건물) 경계는 원래 사진 그대로 또렷 실제 사진보다 하늘 색이 진하고 단정해 &#x27;보정한 풍경&#x27; 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/sky_clouds_replace.jpg" alt=""><span class="no">17</span></div>
+  <div class="body">
+    <h2>하늘 바꾸고 뭉게구름 얹기 (구름 브러시)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>풍경 사진의 하늘이 균일하고 짙은 청색(약간 청록 기운의 #126BA0 근처) 단색에 가까움</li><li>그 위에 하얀 뭉게구름(적운) 덩어리가 위쪽 절반에 띄엄띄엄, 아래쪽은 회청색 그늘</li><li>구름마다 불투명도가 달라 멀리 있는 건 반투명하게 하늘에 녹아듦</li><li>지평선(나무줄·건물) 경계는 원래 사진 그대로 또렷</li></ul>
+    <p class="use">쓰임: 여행·캠핑·날씨 글 썸네일 배경, 흐린 날 사진을 맑은 날로, 글자 넣을 하늘 여백 만들기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221288716748" target="_blank">김c 포토샵 배우기 강좌 예제9) 브러쉬를 활용한 구름만들기</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="반짝이 가루 빛내림 (흩뿌린 금빛 점 + 광채) 작은 금빛·노란 점들이 물체(커피잔 등) 위로 위로 흩어지며 피어오르는 줄기 모양 점 크기가 제각각(큰 점 몇 개, 작은 점 다수), 점마다 주변이 주황빛으로 번지며 빛남 아래(물체 쪽)는 점이 빽빽하고 위로 갈수록 성기고 가늘어짐 어두운 배경(갈색·남색)에서 점이 밝게 &#x27;타는&#x27; 느낌(Color Dodge 특유의 쨍함) 글자 위에도 같은 점이 몇 줄 흩뿌려진 경우가 많음">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/sparkle_dust_trail.jpg" alt=""><span class="no">18</span></div>
+  <div class="body">
+    <h2>반짝이 가루 빛내림 (흩뿌린 금빛 점 + 광채)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>작은 금빛·노란 점들이 물체(커피잔 등) 위로 위로 흩어지며 피어오르는 줄기 모양</li><li>점 크기가 제각각(큰 점 몇 개, 작은 점 다수), 점마다 주변이 주황빛으로 번지며 빛남</li><li>아래(물체 쪽)는 점이 빽빽하고 위로 갈수록 성기고 가늘어짐</li><li>어두운 배경(갈색·남색)에서 점이 밝게 &#x27;타는&#x27; 느낌(Color Dodge 특유의 쨍함)</li></ul>
+    <p class="use">쓰임: 커피·차·향수·촛불 등 따뜻한 물건 연출, 마법·축하·반짝 강조 썸네일, 제목 글자 위 장식</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221298164231" target="_blank">김c 포토샵 기초 배우기 강좌 예제10) 브러쉬 활용한 커피잔 꾸며보기</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="제품 스포트라이트 연출 (뒷광 + 접지 그림자 + 안쪽 발광 + 김) 단색 어두운 배경(갈색·와인색 등) 위에 누끼 딴 물체 하나(커피잔 등)가 한쪽에 놓임 물체 뒤 위쪽 배경만 둥글게 밝아져 은은한 스포트라이트처럼 보임(가장자리 부드러움) 물체 바로 아래 납작한 타원형 검은 그림자가 흐릿하게 깔림 컵 속 음료가 안에서 빛나는 듯 쨍한 주황·빨강으로 타오름(Color Dodge) 컵 위로 반투명 흰 김(연기)이 흐릿하게 피어오름, 옆에 장식 글자">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/product_spotlight_glow.jpg" alt=""><span class="no">19</span></div>
+  <div class="body">
+    <h2>제품 스포트라이트 연출 (뒷광 + 접지 그림자 + 안쪽 발광 + 김)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>단색 어두운 배경(갈색·와인색 등) 위에 누끼 딴 물체 하나(커피잔 등)가 한쪽에 놓임</li><li>물체 뒤 위쪽 배경만 둥글게 밝아져 은은한 스포트라이트처럼 보임(가장자리 부드러움)</li><li>물체 바로 아래 납작한 타원형 검은 그림자가 흐릿하게 깔림</li><li>컵 속 음료가 안에서 빛나는 듯 쨍한 주황·빨강으로 타오름(Color Dodge)</li></ul>
+    <p class="use">쓰임: 음식·음료·제품 소개 썸네일, 누끼 사진을 분위기 있는 광고 컷으로, 카페·리뷰 글 대표 이미지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221298164231" target="_blank">김c 포토샵 기초 배우기 강좌 예제10) 브러쉬 활용한 커피잔 꾸며보기</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="모양 창으로 사진 보여주기 (하트·원 레이어마스크) 흰색(또는 단색) 바탕에 사진이 하트·원 같은 모양 안에만 보임(모양 밖은 바탕색) 모양 가장자리는 또렷한 벡터 윤곽, 사진은 모양 안에서 잘려 있음 여러 모양(하트+원)이 겹쳐 사진의 다른 부분이 각각 드러나기도 함 모양 테두리·그림자는 없거나 아주 약함">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/shape_window_photo.jpg" alt=""><span class="no">20</span></div>
+  <div class="body">
+    <h2>모양 창으로 사진 보여주기 (하트·원 레이어마스크)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>흰색(또는 단색) 바탕에 사진이 하트·원 같은 모양 안에만 보임(모양 밖은 바탕색)</li><li>모양 가장자리는 또렷한 벡터 윤곽, 사진은 모양 안에서 잘려 있음</li><li>여러 모양(하트+원)이 겹쳐 사진의 다른 부분이 각각 드러나기도 함</li><li>모양 테두리·그림자는 없거나 아주 약함</li></ul>
+    <p class="use">쓰임: 인물·반려동물·작품 사진을 하트 액자로, 썸네일 속 원형 프로필 사진, 여러 사진을 모양 창으로 콜라주</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221276657057" target="_blank">김c 포토샵 기초 배우기 강좌 14) 레이어마스크</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="부분 흑백 / 컬러 포인트 (조정 레이어 + 마스크) 사진 속 한 대상(꽃·사람·물건)만 흑백이고 주변은 컬러 — 또는 그 반대(대상만 컬러, 주변 흑백 = 컬러 포인트) 흑백/컬러 경계가 대상 윤곽을 정확히 따라감 흑백 부분도 명암·디테일은 그대로(채도만 0) 자연스러운 원본 사진에 시선이 한 곳으로 쏠림">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/color_pop_desaturate.jpg" alt=""><span class="no">21</span></div>
+  <div class="body">
+    <h2>부분 흑백 / 컬러 포인트 (조정 레이어 + 마스크)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진 속 한 대상(꽃·사람·물건)만 흑백이고 주변은 컬러 — 또는 그 반대(대상만 컬러, 주변 흑백 = 컬러 포인트)</li><li>흑백/컬러 경계가 대상 윤곽을 정확히 따라감</li><li>흑백 부분도 명암·디테일은 그대로(채도만 0)</li><li>자연스러운 원본 사진에 시선이 한 곳으로 쏠림</li></ul>
+    <p class="use">쓰임: 주인공 강조 썸네일(대상만 컬러), Before/After·비교 이미지, 감성·회상 분위기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221280626961" target="_blank">김c 포토샵 기초 배우기 강좌 15) 어드저스트먼트 레이어</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="옷·물건 색 바꾸기 (Replace Color) 사진 속 옷·모자·소품의 색만 자연스럽게 다른 색(예: 빨강→겨자, 갈색→짙은 초록, 회색→초록) 니트 결·주름·그림자 명암은 그대로 살아 있음(덧칠한 느낌 없음) 피부·배경·머리카락 색은 원본 그대로 가장자리 털·술(fringe) 끝까지 색이 따라 바뀜">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/recolor_object.jpg" alt=""><span class="no">22</span></div>
+  <div class="body">
+    <h2>옷·물건 색 바꾸기 (Replace Color)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진 속 옷·모자·소품의 색만 자연스럽게 다른 색(예: 빨강→겨자, 갈색→짙은 초록, 회색→초록)</li><li>니트 결·주름·그림자 명암은 그대로 살아 있음(덧칠한 느낌 없음)</li><li>피부·배경·머리카락 색은 원본 그대로</li><li>가장자리 털·술(fringe) 끝까지 색이 따라 바뀜</li></ul>
+    <p class="use">쓰임: 제품 색상 옵션 보여주기, 사진 톤을 썸네일 색 조합에 맞추기, 비교(전/후) 이미지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jhk8967/221234848007" target="_blank">김c 포토샵 기초 배우기 강좌 예제4) 옷 색상 바꿔보기</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="형광펜 강조 글자 (단어 뒤 노란 띠) 검정·진한 글자 중 한 단어/구절 뒤에만 노란(또는 형광 분홍·연두) 띠 띠가 글자 높이 전체 또는 아래 절반만 덮음(밑줄형 형광펜) 띠 끝이 살짝 비뚤거나 기울어 손으로 칠한 느낌인 경우도 있음 띠 아래 글자가 그대로 선명(띠가 글자 뒤에 있음) 흰 배경·노트·카드뉴스 스타일">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_highlighter.jpg" alt=""><span class="no">23</span></div>
+  <div class="body">
+    <h2>형광펜 강조 글자 (단어 뒤 노란 띠)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>검정·진한 글자 중 한 단어/구절 뒤에만 노란(또는 형광 분홍·연두) 띠</li><li>띠가 글자 높이 전체 또는 아래 절반만 덮음(밑줄형 형광펜)</li><li>띠 끝이 살짝 비뚤거나 기울어 손으로 칠한 느낌인 경우도 있음</li><li>띠 아래 글자가 그대로 선명(띠가 글자 뒤에 있음)</li></ul>
+    <p class="use">쓰임: 썸네일 핵심 단어 강조, 카드뉴스 요점, 정보형 글 본문 이미지의 키워드</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/how-to-highlight-text-in-photoshop--cms-93056" target="_blank">Envato Tuts+ — How to Highlight Text in Photoshop</a><a href="https://medialoot.com/blog/how-to-create-highlighted-text-in-photoshop/" target="_blank">Medialoot — How to Create Highlighted Text in Photoshop (밑줄 방식, 대문자엔 좋고 g·y 같은 하강 글자엔 약함) [검색 요약으로 확인]</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="눌린(음각) / 튀어나온(양각) 글자 — 종이·배경에 찍힌 느낌 글자가 따로 색이 없고 배경과 같은 색·질감 — 모양만 그늘과 빛으로 보임 음각: 글자 안쪽 위 가장자리에 그늘, 아래 가장자리에 가는 흰 하이라이트 → 파인 홈 양각: 글자 바깥 둘레가 부풀고 아래로 옅은 그림자 → 도장처럼 솟음 대비가 낮고 고급스러운 톤(민트·크림·회색 단색 배경) 명함·청첩장·레터프레스 인쇄물 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_pressed_emboss.jpg" alt=""><span class="no">24</span></div>
+  <div class="body">
+    <h2>눌린(음각) / 튀어나온(양각) 글자 — 종이·배경에 찍힌 느낌</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>글자가 따로 색이 없고 배경과 같은 색·질감 — 모양만 그늘과 빛으로 보임</li><li>음각: 글자 안쪽 위 가장자리에 그늘, 아래 가장자리에 가는 흰 하이라이트 → 파인 홈</li><li>양각: 글자 바깥 둘레가 부풀고 아래로 옅은 그림자 → 도장처럼 솟음</li><li>대비가 낮고 고급스러운 톤(민트·크림·회색 단색 배경)</li></ul>
+    <p class="use">쓰임: 감성·미니멀 썸네일 제목, 로고·워터마크, 배경 위 은은한 큰 글자(장식)</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372" target="_blank">Envato Tuts+ — 10 Useful Layer Style Text Effects (3. Pressed &amp; Embossed Text Effect)</a><a href="https://creativebeacon.com/?p=3673" target="_blank">Creative Beacon — letterpress inner shadow (distance 3, size 3, choke 0, opacity 100) [검색 요약으로 확인]</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="스티커 효과 (누끼 + 흰 테두리 다이컷 + 그림자) 누끼 딴 물건·인물·글자 바깥으로 균일한 두께의 흰 테두리가 둘러져 있음 흰 테두리 모양이 원래 윤곽을 따라 둥글게 부풀어 있음(구멍·좁은 틈은 메워짐) 배경 위에 살짝 떠 있는 듯 오른쪽 아래로 부드러운 회색 그림자 글자 스티커는 굵고 둥근 폰트 + 노랑·주황 같은 쨍한 색 (선택) 한쪽 모서리가 접혀 들려 있고 접힌 뒷면이 회색/어두운 톤">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/sticker_diecut.jpg" alt=""><span class="no">25</span></div>
+  <div class="body">
+    <h2>스티커 효과 (누끼 + 흰 테두리 다이컷 + 그림자)</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>누끼 딴 물건·인물·글자 바깥으로 균일한 두께의 흰 테두리가 둘러져 있음</li><li>흰 테두리 모양이 원래 윤곽을 따라 둥글게 부풀어 있음(구멍·좁은 틈은 메워짐)</li><li>배경 위에 살짝 떠 있는 듯 오른쪽 아래로 부드러운 회색 그림자</li><li>글자 스티커는 굵고 둥근 폰트 + 노랑·주황 같은 쨍한 색</li></ul>
+    <p class="use">쓰임: 썸네일 속 물건·인물 강조, OGQ 스티커처럼 귀여운 포인트, 제목 글자 스티커, 다꾸·콜라주 느낌 본문 이미지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/daitzy_/223247898021" target="_blank">포토샵으로 스티커 효과 넣기 (daitzy_)</a><a href="https://blog.naver.com/ohujjeum/224407529194" target="_blank">네이버 OGQ 스티커 포토샵으로 흰색 테두리 만들기</a><a href="https://blog.naver.com/dbfk078612/220295796606" target="_blank">(댕이의포토샵강좌) 스티커 떼진 것 같은 글씨 만들기</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="찢어진 종이 (사진 일부를 찢어낸 흰 종이 가장자리) 사진의 한쪽이 손으로 찢긴 듯 들쭉날쭉한 경계로 잘려 있음 찢긴 경계를 따라 얇은(5px 안팎) 불규칙한 흰 종이 섬유 띠 찢긴 구멍 너머로 다른 사진·배경이 보임(콜라주) 흰 띠 아래로 옅고 짧은 그림자(곱하기 50%, 5px) 스크랩북·다이어리·잡지 콜라주 분위기">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/torn_paper.jpg" alt=""><span class="no">26</span></div>
+  <div class="body">
+    <h2>찢어진 종이 (사진 일부를 찢어낸 흰 종이 가장자리)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진의 한쪽이 손으로 찢긴 듯 들쭉날쭉한 경계로 잘려 있음</li><li>찢긴 경계를 따라 얇은(5px 안팎) 불규칙한 흰 종이 섬유 띠</li><li>찢긴 구멍 너머로 다른 사진·배경이 보임(콜라주)</li><li>흰 띠 아래로 옅고 짧은 그림자(곱하기 50%, 5px)</li></ul>
+    <p class="use">쓰임: 비포/애프터 사진 합치기, 콜라주 썸네일, 사진 위 글자 들어갈 찢긴 종이 영역, 빈티지·아날로그 감성 본문 이미지, 썸네일 글자 띠·말상자 (빨간 띠, 흰 상자 양 끝을 투박하게 찢은 것) — 토픽별 #2405 재현에서 검증</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ds1104/30103642972" target="_blank">#28. 포토샵 찢어진 종이 효과 (ds1104)</a><a href="https://blog.naver.com/gitbtob/224242502411" target="_blank">포토샵 찢어진 종이 효과 만드는 방법 (그린컴퓨터아카데미)</a><a href="https://www.photoshoproadmap.com/how-to-create-a-realistic-paper-tear-in-photoshop/" target="_blank">How to Create a Realistic Paper Tear in Photoshop (Photoshop Roadmap)</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="마스킹 테이프 (반투명 무늬 테이프 + 찢긴 양 끝) 가로로 길쭉한 띠 모양, 양 끝이 손으로 뜯은 듯 톱니·지그재그로 들쭉날쭉 물방울(도트)·사선 줄무늬 같은 잔무늬가 비침 살짝 반투명해서 아래 사진·종이가 은은하게 비침(곱하기 또는 불투명도 80%) 파스텔 단색(분홍·노랑·하늘) 또는 색 덮개 52% 정도의 진한 색 아주 얇은 그림자(1~4px)로 종이에 붙은 느낌, 보통 살짝 기울어져 사진 모서리·위쪽에 붙어 있음">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/masking_tape.jpg" alt=""><span class="no">27</span></div>
+  <div class="body">
+    <h2>마스킹 테이프 (반투명 무늬 테이프 + 찢긴 양 끝)</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>가로로 길쭉한 띠 모양, 양 끝이 손으로 뜯은 듯 톱니·지그재그로 들쭉날쭉</li><li>물방울(도트)·사선 줄무늬 같은 잔무늬가 비침</li><li>살짝 반투명해서 아래 사진·종이가 은은하게 비침(곱하기 또는 불투명도 80%)</li><li>파스텔 단색(분홍·노랑·하늘) 또는 색 덮개 52% 정도의 진한 색</li></ul>
+    <p class="use">쓰임: 폴라로이드·사진을 붙인 듯한 콜라주, 다꾸 느낌 썸네일, 글자 아래 깔리는 테이프 라벨, 테이프 글씨(조각을 이어 글자 만들기)</p>
+    <p class="src">출처: <a href="https://blog.naver.com/yjw3347/223934926836" target="_blank">[포토샵 효과] 테이프 글씨 만드는 법 - 마스킹테이프 폰트 효과 (릴주니 A DAY)</a><a href="https://blog.naver.com/whitesha/10142272076" target="_blank">송송이&#x27;s 포토샵으로 사진꾸미기 ★포토샵 마스킹테이프 효과★</a><a href="https://blog.naver.com/todeli28/221217228726" target="_blank">포토샵 마스킹테이프 효과 만들기 (푸딩이)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="크래프트지·종이 질감 배경 (+ 모눈종이) 베이지·황토·연갈색 단색처럼 보이지만 가까이 보면 울퉁불퉁 구겨진 듯한 요철 요철이 구름처럼 불규칙(규칙적인 격자·직물 결 없음), 빛이 한쪽(왼쪽 위)에서 오는 엠보스 음영 채도 낮은 갈색(쇼핑백·택 종이) — 색조를 노랗게 올리면 크라프트, 회갈색이면 재생지 (모눈) 그 위에 아주 얇은 1px 격자선이 일정 간격으로 반복">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/kraft_paper_bg.jpg" alt=""><span class="no">28</span></div>
+  <div class="body">
+    <h2>크래프트지·종이 질감 배경 (+ 모눈종이)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>베이지·황토·연갈색 단색처럼 보이지만 가까이 보면 울퉁불퉁 구겨진 듯한 요철</li><li>요철이 구름처럼 불규칙(규칙적인 격자·직물 결 없음), 빛이 한쪽(왼쪽 위)에서 오는 엠보스 음영</li><li>채도 낮은 갈색(쇼핑백·택 종이) — 색조를 노랗게 올리면 크라프트, 회갈색이면 재생지</li><li>(모눈) 그 위에 아주 얇은 1px 격자선이 일정 간격으로 반복</li></ul>
+    <p class="use">쓰임: 감성·수공예 썸네일 배경, 스탬프·손글씨 올릴 바탕, 다꾸 콜라주 바탕, 노트·모눈 배경의 정보형 카드</p>
+    <p class="src">출처: <a href="https://blog.naver.com/moon11267/223249794429" target="_blank">크라프트지(Craft paper) 종이 질감 무료 사진 및 포토샵으로 제작하는 법 (moon11267)</a><a href="https://blog.naver.com/peoplewhodesign/223446489795" target="_blank">포토샵(Photoshop) 종이 크라프트 질감 텍스쳐(texture) 만드는 방법 (쓰리피엠)</a><a href="https://blog.naver.com/ahha37/220143856445" target="_blank">[포토샵] 포토샵으로 모눈종이 패턴 배경 만들기 (ahha37)</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="빈티지·레트로 필름 사진 (물 빠진 톤 + 그레인 + 비네팅) 전체가 밝고 대비가 낮아 검정이 들뜬 회색(물 빠진 듯한 페이드) 필름 LUT 특유의 따뜻한 노랑·주황 또는 시안 기운 톤 가까이 보면 자글자글한 입자(그레인) 네 모서리가 어둑하게 가라앉는 비네팅 옛날 디카·필름카메라·추억 사진 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/vintage_film.jpg" alt=""><span class="no">29</span></div>
+  <div class="body">
+    <h2>빈티지·레트로 필름 사진 (물 빠진 톤 + 그레인 + 비네팅)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>전체가 밝고 대비가 낮아 검정이 들뜬 회색(물 빠진 듯한 페이드)</li><li>필름 LUT 특유의 따뜻한 노랑·주황 또는 시안 기운 톤</li><li>가까이 보면 자글자글한 입자(그레인)</li><li>네 모서리가 어둑하게 가라앉는 비네팅</li></ul>
+    <p class="use">쓰임: 추억·회고 글 사진, 여행·카페 감성 썸네일, 레트로 콘셉트 이미지, AI 생성 사진의 &#x27;너무 깨끗한&#x27; 티 줄이기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/happymeal0225/224222179752" target="_blank">포토샵 &#x27;빈티지&#x27; 레트로 느낌 이미지 보정하기 옛날감성 필름사진 디카사진 (해피밀)</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="듀오톤 사진 (그라디언트 맵 2~3색) 사진이 원래 색을 잃고 두 가지(또는 세 가지) 색만으로 칠해져 있음 어두운 부분 = 진한 색(진핑크·남색), 밝은 부분 = 밝은 색(노랑·민트) 명암·형태는 그대로인데 포스터처럼 강렬한 색감(스포티파이·힙한 그래픽 느낌) 여러 사진이 같은 2색으로 통일되어 있음">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/duotone_gradient_map.jpg" alt=""><span class="no">30</span></div>
+  <div class="body">
+    <h2>듀오톤 사진 (그라디언트 맵 2~3색)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진이 원래 색을 잃고 두 가지(또는 세 가지) 색만으로 칠해져 있음</li><li>어두운 부분 = 진한 색(진핑크·남색), 밝은 부분 = 밝은 색(노랑·민트)</li><li>명암·형태는 그대로인데 포스터처럼 강렬한 색감(스포티파이·힙한 그래픽 느낌)</li><li>여러 사진이 같은 2색으로 통일되어 있음</li></ul>
+    <p class="use">쓰임: 브랜드 색에 맞춘 썸네일 통일, 인물 사진 위 큰 제목 포스터, 카드뉴스 표지, 서로 다른 사진들의 톤 맞추기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/jin7227jin/223024873753" target="_blank">포토샵 그라디언트 맵으로 듀오톤 이미지 만들기 (jin7227jin)</a><a href="https://blog.naver.com/funnyshownet/221433726452" target="_blank">포토샵 듀오톤 Duotone 강좌 그라디언트 맵 Gradient Map (funnyshownet)</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="글래스모피즘 유리 카드 (뒤가 흐리게 비치는 반투명 판 + 글자) 둥근 모서리 사각 카드 안쪽만 뒤 배경이 뿌옇게 흐려져 비침(바깥은 선명) 카드 테두리에 얇은 흰 선, 한쪽 모서리(왼쪽 위)에서 밝고 반대쪽으로 사라지는 그라데이션 테두리 카드 면이 아주 살짝 하얗게 뜸(흰 색 덮기 3% 수준) 카드 아래 은은하고 넓게 퍼진 배경색 계열 그림자 뒤에 진한 그라데이션·원형 블롭이 있어야 유리감이 살고, 그 위에 흰 글자">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/glass_card.jpg" alt=""><span class="no">31</span></div>
+  <div class="body">
+    <h2>글래스모피즘 유리 카드 (뒤가 흐리게 비치는 반투명 판 + 글자)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>둥근 모서리 사각 카드 안쪽만 뒤 배경이 뿌옇게 흐려져 비침(바깥은 선명)</li><li>카드 테두리에 얇은 흰 선, 한쪽 모서리(왼쪽 위)에서 밝고 반대쪽으로 사라지는 그라데이션 테두리</li><li>카드 면이 아주 살짝 하얗게 뜸(흰 색 덮기 3% 수준)</li><li>카드 아래 은은하고 넓게 퍼진 배경색 계열 그림자</li></ul>
+    <p class="use">쓰임: 사진 위 제목 카드(가독성), iOS 느낌 세련된 정보 카드, 카드뉴스 표지, 가격·요약 박스</p>
+    <p class="src">출처: <a href="https://blog.naver.com/adobe_kr/223903127536" target="_blank">그래픽 디자인 트렌드 : 아이폰 디자인과 UI를 바꾼 글래스모피즘, 리퀴드 글래스 (어도비 코리아)</a><a href="https://blog.naver.com/chsoft2022/223103625039" target="_blank">포토샵 글래스모피즘! 유리 효과 카드 만들기 (지구인/씨에이치소프트)</a><a href="https://blog.naver.com/yunaspin33/223064913518" target="_blank">포토샵 글래스모피즘 만드는 방법과 PSD 파일 공유 (jjdiary)</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="하프톤 도트 팝아트 (망점 2색 사진) 사진 전체가 크고 작은 둥근 점(망점)으로만 이루어짐 — 어두운 곳은 점이 크고 촘촘, 밝은 곳은 점이 작거나 없음 점이 사선(약 108°/45°) 격자로 정렬 색은 두 가지뿐: 쨍한 배경색(마젠타·노랑) + 거의 검정 점 옛날 인쇄물·만화·레트로 포스터 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/halftone_pop.jpg" alt=""><span class="no">32</span></div>
+  <div class="body">
+    <h2>하프톤 도트 팝아트 (망점 2색 사진)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진 전체가 크고 작은 둥근 점(망점)으로만 이루어짐 — 어두운 곳은 점이 크고 촘촘, 밝은 곳은 점이 작거나 없음</li><li>점이 사선(약 108°/45°) 격자로 정렬</li><li>색은 두 가지뿐: 쨍한 배경색(마젠타·노랑) + 거의 검정 점</li><li>옛날 인쇄물·만화·레트로 포스터 느낌</li></ul>
+    <p class="use">쓰임: 레트로·팝아트 썸네일, 인물 사진 포스터화, 제목 뒤 배경 장식, 리뷰 글의 강렬한 표지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/dolldolle/224263484653" target="_blank">포토샵 하프톤 효과 만들기: 색상하프톤 필터와 채널 활용하는 방법 (찐감자)</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="개인정보 가리기 (모자이크·블러·검은 띠) 얼굴·번호판·송장 부분만 큼직한 네모 픽셀(정사각형 칸)로 뭉개짐 — 나머지 사진은 선명 또는 해당 부분만 뿌옇게 번진 타원/사각 영역(가장자리가 부드럽게 원본과 이어짐) 또는 글자 위에 불투명 검정(또는 단색) 사각 띠·둥근 박스 가린 영역이 대상보다 조금 넉넉함(얼굴 윤곽 전체, 번호판 전체)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/privacy_mosaic_blur.jpg" alt=""><span class="no">33</span></div>
+  <div class="body">
+    <h2>개인정보 가리기 (모자이크·블러·검은 띠)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>얼굴·번호판·송장 부분만 큼직한 네모 픽셀(정사각형 칸)로 뭉개짐 — 나머지 사진은 선명</li><li>또는 해당 부분만 뿌옇게 번진 타원/사각 영역(가장자리가 부드럽게 원본과 이어짐)</li><li>또는 글자 위에 불투명 검정(또는 단색) 사각 띠·둥근 박스</li><li>가린 영역이 대상보다 조금 넉넉함(얼굴 윤곽 전체, 번호판 전체)</li></ul>
+    <p class="use">쓰임: 후기 사진 속 타인 얼굴 가리기, 택배 송장·영수증·차량 번호판·전화번호 가리기, 카톡·앱 캡처의 이름·프로필 사진 가리기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/bulums/224384629682" target="_blank">[Photoshop] 포토샵 모자이크 효과 필터 설정 방법 (부룸스)</a><a href="https://blog.naver.com/dolldolle/224242869365" target="_blank">포토샵 모자이크 방법: 픽셀화와 가우시안블러 활용 (찐감자)</a><a href="https://blog.naver.com/doyoudesign/224418887094" target="_blank">사진 모자이크·블러 처리하는 법｜얼굴·번호판·개인정보 (두유디자인)</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="스마트폰·태블릿 화면에 캡처 끼워 넣기 (원근 목업) 손에 든(또는 책상 위) 기울어진 스마트폰 액정에 블로그·앱 화면이 비스듬히 원근대로 들어가 있음 화면 모서리가 기기처럼 둥글고 베젤 밖으로 삐져나오지 않음 액정 위에 사선 방향 은은한 유리 반사(위쪽 밝은 삼각 띠) + 가장자리 흰 반짝임 정면 목업이면 폰·태블릿 화면에 캡처가 꽉 차고 화면 테두리에 아주 얇은 연회색 선">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/device_screen_mockup.jpg" alt=""><span class="no">34</span></div>
+  <div class="body">
+    <h2>스마트폰·태블릿 화면에 캡처 끼워 넣기 (원근 목업)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>손에 든(또는 책상 위) 기울어진 스마트폰 액정에 블로그·앱 화면이 비스듬히 원근대로 들어가 있음</li><li>화면 모서리가 기기처럼 둥글고 베젤 밖으로 삐져나오지 않음</li><li>액정 위에 사선 방향 은은한 유리 반사(위쪽 밝은 삼각 띠) + 가장자리 흰 반짝임</li><li>정면 목업이면 폰·태블릿 화면에 캡처가 꽉 차고 화면 테두리에 아주 얇은 연회색 선</li></ul>
+    <p class="use">쓰임: 블로그·앱·스마트스토어 화면 소개 이미지, &#x27;모바일에서는 이렇게 보여요&#x27; 설명 컷, 썸네일에 결과 화면 보여주기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/gdunikko/222462969638" target="_blank">포토샵으로 핸드폰 배경화면 목업하기 재질합성하기(Free transform) (굿디쌤 유니꼬)</a><a href="https://blog.naver.com/j00274j/221608391750" target="_blank">포토샵 클리핑마스크로 휴대폰화면/액자/컴퓨터 속에 이미지 넣기 (꽁순이의 기억창고)</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="캡처 강조 (손그림 빨간 동그라미·화살표·박스 + 나머지 어둡게) 캡처·문서 위 강조할 부분을 빨간 펜으로 휘갈긴 듯한 타원 — 살짝 기울고, 끝이 시작점을 지나 겹치며 열려 있음 선 굵기가 일정하지 않음(굵었다 가늘어짐), 가장자리가 붓처럼 약간 거침 빨간 화살표·빨간 사각 박스가 함께 쓰이기도 함 강조 영역 바깥은 반투명 검정으로 어둡고, 강조 부분만 원래 밝기(가장자리 부드러운 스포트라이트)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/screenshot_callout_spotlight.jpg" alt=""><span class="no">35</span></div>
+  <div class="body">
+    <h2>캡처 강조 (손그림 빨간 동그라미·화살표·박스 + 나머지 어둡게)</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>캡처·문서 위 강조할 부분을 빨간 펜으로 휘갈긴 듯한 타원 — 살짝 기울고, 끝이 시작점을 지나 겹치며 열려 있음</li><li>선 굵기가 일정하지 않음(굵었다 가늘어짐), 가장자리가 붓처럼 약간 거침</li><li>빨간 화살표·빨간 사각 박스가 함께 쓰이기도 함</li><li>강조 영역 바깥은 반투명 검정으로 어둡고, 강조 부분만 원래 밝기(가장자리 부드러운 스포트라이트)</li></ul>
+    <p class="use">쓰임: 프로그램·앱 사용법 캡처에서 누를 버튼 표시, 문서·영수증의 핵심 줄 강조, 썸네일에서 시선 한 곳으로 모으기</p>
+    <p class="src">출처: <a href="https://planetphotoshop.com/hand-drawn-circle.html" target="_blank">Hand-drawn Circle (Planet Photoshop)</a><a href="https://blog.naver.com/octfam/224427465333" target="_blank">포토샵 원형 선택 도구 사용법, 동그란 영역을 깔끔하게 고르는 방법 (스포트라이트 활용)</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="전후 비교 (좌우 분할·사선 분할 + BEFORE/AFTER 라벨) 한 장 안에 같은 장면의 전(왼쪽)·후(오른쪽)가 정확히 반반 이어 붙어 있음(사이 틈 없음) 왼쪽 위 &#x27;BEFORE&#x27;, 오른쪽 아래 &#x27;AFTER&#x27; — 얇은 대문자 산세리프, 짙은 회색, 사진 위에 직접 또는 사선(약 40°)으로 잘린 분할 + 진회색 얇은 띠(약 8px)가 경계선 가로로 긴 SNS 비율(1200×630)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/before_after_split.jpg" alt=""><span class="no">36</span></div>
+  <div class="body">
+    <h2>전후 비교 (좌우 분할·사선 분할 + BEFORE/AFTER 라벨)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>한 장 안에 같은 장면의 전(왼쪽)·후(오른쪽)가 정확히 반반 이어 붙어 있음(사이 틈 없음)</li><li>왼쪽 위 &#x27;BEFORE&#x27;, 오른쪽 아래 &#x27;AFTER&#x27; — 얇은 대문자 산세리프, 짙은 회색, 사진 위에 직접</li><li>또는 사선(약 40°)으로 잘린 분할 + 진회색 얇은 띠(약 8px)가 경계선</li><li>가로로 긴 SNS 비율(1200×630)</li></ul>
+    <p class="use">쓰임: 인테리어·정리·청소 전후, 보정·편집 전후(사진 보정 강좌), 다이어트·피부·헤어 변화 후기</p>
+    <p class="src">출처: <a href="https://learn.corel.com/wp-content/uploads/2022/03/PSP-BeforeAfterImages-WrittenTutorial.pdf" target="_blank">How to Make Before and After Images (Corel PaintShop Pro, 서면 튜토리얼 PDF)</a><a href="https://learn.corel.com/tutorials/paintshop-pro-before-and-after-images/" target="_blank">PaintShop Pro Before and After Images (Corel Discovery Center)</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="원형 사진 프레임 (동그라미 안에 사진 + 테두리·그림자) 사진이 정원(동그라미) 모양으로 잘려 있고 바깥은 배경색 원 둘레에 일정한 굵기의 테두리(검정 5px 정도, 또는 흰색 링) 선택적으로 원 아래로 부드러운 그림자 상세페이지·카드뉴스에서 동그라미 2~3개가 나란히(재료·확대 컷)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/circle_photo_frame.jpg" alt=""><span class="no">37</span></div>
+  <div class="body">
+    <h2>원형 사진 프레임 (동그라미 안에 사진 + 테두리·그림자)</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진이 정원(동그라미) 모양으로 잘려 있고 바깥은 배경색</li><li>원 둘레에 일정한 굵기의 테두리(검정 5px 정도, 또는 흰색 링)</li><li>선택적으로 원 아래로 부드러운 그림자</li><li>상세페이지·카드뉴스에서 동그라미 2~3개가 나란히(재료·확대 컷)</li></ul>
+    <p class="use">쓰임: 블로그 프로필·작가 소개 사진, 제품 디테일 확대 컷 동그라미, 후기 글의 &#x27;단계별&#x27; 원형 사진</p>
+    <p class="src">출처: <a href="https://blog.naver.com/brush3-3/224458045148" target="_blank">포토샵 도형 안에 내가 원하는 사진 넣기 (클리핑 마스크 + 획)</a><a href="https://blog.naver.com/otjjo9292/50134328153" target="_blank">[포토샵] 포토샵 원, 포토샵 원그리기, 동그라미 그리기</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="말풍선 (타원 + 뾰족 꼬리, 파스텔 채움·테두리) + 체크 아이콘 가로로 약간 긴 둥근 타원 말풍선, 오른쪽(또는 왼쪽) 아래로 짧은 삼각 꼬리가 몸통과 한 덩어리로 이어짐 연분홍 같은 파스텔 채움 + 조금 더 진한 같은 계열 테두리(약 3px) 흑백 버전은 흰 바탕에 검정 2px 외곽선만 여러 원을 겹쳐 뭉게구름 모양 말풍선도 가능 옆에 초록·파랑 원 안 흰 체크(✔) 아이콘으로 &#x27;정답·완료&#x27; 강조">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/speech_bubble_check.jpg" alt=""><span class="no">38</span></div>
+  <div class="body">
+    <h2>말풍선 (타원 + 뾰족 꼬리, 파스텔 채움·테두리) + 체크 아이콘</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>가로로 약간 긴 둥근 타원 말풍선, 오른쪽(또는 왼쪽) 아래로 짧은 삼각 꼬리가 몸통과 한 덩어리로 이어짐</li><li>연분홍 같은 파스텔 채움 + 조금 더 진한 같은 계열 테두리(약 3px)</li><li>흑백 버전은 흰 바탕에 검정 2px 외곽선만</li><li>여러 원을 겹쳐 뭉게구름 모양 말풍선도 가능</li></ul>
+    <p class="use">쓰임: 사진 속 인물 대사·속마음 표현, 후기 이미지의 한 줄 코멘트, 체크리스트·장점 강조(체크 아이콘)</p>
+    <p class="src">출처: <a href="https://blog.naver.com/o3937/220923357754" target="_blank">포토샵 말풍선 만들기 (포토샵 강좌) — 소다</a><a href="https://blog.naver.com/otjjo9292/50134328153" target="_blank">[포토샵] 포토샵 원, 포토샵 원그리기, 동그라미 그리기 (원+세모로 말풍선)</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="크롬·메탈 글자 (흰/은색 줄무늬 반사 + 쿠션 엠보스) 글자 면이 흰색과 회색(은색)이 위아래로 번갈아 띠처럼 반사되는 금속 질감 글자 가장자리가 둥글게 부풀고 안쪽으로 밝은 하이라이트 테(쿠션 엠보스) 글자 윤곽 안쪽에 아주 얇은 흰 선이 반짝 — 3D 크롬 느낌 표면에 구겨진 금속 같은 잔 질감(텍스처)이 살짝 보이기도 함 검정·짙은 회색 배경 + 가운데만 은은하게 밝은 빛, 고운 노이즈 입자 Y2K·아이돌 로고·힙합 느낌의 날카로운 글꼴과 자주 쓰임">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_chrome.jpg" alt=""><span class="no">39</span></div>
+  <div class="body">
+    <h2>크롬·메탈 글자 (흰/은색 줄무늬 반사 + 쿠션 엠보스)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>글자 면이 흰색과 회색(은색)이 위아래로 번갈아 띠처럼 반사되는 금속 질감</li><li>글자 가장자리가 둥글게 부풀고 안쪽으로 밝은 하이라이트 테(쿠션 엠보스)</li><li>글자 윤곽 안쪽에 아주 얇은 흰 선이 반짝 — 3D 크롬 느낌</li><li>표면에 구겨진 금속 같은 잔 질감(텍스처)이 살짝 보이기도 함</li></ul>
+    <p class="use">쓰임: Y2K·테크·게임·음악 분위기 썸네일 제목, 제품(가전·자동차·시계) 리뷰 강조 단어, 어두운 배경 위 고급스러운 로고형 제목</p>
+    <p class="src">출처: <a href="https://blog.naver.com/bulums/223474870785" target="_blank">부룸스 — [Photoshop] 포토샵 폰트 텍스트 3D 크롬 메탈 효과</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="글리치 글자 (RGB 채널 어긋남 + 가로로 밀린 조각) 검정 배경 위 흰 굵은 글자, 왼쪽 가장자리에 하늘색(시안)·오른쪽에 자홍색(마젠타) 테두리가 삐져나옴 글자가 가로 띠 몇 줄로 잘려 좌우로 어긋나 &#x27;화면이 깨진&#x27; 느낌 글자 주변에 하늘색·자주색 얇은 가로 막대(파편)가 흩어져 있음 배경에 TV 잡음 같은 가로로 끌린 노이즈, 글자 쪽이 살짝 밝음 글자가 살짝 기울어(이탤릭) 있기도 함">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_glitch.jpg" alt=""><span class="no">40</span></div>
+  <div class="body">
+    <h2>글리치 글자 (RGB 채널 어긋남 + 가로로 밀린 조각)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>검정 배경 위 흰 굵은 글자, 왼쪽 가장자리에 하늘색(시안)·오른쪽에 자홍색(마젠타) 테두리가 삐져나옴</li><li>글자가 가로 띠 몇 줄로 잘려 좌우로 어긋나 &#x27;화면이 깨진&#x27; 느낌</li><li>글자 주변에 하늘색·자주색 얇은 가로 막대(파편)가 흩어져 있음</li><li>배경에 TV 잡음 같은 가로로 끌린 노이즈, 글자 쪽이 살짝 밝음</li></ul>
+    <p class="use">쓰임: IT·게임·테크·오류·해킹 주제 썸네일 제목, 공포·미스터리·사이버펑크 분위기, SNS 감성 한 단어 강조</p>
+    <p class="src">출처: <a href="https://blog.naver.com/dolldolle/224272368116" target="_blank">찐감자 — 포토샵 글리치 효과 만드는 방법, 채널 분리로 감각적인 텍스트 완성하기</a><a href="https://blog.naver.com/deburden/221114023595" target="_blank">승몽 — 포토샵 효과 - 글자·텍스트 글리치 효과</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="글자 안에 사진 (클리핑 마스크 텍스트) 아주 굵은 글자 모양 안에만 사진(단풍·하늘·바다·음식 등)이 보이고 바깥은 단색/투명 글자마다 사진의 다른 부분이 이어져 보임(한 장의 사진이 글자 창 너머로 보이는 느낌) 흰·밝은 회색 단순 배경, 글자가 크게 화면을 가득 채움 글자 자체 색·테두리는 거의 없음 — 사진이 곧 글자 색">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_photo_fill.jpg" alt=""><span class="no">41</span></div>
+  <div class="body">
+    <h2>글자 안에 사진 (클리핑 마스크 텍스트)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>아주 굵은 글자 모양 안에만 사진(단풍·하늘·바다·음식 등)이 보이고 바깥은 단색/투명</li><li>글자마다 사진의 다른 부분이 이어져 보임(한 장의 사진이 글자 창 너머로 보이는 느낌)</li><li>흰·밝은 회색 단순 배경, 글자가 크게 화면을 가득 채움</li><li>글자 자체 색·테두리는 거의 없음 — 사진이 곧 글자 색</li></ul>
+    <p class="use">쓰임: 여행지·계절·음식 이름을 사진으로 채운 썸네일 제목(HOI AN, 제주, 가을), 카드뉴스 표지 한 단어, 배너·이벤트 대표 문구</p>
+    <p class="src">출처: <a href="https://blog.naver.com/korovo/224434347927" target="_blank">korovo — 포토샵 텍스트 글씨 글자 안에 그림 이미지 사진 넣기</a><a href="https://blog.naver.com/eum_ja/224304080775" target="_blank">eum_ja — 포토샵 클리핑 마스크 사용법 | 사진을 글자 안에 넣는 방법 (왕초보)</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="도장·낙관 스탬프 글자 (빨간 인주 + 거친 가장자리) 빨간(주홍) 인주색 글자와 둥근 모서리 사각 테두리 — 전서체·붓글씨 낙관 글자·테두리 가장자리가 찢긴 듯 오돌토돌, 획 중간중간 잉크가 덜 묻어 희끗희끗 세로쓰기 한자/한글 2~4자가 사각 안에 꽉 참 음각(빨간 바탕에 흰 글자) 또는 양각(흰 바탕에 빨간 글자) 사진·종이 위에 곱하기로 얹혀 바탕 질감이 비침">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_stamp_seal.jpg" alt=""><span class="no">42</span></div>
+  <div class="body">
+    <h2>도장·낙관 스탬프 글자 (빨간 인주 + 거친 가장자리)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>빨간(주홍) 인주색 글자와 둥근 모서리 사각 테두리 — 전서체·붓글씨 낙관</li><li>글자·테두리 가장자리가 찢긴 듯 오돌토돌, 획 중간중간 잉크가 덜 묻어 희끗희끗</li><li>세로쓰기 한자/한글 2~4자가 사각 안에 꽉 참</li><li>음각(빨간 바탕에 흰 글자) 또는 양각(흰 바탕에 빨간 글자)</li></ul>
+    <p class="use">쓰임: 블로그 서명·워터마크·낙관, 전통·한식·서예·인증(합격·확인) 느낌의 강조 배지, 썸네일 한 귀퉁이 &#x27;추천&#x27;·&#x27;인증&#x27; 도장</p>
+    <p class="src">출처: <a href="https://blog.naver.com/etruelove/140032848415" target="_blank">etruelove — 워터마크(낙관)만들기-도장 (펌: 포토샵 완전정복)</a><a href="https://blog.naver.com/umchicken7/220312972453" target="_blank">꼬키오 — 포토샵 도장 만들기, 도장 색입히기, 적용하기</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="칠판 분필 글씨 (+녹색 칠판 배경) 짙은 녹색 칠판(가운데가 조금 밝은 원형 그라데이션) 위 흰 글씨 글씨 획이 꽉 차지 않고 자잘한 점으로 부서져 가루처럼 희끗희끗, 가장자리가 까슬까슬 손글씨(필기체) 글꼴이 많음 칠판 바탕에 고운 노이즈 + 덜 지운 분필 자국이 뿌옇게 번져 있음 가는 흠집(스크래치) 선이 군데군데">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_chalkboard.jpg" alt=""><span class="no">43</span></div>
+  <div class="body">
+    <h2>칠판 분필 글씨 (+녹색 칠판 배경)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>짙은 녹색 칠판(가운데가 조금 밝은 원형 그라데이션) 위 흰 글씨</li><li>글씨 획이 꽉 차지 않고 자잘한 점으로 부서져 가루처럼 희끗희끗, 가장자리가 까슬까슬</li><li>손글씨(필기체) 글꼴이 많음</li><li>칠판 바탕에 고운 노이즈 + 덜 지운 분필 자국이 뿌옇게 번져 있음</li></ul>
+    <p class="use">쓰임: 공부·강의·육아·학교·메뉴판 주제 썸네일, 카페 메뉴·오늘의 추천 느낌 안내 이미지, 레트로·아날로그 감성 제목</p>
+    <p class="src">출처: <a href="https://blog.naver.com/hhj_950715/221350547824" target="_blank">기털이 — 포토샵tip :: 분필효과 / 포토샵 분필글씨</a><a href="https://blog.naver.com/l_nine/220579878794" target="_blank">엘나인 — [포토샵강좌] 포토샵으로 칠판 만들기</a><a href="https://blog.naver.com/l_nine/220580594924" target="_blank">엘나인 — [포토샵강좌] 칠판에 분필로 쓴 글씨, 분필로 색칠한 느낌의 글씨</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="나무 음각 각인·그을린 글씨 (바람 필터 나뭇결 + 외부 경사) 밝은 나무판 위 글자·로고가 짙은 갈색으로 타 들어간(인두·레이저 각인) 모습 글자 안에도 나뭇결 줄무늬가 그대로 비치고, 가장자리가 가로결 방향으로 살짝 번져 그을림 글자가 판보다 살짝 파여 들어간 음각 — 위쪽 가장자리에 그림자, 아래쪽에 밝은 턱 검정이 아니라 탄 갈색(오버레이로 나무색과 섞인 색)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_wood_burn.jpg" alt=""><span class="no">44</span></div>
+  <div class="body">
+    <h2>나무 음각 각인·그을린 글씨 (바람 필터 나뭇결 + 외부 경사)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>밝은 나무판 위 글자·로고가 짙은 갈색으로 타 들어간(인두·레이저 각인) 모습</li><li>글자 안에도 나뭇결 줄무늬가 그대로 비치고, 가장자리가 가로결 방향으로 살짝 번져 그을림</li><li>글자가 판보다 살짝 파여 들어간 음각 — 위쪽 가장자리에 그림자, 아래쪽에 밝은 턱</li><li>검정이 아니라 탄 갈색(오버레이로 나무색과 섞인 색)</li></ul>
+    <p class="use">쓰임: 목공·캠핑·인테리어·수제품 리뷰 썸네일, 카페·공방 간판 느낌 로고/제목, 빈티지·내추럴 감성 제목</p>
+    <p class="src">출처: <a href="https://blog.naver.com/dolldolle/224261378603" target="_blank">찐감자 — 포토샵 나무에 음각 각인 새기는 방법: 바람 필터와 레이어스타일 활용하기</a></p>
+  </div>
+</article><article class="card" data-cat="text" data-text="젤리·아쿠아 글자 (말랑한 반투명 3D) 통통하고 둥근 글자가 젤리·구미처럼 말랑하게 부풀어 보임 글자 위·안쪽 가장자리에 흰 광택 하이라이트 줄, 반대쪽은 같은 계열 진한 색(빨강·분홍) 그늘 단색이 아니라 가장자리 진하고 안쪽 밝은 색 그라데이션 — 속이 비치는 듯 반투명 가장자리에 얇은 진한 색 테두리, 아래로 같은 색 옅은 그림자 파스텔 배경(연분홍 등)과 잘 어울림">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/text_jelly.jpg" alt=""><span class="no">45</span></div>
+  <div class="body">
+    <h2>젤리·아쿠아 글자 (말랑한 반투명 3D)</h2>
+    <div class="meta"><span class="cat">글자</span><span class="b ok">검증됨</span></div>
+    <ul><li>통통하고 둥근 글자가 젤리·구미처럼 말랑하게 부풀어 보임</li><li>글자 위·안쪽 가장자리에 흰 광택 하이라이트 줄, 반대쪽은 같은 계열 진한 색(빨강·분홍) 그늘</li><li>단색이 아니라 가장자리 진하고 안쪽 밝은 색 그라데이션 — 속이 비치는 듯 반투명</li><li>가장자리에 얇은 진한 색 테두리, 아래로 같은 색 옅은 그림자</li></ul>
+    <p class="use">쓰임: 귀여운·달달한·여름·키즈 주제 썸네일 제목, 디저트·간식·화장품(틴트) 리뷰 강조, SNS 카드뉴스 표지 한 단어</p>
+    <p class="src">출처: <a href="https://blog.naver.com/bulums/223482240888" target="_blank">부룸스 — [Photoshop] 포토샵 말랑 말랑한 젤리 느낌의 젤리 폰트, 아쿠아 폰트 효과 만드는 방법</a><a href="https://blog.naver.com/brusher3063/223046064086" target="_blank">brusher — [포토샵] 젤리 느낌의 말랑한 텍스트 효과 만드는 방법</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="이중노출 (인물 실루엣 안에 풍경) 흰(또는 아주 밝은) 배경 위에 인물 옆모습·상반신 실루엣 하나 실루엣 바깥은 깨끗한 흰색, 안쪽에만 풍경(숲·안개·도시·사람 실루엣)이 비쳐 보임 얼굴(눈·코·입)은 흑백 인물 사진이 또렷이 남고, 어깨·몸통 쪽으로 갈수록 풍경이 진해짐 인물은 채도 없는 흑백, 풍경은 청록·민트 같은 은은한 색 → 전체가 물 빠진 파스텔 톤 경계가 칼같지 않고 풍경이 인물 위로 스며들듯 부드럽게 섞임(안개·연기 질감)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/double_exposure_silhouette.jpg" alt=""><span class="no">46</span></div>
+  <div class="body">
+    <h2>이중노출 (인물 실루엣 안에 풍경)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>흰(또는 아주 밝은) 배경 위에 인물 옆모습·상반신 실루엣 하나</li><li>실루엣 바깥은 깨끗한 흰색, 안쪽에만 풍경(숲·안개·도시·사람 실루엣)이 비쳐 보임</li><li>얼굴(눈·코·입)은 흑백 인물 사진이 또렷이 남고, 어깨·몸통 쪽으로 갈수록 풍경이 진해짐</li><li>인물은 채도 없는 흑백, 풍경은 청록·민트 같은 은은한 색 → 전체가 물 빠진 파스텔 톤</li></ul>
+    <p class="use">쓰임: 감성 에세이·회고 글 대표 이미지, 인물 + 장소(여행지·추억) 한 장 요약, 영화 포스터풍 썸네일</p>
+    <p class="src">출처: <a href="https://blog.naver.com/mindimindi94/220919198832" target="_blank">포토샵 강좌 :: 이중노출(Double Exposure) 아트웍 만들기 (밍디)</a><a href="https://blog.naver.com/designbasekorea/221828832187" target="_blank">#1 그래픽 합성 디자인 이중 노출 효과주기 - 디자인베이스 포토샵 실전 강좌</a><a href="https://blog.naver.com/gatedd/221544232712" target="_blank">[포토샵 강좌] 블렌딩 모드를 이용한 이중노출 효과</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="빛번짐·빛샘(라이트릭) + 렌즈플레어 (Screen 합성) 사진 한쪽 가장자리(주로 왼쪽·위)에서 주황·빨강·노랑 빛이 크게 번져 들어옴 빛이 닿은 부분은 색이 바래고 뿌옇게 밝아짐(필름 카메라 빛샘 느낌) 검은 부분 없이 빛만 얹힌 듯 자연스러움 — 사진의 어두운 곳에도 빛 색이 물듦 (렌즈플레어) 밝은 광원 점 + 사선으로 이어진 작은 원·육각 고리들 전체적으로 따뜻하고 아련한 감성 톤">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/light_leak_lens_flare.jpg" alt=""><span class="no">47</span></div>
+  <div class="body">
+    <h2>빛번짐·빛샘(라이트릭) + 렌즈플레어 (Screen 합성)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진 한쪽 가장자리(주로 왼쪽·위)에서 주황·빨강·노랑 빛이 크게 번져 들어옴</li><li>빛이 닿은 부분은 색이 바래고 뿌옇게 밝아짐(필름 카메라 빛샘 느낌)</li><li>검은 부분 없이 빛만 얹힌 듯 자연스러움 — 사진의 어두운 곳에도 빛 색이 물듦</li><li>(렌즈플레어) 밝은 광원 점 + 사선으로 이어진 작은 원·육각 고리들</li></ul>
+    <p class="use">쓰임: 감성 일상·카페·여행 사진, 필름 카메라 느낌 썸네일, 노을·역광 분위기 강조</p>
+    <p class="src">출처: <a href="https://blog.naver.com/homenim/224065898990" target="_blank">포토샵으로 빛샘효과 만들어보기 (필름사진 빛샘효과적용)</a><a href="https://blog.naver.com/davidsbook/223991496392" target="_blank">빛이 살아있는 사진 만들기! 포토샵 &#x27;렌즈 플레어&#x27; 활용 꿀팁 5단계</a><a href="https://blog.naver.com/europeflower/224083226847" target="_blank">포토샵 렌즈플레어 사용법 복습 (검정 채운 레이어에 렌즈플레어 → 스크린)</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="빛줄기·빛내림 (구름 필터 → 한계값 → 방사형 흐림) 화면 한쪽 위 모서리(해·창문)에서 부채꼴로 퍼져 내려오는 여러 갈래의 흰 빛줄기 줄기마다 굵기·밝기가 들쭉날쭉하고 끝으로 갈수록 흐려짐 광원 쪽은 하얗게 타서 뿌옇고, 빛줄기 사이로 원래 풍경이 비침 숲·실내·풍경 사진 위에 얹혀 아침 햇살·신비로운 분위기 (변형) 숲 사진 + 빛줄기 + 반딧불 같은 작은 빛 점">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/god_rays_light_beams.jpg" alt=""><span class="no">48</span></div>
+  <div class="body">
+    <h2>빛줄기·빛내림 (구름 필터 → 한계값 → 방사형 흐림)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>화면 한쪽 위 모서리(해·창문)에서 부채꼴로 퍼져 내려오는 여러 갈래의 흰 빛줄기</li><li>줄기마다 굵기·밝기가 들쭉날쭉하고 끝으로 갈수록 흐려짐</li><li>광원 쪽은 하얗게 타서 뿌옇고, 빛줄기 사이로 원래 풍경이 비침</li><li>숲·실내·풍경 사진 위에 얹혀 아침 햇살·신비로운 분위기</li></ul>
+    <p class="use">쓰임: 숲·공원·실내 창가 사진 분위기, &#x27;희망·시작&#x27; 같은 메시지 썸네일, 제품·인물 위 스포트 햇살</p>
+    <p class="src">출처: <a href="https://blog.naver.com/deburden/222503090120" target="_blank">포토샵, 빛내림 효과 만들기</a><a href="https://blog.naver.com/acheter_sss/222540829150" target="_blank">포토샵 강의 : 빛광선 효과 만드는 방법</a><a href="https://blog.naver.com/oxygen70/223748332328" target="_blank">47.포토샵강좌-빛효과 만들기 (브러시 + 잔물결 + 방사형 흐림)</a><a href="https://blog.naver.com/yunaspin33/222382676650" target="_blank">포토샵 빛 내림 효과 (브러시, 방사형 흐림 효과)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="보케 배경 (흐린 빛망울) 초점이 완전히 나간 흐린 배경 위에 크고 작은 동그란 빛망울이 여기저기 떠 있음 빛망울은 크기가 제각각(큰 것 몇 개 + 작은 것 다수), 일부는 테두리가 살짝 진한 링 모양 빛망울 색은 크림·노랑·주황 등 비슷한 계열에서 살짝씩 다름 겹친 곳은 더 밝고, 경계는 약간 부드러움(완전 선명하지 않음) 해질녘·야경·크리스마스 조명 같은 따뜻한 분위기">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/bokeh_background.jpg" alt=""><span class="no">49</span></div>
+  <div class="body">
+    <h2>보케 배경 (흐린 빛망울)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>초점이 완전히 나간 흐린 배경 위에 크고 작은 동그란 빛망울이 여기저기 떠 있음</li><li>빛망울은 크기가 제각각(큰 것 몇 개 + 작은 것 다수), 일부는 테두리가 살짝 진한 링 모양</li><li>빛망울 색은 크림·노랑·주황 등 비슷한 계열에서 살짝씩 다름</li><li>겹친 곳은 더 밝고, 경계는 약간 부드러움(완전 선명하지 않음)</li></ul>
+    <p class="use">쓰임: 감성·연말·축하 분위기 썸네일 배경, 인물·제품 뒤 배경 보강, 글자 넣을 분위기 배경</p>
+    <p class="src">출처: <a href="https://blog.naver.com/3dmotions/70114377692" target="_blank">[포토샵] 쉽고 간단하게 보케(Bokeh) 브러시 만들기 (윤크리에이티브)</a><a href="https://blog.naver.com/commeng/221895590291" target="_blank">포토샵 효과 보케만들기</a><a href="https://blog.naver.com/yunaspin33/222382676650" target="_blank">포토샵 빛 내림 효과 (브러시 크기 지터·분산 설정)</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="바닥 반사 (거울처럼 비친 상 + 아래로 페이드) 제품·글자 바로 아래에 같은 모양이 위아래 뒤집혀 붙어 있음(바닥에 딱 맞닿음) 뒤집힌 상은 원본보다 연하고, 아래로 갈수록 점점 사라짐 깨끗한 흰색·밝은 회색 배경, 반짝이는 유리·광택 바닥 위에 놓인 느낌 원본과 반사 사이에 틈이 거의 없음 애플 제품 사진 같은 미니멀 고급스러움">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/floor_reflection_fade.jpg" alt=""><span class="no">50</span></div>
+  <div class="body">
+    <h2>바닥 반사 (거울처럼 비친 상 + 아래로 페이드)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>제품·글자 바로 아래에 같은 모양이 위아래 뒤집혀 붙어 있음(바닥에 딱 맞닿음)</li><li>뒤집힌 상은 원본보다 연하고, 아래로 갈수록 점점 사라짐</li><li>깨끗한 흰색·밝은 회색 배경, 반짝이는 유리·광택 바닥 위에 놓인 느낌</li><li>원본과 반사 사이에 틈이 거의 없음</li></ul>
+    <p class="use">쓰임: 제품 소개·리뷰 썸네일, 앱·로고·제목 글자 반사, 쇼핑몰 상세 대표 컷</p>
+    <p class="src">출처: <a href="https://blog.naver.com/discovery37/222241425769" target="_blank">포토샵 - 리플렉션(반사효과) (뚝사마)</a><a href="https://www.lightstalking.com/how-to-create-reflections-in-photoshop/" target="_blank">How to Create Reflections in Photoshop (Light Stalking)</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="미니어처·틸트시프트 효과 높은 곳에서 내려다본 도시·풍경이 장난감 모형(디오라마)처럼 보임 화면 가운데 가로(또는 살짝 기운) 띠만 선명하고 위·아래로 갈수록 점점 흐려짐 흐림이 서서히 증가 — 선명 띠와 흐린 부분 사이 전환이 부드러움 색이 쨍하고 대비가 강해 플라스틱 모형 같은 색감 (변형) 한 지점만 둥글게 선명하고 주변이 흐린 조리개 흐림">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/tilt_shift_miniature.jpg" alt=""><span class="no">51</span></div>
+  <div class="body">
+    <h2>미니어처·틸트시프트 효과</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>높은 곳에서 내려다본 도시·풍경이 장난감 모형(디오라마)처럼 보임</li><li>화면 가운데 가로(또는 살짝 기운) 띠만 선명하고 위·아래로 갈수록 점점 흐려짐</li><li>흐림이 서서히 증가 — 선명 띠와 흐린 부분 사이 전환이 부드러움</li><li>색이 쨍하고 대비가 강해 플라스틱 모형 같은 색감</li></ul>
+    <p class="use">쓰임: 여행·도시 풍경 썸네일, &#x27;작은 세상&#x27; 콘셉트 글, 드론·전망대 사진 재가공</p>
+    <p class="src">출처: <a href="https://blog.naver.com/lightsout/221641045258" target="_blank">사진편집프로그램 어도비포토샵 활용한 미니어처효과 (UltraOrange)</a></p>
+  </div>
+</article><article class="card" data-cat="shape" data-text="페이퍼컷 (겹겹이 오린 종이 + 층마다 그림자) 물결치는 창(구멍)이 여러 겹 겹쳐 안쪽으로 갈수록 깊어 보이는 액자형 구도 바깥 층은 진한 주황·빨강, 안쪽으로 갈수록 노랑 → 하늘색처럼 색이 한 단계씩 바뀜 층마다 아래쪽으로 짧고 부드러운 그림자(빛이 위에서) → 종이 두께만큼 떠 보임 가장자리에 아주 얇은 밝은 테(베벨 1px) — 종이 단면 느낌 면 전체에 고운 종이 결(샌드스톤 텍스처 + 미세 노이즈), 광택 없음 맨 앞에 흰 종이로 오린 야자수·풀 실루엣이 겹쳐 입체 디오라마처럼">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/paper_cut_layers.jpg" alt=""><span class="no">52</span></div>
+  <div class="body">
+    <h2>페이퍼컷 (겹겹이 오린 종이 + 층마다 그림자)</h2>
+    <div class="meta"><span class="cat">도형</span><span class="b ok">검증됨</span></div>
+    <ul><li>물결치는 창(구멍)이 여러 겹 겹쳐 안쪽으로 갈수록 깊어 보이는 액자형 구도</li><li>바깥 층은 진한 주황·빨강, 안쪽으로 갈수록 노랑 → 하늘색처럼 색이 한 단계씩 바뀜</li><li>층마다 아래쪽으로 짧고 부드러운 그림자(빛이 위에서) → 종이 두께만큼 떠 보임</li><li>가장자리에 아주 얇은 밝은 테(베벨 1px) — 종이 단면 느낌</li></ul>
+    <p class="use">쓰임: 여행·계절 썸네일 배경, 입체감 있는 타이틀 프레임, 어린이·공예 콘텐츠</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/how-to-create-a-paper-cutout-effect-in-photoshop--cms-40407" target="_blank">How to Create a Paper Cutout Effect in Photoshop (Envato Tuts+)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="만화 집중선 (방사형 선 배경) 가운데가 하얗게 비어 있고 바깥으로 갈수록 검은 가는 선이 빽빽하게 뻗어 나감 선 굵기·길이가 제각각(노이즈 기반) — 자로 그린 선버스트가 아니라 만화 효과선 느낌 선 끝이 바깥 모서리에서 굵고 안쪽으로 갈수록 가늘게 뾰족 사진 위에 Multiply로 얹으면 흰 곳은 사라지고 검은 선만 남아 &#x27;달려라!&#x27; 속도감">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/manga_speed_lines_burst.jpg" alt=""><span class="no">53</span></div>
+  <div class="body">
+    <h2>만화 집중선 (방사형 선 배경)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>가운데가 하얗게 비어 있고 바깥으로 갈수록 검은 가는 선이 빽빽하게 뻗어 나감</li><li>선 굵기·길이가 제각각(노이즈 기반) — 자로 그린 선버스트가 아니라 만화 효과선 느낌</li><li>선 끝이 바깥 모서리에서 굵고 안쪽으로 갈수록 가늘게 뾰족</li><li>사진 위에 Multiply로 얹으면 흰 곳은 사라지고 검은 선만 남아 &#x27;달려라!&#x27; 속도감</li></ul>
+    <p class="use">쓰임: 놀람·강조·속도감 썸네일, 인물·제품을 가운데 집중시키는 배경, 레트로 만화 스타일 제목 뒤</p>
+    <p class="src">출처: <a href="https://blog.naver.com/kosoodream/222012336198" target="_blank">포토샵강좌 : 포토샵에서 만화같은 집중선 만들기 (이음컴퓨터디자인학원 소녀쌤)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="블러 그라디언트 배경 (메시 느낌 색 번짐) 파스텔 2~4색(노랑·민트·핑크)이 모서리마다 자리 잡고 가운데서 부드럽게 섞임 직선 그라데이션처럼 한 방향이 아니라 구름처럼 불규칙한 경계 — 메시 그라디언트 느낌 경계선이 전혀 없을 만큼 크게 흐림, 몽환적·밝은 톤 위에 흰 원 테두리·회색 굵은 글자를 얹는 블로그 타이틀 배경">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/blur_gradient_blobs_bg.jpg" alt=""><span class="no">54</span></div>
+  <div class="body">
+    <h2>블러 그라디언트 배경 (메시 느낌 색 번짐)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>파스텔 2~4색(노랑·민트·핑크)이 모서리마다 자리 잡고 가운데서 부드럽게 섞임</li><li>직선 그라데이션처럼 한 방향이 아니라 구름처럼 불규칙한 경계 — 메시 그라디언트 느낌</li><li>경계선이 전혀 없을 만큼 크게 흐림, 몽환적·밝은 톤</li><li>위에 흰 원 테두리·회색 굵은 글자를 얹는 블로그 타이틀 배경</li></ul>
+    <p class="use">쓰임: 블로그 타이틀·썸네일 배경, 감성·뷰티·라이프 글, 글자가 주인공인 카드 배경</p>
+    <p class="src">출처: <a href="https://blog.naver.com/pshlove3160/221996279058" target="_blank">포토샵으로 그라디언트없이 그라데이션 배경만들기 (대구영상편집학원 고실장)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="칠판 배경 (구름 + 노이즈 + 흐림) 거의 검정에 가까운 짙은 회색 판, 군데군데 조금 밝은 얼룩(지운 분필 자국 같은 구름 무늬) 가까이 보면 고운 입자(노이즈)가 흐려져 매트한 칠판 표면 광택·반사 없음, 가장자리 쪽이 약간 더 어두움(번 툴) 위에 흰 분필 손글씨·낙서·점선 테두리가 올라감">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/chalkboard_bg.jpg" alt=""><span class="no">55</span></div>
+  <div class="body">
+    <h2>칠판 배경 (구름 + 노이즈 + 흐림)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>거의 검정에 가까운 짙은 회색 판, 군데군데 조금 밝은 얼룩(지운 분필 자국 같은 구름 무늬)</li><li>가까이 보면 고운 입자(노이즈)가 흐려져 매트한 칠판 표면</li><li>광택·반사 없음, 가장자리 쪽이 약간 더 어두움(번 툴)</li><li>위에 흰 분필 손글씨·낙서·점선 테두리가 올라감</li></ul>
+    <p class="use">쓰임: 메뉴판·공지·정리형 썸네일, 공부·교육 글 배경, 분필 글씨 타이틀 바탕</p>
+    <p class="src">출처: <a href="https://www.photoshopbuzz.com/?p=2029" target="_blank">How to Create a Chalkboard Background in Photoshop (PhotoshopBuzz)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="코르크 게시판 (코르크 질감 + 나무 테두리) 황갈색(#B07033) 판에 밝고 어두운 작은 알갱이가 오톨도톨 뭉친 코르크 결 알갱이가 노이즈처럼 고르지 않고 유리 필터로 살짝 일그러져 덩어리진 느낌 가장자리를 두른 짙은 갈색 테두리, 안쪽 경사(베벨)로 액자처럼 볼록 메모지·사진·압정을 꽂는 게시판">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/corkboard_frame_bg.jpg" alt=""><span class="no">56</span></div>
+  <div class="body">
+    <h2>코르크 게시판 (코르크 질감 + 나무 테두리)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>황갈색(#B07033) 판에 밝고 어두운 작은 알갱이가 오톨도톨 뭉친 코르크 결</li><li>알갱이가 노이즈처럼 고르지 않고 유리 필터로 살짝 일그러져 덩어리진 느낌</li><li>가장자리를 두른 짙은 갈색 테두리, 안쪽 경사(베벨)로 액자처럼 볼록</li><li>메모지·사진·압정을 꽂는 게시판</li></ul>
+    <p class="use">쓰임: 공지·체크리스트·정리 썸네일 바탕, 폴라로이드·메모지 콜라주 배경, 다이어리·계획 글</p>
+    <p class="src">출처: <a href="https://blog.naver.com/kjswoow/220853182608" target="_blank">포토샵 코르크 게시판 만들기 = 응용학습 (kjswoow)</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="나무 질감 배경 (섬유 필터 + 판자 명암) 밝은 원목(소나무·자작) 베이지~연갈색, 세로로 길게 흐르는 나뭇결 결이 직선에 가깝고 가늘며 부드럽게 번짐(모션 블러) — 옹이·물결 무늬 없음 세로 판자 몇 장이 나란히 붙은 듯 판자마다 밝기가 조금씩 다름(경계선이 은은) 광택 없는 매트한 마감">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/wood_grain_fibers_bg.jpg" alt=""><span class="no">57</span></div>
+  <div class="body">
+    <h2>나무 질감 배경 (섬유 필터 + 판자 명암)</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>밝은 원목(소나무·자작) 베이지~연갈색, 세로로 길게 흐르는 나뭇결</li><li>결이 직선에 가깝고 가늘며 부드럽게 번짐(모션 블러) — 옹이·물결 무늬 없음</li><li>세로 판자 몇 장이 나란히 붙은 듯 판자마다 밝기가 조금씩 다름(경계선이 은은)</li><li>광택 없는 매트한 마감</li></ul>
+    <p class="use">쓰임: 원목 테이블·책상 플랫레이 바탕, 따뜻한 생활·요리·인테리어 썸네일, 제품을 올려놓는 바닥</p>
+    <p class="src">출처: <a href="https://blog.naver.com/cfi/110158513944" target="_blank">포토샵 강좌 - 나무 질감의 포토샵 배경 만들기 (비비안 포토샵 cfi)</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="대리석 질감 배경 (차이 구름 + 레벨 + 스크린) 흰색~연회색 바탕에 검은·회색 가는 실금(혈관 같은 결)이 불규칙하게 갈라져 이어짐 실금 주변은 구름처럼 뿌옇게 번진 회색 얼룩, 군데군데 실금이 뭉쳐 작은 고리 모양 방향성 없이 사방으로 퍼짐(두 겹을 90° 돌려 Screen으로 합침) 색을 입히면 네이비·하늘색 대리석, 로즈골드 텍스처를 Lighten으로 얹으면 금맥">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/marble_veins_bg.jpg" alt=""><span class="no">58</span></div>
+  <div class="body">
+    <h2>대리석 질감 배경 (차이 구름 + 레벨 + 스크린)</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>흰색~연회색 바탕에 검은·회색 가는 실금(혈관 같은 결)이 불규칙하게 갈라져 이어짐</li><li>실금 주변은 구름처럼 뿌옇게 번진 회색 얼룩, 군데군데 실금이 뭉쳐 작은 고리 모양</li><li>방향성 없이 사방으로 퍼짐(두 겹을 90° 돌려 Screen으로 합침)</li><li>색을 입히면 네이비·하늘색 대리석, 로즈골드 텍스처를 Lighten으로 얹으면 금맥</li></ul>
+    <p class="use">쓰임: 뷰티·화장품·고급 제품 배경, 미니멀 정보 카드 바탕, 카페·인테리어 썸네일</p>
+    <p class="src">출처: <a href="https://bigcatcreative.com/blog/create-marble-textures-in-photoshop" target="_blank">How to create marble textures in Photoshop (Big Cat Creative)</a><a href="https://design.tutsplus.com/tutorials/how-to-create-a-marble-texture-effect-in-photoshop--cms-93733" target="_blank">How to Create a Marble Texture Effect in Photoshop (Envato Tuts+)</a></p>
+  </div>
+</article><article class="card" data-cat="background" data-text="멤피스 패턴 배경 (작은 도형 반복) 짙은 남색(#010C39) 바탕에 작은 도형이 일정 간격으로 반복 속 빈 원(분홍)·속 빈 마름모(마젠타)·속 빈 삼각형(보라)·점(노랑)·사선(파랑)·물결선(올리브) 줄마다 반 칸씩 엇갈린 벽돌식 배치 — 사선 방향으로 흐르는 리듬 가운데 흰 굵은 대문자 제목(MEMPHIS PATTERN)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/memphis_pattern_bg.jpg" alt=""><span class="no">59</span></div>
+  <div class="body">
+    <h2>멤피스 패턴 배경 (작은 도형 반복)</h2>
+    <div class="meta"><span class="cat">배경</span><span class="b ok">검증됨</span></div>
+    <ul><li>짙은 남색(#010C39) 바탕에 작은 도형이 일정 간격으로 반복</li><li>속 빈 원(분홍)·속 빈 마름모(마젠타)·속 빈 삼각형(보라)·점(노랑)·사선(파랑)·물결선(올리브)</li><li>줄마다 반 칸씩 엇갈린 벽돌식 배치 — 사선 방향으로 흐르는 리듬</li><li>가운데 흰 굵은 대문자 제목(MEMPHIS PATTERN)</li></ul>
+    <p class="use">쓰임: 팝·레트로·키즈 썸네일 배경, 이벤트·공지 배너, 제목이 주인공인 카드 바탕</p>
+    <p class="src">출처: <a href="https://blog.naver.com/datadrivdesignerlucy/221990702715" target="_blank">Memphis Pattern (datadrivdesignerlucy)</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="벽돌벽 네온사인 간판 (유리관 네온 + 벽에 번진 반사광) 어둡게 눌린 벽돌벽(빨간 벽돌 또는 회색으로 탈색한 벽돌) 위에 필기체 글자가 비스듬히 걸린 간판 글자가 &#x27;속이 찬 글자&#x27;가 아니라 가는 유리관 한 줄(테두리만)로 그려짐 — 관 가운데는 거의 흰색, 가장자리는 파랑(또는 보라) 관 둘레로 같은 색 빛이 짧게 번지고, 관 바로 아래·옆에 살짝 떨어진 그림자가 있어 벽에서 떠 있는 느낌 간판 뒤 벽돌 표면이 넓게 파랗게(보라빛 섞여) 물듦 — 벽돌 줄눈이 빛 속에서도 보임 (변형) 실제 네온처럼 관 중간중간이 끊겨 불이 꺼진 틈이 있음">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/neon_sign_brick_wall.jpg" alt=""><span class="no">60</span></div>
+  <div class="body">
+    <h2>벽돌벽 네온사인 간판 (유리관 네온 + 벽에 번진 반사광)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>어둡게 눌린 벽돌벽(빨간 벽돌 또는 회색으로 탈색한 벽돌) 위에 필기체 글자가 비스듬히 걸린 간판</li><li>글자가 &#x27;속이 찬 글자&#x27;가 아니라 가는 유리관 한 줄(테두리만)로 그려짐 — 관 가운데는 거의 흰색, 가장자리는 파랑(또는 보라)</li><li>관 둘레로 같은 색 빛이 짧게 번지고, 관 바로 아래·옆에 살짝 떨어진 그림자가 있어 벽에서 떠 있는 느낌</li><li>간판 뒤 벽돌 표면이 넓게 파랗게(보라빛 섞여) 물듦 — 벽돌 줄눈이 빛 속에서도 보임</li></ul>
+    <p class="use">쓰임: 카페·술집·야간 분위기 썸네일 제목, 블로그 이름 간판(NaverBlog) 로고컷, 이벤트·오픈 공지 이미지</p>
+    <p class="src">출처: <a href="https://blog.naver.com/florence_l/223969700809" target="_blank">포토샵으로 네온사인 간판 만들기 (벽돌벽 + Stroke 6 + Color Dodge 반사광)</a><a href="https://blog.naver.com/dolldolle/224283790705" target="_blank">포토샵 네온효과로 감성 네온사인 간판 만드는 방법 (흑백·레벨 벽 + 외부광선 선형라이트)</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="창문 블라인드 그림자 (줄무늬 그림자가 몸·물체 굴곡을 따라 휨) 인물·물체와 흰 배경 위로 가로 줄무늬 그림자가 일정 간격(줄 두께 ≈ 간격의 절반)으로 지나감 줄 가장자리가 칼같지 않고 부드럽게 번짐(햇빛이 블라인드 틈으로 들어온 느낌) 배경에서는 줄이 곧은데, 인물 몸·얼굴 위에서는 굴곡을 따라 살짝 위아래로 휘어짐(입체감의 핵심) 그림자가 새까맣지 않고 반투명(약 40%) — 밑의 그림이 비침 그림자 색이 순검정이 아니라 올리브·카키빛(따뜻한 오후 햇살 느낌)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/window_blind_shadow.jpg" alt=""><span class="no">61</span></div>
+  <div class="body">
+    <h2>창문 블라인드 그림자 (줄무늬 그림자가 몸·물체 굴곡을 따라 휨)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>인물·물체와 흰 배경 위로 가로 줄무늬 그림자가 일정 간격(줄 두께 ≈ 간격의 절반)으로 지나감</li><li>줄 가장자리가 칼같지 않고 부드럽게 번짐(햇빛이 블라인드 틈으로 들어온 느낌)</li><li>배경에서는 줄이 곧은데, 인물 몸·얼굴 위에서는 굴곡을 따라 살짝 위아래로 휘어짐(입체감의 핵심)</li><li>그림자가 새까맣지 않고 반투명(약 40%) — 밑의 그림이 비침</li></ul>
+    <p class="use">쓰임: 감성 인물·제품 사진 분위기(오후 햇살, 카페 창가), 단조로운 흰 배경 누끼 사진에 &#x27;실내 공간감&#x27; 주기, 필름·레트로 무드 썸네일 배경</p>
+    <p class="src">출처: <a href="https://blog.naver.com/yojunom/222179028631" target="_blank">원화 포토샵 블라인드 창 그림자 효과 주기 (D 스튜디오)</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="조명 아래로 떨어지는 원뿔 빛 (펜던트 조명·무대 스포트라이트) 어두운 실내(나무 벽·검은 무대) 천장의 갓 조명 아래로 사다리꼴(원뿔) 모양의 빛 기둥이 떨어짐 빛 기둥 위쪽(갓 바로 아래)은 밝고 아래로 갈수록 투명하게 사라짐 빛 기둥 양옆 가장자리가 흐릿하게 번져 경계가 안 보임(공기 중 빛처럼) 빛이 지나가는 자리만 배경(벽·액자)이 살짝 밝아지고 색이 따뜻해짐 — 흰 덩어리가 덮인 느낌이 아님 빛 기둥 윗변이 갓의 둥근 테두리 곡선과 맞물림">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/spotlight_cone_lamp.jpg" alt=""><span class="no">62</span></div>
+  <div class="body">
+    <h2>조명 아래로 떨어지는 원뿔 빛 (펜던트 조명·무대 스포트라이트)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>어두운 실내(나무 벽·검은 무대) 천장의 갓 조명 아래로 사다리꼴(원뿔) 모양의 빛 기둥이 떨어짐</li><li>빛 기둥 위쪽(갓 바로 아래)은 밝고 아래로 갈수록 투명하게 사라짐</li><li>빛 기둥 양옆 가장자리가 흐릿하게 번져 경계가 안 보임(공기 중 빛처럼)</li><li>빛이 지나가는 자리만 배경(벽·액자)이 살짝 밝아지고 색이 따뜻해짐 — 흰 덩어리가 덮인 느낌이 아님</li></ul>
+    <p class="use">쓰임: 제품·인물을 &#x27;주인공&#x27;으로 세우는 무대 조명 썸네일, 카페·바·실내 인테리어 사진 분위기, &#x27;오늘의 추천&#x27;, &#x27;1위&#x27; 같은 강조 이미지 배경</p>
+    <p class="src">출처: <a href="https://blog.naver.com/techcraftsman/223461818915" target="_blank">포토샵 무대 조명 | 스포트라이트 효과 (펜 툴 + 흰→투명 그라디언트 + Soft Light + 원근)</a></p>
+  </div>
+</article><article class="card" data-cat="light" data-text="홀로그램 파스텔 무지개 광택 (그라디언트 + 픽셀 유동화 소용돌이) 하늘색·연분홍·연보라·살구·연두·레몬 파스텔이 물감처럼 소용돌이치며 섞인 무지개 광택면 색 경계가 전혀 없이 부드럽게 녹아 흐르고, 가운데로 말려 들어가는 소용돌이·물결 무늬 가장자리가 완벽한 원이 아니라 살짝 울퉁불퉁 찌그러진 젤리·비눗방울 같은 원판 그 위에 얇은 흰 손글씨 글자 + 아래로 옅은 회색 그림자(원판도 바닥에 살짝 그림자) 홀로그램 스티커·오로라 포일처럼 반짝이는 몽환적인 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/holographic_liquid_gradient.jpg" alt=""><span class="no">63</span></div>
+  <div class="body">
+    <h2>홀로그램 파스텔 무지개 광택 (그라디언트 + 픽셀 유동화 소용돌이)</h2>
+    <div class="meta"><span class="cat">빛·광택</span><span class="b ok">검증됨</span></div>
+    <ul><li>하늘색·연분홍·연보라·살구·연두·레몬 파스텔이 물감처럼 소용돌이치며 섞인 무지개 광택면</li><li>색 경계가 전혀 없이 부드럽게 녹아 흐르고, 가운데로 말려 들어가는 소용돌이·물결 무늬</li><li>가장자리가 완벽한 원이 아니라 살짝 울퉁불퉁 찌그러진 젤리·비눗방울 같은 원판</li><li>그 위에 얇은 흰 손글씨 글자 + 아래로 옅은 회색 그림자(원판도 바닥에 살짝 그림자)</li></ul>
+    <p class="use">쓰임: 블로그 로고·프로필 원형 배지, Y2K·감성 썸네일 배경, 굿즈·스티커 시안, 제목 뒤 동그란 강조 배경</p>
+    <p class="src">출처: <a href="https://blog.naver.com/wlsek1217/222457150142" target="_blank">따라 하기 쉬운 &#x27;포토샵으로 홀로그램 효과&#x27; 만들기</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="데님(청바지) 사선 능직 질감 배경 (+ 금색 스티치) 파란 청바지 천을 가까이 찍은 듯한 배경 — 45° 사선으로 촘촘한 줄(능직 결)이 화면 전체에 반복 줄마다 밝은 하늘색 실과 짙은 남색 골이 번갈아, 실 위로 흰 잔점(노이즈)이 자글자글 색은 채도 중간의 인디고·데님 블루(#4A6FB0 근처), 전체 톤이 고르게 평평함(조명·얼룩 거의 없음) (선택) 가장자리 안쪽에 황토·금색 점선 스티치가 볼록하게 박혀 청바지 솔기처럼 보임">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/denim_twill_bg.jpg" alt=""><span class="no">64</span></div>
+  <div class="body">
+    <h2>데님(청바지) 사선 능직 질감 배경 (+ 금색 스티치)</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>파란 청바지 천을 가까이 찍은 듯한 배경 — 45° 사선으로 촘촘한 줄(능직 결)이 화면 전체에 반복</li><li>줄마다 밝은 하늘색 실과 짙은 남색 골이 번갈아, 실 위로 흰 잔점(노이즈)이 자글자글</li><li>색은 채도 중간의 인디고·데님 블루(#4A6FB0 근처), 전체 톤이 고르게 평평함(조명·얼룩 거의 없음)</li><li>(선택) 가장자리 안쪽에 황토·금색 점선 스티치가 볼록하게 박혀 청바지 솔기처럼 보임</li></ul>
+    <p class="use">쓰임: 캐주얼·패션·여름 썸네일 배경, 청바지·의류 리뷰 글 제목 바탕, 데님 라벨/패치 배지(패턴으로 등록해 도형에 덮기)</p>
+    <p class="src">출처: <a href="https://blog.naver.com/deburden/222505031597" target="_blank">포토샵 효과, 데님 질감 만들기 (deburden)</a><a href="https://blog.naver.com/grimgel5162/221364476440" target="_blank">포토샵기초_청바지(데님)질감 배경 이미지 만들기 (grimgel5162, 이미지 깨짐·본문 수치만)</a><a href="https://design.tutsplus.com/tutorials/how-to-make-a-photoshop-action-to-create-a-stitched-jeans-text-effect--cms-32577" target="_blank">How to Make a Photoshop Action to Create a Stitched Jeans Text Effect (Envato Tuts+)</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="시멘트·도장 벽 질감 배경 (텍스처화 사암) 밝은 회색(살짝 푸른 기) 단색 벽 — 가까이 보면 오돌토돌한 모래알·흙손 자국 같은 잔요철이 화면 전체에 고르게 요철은 작고 불규칙(사암), 빛이 오른쪽 아래에서 와서 알갱이마다 아주 옅은 밝은 테·그림자 얼룩·균열은 없음 — 페인트 칠한 시멘트벽/스타코 느낌, 같은 방법으로 남색 벽도 가능 글자·로고에도 같은 질감을 씌우면 벽에 페인트로 그린 듯 요철이 비침">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/cement_wall_bg.jpg" alt=""><span class="no">65</span></div>
+  <div class="body">
+    <h2>시멘트·도장 벽 질감 배경 (텍스처화 사암)</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>밝은 회색(살짝 푸른 기) 단색 벽 — 가까이 보면 오돌토돌한 모래알·흙손 자국 같은 잔요철이 화면 전체에 고르게</li><li>요철은 작고 불규칙(사암), 빛이 오른쪽 아래에서 와서 알갱이마다 아주 옅은 밝은 테·그림자</li><li>얼룩·균열은 없음 — 페인트 칠한 시멘트벽/스타코 느낌, 같은 방법으로 남색 벽도 가능</li><li>글자·로고에도 같은 질감을 씌우면 벽에 페인트로 그린 듯 요철이 비침</li></ul>
+    <p class="use">쓰임: 미니멀·인테리어·카페 썸네일 배경, 벽에 칠한 로고/제목 연출, 정보형 카드 뒤 무채색 바탕</p>
+    <p class="src">출처: <a href="https://blog.naver.com/moon11267/223258485034" target="_blank">시멘트 벽 질감 무료 사진 파일 공유 및 포토샵으로 제작하는 법 (moon11267)</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="가죽(레더) 질감 + 스티치 짙은 초콜릿 갈색 가죽 — 불규칙한 다각형(벌집·자갈 모양) 주름 셀이 촘촘히 덮이고 셀 사이 골이 어둡게 파임 셀 표면에 미세한 오톨도톨 모공(노이즈), 금속광처럼 살짝 번들거리는 은은한 하이라이트 가운데·모서리 몇 군데가 둥글게 살짝 밝아 조명받은 소파·지갑 가죽처럼 보임, 가장자리는 어두움 (스티치) 가장자리 안쪽에 황토·금색 실 점선이 쿠션처럼 볼록하게 박혀 있음 (글자) 가죽에 눌러 찍은 듯 음각(어두운 오목) 또는 금박">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/leather_stitch.jpg" alt=""><span class="no">66</span></div>
+  <div class="body">
+    <h2>가죽(레더) 질감 + 스티치</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>짙은 초콜릿 갈색 가죽 — 불규칙한 다각형(벌집·자갈 모양) 주름 셀이 촘촘히 덮이고 셀 사이 골이 어둡게 파임</li><li>셀 표면에 미세한 오톨도톨 모공(노이즈), 금속광처럼 살짝 번들거리는 은은한 하이라이트</li><li>가운데·모서리 몇 군데가 둥글게 살짝 밝아 조명받은 소파·지갑 가죽처럼 보임, 가장자리는 어두움</li><li>(스티치) 가장자리 안쪽에 황토·금색 실 점선이 쿠션처럼 볼록하게 박혀 있음</li></ul>
+    <p class="use">쓰임: 가죽 라벨·명함·다이어리 커버 느낌 제목, 남성·클래식·명품·공방 썸네일 배경, 프리미엄 배지/패치</p>
+    <p class="src">출처: <a href="https://design.tutsplus.com/tutorials/quick-tip-create-your-own-leather-texture-using-filters--psd-8669" target="_blank">Quick Tip: How to Create a Leather Texture in Photoshop (Envato Tuts+, Mohammad Jeprie)</a><a href="https://design.tutsplus.com/tutorials/how-to-make-a-photoshop-action-to-create-a-stitched-jeans-text-effect--cms-32577" target="_blank">How to Make a Photoshop Action to Create a Stitched Jeans Text Effect (Envato Tuts+) — 스티치 스타일</a></p>
+  </div>
+</article><article class="card" data-cat="texture" data-text="브러시드 메탈(헤어라인 금속판) 질감 은회색 금속판에 가로 방향 머리카락 같은 가는 결(헤어라인)이 빽빽하게 — 노트북 상판·스테인리스 같은 무광 금속 위쪽이 밝고(#F0F0F2 근처 거의 흰색) 아래로 갈수록 청회색(#85888F)으로 어두워지는 세로 그라데이션 결은 완전한 수평 직선, 군데군데 더 진하거나 밝은 결이 섞여 미세하게 반짝 네 모서리가 살짝 어둡게(비네팅) 눌려 가운데 위쪽이 빛을 받은 판처럼 보임 좌우 가장자리 몇 px는 결이 번져 끊김(원본 그대로 — 잘라내면 깔끔)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/brushed_metal_plate.jpg" alt=""><span class="no">67</span></div>
+  <div class="body">
+    <h2>브러시드 메탈(헤어라인 금속판) 질감</h2>
+    <div class="meta"><span class="cat">질감</span><span class="b ok">검증됨</span></div>
+    <ul><li>은회색 금속판에 가로 방향 머리카락 같은 가는 결(헤어라인)이 빽빽하게 — 노트북 상판·스테인리스 같은 무광 금속</li><li>위쪽이 밝고(#F0F0F2 근처 거의 흰색) 아래로 갈수록 청회색(#85888F)으로 어두워지는 세로 그라데이션</li><li>결은 완전한 수평 직선, 군데군데 더 진하거나 밝은 결이 섞여 미세하게 반짝</li><li>네 모서리가 살짝 어둡게(비네팅) 눌려 가운데 위쪽이 빛을 받은 판처럼 보임</li></ul>
+    <p class="use">쓰임: IT·가전·노트북 리뷰 썸네일 배경, 금속 명판·각인 글자 바탕, 테크 정보 카드 배경</p>
+    <p class="src">출처: <a href="https://www.psdgraphics.com/tutorials/metal-texture-photoshop-tutorial/" target="_blank">Metal texture Photoshop tutorial (PSD Graphics)</a><a href="https://design.tutsplus.com/tutorials/how-to-create-metal-textures-in-photoshop--cms-40677" target="_blank">How to Create Metal Textures in Photoshop — Brushed Steel (Envato Tuts+)</a></p>
+  </div>
+</article><article class="card" data-cat="composite" data-text="이슈형 정보 썸네일 조합 (찢긴 띠 + 여러 겹 제목 + 집중선·스포트라이트 주인공 + 원형 확대컷 + 말풍선) 16:9, 어두운 현장 사진 배경 위에 은은한 방사형 집중선이 주인공 물체로 모임 왼쪽 위: 투박하게 찢긴 빨간 종이 띠(흰 섬유 가장자리) 안에 &#x27;분야 + 핵심어&#x27;(핵심어만 노랑) 왼쪽 가운데: 아주 큰 2줄 제목 — 흰 글자(검정·빨강·검정 테두리), 노란 글자(검정·흰·검정 테두리), 번짐 없는 덩어리 그림자 오른쪽: 누끼 딴 주인공 물체 뒤로 주황 뒷광, 아래 접지 그림자 — 떠 있는 제품 사진처럼 오른쪽 위: 빨강+흰 두 겹 테두리의 원형 확대컷 + 소리·진동 번개 표시, 빨간 &#x27;!!&#x27; 아래: 흰 말풍선(검정 테두리, 꼬리가 주인공을 가리킴) 안에 질문 문구, 마지막 말에 노란 형광펜">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/issue_thumb_combo.jpg" alt=""><span class="no">68</span></div>
+  <div class="body">
+    <h2>이슈형 정보 썸네일 조합 (찢긴 띠 + 여러 겹 제목 + 집중선·스포트라이트 주인공 + 원형 확대컷 + 말풍선)</h2>
+    <div class="meta"><span class="cat">합성</span><span class="b ok">검증됨</span></div>
+    <ul><li>16:9, 어두운 현장 사진 배경 위에 은은한 방사형 집중선이 주인공 물체로 모임</li><li>왼쪽 위: 투박하게 찢긴 빨간 종이 띠(흰 섬유 가장자리) 안에 &#x27;분야 + 핵심어&#x27;(핵심어만 노랑)</li><li>왼쪽 가운데: 아주 큰 2줄 제목 — 흰 글자(검정·빨강·검정 테두리), 노란 글자(검정·흰·검정 테두리), 번짐 없는 덩어리 그림자</li><li>오른쪽: 누끼 딴 주인공 물체 뒤로 주황 뒷광, 아래 접지 그림자 — 떠 있는 제품 사진처럼</li></ul>
+    <p class="use">쓰임: 고장 증상·원인·비용 같은 이슈형 정보 글 썸네일 (자동차·가전·건강·시술), &#x27;○○ 증상과 ○○ 비용&#x27; / &#x27;○○하면 생기는 일&#x27; 류 유튜브식 썸네일, 제품·부품 하나가 주인공인 정보 글</p>
+    <p class="src">출처: <a href="https://blog.naver.com/hellper0929/224481495683" target="_blank">토픽별 썸네일 #2405 자동차 휠베어링 고장 증상과 교체 비용 (HS의 자동차 사용설명서) — 문구·배치 참고, 구성은 견본 조합으로 새로</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="스팟 복구 브러시 (작은 점 지우기) 담배꽁초·먼지·잡티처럼 작은 점을 클릭 한 번으로 가는 선(벽 위 전선)은 &#x27;근접 일치&#x27;로 선을 따라 한 번에 긋기 브러시는 점보다 살짝 크게">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/spot_healing_brush.jpg" alt=""><span class="no">69</span></div>
+  <div class="body">
+    <h2>스팟 복구 브러시 (작은 점 지우기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>담배꽁초·먼지·잡티처럼 작은 점을 클릭 한 번으로</li><li>가는 선(벽 위 전선)은 &#x27;근접 일치&#x27;로 선을 따라 한 번에 긋기</li><li>브러시는 점보다 살짝 크게</li></ul>
+    <p class="use">쓰임: 매장 앞 쓰레기·먼지, 시술 후기 잡티, 가는 전선</p>
+    <p class="src">출처: <a href="https://blog.naver.com/eum_ja/224341678040" target="_blank">포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224418534239" target="_blank">포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)</a><a href="https://blog.naver.com/eum_ja/224399656247" target="_blank">포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224395905217" target="_blank">포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)</a><a href="https://blog.naver.com/mueon_on/224486624287" target="_blank">포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)</a><a href="https://blog.naver.com/ssyong201/221618089472" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)</a><a href="https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html" target="_blank">Adobe: Content-Aware Patch / Move (Structure 1~7, Color)</a><a href="https://expertphotography.com/content-aware-fill-photoshop" target="_blank">Expert Photography: Content-Aware Fill / Patch Color 0~10</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="복구 브러시 (샘플 찍고 얼룩 지우기) Alt+클릭으로 깨끗한 곳 샘플 → 얼룩 위를 칠함 아스팔트·피부처럼 질감 있는 곳의 얼룩에 좋음 밝은 물체(흰 별)는 유령처럼 남음 → 내용 인식 채우기로">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/healing_brush.jpg" alt=""><span class="no">70</span></div>
+  <div class="body">
+    <h2>복구 브러시 (샘플 찍고 얼룩 지우기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>Alt+클릭으로 깨끗한 곳 샘플 → 얼룩 위를 칠함</li><li>아스팔트·피부처럼 질감 있는 곳의 얼룩에 좋음</li><li>밝은 물체(흰 별)는 유령처럼 남음 → 내용 인식 채우기로</li></ul>
+    <p class="use">쓰임: 바닥 얼룩, 피부 붉은 자국, 벽 얼룩</p>
+    <p class="src">출처: <a href="https://blog.naver.com/eum_ja/224341678040" target="_blank">포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224418534239" target="_blank">포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)</a><a href="https://blog.naver.com/eum_ja/224399656247" target="_blank">포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224395905217" target="_blank">포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)</a><a href="https://blog.naver.com/mueon_on/224486624287" target="_blank">포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)</a><a href="https://blog.naver.com/ssyong201/221618089472" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)</a><a href="https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html" target="_blank">Adobe: Content-Aware Patch / Move (Structure 1~7, Color)</a><a href="https://expertphotography.com/content-aware-fill-photoshop" target="_blank">Expert Photography: Content-Aware Fill / Patch Color 0~10</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="복제 도장 (무늬 그대로 옮겨 덮기) 벽 낙서는 같은 벽의 깨끗한 곳에서 복사 연석·차선·배관처럼 이어지는 구조는 그 방향으로 offset 샘플 위치를 바꿔 가며(같은 무늬 반복 방지)">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/clone_stamp.jpg" alt=""><span class="no">71</span></div>
+  <div class="body">
+    <h2>복제 도장 (무늬 그대로 옮겨 덮기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>벽 낙서는 같은 벽의 깨끗한 곳에서 복사</li><li>연석·차선·배관처럼 이어지는 구조는 그 방향으로 offset</li><li>샘플 위치를 바꿔 가며(같은 무늬 반복 방지)</li></ul>
+    <p class="use">쓰임: 벽 낙서, 끊긴 연석·차선 잇기, 배관·창틀 같은 직선 구조</p>
+    <p class="src">출처: <a href="https://blog.naver.com/eum_ja/224341678040" target="_blank">포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224418534239" target="_blank">포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)</a><a href="https://blog.naver.com/eum_ja/224399656247" target="_blank">포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224395905217" target="_blank">포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)</a><a href="https://blog.naver.com/mueon_on/224486624287" target="_blank">포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)</a><a href="https://blog.naver.com/ssyong201/221618089472" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)</a><a href="https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html" target="_blank">Adobe: Content-Aware Patch / Move (Structure 1~7, Color)</a><a href="https://expertphotography.com/content-aware-fill-photoshop" target="_blank">Expert Photography: Content-Aware Fill / Patch Color 0~10</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="패치 (영역 끌어다 덮기) 종이컵처럼 덩어리진 물건을 한 번에 무늬 없는 바닥(아스팔트·흙·천)에 좋음 블록·타일처럼 원근 격자가 있는 바닥은 줄눈이 어긋남 → 96번 소실점">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/patch_tool.jpg" alt=""><span class="no">72</span></div>
+  <div class="body">
+    <h2>패치 (영역 끌어다 덮기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>종이컵처럼 덩어리진 물건을 한 번에</li><li>무늬 없는 바닥(아스팔트·흙·천)에 좋음</li><li>블록·타일처럼 원근 격자가 있는 바닥은 줄눈이 어긋남 → 96번 소실점</li></ul>
+    <p class="use">쓰임: 바닥 쓰레기, 넓은 얼룩, 벽 얼룩</p>
+    <p class="src">출처: <a href="https://blog.naver.com/eum_ja/224341678040" target="_blank">포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224418534239" target="_blank">포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)</a><a href="https://blog.naver.com/eum_ja/224399656247" target="_blank">포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224395905217" target="_blank">포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)</a><a href="https://blog.naver.com/mueon_on/224486624287" target="_blank">포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)</a><a href="https://blog.naver.com/ssyong201/221618089472" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)</a><a href="https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html" target="_blank">Adobe: Content-Aware Patch / Move (Structure 1~7, Color)</a><a href="https://expertphotography.com/content-aware-fill-photoshop" target="_blank">Expert Photography: Content-Aware Fill / Patch Color 0~10</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="내용 인식 채우기 (전선·물체 지우기) 하늘·천처럼 넓고 단순한 배경의 전선·물체 여러 배경을 지나는 선은 영역별로 나눠, 샘플도 그 영역만 선택이 다른 구조를 건드리면 그것까지 지워짐">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/content_aware_fill.jpg" alt=""><span class="no">73</span></div>
+  <div class="body">
+    <h2>내용 인식 채우기 (전선·물체 지우기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>하늘·천처럼 넓고 단순한 배경의 전선·물체</li><li>여러 배경을 지나는 선은 영역별로 나눠, 샘플도 그 영역만</li><li>선택이 다른 구조를 건드리면 그것까지 지워짐</li></ul>
+    <p class="use">쓰임: 하늘 전선, 간판·표지판 지우기, 사진 속 다른 물체</p>
+    <p class="src">출처: <a href="https://blog.naver.com/eum_ja/224341678040" target="_blank">포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224418534239" target="_blank">포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)</a><a href="https://blog.naver.com/eum_ja/224399656247" target="_blank">포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224395905217" target="_blank">포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)</a><a href="https://blog.naver.com/mueon_on/224486624287" target="_blank">포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)</a><a href="https://blog.naver.com/ssyong201/221618089472" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)</a><a href="https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html" target="_blank">Adobe: Content-Aware Patch / Move (Structure 1~7, Color)</a><a href="https://expertphotography.com/content-aware-fill-photoshop" target="_blank">Expert Photography: Content-Aware Fill / Patch Color 0~10</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="곡선 (밝기·대비, 채널별 색) 어두운 점 조금 내리고 밝은 점 올리기 = S자 빨강 채널만 내려 붉은 기 빼기 조정 레이어로 → 원본 보존">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/curves.jpg" alt=""><span class="no">74</span></div>
+  <div class="body">
+    <h2>곡선 (밝기·대비, 채널별 색)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>어두운 점 조금 내리고 밝은 점 올리기 = S자</li><li>빨강 채널만 내려 붉은 기 빼기</li><li>조정 레이어로 → 원본 보존</li></ul>
+    <p class="use">쓰임: 어둡게 찍힌 음식 사진, 흐릿한 사진 대비, 붉은 기 정리</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ithopenanum/220772079204" target="_blank">[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)</a><a href="https://blog.naver.com/wnwnhani/220300242644" target="_blank">음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)</a><a href="https://blog.naver.com/dolldolle/224240423728" target="_blank">포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)</a><a href="https://blog.naver.com/bigbrushart/224330489046" target="_blank">[청라 미술학원] 포토샵 &#x27;활기&#x27; 강좌</a><a href="https://blog.naver.com/bigbrushart/224418580276" target="_blank">[청라 미술학원] 포토샵 &#x27;선택 색상&#x27; 강좌</a><a href="https://blog.naver.com/blueonme91/224450754730" target="_blank">2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="색상 균형 (따뜻하게·차갑게) 중간 영역 +22 / 0 / -29 = 음식 &#x27;따뜻하게&#x27; 광도 유지 켜기 형광등 푸른 기 잡을 때">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/color_balance.jpg" alt=""><span class="no">75</span></div>
+  <div class="body">
+    <h2>색상 균형 (따뜻하게·차갑게)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>중간 영역 +22 / 0 / -29 = 음식 &#x27;따뜻하게&#x27;</li><li>광도 유지 켜기</li><li>형광등 푸른 기 잡을 때</li></ul>
+    <p class="use">쓰임: 음식·카페 사진, 형광등 푸른 기, 노을 느낌</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ithopenanum/220772079204" target="_blank">[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)</a><a href="https://blog.naver.com/wnwnhani/220300242644" target="_blank">음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)</a><a href="https://blog.naver.com/dolldolle/224240423728" target="_blank">포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)</a><a href="https://blog.naver.com/bigbrushart/224330489046" target="_blank">[청라 미술학원] 포토샵 &#x27;활기&#x27; 강좌</a><a href="https://blog.naver.com/bigbrushart/224418580276" target="_blank">[청라 미술학원] 포토샵 &#x27;선택 색상&#x27; 강좌</a><a href="https://blog.naver.com/blueonme91/224450754730" target="_blank">2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="활기 (색만 생기 있게) 활기 +25, 채도는 +5 정도만 보정의 마지막 단계 채도만 올리면 피부·빨강이 탐">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/vibrance.jpg" alt=""><span class="no">76</span></div>
+  <div class="body">
+    <h2>활기 (색만 생기 있게)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>활기 +25, 채도는 +5 정도만</li><li>보정의 마지막 단계</li><li>채도만 올리면 피부·빨강이 탐</li></ul>
+    <p class="use">쓰임: 음식 색 살리기, 풍경 사진, 인물 사진 색</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ithopenanum/220772079204" target="_blank">[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)</a><a href="https://blog.naver.com/wnwnhani/220300242644" target="_blank">음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)</a><a href="https://blog.naver.com/dolldolle/224240423728" target="_blank">포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)</a><a href="https://blog.naver.com/bigbrushart/224330489046" target="_blank">[청라 미술학원] 포토샵 &#x27;활기&#x27; 강좌</a><a href="https://blog.naver.com/bigbrushart/224418580276" target="_blank">[청라 미술학원] 포토샵 &#x27;선택 색상&#x27; 강좌</a><a href="https://blog.naver.com/blueonme91/224450754730" target="_blank">2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="어두운 영역/밝은 영역 (역광 살리기) 양 50 · 톤 55 · 반경 60 = 자연스러움 과하면(100·100·반경 5) 머리가 회색으로 뜨고 뿌옇게 조정 레이어가 없음 → 사본 레이어에">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/shadows_highlights.jpg" alt=""><span class="no">77</span></div>
+  <div class="body">
+    <h2>어두운 영역/밝은 영역 (역광 살리기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>양 50 · 톤 55 · 반경 60 = 자연스러움</li><li>과하면(100·100·반경 5) 머리가 회색으로 뜨고 뿌옇게</li><li>조정 레이어가 없음 → 사본 레이어에</li></ul>
+    <p class="use">쓰임: 창가 역광 인물, 그늘진 실내, 하늘 날아간 사진</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ithopenanum/220772079204" target="_blank">[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)</a><a href="https://blog.naver.com/wnwnhani/220300242644" target="_blank">음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)</a><a href="https://blog.naver.com/dolldolle/224240423728" target="_blank">포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)</a><a href="https://blog.naver.com/bigbrushart/224330489046" target="_blank">[청라 미술학원] 포토샵 &#x27;활기&#x27; 강좌</a><a href="https://blog.naver.com/bigbrushart/224418580276" target="_blank">[청라 미술학원] 포토샵 &#x27;선택 색상&#x27; 강좌</a><a href="https://blog.naver.com/blueonme91/224450754730" target="_blank">2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="액션 기록·재생 (작업 순서 저장) 크기 줄이기 + 워터마크를 한 번 기록 글자 위치는 비율로 기록돼 사진 크기가 달라도 같은 자리 가로/세로는 조건 분기로">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/action_record.jpg" alt=""><span class="no">78</span></div>
+  <div class="body">
+    <h2>액션 기록·재생 (작업 순서 저장)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>크기 줄이기 + 워터마크를 한 번 기록</li><li>글자 위치는 비율로 기록돼 사진 크기가 달라도 같은 자리</li><li>가로/세로는 조건 분기로</li></ul>
+    <p class="use">쓰임: 블로그 사진 크기 맞추기, 워터마크, 반복 보정</p>
+    <p class="src">출처: <a href="https://blog.naver.com/dltjsals0323/223879346681" target="_blank">[포토샵 꿀팁#1] 사진에 워터마크 한번에 자동 삽입하는 법 액션 기능 활용하기 (선팡)</a><a href="https://blog.naver.com/fbdntp/224386180661" target="_blank">[포토샵] 단순 반복 작업 끝! 액션(Actions) &amp; 일괄 처리(Batch)로 대량 사진 리사이즈·워터마크 (fbdntp)</a><a href="https://blog.naver.com/yun_edit/224468546006" target="_blank">포토샵 일괄 저장, 사진 여러 장을 같은 규격으로 바꾸는 법 (이미지 프로세서, yun_edit)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="일괄 처리 (폴더 사진 한 번에) PhotoCraft 데스크톱은 일괄 처리 명령 거부 대안: 파이썬으로 열기 → 액션 재생 → 저장 (6장 1초) 저장 경로는 &#x27;/&#x27;만">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/batch_process.jpg" alt=""><span class="no">79</span></div>
+  <div class="body">
+    <h2>일괄 처리 (폴더 사진 한 번에)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>PhotoCraft 데스크톱은 일괄 처리 명령 거부</li><li>대안: 파이썬으로 열기 → 액션 재생 → 저장 (6장 1초)</li><li>저장 경로는 &#x27;/&#x27;만</li></ul>
+    <p class="use">쓰임: 블로그 사진 20장 정리, 썸네일 일괄 리사이즈</p>
+    <p class="src">출처: <a href="https://blog.naver.com/dltjsals0323/223879346681" target="_blank">[포토샵 꿀팁#1] 사진에 워터마크 한번에 자동 삽입하는 법 액션 기능 활용하기 (선팡)</a><a href="https://blog.naver.com/fbdntp/224386180661" target="_blank">[포토샵] 단순 반복 작업 끝! 액션(Actions) &amp; 일괄 처리(Batch)로 대량 사진 리사이즈·워터마크 (fbdntp)</a><a href="https://blog.naver.com/yun_edit/224468546006" target="_blank">포토샵 일괄 저장, 사진 여러 장을 같은 규격으로 바꾸는 법 (이미지 프로세서, yun_edit)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="원근 자르기 (비스듬한 종이 펴기) 좌상·우상·우하·좌하 순서, 종이 끝에 정확히 실제 비율(A4 700×990)을 주면 글자가 반듯 좌표는 격자로 재기">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/perspective_crop.jpg" alt=""><span class="no">80</span></div>
+  <div class="body">
+    <h2>원근 자르기 (비스듬한 종이 펴기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>좌상·우상·우하·좌하 순서, 종이 끝에 정확히</li><li>실제 비율(A4 700×990)을 주면 글자가 반듯</li><li>좌표는 격자로 재기</li></ul>
+    <p class="use">쓰임: 메뉴판·가격표, 서류·영수증, 간판·액자</p>
+    <p class="src">출처: <a href="https://blog.naver.com/davidsbook/223979174428" target="_blank">비뚤어진 문서·간판, 한 방에 정리! &#x27;원근 자르기 도구&#x27; 사용하는 법 (davidsbook)</a><a href="https://www.photoshopessentials.com/?p=1105" target="_blank">Photoshop Essentials: The Perspective Crop Tool in Photoshop</a><a href="https://blog.naver.com/ssyong201/221619771455" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) - 2. 비율 (Adobe 도움말 번역 포함)</a><a href="https://blog.naver.com/brusher3063/221338494418" target="_blank">[포토샵] 사진의 &#x27;배경&#x27;만 자연스럽게 늘리기 (brusher3063)</a><a href="https://blog.naver.com/bijin1107/224140036588" target="_blank">[포토샵 - 1주차] Select &gt; Save Selection 이미지 늘림없이 이미지 늘리기 (bijin1107)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="내용 인식 비율 (사람은 두고 배경만 늘리기) 세로 사진 → 가로 16:9 썸네일 보호할 곳을 알파 채널로 저장해 지정 캔버스는 왼쪽 기준으로 넓힌 뒤">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/content_aware_scale.jpg" alt=""><span class="no">81</span></div>
+  <div class="body">
+    <h2>내용 인식 비율 (사람은 두고 배경만 늘리기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>세로 사진 → 가로 16:9 썸네일</li><li>보호할 곳을 알파 채널로 저장해 지정</li><li>캔버스는 왼쪽 기준으로 넓힌 뒤</li></ul>
+    <p class="use">쓰임: 세로 사진을 가로 썸네일로, 배경 여백 늘리기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/davidsbook/223979174428" target="_blank">비뚤어진 문서·간판, 한 방에 정리! &#x27;원근 자르기 도구&#x27; 사용하는 법 (davidsbook)</a><a href="https://www.photoshopessentials.com/?p=1105" target="_blank">Photoshop Essentials: The Perspective Crop Tool in Photoshop</a><a href="https://blog.naver.com/ssyong201/221619771455" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) - 2. 비율 (Adobe 도움말 번역 포함)</a><a href="https://blog.naver.com/brusher3063/221338494418" target="_blank">[포토샵] 사진의 &#x27;배경&#x27;만 자연스럽게 늘리기 (brusher3063)</a><a href="https://blog.naver.com/bijin1107/224140036588" target="_blank">[포토샵 - 1주차] Select &gt; Save Selection 이미지 늘림없이 이미지 늘리기 (bijin1107)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="펜 패스 누끼 (제품 정밀 따기) 모양을 부분(원·목·몸통)으로 나눠 그려 합치기 선택 영역 만들기 페더 0.5 유리는 원래 배경이 비침 → 따로 처리">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/pen_path_cutout.jpg" alt=""><span class="no">82</span></div>
+  <div class="body">
+    <h2>펜 패스 누끼 (제품 정밀 따기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>모양을 부분(원·목·몸통)으로 나눠 그려 합치기</li><li>선택 영역 만들기 페더 0.5</li><li>유리는 원래 배경이 비침 → 따로 처리</li></ul>
+    <p class="use">쓰임: 제품 사진 누끼, 병·컵·상자</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ai_master_/224453037641" target="_blank">포토샵 누끼 따는 법 (펜 툴·선택 및 마스크·가장자리 이동·색상 정화)</a><a href="https://blog.naver.com/mueon_on/224290080682" target="_blank">[Adobe Photoshop] 헤어 누끼 자연스럽게 하는 방법 (선택 및 마스크 추천값 스크린샷)</a><a href="https://blog.naver.com/hunsih9/224476950849" target="_blank">포토샵 누끼 따기 머리카락까지 자연스럽게 배경 지우는 방법 (보기 모드 검정 바탕·출력 위치)</a><a href="https://blog.naver.com/hubble1219/220667090832" target="_blank">&lt;포토샵&gt; pen tool을 이용한 인물합성 (선택 영역 만들기 대화상자 페더 0.5)</a><a href="https://blog.naver.com/dorllove0827/222327178245" target="_blank">[영상편집 도전!?] 포토샵 - 펜 툴 2/3 (패스→영역 전환 4가지, Ctrl/Alt/Shift+썸네일 더하기·빼기)</a><a href="https://blog.naver.com/ssonflower/224472348595" target="_blank">[사진 생각] 포토샵 퀵 마스크(Quick Mask) 활용하기</a><a href="https://helpx.adobe.com/lt/photoshop/how-to/make-precise-selections-in-select-mask.html" target="_blank">Adobe — Make precise selections in Select and Mask (Smart Radius, Shift Edge, Decontaminate Colors)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="선택 및 마스크 (머리카락 경계 다듬기) 반경 10 · 매끄럽게 3 · 페더 1 · 대비 15 · 이동 -5 색상 정화를 켜면 새 레이어(마스크 포함)로 출력 배경이 복잡하면 피사체 선택부터 정리">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/select_and_mask.jpg" alt=""><span class="no">83</span></div>
+  <div class="body">
+    <h2>선택 및 마스크 (머리카락 경계 다듬기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>반경 10 · 매끄럽게 3 · 페더 1 · 대비 15 · 이동 -5</li><li>색상 정화를 켜면 새 레이어(마스크 포함)로 출력</li><li>배경이 복잡하면 피사체 선택부터 정리</li></ul>
+    <p class="use">쓰임: 인물 누끼(머리카락), 털 있는 동물</p>
+    <p class="src">출처: <a href="https://blog.naver.com/ai_master_/224453037641" target="_blank">포토샵 누끼 따는 법 (펜 툴·선택 및 마스크·가장자리 이동·색상 정화)</a><a href="https://blog.naver.com/mueon_on/224290080682" target="_blank">[Adobe Photoshop] 헤어 누끼 자연스럽게 하는 방법 (선택 및 마스크 추천값 스크린샷)</a><a href="https://blog.naver.com/hunsih9/224476950849" target="_blank">포토샵 누끼 따기 머리카락까지 자연스럽게 배경 지우는 방법 (보기 모드 검정 바탕·출력 위치)</a><a href="https://blog.naver.com/hubble1219/220667090832" target="_blank">&lt;포토샵&gt; pen tool을 이용한 인물합성 (선택 영역 만들기 대화상자 페더 0.5)</a><a href="https://blog.naver.com/dorllove0827/222327178245" target="_blank">[영상편집 도전!?] 포토샵 - 펜 툴 2/3 (패스→영역 전환 4가지, Ctrl/Alt/Shift+썸네일 더하기·빼기)</a><a href="https://blog.naver.com/ssonflower/224472348595" target="_blank">[사진 생각] 포토샵 퀵 마스크(Quick Mask) 활용하기</a><a href="https://helpx.adobe.com/lt/photoshop/how-to/make-precise-selections-in-select-mask.html" target="_blank">Adobe — Make precise selections in Select and Mask (Smart Radius, Shift Edge, Decontaminate Colors)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="패스 위 문자 (원 둘레 글자) 원형 배지 위쪽·아래쪽 둘레 글자 아래 글자는 뒤집고 원을 글자 높이만큼 크게 글자 폭/2 만큼 당겨 가운데 정렬">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/type_on_path.jpg" alt=""><span class="no">84</span></div>
+  <div class="body">
+    <h2>패스 위 문자 (원 둘레 글자)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>원형 배지 위쪽·아래쪽 둘레 글자</li><li>아래 글자는 뒤집고 원을 글자 높이만큼 크게</li><li>글자 폭/2 만큼 당겨 가운데 정렬</li></ul>
+    <p class="use">쓰임: 원형 로고·배지, 스탬프, 곡선 따라 흐르는 제목</p>
+    <p class="src">출처: <a href="https://blog.naver.com/designgoood/90092574759" target="_blank">포토샵 기초 강좌 53 &lt; 그려준 패스위에 자유롭게 폰트,글쓰기 &gt; (펜 물결·원형 도형 위 글쓰기)</a><a href="https://blog.naver.com/dreamdestar2/223446301607" target="_blank">포토샵 글자 왜곡 자유자재로! Warp Text 설정값 완벽 가이드 (텍스트 뒤틀기 대화상자 + 15개 스타일 결과)</a><a href="https://community.adobe.com/t5/photoshop-ecosystem-discussions/typing-in-a-circle/m-p/9466920" target="_blank">Adobe Community — Typing in a circle / text flip (위·아래 글자를 다른 패스로, 드래그로 뒤집기, 기준선 이동)</a><a href="https://helpx.adobe.com/lv/photoshop/desktop/text-typography/text-on-paths-shapes/warp-and-unwarp-text.html" target="_blank">Adobe Help — Warp and unwarp text</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="문자 뒤틀기 (아치·깃발·부풀리기) 부채꼴 50 = 크게 휨, 아치 30 = 완만 깃발 = 물결, 돌출 = 가운데 커짐 휜 뒤 옆 요소와 겹치는지 확인">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/warp_text.jpg" alt=""><span class="no">85</span></div>
+  <div class="body">
+    <h2>문자 뒤틀기 (아치·깃발·부풀리기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>부채꼴 50 = 크게 휨, 아치 30 = 완만</li><li>깃발 = 물결, 돌출 = 가운데 커짐</li><li>휜 뒤 옆 요소와 겹치는지 확인</li></ul>
+    <p class="use">쓰임: 썸네일 제목 강조, 로고형 제목, 이벤트 문구</p>
+    <p class="src">출처: <a href="https://blog.naver.com/designgoood/90092574759" target="_blank">포토샵 기초 강좌 53 &lt; 그려준 패스위에 자유롭게 폰트,글쓰기 &gt; (펜 물결·원형 도형 위 글쓰기)</a><a href="https://blog.naver.com/dreamdestar2/223446301607" target="_blank">포토샵 글자 왜곡 자유자재로! Warp Text 설정값 완벽 가이드 (텍스트 뒤틀기 대화상자 + 15개 스타일 결과)</a><a href="https://community.adobe.com/t5/photoshop-ecosystem-discussions/typing-in-a-circle/m-p/9466920" target="_blank">Adobe Community — Typing in a circle / text flip (위·아래 글자를 다른 패스로, 드래그로 뒤집기, 기준선 이동)</a><a href="https://helpx.adobe.com/lv/photoshop/desktop/text-typography/text-on-paths-shapes/warp-and-unwarp-text.html" target="_blank">Adobe Help — Warp and unwarp text</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="벡터 마스크 (사진을 모양 안에) 사진 위치·크기를 먼저 잡고 나서 마스크 마스크는 사진과 함께 움직임(연결) 속성에서 페더로 가장자리 부드럽게">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/vector_mask.jpg" alt=""><span class="no">86</span></div>
+  <div class="body">
+    <h2>벡터 마스크 (사진을 모양 안에)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>사진 위치·크기를 먼저 잡고 나서 마스크</li><li>마스크는 사진과 함께 움직임(연결)</li><li>속성에서 페더로 가장자리 부드럽게</li></ul>
+    <p class="use">쓰임: 사진을 별·하트·원 모양으로, 카드 모양 사진 창</p>
+    <p class="src">출처: <a href="https://blog.naver.com/leeseok_place/224338354709" target="_blank">포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법</a><a href="https://blog.naver.com/roundart/222205116530" target="_blank">[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)</a><a href="https://blog.naver.com/shy6298/223879455000" target="_blank">포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="패스 연산 (모양 빼기로 홈·구멍) 리본 끝 V홈 = 삼각형 빼기 쿠폰 좌우 반원 홈 = 원 빼기 점선 획으로 절취선">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/path_operations.jpg" alt=""><span class="no">87</span></div>
+  <div class="body">
+    <h2>패스 연산 (모양 빼기로 홈·구멍)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>리본 끝 V홈 = 삼각형 빼기</li><li>쿠폰 좌우 반원 홈 = 원 빼기</li><li>점선 획으로 절취선</li></ul>
+    <p class="use">쓰임: 리본 띠 제목, 쿠폰·티켓, 구멍 뚫린 도형</p>
+    <p class="src">출처: <a href="https://blog.naver.com/leeseok_place/224338354709" target="_blank">포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법</a><a href="https://blog.naver.com/roundart/222205116530" target="_blank">[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)</a><a href="https://blog.naver.com/shy6298/223879455000" target="_blank">포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="사용자 정의 모양 (만든 모양 등록·재사용) 리본·쿠폰·톱니별을 &#x27;NaverBlog&#x27; 그룹에 등록 등록 전 연산을 구워 두기 꺼낼 때 색만 바꿔 재사용">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/custom_shape.jpg" alt=""><span class="no">88</span></div>
+  <div class="body">
+    <h2>사용자 정의 모양 (만든 모양 등록·재사용)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>리본·쿠폰·톱니별을 &#x27;NaverBlog&#x27; 그룹에 등록</li><li>등록 전 연산을 구워 두기</li><li>꺼낼 때 색만 바꿔 재사용</li></ul>
+    <p class="use">쓰임: 자주 쓰는 리본·배지, 블로그 고정 장식</p>
+    <p class="src">출처: <a href="https://blog.naver.com/leeseok_place/224338354709" target="_blank">포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법</a><a href="https://blog.naver.com/roundart/222205116530" target="_blank">[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)</a><a href="https://blog.naver.com/shy6298/223879455000" target="_blank">포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="색상 일치 (합성 소재 톤 맞추기) 소스 = 같은 문서의 배경 레이어 기본값은 너무 셈 → 중화 + 페이드 30 광도 110 · 강도 90 = 은은">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/match_color.jpg" alt=""><span class="no">89</span></div>
+  <div class="body">
+    <h2>색상 일치 (합성 소재 톤 맞추기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>소스 = 같은 문서의 배경 레이어</li><li>기본값은 너무 셈 → 중화 + 페이드 30</li><li>광도 110 · 강도 90 = 은은</li></ul>
+    <p class="use">쓰임: 합성할 소재를 배경 조명에 맞추기, 여러 사진 톤 통일</p>
+    <p class="src">출처: <a href="https://blog.naver.com/healing3291/220304252246" target="_blank">포토샵 레벨과 색상 일치 적용하기 (색상 일치 대화상자 스크린샷: 광도 140·색상 강도 134·페이드 8·중화)</a><a href="https://blog.naver.com/yujin5760/220695294123" target="_blank">포토샵-선명한 색상과 다른 사진의 톤으로 바꾸기 (광도 22·색상 강도 108·페이드 31)</a><a href="https://blog.naver.com/12-qwer/224010815201" target="_blank">20 Match Color 다른 이미지간의 색상톤 통일 (옵션 의미, 합성 실습, 부분 색상 일치)</a><a href="https://blog.naver.com/dolldolle/224249318645" target="_blank">포토샵 색상일치로 참고이미지와 같은 색감으로 보정하는 방법 (구도 비슷해야 잘 맞음)</a><a href="https://blog.naver.com/zigoo_141/224311223111" target="_blank">[디자인 I 디자인의 기초] 포토샵 누끼 따기, 그림자까지 자연스럽게 (이미지 적용 대화상자 스크린샷)</a><a href="https://blog.naver.com/blueonme91/224450754730" target="_blank">2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (수동 방식: 50% 회색 광도 + 색조/채도 + 선택 색상)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="이미지 적용 (채널·명암을 마스크로) 칠 레이어 마스크엔 안 됨 → 픽셀 레이어 + 마스크 마스크는 모두 숨김 + 소재 영역 선택 후 적용 주파수 분리의 High도 이 기능">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/apply_image.jpg" alt=""><span class="no">90</span></div>
+  <div class="body">
+    <h2>이미지 적용 (채널·명암을 마스크로)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>칠 레이어 마스크엔 안 됨 → 픽셀 레이어 + 마스크</li><li>마스크는 모두 숨김 + 소재 영역 선택 후 적용</li><li>주파수 분리의 High도 이 기능</li></ul>
+    <p class="use">쓰임: 그림자 살린 누끼, 주파수 분리, 명암 마스크</p>
+    <p class="src">출처: <a href="https://blog.naver.com/healing3291/220304252246" target="_blank">포토샵 레벨과 색상 일치 적용하기 (색상 일치 대화상자 스크린샷: 광도 140·색상 강도 134·페이드 8·중화)</a><a href="https://blog.naver.com/yujin5760/220695294123" target="_blank">포토샵-선명한 색상과 다른 사진의 톤으로 바꾸기 (광도 22·색상 강도 108·페이드 31)</a><a href="https://blog.naver.com/12-qwer/224010815201" target="_blank">20 Match Color 다른 이미지간의 색상톤 통일 (옵션 의미, 합성 실습, 부분 색상 일치)</a><a href="https://blog.naver.com/dolldolle/224249318645" target="_blank">포토샵 색상일치로 참고이미지와 같은 색감으로 보정하는 방법 (구도 비슷해야 잘 맞음)</a><a href="https://blog.naver.com/zigoo_141/224311223111" target="_blank">[디자인 I 디자인의 기초] 포토샵 누끼 따기, 그림자까지 자연스럽게 (이미지 적용 대화상자 스크린샷)</a><a href="https://blog.naver.com/blueonme91/224450754730" target="_blank">2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (수동 방식: 50% 회색 광도 + 색조/채도 + 선택 색상)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="변위 맵 (천 주름 따라 글자 휘기) 맵 = 바탕 사본을 흑백 + 흐림 5 두 번 변위 10~15 (40은 찢어짐) 곱하기 + 혼합 조건으로 인쇄된 느낌">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/displacement_map.jpg" alt=""><span class="no">91</span></div>
+  <div class="body">
+    <h2>변위 맵 (천 주름 따라 글자 휘기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>맵 = 바탕 사본을 흑백 + 흐림 5 두 번</li><li>변위 10~15 (40은 찢어짐)</li><li>곱하기 + 혼합 조건으로 인쇄된 느낌</li></ul>
+    <p class="use">쓰임: 현수막·티셔츠 로고 목업, 벽·천에 글자 입히기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/yunaspin33/222403257963" target="_blank">포토샵 왜곡 변위, 수건, 에코백 재질에 글씨 이미지 합성 Displace (yunaspin33)</a><a href="https://blog.naver.com/denebdesign/222996297847" target="_blank">티셔츠, 패브릭에 로고 이미지를 자연스럽게 합성하기 (denebdesign)</a><a href="https://blog.naver.com/todshrck/223446138181" target="_blank">나만의 커스텀 디자인 티셔츠 제작하기 (포토샵 로고 합성 방법) (todshrck)</a><a href="https://helpx.adobe.com/photoshop-elements/desktop/guided-edits-effects-and-filters/distort-filters.html" target="_blank">Adobe Photoshop Elements 도움말 — Distort filters (Displace 옵션 설명)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="주파수 분리 (피부 결 살린 보정) Low 흐림 6, High = 빼기·비율 2·오프셋 128 다시 합치면 원본과 거의 같아야 정상 보정은 Low에서 영역 흐림">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/frequency_separation.jpg" alt=""><span class="no">92</span></div>
+  <div class="body">
+    <h2>주파수 분리 (피부 결 살린 보정)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>Low 흐림 6, High = 빼기·비율 2·오프셋 128</li><li>다시 합치면 원본과 거의 같아야 정상</li><li>보정은 Low에서 영역 흐림</li></ul>
+    <p class="use">쓰임: 피부·뷰티 후기, 붉은 얼룩 완화</p>
+    <p class="src">출처: <a href="https://blog.naver.com/fbdntp/224380771692" target="_blank">[포토샵 인물 보정] 모공 결은 살리고 잡티만 싹 지우는 주파수 분리 피부 보정 완벽 가이드 (fbdntp)</a><a href="https://blog.naver.com/dobby_touch/224204010779" target="_blank">포토샵 피부보정 질감 유지하면서 보정하기 주파수 분리법 (dobby_touch)</a><a href="https://blog.naver.com/hopesos/224197960736" target="_blank">주파수 분리 보정 (hopesos)</a><a href="https://community.adobe.com/t5/photoshop-ecosystem-discussions/image-different-after-frequency-separation-darker-or-lighter/m-p/10974515" target="_blank">Adobe Community — Image different after frequency separation (16비트: Add·Invert·Scale 2·Offset 0)</a><a href="https://community.adobe.com/t5/photoshop/frequency-separation-doesn-t-work-apply-image-subtruct/m-p/9884741" target="_blank">Adobe Community — Frequency separation doesn&#x27;t work (apply image subtract, 16비트)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="Camera Raw 필터 (노출·명료도·HSL) 실내: 온도 -25 · 노출 +0.6 · 밝은 -30 · 어두운 +35 누런 조명은 HSL 2번째 칸(주황) 채도·밝기 텍스처·명료도는 20 안팎">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/camera_raw_filter.jpg" alt=""><span class="no">93</span></div>
+  <div class="body">
+    <h2>Camera Raw 필터 (노출·명료도·HSL)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>실내: 온도 -25 · 노출 +0.6 · 밝은 -30 · 어두운 +35</li><li>누런 조명은 HSL 2번째 칸(주황) 채도·밝기</li><li>텍스처·명료도는 20 안팎</li></ul>
+    <p class="use">쓰임: 어둡고 누런 실내, 하늘·풍경 색</p>
+    <p class="src">출처: <a href="https://blog.naver.com/woonunu/223396003048" target="_blank">포토샵으로 구름있는 하늘사진 보정, 변경하는 방법 (카메라로우) (woonunu)</a><a href="https://blog.naver.com/brush3-3/224473343428" target="_blank">포토샵 Camera Raw 활용하는 법 (brush3-3)</a><a href="https://blog.naver.com/finaltopbest/224026100234" target="_blank">20250929_내일배움캠프_21일차 TIL — 카메라 로우 필터 정리 (finaltopbest)</a><a href="https://blog.naver.com/infopub/222571611797" target="_blank">포토샵 [HDR Toning]으로 그림 같은 사진 만들기 (infopub, 정보문화사)</a><a href="https://blog.naver.com/bigbrushart/224437075123" target="_blank">[청라 미술학원] 포토샵 &#x27;HDR 토닝&#x27; 강좌 (bigbrushart)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="HDR 토닝 (디테일 강조) 새 문서에서 적용 → 원본 문서로 복사해 30~40% 튜토리얼 값(디테일 300·활기 50)은 매우 셈 누런 사진엔 활기 0">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/hdr_toning.jpg" alt=""><span class="no">94</span></div>
+  <div class="body">
+    <h2>HDR 토닝 (디테일 강조)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>새 문서에서 적용 → 원본 문서로 복사해 30~40%</li><li>튜토리얼 값(디테일 300·활기 50)은 매우 셈</li><li>누런 사진엔 활기 0</li></ul>
+    <p class="use">쓰임: 인테리어 디테일, 풍경 강조</p>
+    <p class="src">출처: <a href="https://blog.naver.com/woonunu/223396003048" target="_blank">포토샵으로 구름있는 하늘사진 보정, 변경하는 방법 (카메라로우) (woonunu)</a><a href="https://blog.naver.com/brush3-3/224473343428" target="_blank">포토샵 Camera Raw 활용하는 법 (brush3-3)</a><a href="https://blog.naver.com/finaltopbest/224026100234" target="_blank">20250929_내일배움캠프_21일차 TIL — 카메라 로우 필터 정리 (finaltopbest)</a><a href="https://blog.naver.com/infopub/222571611797" target="_blank">포토샵 [HDR Toning]으로 그림 같은 사진 만들기 (infopub, 정보문화사)</a><a href="https://blog.naver.com/bigbrushart/224437075123" target="_blank">[청라 미술학원] 포토샵 &#x27;HDR 토닝&#x27; 강좌 (bigbrushart)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="퍼펫 뒤틀기 (핀으로 모양 구부리기) 고정 핀은 그대로, 옮길 핀만 이동 팔 들기처럼 큰 동작은 팔을 따로 오려서 rigid가 덜 휨, distort는 과함">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/puppet_warp.jpg" alt=""><span class="no">95</span></div>
+  <div class="body">
+    <h2>퍼펫 뒤틀기 (핀으로 모양 구부리기)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>고정 핀은 그대로, 옮길 핀만 이동</li><li>팔 들기처럼 큰 동작은 팔을 따로 오려서</li><li>rigid가 덜 휨, distort는 과함</li></ul>
+    <p class="use">쓰임: 리본 끝·꼬리 살짝 구부리기, 소재 기울기</p>
+    <p class="src">출처: <a href="https://blog.naver.com/adobe_kr/223786869988" target="_blank">졸업 사진, 단체 사진 포즈가 어색할 때, 포토샵 보정으로 해결하기 (adobe_kr 공식 블로그)</a><a href="https://blog.naver.com/syndgate/224037996495" target="_blank">포토샵 퍼펫 뒤틀기(Puppet Warp)로 이미지 자유자재로 변형하기 (syndgate)</a><a href="https://blog.naver.com/dudalf/224327654041" target="_blank">퍼펫뒤틀기 (dudalf)</a><a href="https://photoshoptrainingchannel.com/tips/puppet-warp-menu-options-mode-density-expansion/" target="_blank">Puppet Warp Menu Options: Mode, Density, and Expansion (Photoshop Training Channel)</a></p>
+  </div>
+</article><article class="card" data-cat="feature" data-text="소실점 (원근 격자 따라 복제) 줄눈 선을 따라 평면 네 모서리 잡기 복제 원본도 평면 안에 있어야 찍힘 한 획으로 이어 그어야 줄무늬가 안 생김">
+  <div class="pic"><img src="../../../.claude/skills/photocraft/references/techniques/previews1200/vanishing_point.jpg" alt=""><span class="no">96</span></div>
+  <div class="body">
+    <h2>소실점 (원근 격자 따라 복제)</h2>
+    <div class="meta"><span class="cat">포토샵 기능</span><span class="b ok">검증됨</span></div>
+    <ul><li>줄눈 선을 따라 평면 네 모서리 잡기</li><li>복제 원본도 평면 안에 있어야 찍힘</li><li>한 획으로 이어 그어야 줄무늬가 안 생김</li></ul>
+    <p class="use">쓰임: 보도블록·타일 바닥 얼룩, 벽돌벽 낙서, 원근 있는 바닥·벽</p>
+    <p class="src">출처: <a href="https://blog.naver.com/eum_ja/224341678040" target="_blank">포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224418534239" target="_blank">포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)</a><a href="https://blog.naver.com/eum_ja/224399656247" target="_blank">포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)</a><a href="https://blog.naver.com/eum_ja/224395905217" target="_blank">포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)</a><a href="https://blog.naver.com/mueon_on/224486624287" target="_blank">포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)</a><a href="https://blog.naver.com/ssyong201/221618089472" target="_blank">[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)</a><a href="https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html" target="_blank">Adobe: Content-Aware Patch / Move (Structure 1~7, Color)</a><a href="https://expertphotography.com/content-aware-fill-photoshop" target="_blank">Expert Photography: Content-Aware Fill / Patch Color 0~10</a></p>
+  </div>
+</article><article class="card" data-cat="photo" data-text="게임 캡처 선명하게 (뿌연 기 빼기 + 하이패스 겹치기) 검정이 회색으로 들뜬 뿌연 게임 화면(사막 모래바람·동굴 안개)이 또렷해짐 몬스터 비늘·바위 결 같은 가장자리가 살아남, 전체 밝기는 그대로 1080 녹화본은 압축 깍두기가 안 보일 만큼만 약하게">
+  <div class="pic"><div class="noimg">미리보기 없음</div><span class="no">97</span></div>
+  <div class="body">
+    <h2>게임 캡처 선명하게 (뿌연 기 빼기 + 하이패스 겹치기)</h2>
+    <div class="meta"><span class="cat">사진 보정</span><span class="b ok">검증됨</span></div>
+    <ul><li>검정이 회색으로 들뜬 뿌연 게임 화면(사막 모래바람·동굴 안개)이 또렷해짐</li><li>몬스터 비늘·바위 결 같은 가장자리가 살아남, 전체 밝기는 그대로</li><li>1080 녹화본은 압축 깍두기가 안 보일 만큼만 약하게</li></ul>
+    <p class="use">쓰임: 게임 블로그 캡처·영상 프레임, 움짤(GIF) 프레임 하나하나, 흐리게 찍힌 풍경 사진</p>
+    <p class="src">출처: <a href="https://blog.naver.com/yuilmc77/222055736237" target="_blank">포토샵 사진 선명하게 3가지 (하이패스·언샵 마스크)</a><a href="https://blog.naver.com/japark2524/223297467624" target="_blank">하이패스를 사용한 선택적 선명 효과</a><a href="https://blog.naver.com/8kongji8/224314270511" target="_blank">디헤이즈 = 뿌연 느낌 제거 (+10~20)</a></p>
+  </div>
+</article></main>
+<script>
+let cat="";const q=document.getElementById("q");
+function f(){const t=q.value.trim();document.querySelectorAll(".card").forEach(c=>{c.style.display=(!cat||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t))?"":"none"})}
+document.querySelectorAll(".bar button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".bar button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=b.dataset.c;f()});
+q.oninput=f;
+</script></body></html>

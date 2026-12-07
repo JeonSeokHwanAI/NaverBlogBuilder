@@ -1,0 +1,112 @@
+{
+ "no": 2,
+ "id": "desk_flatlay_polaroid",
+ "name": "책상 위 플랫레이 (폴라로이드·포스트잇·테이프 라벨·형광펜 제목)",
+ "category": "composite",
+ "looks_like": [
+  "나무 책상을 위에서 내려다본 사진 배경(종이·동전·컵 등 소품)",
+  "흰 테두리 폴라로이드 사진이 비스듬히 놓이고 그림자",
+  "노랑/분홍 포스트잇에 손글씨",
+  "마스킹테이프 같은 베이지 띠 위 작은 라벨 글자",
+  "굵은 검정 제목 뒤로 노란 형광펜 줄, 제목 주변 밝은 번짐(가독성)"
+ ],
+ "use_for": [
+  "입시·일정·체크리스트 정보 썸네일",
+  "공부·업무 관련 글"
+ ],
+ "source": [
+  {
+   "title": "자체 제작(PhotoCraft 학습) 2026-11-23",
+   "url": ""
+  }
+ ],
+ "base_canvas": [
+  1080,
+  1080
+ ],
+ "key_idea": "사진 배경은 제미나이(위쪽 1/3 비운 책상), 폴라로이드는 별도 문서에서 crop→canvasSize로 흰 테두리→flatten→복사. 형광펜은 select.rect + 단색 채우기 Multiply.",
+ "photoshop_original": null,
+ "photocraft": {
+  "example": null,
+  "recipes": [
+   "recipes.md §8 폴라로이드",
+   "§7 형광펜·반투명 덮개",
+   "§6 글자(outerGlow로 사진 위 가독성)",
+   "§4 그림자"
+  ],
+  "steps": [
+   {
+    "do": "책상 배경",
+    "cmd": "app.open",
+    "params": {
+     "path": "1_책상.png"
+    }
+   },
+   {
+    "do": "폴라로이드 만들기(별도 문서)",
+    "cmd": "image.canvasSize",
+    "params": {
+     "width": 400,
+     "height": 450,
+     "anchor": "top",
+     "extensionColor": "transparent"
+    },
+    "note": "§8 전체 순서: crop → imageSize 360 → canvasSize 400² center → 400×450 top → 흰 단색 채우기 뒤로 → flatten → copyToDocument → closeOthers"
+   },
+   {
+    "do": "폴라로이드 기울이기 + 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "opacity": 40,
+     "distance": 10,
+     "size": 22
+    },
+    "note": "edit.transform rotate 6"
+   },
+   {
+    "do": "형광펜",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#FFE04F"
+    },
+    "note": "먼저 select.rect로 제목 아래쪽 띠 선택, blend Multiply opacity 0.85, 살짝 회전"
+   },
+   {
+    "do": "테이프 라벨",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "rect",
+     "fill": "#EFE3C2"
+    },
+    "note": "rotate -4, 반투명 0.9 + 작은 dropShadow"
+   },
+   {
+    "do": "포스트잇 손글씨",
+    "cmd": "type.create",
+    "params": {
+     "font": "NanumBarunpen",
+     "color": "#3A2E1F"
+    }
+   },
+   {
+    "do": "제목 가독성",
+    "cmd": "layer.layerStyle.outerGlow",
+    "params": {
+     "color": "#FFF6E0",
+     "opacity": 55,
+     "size": 18,
+     "spread": 10
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "copyToDocument 후 file.close 하면 메인 문서가 닫힘 → file.closeOthers {document:0}",
+  "지폐는 제미나이 도안이 틀림 → 동전·카드로"
+ ],
+ "verified": {
+  "date": "2026-11-23",
+  "result": "docs/30.output/31.posts/images/20261123_정시원서접수/썸네일_정시원서비.jpg",
+  "match": "사용자 확인 완료"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "no": 4,
+ "id": "info_card_grid",
+ "name": "정보형 카드 2×2 + 인물 (네 가지 체크리스트)",
+ "category": "composite",
+ "looks_like": [
+  "왼쪽 위 아주 굵은 남색 제목",
+  "노란 알약(둥근 띠) 부제 + 옆에 짧은 강조선(불꽃선)",
+  "민트색 둥근 카드 2×2, 카드마다 선 아이콘 + 짧은 이름",
+  "오른쪽 인물 사진(왼쪽은 벽색으로 페이드), 모서리 원/물결 도형"
+ ],
+ "use_for": [
+  "'○가지 따져볼 것' 정보형 글",
+  "체크리스트·비교 썸네일"
+ ],
+ "source": [
+  {
+   "title": "자체 제작(PhotoCraft 학습) 2026-11-23",
+   "url": ""
+  }
+ ],
+ "base_canvas": [
+  1500,
+  1000
+ ],
+ "key_idea": "같은 레이아웃은 템플릿(card_3x2) + CSV로 2초에 여러 장. 아이콘은 SVG로 그려 PNG 변환, 카드와 아이콘은 다른 레이어(그림자 분리).",
+ "photoshop_original": null,
+ "photocraft": {
+  "example": "references/examples/jaesu_decision.py",
+  "template": "references/templates/card_3x2/ (fill.py + rows.csv)",
+  "recipes": [
+   "recipes.md §5 도형(알약·물결·페이드)",
+   "§11 헤드리스·템플릿"
+  ],
+  "steps": [
+   {
+    "do": "템플릿 채우기",
+    "cmd": "fill.py",
+    "params": {
+     "template": "templates/card_3x2/template.json",
+     "csv": "rows.csv"
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "카드와 아이콘을 한 레이어에 두면 그림자가 아이콘에도 생김",
+  "사진 칸은 cover로 잘림 → 인물 위치는 프롬프트로"
+ ],
+ "verified": {
+  "date": "2026-11-23",
+  "result": "docs/30.output/31.posts/images/20261123_재수결정/썸네일_재수결정_v2.jpg",
+  "match": "사용자 확인 완료"
+ },
+ "learn": {
+  "role": "레시피",
+  "note": "배치·레이아웃 레시피. 포토샵 기능 학습으로는 약함"
+ }
+}

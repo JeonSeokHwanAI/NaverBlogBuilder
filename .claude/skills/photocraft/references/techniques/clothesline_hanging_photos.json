@@ -1,0 +1,467 @@
+{
+ "no": 11,
+ "id": "clothesline_hanging_photos",
+ "name": "벽돌벽 빨랫줄에 매단 사진 (매듭·흰 테두리 사진·피규어 배치)",
+ "category": "composite",
+ "looks_like": [
+  "흰색/연회색 벽돌벽 + 아래쪽 알록달록 나무 바닥 배경",
+  "벽 위쪽을 가로지르는 처진 곡선 빨랫줄(푸른 회색, 꼬인 밧줄 질감, 아래로 부드러운 그림자)",
+  "줄에 묶인 작은 매듭(고리 모양) 아래로 흰 테두리 사진 2~3장이 비스듬히 매달림",
+  "사진 위쪽 가운데에 매듭이 지나가는 작은 구멍(벽이 비쳐 보임)",
+  "사진마다 오른쪽 아래로 퍼지는 그림자, 바닥엔 피규어·화분이 서 있고 발밑이 어둡게 눌림",
+  "벽 위에 속이 빈(테두리만 있는) 회색 글자"
+ ],
+ "use_for": [
+  "여행·맛집 사진 모음 썸네일",
+  "추억·앨범 분위기 본문 이미지",
+  "여러 장 사진을 한 장에 정리"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제7) 레이어스타일 오브젝트배치",
+   "url": "https://blog.naver.com/jhk8967/221273990855"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  805
+ ],
+ "key_idea": "사진 구멍은 '레이어 스타일을 먼저 래스터화(Rasterize Layer Style)한 뒤' 원형 선택으로 지운다 — 스타일이 살아 있으면 구멍 안쪽에도 테두리·그림자가 생긴다. 줄·매듭은 같은 스타일을 복사해 붙여 질감을 통일하고, 떠 보이는 피규어는 그림자 칠보다 배경 바닥을 번(Burn)으로 문질러 붙인다.",
+ "photoshop_original": {
+  "canvas": "구글에서 받은 벽돌벽+나무바닥 배경, 가로 2000px 이상 권장(저해상도면 효과가 깨짐)",
+  "brush": {
+   "size": 50,
+   "hardness": 100,
+   "mode": "normal"
+  },
+  "rope": {
+   "how": "새 레이어 → 펜툴로 처진 곡선 → Stroke Path(Brush, 위 브러시 설정) → 패스 삭제",
+   "layerStyle": "Bevel & Emboss + Pattern Overlay + Drop Shadow (구체 수치는 스크린샷에 없음 — 체크 상태만 보임)",
+   "look": "푸른 회색 밧줄, 꼬인 질감, 아래쪽으로 흐린 그림자"
+  },
+  "knot": {
+   "how": "새 레이어에 같은 브러시로 고리 매듭을 그림 → 빨랫줄 레이어에서 Copy Layer Style → Paste Layer Style, Ctrl+J로 3개 복제"
+  },
+  "photo": {
+   "stroke": {
+    "size": 65,
+    "position": "center",
+    "blend": "normal",
+    "opacity": 100,
+    "fillType": "color",
+    "color": "#FFFFFF"
+   },
+   "dropShadow": "적용(수치 미표시) — 결과상 오른쪽 아래로 크고 부드럽게",
+   "hole": "스마트오브젝트면 Rasterize Layer → Rasterize Layer Style → Elliptical Marquee로 매듭 자리 원형 선택 → Delete"
+  },
+  "figure": {
+   "dropShadow": "적용",
+   "floor": "새 레이어 브러시 그림자는 어색 → 배경 레이어에 Burn 툴로 피규어 발밑·바닥 전체를 문지름"
+  },
+  "text": {
+   "color": "#FFFFFF",
+   "stroke": "회색 테두리(수치 미표시)",
+   "fill": 0,
+   "result": "테두리만 남은 투명 글씨"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "벽돌벽+나무바닥 배경 사진(제미나이 생성 또는 사용자 제공). PhotoCraft 패턴 'Bricks'로 대체 가능하나 사진이 훨씬 자연스러움",
+   "밧줄 꼬임 패턴 없음 → 'Diagonal Lines' 패턴을 Overlay로 얹어 꼬임 흉내, 또는 PIL로 사선 줄무늬 타일 생성 후 edit.definePattern {name:'밧줄'}",
+   "매듭 브러시 획: paint.brush가 인덱스에 없을 수 있음 → 작은 고리를 shape.create kind path(fill null, stroke)로 그림",
+   "피규어·화분 누끼 소재(bring cutout=True)"
+  ],
+  "steps": [
+   {
+    "do": "배경 사진 열기 + 일반 레이어로",
+    "cmd": "app.open",
+    "params": {
+     "path": "벽돌벽.jpg"
+    },
+    "then": [
+     {
+      "cmd": "layer.new.layerFromBackground",
+      "params": {
+       "ifPresent": true
+      }
+     }
+    ],
+    "note": "검증: 소재_10(흰 벽돌벽+나무 바닥) 1200x805. 좌표는 원래 2000 기준값 × 0.6"
+   },
+   {
+    "do": "빨랫줄: 채우기 없는 열린 path + 선",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "rect": [
+      0,
+      0,
+      1200,
+      805
+     ],
+     "fill": null,
+     "stroke": {
+      "width": 10,
+      "color": "#5E7189",
+      "cap": "round"
+     },
+     "name": "빨랫줄",
+     "path": {
+      "subpaths": [
+       {
+        "closed": false,
+        "knots": [
+         {
+          "anchor": [
+           0,
+           84
+          ],
+          "in": [
+           0,
+           84
+          ],
+          "out": [
+           300,
+           138
+          ]
+         },
+         {
+          "anchor": [
+           600,
+           138
+          ],
+          "in": [
+           420,
+           144
+          ],
+          "out": [
+           780,
+           132
+          ]
+         },
+         {
+          "anchor": [
+           1200,
+           72
+          ],
+          "in": [
+           960,
+           120
+          ],
+          "out": [
+           1200,
+           72
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "note": "fill:None을 명시해야 채우기 없음(app.shape는 None을 빼므로 shape.create 직접)"
+   },
+   {
+    "do": "밧줄 효과 3개",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "inner",
+     "technique": "smooth",
+     "depth": 100,
+     "size": 4,
+     "soften": 1,
+     "angle": 120,
+     "altitude": 30
+    },
+    "then": [
+     {
+      "cmd": "layer.layerStyle.patternOverlay",
+      "params": {
+       "pattern": "Diagonal Lines",
+       "blend": "overlay",
+       "opacity": 40,
+       "scale": 50,
+       "add": true
+      }
+     },
+     {
+      "cmd": "layer.layerStyle.dropShadow",
+      "params": {
+       "color": "#000000",
+       "opacity": 45,
+       "angle": 100,
+       "useGlobalLight": false,
+       "distance": 11,
+       "size": 8,
+       "add": true
+      }
+     }
+    ],
+    "note": "그림자는 useGlobalLight:false + angle 100 → 아래로 살짝. Diagonal Lines는 scale 50이어야 10px 줄에서 꼬임처럼 보임"
+   },
+   {
+    "do": "사진 넣기(각 장): 따로 열어 crop → 230x177 → copyToDocument",
+    "cmd": "layer.copyToDocument",
+    "params": {
+     "document": 0,
+     "layers": [
+      "사진 레이어"
+     ],
+     "name": "사진1"
+    },
+    "note": "검증 사진 3장: 소재_05 crop(600,100,1300,1000)·소재_06 crop(300,250,1300,1000)·소재_09 crop(400,300,1300,1000). 가운데 x = 300·600·900, 위 = 줄 y + 45"
+   },
+   {
+    "do": "자리 잡고 기울이기",
+    "cmd": "edit.transform",
+    "params": {
+     "dx": 185,
+     "dy": 154
+    },
+    "then": [
+     {
+      "cmd": "edit.transform",
+      "params": {
+       "rect": [
+        185,
+        154,
+        415,
+        331
+       ],
+       "rotate": -4
+      }
+     }
+    ],
+    "note": "회전은 rect(사진 상자) 중심 기준. 각 장 -4 / 3 / -3"
+   },
+   {
+    "do": "사진 흰 테두리",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 10,
+     "position": "center",
+     "color": "#FFFFFF",
+     "opacity": 100,
+     "blend": "normal"
+    },
+    "note": "사진 폭 230px → 10px(center라 바깥 5px)"
+   },
+   {
+    "do": "사진 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#000000",
+     "opacity": 50,
+     "angle": 120,
+     "useGlobalLight": false,
+     "distance": 12,
+     "size": 16,
+     "add": true
+    }
+   },
+   {
+    "do": "효과를 픽셀로 굽기(구멍 전 필수)",
+    "cmd": "layer.rasterize.layerStyle",
+    "params": {
+     "layer": "사진1"
+    }
+   },
+   {
+    "do": "매듭 자리 원형 구멍",
+    "cmd": "select.rect",
+    "params": {
+     "x": "hx-7",
+     "y": "hy-7",
+     "width": 14,
+     "height": 14,
+     "ellipse": true
+    },
+    "then": [
+     {
+      "cmd": "edit.clear",
+      "params": {
+       "layer": "사진1"
+      }
+     },
+     {
+      "cmd": "select.deselect",
+      "params": {}
+     }
+    ],
+    "note": "(hx,hy) = 사진 위 가운데에서 10px 안쪽 점을 회전각만큼 사진 중심 기준으로 돌린 위치: hx = cx - dy·sinθ, hy = cy + dy·cosθ (dy = -h/2+10)"
+   },
+   {
+    "do": "매듭: 줄 위 작은 고리(닫힌 원) + 구멍까지 꼬리(열린 선)를 한 path로",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "rect": [
+      0,
+      0,
+      1200,
+      805
+     ],
+     "fill": null,
+     "stroke": {
+      "width": 7,
+      "color": "#5E7189",
+      "cap": "round"
+     },
+     "name": "매듭1",
+     "path": "subpaths: [원(중심 hx, 줄 y, r 9, 베지어 4점) closed, [[hx, 줄y+9], {anchor:[hx, hy+3], in:[hx+6, 중간]}] open]"
+    },
+    "then": [
+     {
+      "cmd": "layer.layerStyle.bevelEmboss",
+      "params": {
+       "style": "inner",
+       "technique": "smooth",
+       "depth": 100,
+       "size": 4,
+       "soften": 1,
+       "angle": 120,
+       "altitude": 30
+      }
+     },
+     {
+      "cmd": "layer.layerStyle.patternOverlay",
+      "params": {
+       "pattern": "Diagonal Lines",
+       "blend": "overlay",
+       "opacity": 40,
+       "scale": 50,
+       "add": true
+      }
+     },
+     {
+      "cmd": "layer.layerStyle.dropShadow",
+      "params": {
+       "color": "#000000",
+       "opacity": 45,
+       "angle": 100,
+       "useGlobalLight": false,
+       "distance": 11,
+       "size": 8,
+       "add": true
+      }
+     }
+    ],
+    "note": "줄 y는 빨랫줄 베지어를 샘플링해 x로 찾음. 매듭은 사진보다 나중에 만들어 위에 옴"
+   },
+   {
+    "do": "피규어·화분 넣기(바닥)",
+    "cmd": "app.bring",
+    "params": {
+     "path": "소품.jpg",
+     "name": "곰 피규어",
+     "cutout": true,
+     "apply_mask": true
+    },
+    "then": [
+     {
+      "cmd": "layer.layerStyle.dropShadow",
+      "params": {
+       "color": "#000000",
+       "opacity": 50,
+       "angle": 120,
+       "useGlobalLight": false,
+       "distance": 12,
+       "size": 24
+      }
+     }
+    ],
+    "note": "검증: 소재_04 곰 crop(1600,400,900,850)→270x255, 화분 crop(1000,420,600,720)→190x228, 발밑이 y 750~760에 오게"
+   },
+   {
+    "do": "배경 바닥을 번으로 눌러 접지감",
+    "cmd": "paint.burn",
+    "params": {
+     "layer": "배경",
+     "points": [
+      [
+       790,
+       755
+      ],
+      [
+       900,
+       760
+      ],
+      [
+       1010,
+       755
+      ]
+     ],
+     "size": 160,
+     "hardness": 0,
+     "range": "midtones",
+     "exposure": 30
+    },
+    "note": "화분 밑 [[210,748],[300,752],[380,748]] size 130 + 바닥 아래쪽 전체 size 260 exposure 15"
+   },
+   {
+    "do": "투명 테두리 글자(벽 아래쪽)",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 500,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "size": 150,
+     "color": "#FFFFFF",
+     "align": "center"
+    },
+    "then": [
+     {
+      "cmd": "type.setStyle",
+      "params": {
+       "weight": 800
+      }
+     },
+     {
+      "cmd": "layer.layerStyle.stroke",
+      "params": {
+       "size": 4,
+       "position": "outside",
+       "color": "#7A7A7A"
+      }
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "fill": 0
+      }
+     },
+     {
+      "cmd": "layer.moveTo",
+      "params": {
+       "target": "화분",
+       "position": "below"
+      }
+     }
+    ],
+    "note": "피규어와 겹치지 않게 y를 올리고 소품 아래로. 자세한 건 outline_hollow_text"
+   }
+  ]
+ },
+ "pitfalls": [
+  "구멍을 스타일 래스터화 전에 뚫으면 구멍 안쪽에도 흰 테두리·그림자가 생김 — 반드시 layer.rasterize.layerStyle 먼저",
+  "스마트 오브젝트(헤드리스 place) 사진은 먼저 래스터화해야 지울 수 있음",
+  "원본 줄·사진 효과 수치는 스크린샷에 없음(체크 상태만) — 줄 효과값은 결과 이미지 보고 추정한 것",
+  "패턴 'Diagonal Lines'는 꼬인 밧줄과 다름 — 줄 굵기에 비해 크면 줄무늬로 보이니 scale을 줄 굵기에 맞춰 조절",
+  "저해상도(1000px 이하)에서 하면 테두리·밧줄이 깨져 보임 — 원본도 2000px 이상 권장",
+  "피규어 그림자를 따로 칠한 레이어만으로는 '떠 보임' — 배경 바닥 자체를 어둡게(Burn) 하는 게 핵심",
+  "base_canvas는 검증 캔버스(1200x805, 견본은 제미나이 별 표시를 피해 1110x790로 잘라 저장) 기준으로 바꿈 — 튜토리얼 원본은 2000x1300",
+  "검증: '효과 굽기(layer.rasterize.layerStyle) → 원형 선택 → edit.clear {layer}'로 테두리·그림자까지 함께 뚫린 구멍(벽이 비침)이 그대로 재현됨",
+  "검증: 매듭은 고리(닫힌 subpath)+꼬리(열린 subpath)를 path 하나로 그리고 빨랫줄과 같은 효과 3개 반복 — 스타일 복사 없이 질감 통일",
+  "그림자 angle을 바꾸려면 useGlobalLight:false 필수(없으면 전역 120°)",
+  "흰 배경 소재라도 갈색 곰·테라코타 화분은 removeBackground가 깨끗함(흰 물체만 문제)",
+  "paint.burn exposure 30은 나무 바닥에서 효과가 약함 — 발밑을 더 눌러야 하면 exposure 50 또는 dropShadow를 크게",
+  "1200px 캔버스에서도 줄·테두리 깨짐 없음(원본은 2000px 권장)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_clothesline_hanging_photos.jpg",
+  "match": "원본과 거의 같음 — 벽돌벽 빨랫줄·고리 매듭·구멍 뚫린 흰 테두리 사진 3장·바닥 피규어·투명 테두리 글자. 밧줄 꼬임 질감은 사선 패턴이라 약함"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221273990855/03.png"
+}

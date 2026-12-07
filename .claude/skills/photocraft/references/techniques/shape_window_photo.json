@@ -1,0 +1,163 @@
+{
+ "no": 20,
+ "id": "shape_window_photo",
+ "name": "모양 창으로 사진 보여주기 (하트·원 레이어마스크)",
+ "category": "composite",
+ "looks_like": [
+  "흰색(또는 단색) 바탕에 사진이 하트·원 같은 모양 안에만 보임(모양 밖은 바탕색)",
+  "모양 가장자리는 또렷한 벡터 윤곽, 사진은 모양 안에서 잘려 있음",
+  "여러 모양(하트+원)이 겹쳐 사진의 다른 부분이 각각 드러나기도 함",
+  "모양 테두리·그림자는 없거나 아주 약함"
+ ],
+ "use_for": [
+  "인물·반려동물·작품 사진을 하트 액자로",
+  "썸네일 속 원형 프로필 사진",
+  "여러 사진을 모양 창으로 콜라주"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 14) 레이어마스크",
+   "url": "https://blog.naver.com/jhk8967/221276657057"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  800
+ ],
+ "key_idea": "마스크는 '검정 = 숨김, 흰색 = 보임'. 원본은 사진 위에 흰 레이어를 덮고 그 마스크에 검정 하트를 그려 하트 부분만 구멍을 냄 → 지우개와 달리 원본 손상 없이 브러시(검정/흰색)로 언제든 더 뚫거나 메움. 수정 중에는 덮개 불투명도 50%로 아래를 보며 작업.",
+ "photoshop_original": {
+  "layers": "Layer 0 = 사진, Layer 1 = 흰색 채움(Alt/Ctrl+Delete)",
+  "mask": "Layer 1에 Add Layer Mask(흰 마스크) → D(기본색) X(전경 검정) → Custom Shape 'Heart'를 마스크에 검정으로 그림",
+  "edit": "마스크에 검정 브러시 = 구멍 추가(사진 보임), 흰 브러시 = 다시 덮음. 위치 맞출 땐 Layer 1 Opacity 50 → 끝나면 100",
+  "variant": "하트 아래 원형으로 인형 부분도 추가로 드러냄"
+ },
+ "photocraft": {
+  "needs": [
+   "사진 1장"
+  ],
+  "steps": [
+   {
+    "do": "사진 열기 + 일반 레이어로",
+    "cmd": "app.open",
+    "params": {
+     "path": "사진.jpg"
+    },
+    "then": [
+     {
+      "cmd": "layer.new.layerFromBackground",
+      "params": {
+       "ifPresent": true
+      }
+     }
+    ],
+    "note": "검증: 소재_06 → 1192x800 → image.crop 1000x800. 반환 = 사진 레이어 P"
+   },
+   {
+    "do": "하트 도형(창)",
+    "cmd": "shape.presets.place",
+    "params": {
+     "preset": "Heart",
+     "rect": [
+      190,
+      90,
+      560,
+      520
+     ],
+     "keepAspect": false,
+     "fill": "#000000",
+     "name": "하트창"
+    },
+    "note": "rect = [x,y,w,h]"
+   },
+   {
+    "do": "원 도형(두 번째 창)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      700,
+      540,
+      220,
+      220
+     ],
+     "fill": "#000000",
+     "name": "원창"
+    },
+    "note": "프리셋에 원이 없어 shape.create. addTo/op 합치기는 presets.place에만 있음"
+   },
+   {
+    "do": "두 창을 한 레이어로 합치기",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "원창",
+     "target": "하트창",
+     "position": "above"
+    },
+    "then": [
+     {
+      "cmd": "layer.mergeLayers",
+      "params": {
+       "layers": [
+        "원창",
+        "하트창"
+       ]
+      }
+     }
+    ],
+    "note": "합치면 픽셀 레이어 '하트창' 하나가 됨 → 클리핑 베이스 1개"
+   },
+   {
+    "do": "사진을 창 바로 위로 + 클리핑",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "P",
+     "target": "하트창",
+     "position": "above"
+    },
+    "then": [
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "layer": "P",
+       "clipped": true
+      }
+     }
+    ]
+   },
+   {
+    "do": "흰 바탕 맨 아래",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#FFFFFF"
+    },
+    "then": [
+     {
+      "cmd": "layer.arrange.sendToBack",
+      "params": {}
+     }
+    ],
+    "note": "name 파라미터는 무시됨 → layer.setProps {name}"
+   }
+  ]
+ },
+ "pitfalls": [
+  "원본처럼 '흰 덮개 + 검정 하트 마스크'는 결과가 같지만 덮개 색을 바꾸기 번거로움 → PhotoCraft에선 클리핑(사진을 도형에 clipped)이 위치·크기 수정이 가장 쉬움",
+  "클리핑은 아래 도형의 모양만 따름 — 도형 fill 색은 안 보이므로 아무 색이나 OK, 다만 도형에 준 그림자·테두리는 그대로 보임(액자 테두리로 활용 가능)",
+  "사진 속 보이고 싶은 부분(얼굴)이 모양 중앙에 오도록 사진을 edit.transform으로 옮김 — 클리핑 후에도 사진만 따로 이동 가능",
+  "마스크에 칠할 땐 target:'mask'를 빠뜨리면 사진 픽셀에 검정이 칠해짐",
+  "base_canvas는 검증 캔버스(1000x800) 기준으로 바꿈 — 튜토리얼 원본은 420x560",
+  "검증: 클리핑은 바로 아래 '한 레이어' 모양만 따름 — 창이 여러 개면 layer.mergeLayers로 한 레이어로 합친 뒤 클리핑",
+  "layer.newFillLayer.solidColor의 name은 적용 안 됨(이름이 'Color Fill 1') → layer.setProps로 이름 변경"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_shape_window_photo.jpg",
+  "match": "원본과 같음 — 흰 바탕에 하트·원 모양 창으로 장미·잎이 보임"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221276657057/13.png",
+ "learn": {
+  "role": "응용",
+  "core": 41,
+  "note": "클리핑 마스크와 같은 기능(모양만 다름)"
+ }
+}

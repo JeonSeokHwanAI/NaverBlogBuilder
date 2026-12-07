@@ -1,0 +1,372 @@
+{
+ "id": "neon_sign_brick_wall",
+ "name": "벽돌벽 네온사인 간판 (유리관 네온 + 벽에 번진 반사광)",
+ "category": "light",
+ "looks_like": [
+  "어둡게 눌린 벽돌벽(빨간 벽돌 또는 회색으로 탈색한 벽돌) 위에 필기체 글자가 비스듬히 걸린 간판",
+  "글자가 '속이 찬 글자'가 아니라 가는 유리관 한 줄(테두리만)로 그려짐 — 관 가운데는 거의 흰색, 가장자리는 파랑(또는 보라)",
+  "관 둘레로 같은 색 빛이 짧게 번지고, 관 바로 아래·옆에 살짝 떨어진 그림자가 있어 벽에서 떠 있는 느낌",
+  "간판 뒤 벽돌 표면이 넓게 파랗게(보라빛 섞여) 물듦 — 벽돌 줄눈이 빛 속에서도 보임",
+  "(변형) 실제 네온처럼 관 중간중간이 끊겨 불이 꺼진 틈이 있음"
+ ],
+ "use_for": [
+  "카페·술집·야간 분위기 썸네일 제목",
+  "블로그 이름 간판(NaverBlog) 로고컷",
+  "이벤트·오픈 공지 이미지"
+ ],
+ "source": [
+  {
+   "title": "포토샵으로 네온사인 간판 만들기 (벽돌벽 + Stroke 6 + Color Dodge 반사광)",
+   "url": "https://blog.naver.com/florence_l/223969700809"
+  },
+  {
+   "title": "포토샵 네온효과로 감성 네온사인 간판 만드는 방법 (흑백·레벨 벽 + 외부광선 선형라이트)",
+   "url": "https://blog.naver.com/dolldolle/224283790705"
+  }
+ ],
+ "base_canvas": [
+  966,
+  676
+ ],
+ "key_idea": "글자를 '테두리 6px + 칠 0%'로 관 모양 선만 남겨 래스터화 → 색상 오버레이(파랑) + 외부광선 + 드롭섀도로 관을 띄우고, 관 모양 선택을 흰색 채운 Overlay 레이어로 관 가운데를 하얗게. 벽 반사광은 별도 레이어에 파란 덩어리를 크게 흐려(가우시안 18.2) Color Dodge로 벽돌에 물들인다. 벽은 먼저 레벨(또는 흑백+레벨)로 어둡게.",
+ "photoshop_original": {
+  "florence_l": {
+   "wall": "벽돌 벽 이미지 + Image › Adjustments › Levels(수치 미기재 — 어둡게)",
+   "text": "Scriptina 폰트(영문 필기체), 레이어 스타일 Stroke size 6, Fill 0%, Free Transform으로 기울기",
+   "rasterize": "텍스트 Ctrl+J 복사 → Merge Layers로 하나의 이미지(원본 텍스트 레이어는 끔)",
+   "colorOverlay": {
+    "color": "#549de8"
+   },
+   "outerGlow": {
+    "blend": "normal",
+    "color": "파란색(값 미기재)",
+    "size": 10
+   },
+   "dropShadow": {
+    "distance": 8,
+    "size": 8
+   },
+   "bevelEmboss": "적용(수치 미기재)",
+   "tube_highlight": "레이어 썸네일 Ctrl+클릭으로 선택 → 새 레이어 흰색 채우기 → 블렌드 Overlay",
+   "wall_glow": "새 레이어에 올가미로 글자 주변 영역 → 파란색 채우기 → Gaussian Blur 18.2 → 블렌드 Color Dodge"
+  },
+  "dolldolle": {
+   "wall": "벽 사진 + 조정 레이어 흑백 + 레벨로 어두운 벽",
+   "colorOverlay": {
+    "blend": "normal",
+    "color": "#FFFFFF"
+   },
+   "outerGlow": {
+    "blend": "linearLight",
+    "opacity": 50,
+    "noise": 0,
+    "color": "보라·자홍(스크린샷 색칸, 정확한 hex 미기재)",
+    "technique": "softer",
+    "spread": 6,
+    "size": 24,
+    "range": 32,
+    "jitter": 0
+   },
+   "broken_tube": "네온 레이어에 레이어 마스크 → 검정 브러시로 라인 중간중간 살짝 지움"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "벽: docs/10.input/images/20261124_견본소재/소재_16.jpg(밤 빨간 벽돌벽, 1024×687). 소재_10(흰 벽돌)도 흑백·레벨로 눌러 쓸 수 있음",
+   "필기체 글꼴: Segoe Script(설치됨). 그 밖에 Brush Script MT·Lucida Handwriting·Vladimir Script"
+  ],
+  "steps": [
+   {
+    "do": "벽 사진 열기(밤 빨간 벽돌 1024×687)",
+    "cmd": "app.open",
+    "params": {
+     "path": "소재_16.jpg"
+    }
+   },
+   {
+    "do": "제미나이 별 가리기: 125% 확대(왼쪽 위 기준)",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<배경 id>",
+     "rect": [
+      0,
+      0,
+      1024,
+      687
+     ],
+     "scaleX": 125,
+     "scaleY": 125,
+     "reference": "topLeft"
+    },
+    "note": "108%로는 별이 화면 안에 남음"
+   },
+   {
+    "do": "벽 채도 낮춤(빨강이 파란 빛과 싸우지 않게)",
+    "cmd": "layer.newAdjustmentLayer.hueSaturation",
+    "params": {
+     "saturation": -35,
+     "name": "채도 낮춤"
+    },
+    "note": "회색 벽돌 버전은 layer.newAdjustmentLayer.blackWhite로 바꾸면 됨(검증)"
+   },
+   {
+    "do": "벽 어둡게(레벨)",
+    "cmd": "layer.newAdjustmentLayer.levels",
+    "params": {
+     "inBlack": 15,
+     "gamma": 0.75,
+     "inWhite": 255,
+     "outWhite": 105,
+     "name": "어둡게"
+    }
+   },
+   {
+    "do": "간판 글자(필기체)",
+    "cmd": "type.create",
+    "params": {
+     "x": 512,
+     "y": 390,
+     "text": "NaverBlog",
+     "font": "Segoe Script",
+     "size": 150,
+     "color": "#549de8",
+     "align": "center",
+     "weight": 700,
+     "name": "NaverBlog"
+    },
+    "note": "Scriptina 대신 Segoe Script(설치됨, 획 굵기가 일정해 관처럼 보임). 1024px에서 150pt = 폭 약 80%. 190pt는 화면을 넘침"
+   },
+   {
+    "do": "관 선: 테두리 6",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "layer": "<글자 id>",
+     "size": 6,
+     "position": "outside",
+     "color": "#549de8"
+    }
+   },
+   {
+    "do": "칠 0%(테두리만)",
+    "cmd": "layer.layerStyle.blendingOptions",
+    "params": {
+     "layer": "<글자 id>",
+     "fillOpacity": 0
+    }
+   },
+   {
+    "do": "비스듬히",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<글자 id>",
+     "rotate": -10
+    }
+   },
+   {
+    "do": "관 선을 픽셀로 굽기",
+    "cmd": "layer.rasterize.layerStyle",
+    "params": {
+     "layer": "<글자 id>"
+    },
+    "note": "텍스트 레이어에 바로 됨 — 결과는 속 빈 관 모양 픽셀(이후 효과는 관 모양에 걸림)"
+   },
+   {
+    "do": "관 색",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "layer": "<글자 id>",
+     "color": "#549de8",
+     "opacity": 100,
+     "blend": "normal"
+    }
+   },
+   {
+    "do": "관 둘레 빛",
+    "cmd": "layer.layerStyle.outerGlow",
+    "params": {
+     "layer": "<글자 id>",
+     "blend": "normal",
+     "color": "#2F6BFF",
+     "opacity": 75,
+     "technique": "softer",
+     "size": 11,
+     "add": true
+    }
+   },
+   {
+    "do": "떠 있는 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "layer": "<글자 id>",
+     "distance": 8,
+     "size": 8,
+     "opacity": 75,
+     "angle": 120,
+     "useGlobalLight": false,
+     "add": true
+    }
+   },
+   {
+    "do": "관 입체",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "layer": "<글자 id>",
+     "style": "inner",
+     "technique": "smooth",
+     "depth": 100,
+     "size": 3,
+     "soften": 0,
+     "add": true
+    }
+   },
+   {
+    "do": "관 모양 선택",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "transparency",
+     "layer": "<글자 id>"
+    }
+   },
+   {
+    "do": "새 레이어(글자 바로 위에 생김)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "관 하이라이트"
+    }
+   },
+   {
+    "do": "흰색 채우기",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#FFFFFF"
+    }
+   },
+   {
+    "do": "Overlay",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<하이라이트 id>",
+     "blend": "Overlay"
+    }
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {}
+   },
+   {
+    "do": "벽 반사광 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "벽 반사광"
+    }
+   },
+   {
+    "do": "글자 둘레 덩어리",
+    "cmd": "select.lasso",
+    "params": {
+     "points": [
+      [
+       180,
+       300
+      ],
+      [
+       520,
+       200
+      ],
+      [
+       860,
+       190
+      ],
+      [
+       880,
+       400
+      ],
+      [
+       540,
+       500
+      ],
+      [
+       160,
+       500
+      ]
+     ],
+     "feather": 0
+    }
+   },
+   {
+    "do": "파란색 채우기",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#2F6BFF"
+    }
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {}
+   },
+   {
+    "do": "크게 흐리기",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 60
+    },
+    "note": "1024px에서 60이면 덩어리 경계가 안 보임"
+   },
+   {
+    "do": "Color Dodge로 벽돌에 물들이기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<반사광 id>",
+     "blend": "Color Dodge"
+    },
+    "note": "블렌드 이름 'Color Dodge'(띄어쓰기) 그대로 동작"
+   },
+   {
+    "do": "(선택) 꺼진 관 틈",
+    "cmd": "layer.layerMask.revealAll",
+    "params": {
+     "layer": "<글자 id>"
+    },
+    "note": "마스크에 검정 점을 찍으면 관은 끊기지만 외부광선·그림자가 틈 둘레를 채워 거의 안 보임(검증) — 생략 권장",
+    "then": [
+     {
+      "do": "",
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         268,
+         392
+        ]
+       ],
+       "size": 16,
+       "hardness": 0.8,
+       "color": "#000000",
+       "target": "mask"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "pitfalls": [
+  "글자를 칠 100%로 두면 '파란 글자+광채'가 됨 — 테두리 + 칠 0% → 래스터화로 '관'을 만드는 게 핵심",
+  "래스터화 전에 colorOverlay를 걸면 효과 테두리에 안 먹을 수 있음 → 반드시 layer.rasterize.layerStyle 뒤에 색·광선",
+  "흰 벽돌(소재_10)은 Color Dodge가 바로 하얗게 타버림 → 레벨로 충분히(출력 흰색 70 근처) 어둡게 누른 뒤 반사광을 얹을 것. 그래도 타면 반사광을 Screen 40~60%",
+  "올가미 덩어리 흐림이 약하면 덩어리 윤곽이 그대로 보임 — recipes §10처럼 큰 소프트 브러시 한 번(paint.stroke size 600, hardness 0, color #2F6BFF)이 더 자연스러울 수 있음",
+  "outerGlow·dropShadow 각도는 useGlobalLight:false를 함께 줘야 반영",
+  "원본 폰트 Scriptina는 영문 전용 — 한글 간판은 NanumBarunpen 같은 얇은 손글씨",
+  "제미나이 별(1024px 소재 오른쪽 아래 ≈925,590)은 108% 확대로는 안 사라짐 → 125%(topLeft)",
+  "꺼진 관 틈(마스크 검정 점)은 외부광선·그림자가 틈 둘레를 채워 잘 안 보임 — 꼭 필요하면 효과를 굽은(rasterize.layerStyle) 뒤 지우기(추정)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_neon_sign_brick_wall.jpg",
+  "match": "벽돌 위 파란 유리관 필기체 + 벽에 번진 반사광까지 원본과 거의 같음(빨간 벽돌 버전)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/light_2/03.png"
+}

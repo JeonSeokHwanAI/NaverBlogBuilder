@@ -1,0 +1,353 @@
+{
+ "no": 15,
+ "id": "cylinder_product_3d",
+ "name": "포토샵 2D로 그린 3D 원통 제품 (타원 반복 복제 + 그라데이션 오버레이)",
+ "category": "shape",
+ "looks_like": [
+  "연한 하늘색(민트) 배경, 오른쪽 위가 하얗게 밝음",
+  "세로로 선 원통형 제품(립밤·보조배터리 같은 모양): 회색 위·아래 몸통 + 가운데 좁은 색 띠(주황/초록)",
+  "몸통 윗면은 조금 더 진한 회색 타원, 띠 위·아래로 얇은 회색 테 링",
+  "몸통 왼쪽이 어둡고 가운데~오른쪽이 밝은 세로 명암(원통 음영)",
+  "몸통에 세로로 쓴 글자('김c의 3D그래픽', PHOTOSHOP, blog)와 아래 칸 큰 숫자 '01'",
+  "발밑 왼쪽으로 퍼진 흐린 청록 그림자, 같은 제품이 색만 바뀌어 두 개 나란히"
+ ],
+ "use_for": [
+  "제품 소개·비교 썸네일(색상 옵션)",
+  "3D 느낌 인포그래픽 기둥·막대",
+  "단계(01·02) 표시 오브젝트"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제12) 3d제품 표현해보기",
+   "url": "https://blog.naver.com/jhk8967/221327041461"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  667
+ ],
+ "key_idea": "원통 몸통은 타원 하나를 Alt+↓(복제하며 1px 아래 이동)로 수백 번 쌓아 만들고 합친다 — 위 타원만 진한 색으로 남기면 윗면이 된다. 입체감은 각 부품에 같은 '회색→투명, 각도 0, 스케일 61%' 그라데이션 오버레이를 복사해 붙여 세로 음영을 통일하는 것.",
+ "photoshop_original": {
+  "canvas": "약 900×500",
+  "background": {
+   "fill": "#C8FFFF 근처 연민트",
+   "light": "Gradient 툴로 오른쪽 위에서 흰빛(대각선)"
+  },
+  "body": {
+   "ellipse": "Ellipse 쉐이프 약 125×28px, 색 #D9D9D9",
+   "extrude": "Alt+↓ 연타 → 'Layer 2 copy 196'까지 약 200장(=200px 높이) → 맨 위만 남기고 Ctrl+E 병합 → 이름 '위'",
+   "alt": "펜툴로 원통 윤곽을 한 번에 그려도 됨",
+   "bottom": "남긴 복사 레이어를 Shift+↓로 내린 뒤 다시 Alt+↓ 반복 → 맨 아래만 남기고 병합 → '아래'",
+   "topFace": "남은 타원 복사본 색을 진하게(#AAAAAA 근처) → Lock Transparent Pixels 걸고 브러시로 칠함",
+   "band": "같은 방법으로 가운데 띠(#FF8000) → Ctrl+T로 좌우 폭을 약 88%로 축소, 띠 위·아래에 진회색 링"
+  },
+  "shadow": "Ellipse 쉐이프 → Filter > Gaussian Blur(값 미표시) → '아래' 레이어 아래에 배치, 짙은 청록/검정",
+  "gradientOverlay": {
+   "blend": "normal",
+   "opacity": 79,
+   "gradient": "회색(#808080 근처)→투명",
+   "reverse": false,
+   "style": "linear",
+   "alignWithLayer": true,
+   "angle": 0,
+   "scale": 61,
+   "dither": false
+  },
+  "copyStyle": "Copy Layer Style → 위·띠 레이어에 Paste",
+  "text": "세로쓰기 글자: '김c의 3D그래픽'(주황, 굵게) · 'PHOTOSHOP'(회색) · 'blog'(회색), 아래 칸 '01'(주황, 굵은 숫자)",
+  "variant": "Ctrl+G 그룹 → Ctrl+J 복제 → Shift+→ 이동 → 띠·글자 색을 초록(#5CBB0A 근처)으로"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 캔버스 + 민트 배경",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 667,
+     "background": "white"
+    },
+    "then": [
+     {
+      "cmd": "layer.newFillLayer.gradient",
+      "params": {
+       "style": "linear",
+       "angle": 35,
+       "stops": [
+        [
+         0,
+         "#C8FFFF"
+        ],
+        [
+         0.55,
+         "#CDF7F7"
+        ],
+        [
+         1,
+         "#FFFFFF"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "좌표는 900 기준값 × k(=1200/900). 아래 숫자는 이미 ×k 한 값(제품1, 몸통 x 287~500)"
+   },
+   {
+    "do": "접지 그림자",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      233,
+      564,
+      280,
+      59
+     ],
+     "fill": "#1E4B4B",
+     "name": "그림자1"
+    },
+    "then": [
+     {
+      "cmd": "layer.rasterize.shape",
+      "params": {}
+     },
+     {
+      "cmd": "filter.blur.gaussianBlur",
+      "params": {
+       "radius": 16
+      }
+     },
+     {
+      "cmd": "layer.setProps",
+      "params": {
+       "blend": "Multiply",
+       "opacity": 0.6
+      }
+     }
+    ]
+   },
+   {
+    "do": "원통 도형 함수 cyl(L,R,윗타원중심yt,아래타원중심yb,반높이e)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "rect": [
+      0,
+      0,
+      1200,
+      667
+     ],
+     "fill": "#D9D9D9",
+     "name": "아래1",
+     "path": "subpaths:[{closed:true, knots:[ (L,yt) in(L,yt-eK); (L,yb) out(L,yb+eK); (cx,yb+e) in(cx-rxK) out(cx+rxK); (R,yb) in(R,yb+eK); (R,yt) out(R,yt-eK); (cx,yt-e) in(cx+rxK) out(cx-rxK) ]}]  K=0.5523"
+    },
+    "note": "1px 복제 수백 번 대신 path 하나(옆선 + 위·아래 반타원 베지어). 아래 몸통: L,R=287,500 · yt,yb=493,580 · e=20"
+   },
+   {
+    "do": "세로 음영(원본 수치)",
+    "cmd": "layer.layerStyle.gradientOverlay",
+    "params": {
+     "from": "#808080",
+     "to": "#808080",
+     "opacityStops": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "style": "linear",
+     "angle": 0,
+     "scale": 61,
+     "opacity": 79,
+     "blend": "normal"
+    },
+    "note": "'아래'·'띠'·'위' 세 몸통에 같은 값"
+   },
+   {
+    "do": "아래 몸통 윗면",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      287,
+      473,
+      213,
+      40
+     ],
+     "fill": "#AAAAAA",
+     "name": "아래윗면1"
+    }
+   },
+   {
+    "do": "가운데 띠(폭 88%)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "rect": [
+      0,
+      0,
+      1200,
+      667
+     ],
+     "fill": "#FF8000",
+     "name": "띠1",
+     "path": "cyl(300,487, 387,496, 17)"
+    },
+    "then": [
+     {
+      "cmd": "layer.layerStyle.gradientOverlay",
+      "params": {
+       "from": "#808080",
+       "to": "#808080",
+       "opacityStops": [
+        [
+         0,
+         100
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "style": "linear",
+       "angle": 0,
+       "scale": 61,
+       "opacity": 79,
+       "blend": "normal"
+      }
+     }
+    ]
+   },
+   {
+    "do": "띠 위 링(위 몸통 바닥)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      289,
+      376,
+      209,
+      37
+     ],
+     "fill": "#9A9A9A",
+     "name": "링1"
+    }
+   },
+   {
+    "do": "위 몸통",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "rect": [
+      0,
+      0,
+      1200,
+      667
+     ],
+     "fill": "#D9D9D9",
+     "name": "위1",
+     "path": "cyl(287,500, 93,389, 20)"
+    },
+    "then": [
+     {
+      "cmd": "layer.layerStyle.gradientOverlay",
+      "params": {
+       "from": "#808080",
+       "to": "#808080",
+       "opacityStops": [
+        [
+         0,
+         100
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "style": "linear",
+       "angle": 0,
+       "scale": 61,
+       "opacity": 79,
+       "blend": "normal"
+      }
+     }
+    ]
+   },
+   {
+    "do": "윗면(단색 진회색)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      287,
+      73,
+      213,
+      40
+     ],
+     "fill": "#AAAAAA",
+     "name": "윗면1"
+    }
+   },
+   {
+    "do": "몸통 세로 글자: 가로로 쓰고 -90° 회전",
+    "cmd": "type.create",
+    "params": {
+     "x": 423,
+     "y": 247,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "size": 45,
+     "color": "#FF8000"
+    },
+    "then": [
+     {
+      "cmd": "type.setStyle",
+      "params": {
+       "weight": 800
+      }
+     },
+     {
+      "cmd": "edit.transform",
+      "params": {
+       "rect": "글자 bounds [x,y,x+w,y+h]",
+       "rotate": -90
+      }
+     }
+    ],
+    "note": "orientation:'vertical'은 영문을 한 글자씩 세워 쌓아(N/a/v/e…) 몸통보다 길어짐 → 영문은 회전이 맞음"
+   },
+   {
+    "do": "두 번째 제품: 같은 단계를 dx +400(×k 전 300), 띠·글자 #5CBB0A",
+    "cmd": "(파이썬 루프)",
+    "params": {},
+    "note": "그룹 복제 후 하위 레이어 색 교체보다 루프가 간단"
+   }
+  ]
+ },
+ "pitfalls": [
+  "타원을 1px씩 수백 번 복제하는 원본 방식은 PhotoCraft 명령 호출 수백 번 → 느림. path 도형 한 번(위아래 반타원 + 옆선)이 같은 결과",
+  "그라데이션 오버레이 원본 프리셋은 '회색→투명' — 불투명 흑→백으로 하면 색 띠가 탁해짐. opacityStops로 투명 끝을 만들 것",
+  "scale 61%라서 오른쪽 39%는 원래 색 그대로 — 원본 결과의 '가운데~오른쪽 밝음'이 이것. 100%로 하면 오른쪽 끝까지 고르게 어두워져 원통감이 약함",
+  "윗면 타원에 그라데이션을 넣으면 평평한 뚜껑 느낌이 깨짐 — 윗면은 단색 진회색",
+  "띠는 몸통보다 좁아야(약 88%) 끼워진 부품처럼 보임",
+  "Photoshop 'Lock Transparent Pixels' 칠하기 = PhotoCraft layer.setProps {locks:{transparency:true}} 후 칠하기 또는 edit.fill preserveTransparency:true",
+  "세로쓰기 orientation:'vertical' 결과 글자 방향(영문 회전)은 미검증",
+  "base_canvas는 검증 캔버스(1200x667) 기준으로 바꿈 — 튜토리얼 원본은 900x500",
+  "검증: path 도형 원통(베지어 반타원) + gradientOverlay(회색→투명, angle 0, scale 61, 79%)로 원본 원통 명암이 그대로 나옴",
+  "검증: type.create orientation:'vertical'은 영문을 세로로 한 글자씩 쌓음(회전 아님) → 영문 세로 글자는 가로 글자 + edit.transform rotate -90",
+  "글자는 'NaverBlog'만 사용(원본 '김c의 3D그래픽'·PHOTOSHOP·blog·숫자 01 생략)",
+  "띠에 같은 오버레이를 걸면 왼쪽이 탁한 갈색/올리브로 어두워짐 — 원본도 비슷하지만 싫으면 띠만 opacity 50"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_cylinder_product_3d.jpg",
+  "match": "원본과 비슷 — 회색 원통 몸통·진한 윗면·주황/초록 띠·왼쪽 어두운 세로 음영·청록 접지 그림자. 글자는 회전한 NaverBlog 하나"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221327041461/20.png"
+}

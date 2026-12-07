@@ -1,0 +1,161 @@
+{
+ "id": "frequency_separation",
+ "name": "주파수 분리 (피부 결 살린 보정)",
+ "category": "feature",
+ "looks_like": [
+  "Low 흐림 6, High = 빼기·비율 2·오프셋 128",
+  "다시 합치면 원본과 거의 같아야 정상",
+  "보정은 Low에서 영역 흐림"
+ ],
+ "use_for": [
+  "피부·뷰티 후기",
+  "붉은 얼룩 완화"
+ ],
+ "photoshop_menu": "가우시안 흐림(Low) + 이미지 > 이미지 적용(High) + 선형 라이트",
+ "what_it_does": "사진을 색·톤(Low)과 질감(High)으로 나눠 색 얼룩만 고르게 — 모공은 그대로",
+ "source": [
+  {
+   "title": "[포토샵 인물 보정] 모공 결은 살리고 잡티만 싹 지우는 주파수 분리 피부 보정 완벽 가이드 (fbdntp)",
+   "url": "https://blog.naver.com/fbdntp/224380771692"
+  },
+  {
+   "title": "포토샵 피부보정 질감 유지하면서 보정하기 주파수 분리법 (dobby_touch)",
+   "url": "https://blog.naver.com/dobby_touch/224204010779"
+  },
+  {
+   "title": "주파수 분리 보정 (hopesos)",
+   "url": "https://blog.naver.com/hopesos/224197960736"
+  },
+  {
+   "title": "Adobe Community — Image different after frequency separation (16비트: Add·Invert·Scale 2·Offset 0)",
+   "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/image-different-after-frequency-separation-darker-or-lighter/m-p/10974515"
+  },
+  {
+   "title": "Adobe Community — Frequency separation doesn't work (apply image subtract, 16비트)",
+   "url": "https://community.adobe.com/t5/photoshop/frequency-separation-doesn-t-work-apply-image-subtruct/m-p/9884741"
+  }
+ ],
+ "options": [
+  {
+   "name": "레이어 구성",
+   "meaning": "원본을 Ctrl+J로 2번 복제. 아래 = Low(톤/색), 위 = High(질감). High가 반드시 위.",
+   "typical_value": "배경 / Low / High (+ 확인용으로 둘을 그룹으로 묶기)",
+   "from": "3개 튜토리얼 공통"
+  },
+  {
+   "name": "Low: 가우시안 흐림 반경",
+   "meaning": "모공·잔결이 사라지고 큰 명암 덩어리·색만 남는 값. 사진 해상도마다 다름.",
+   "typical_value": "4~8px (fbdntp), 6 정도 (hopesos 영상), dobby_touch 화면 3px로 읽힘(작은 이미지). '디테일 확인이 힘들 정도'",
+   "from": "본문 + dobby_touch 스크린샷"
+  },
+  {
+   "name": "이미지 적용 — 레이어(Source Layer)",
+   "meaning": "High에 적용할 원본 = Low 레이어",
+   "typical_value": "Low (채널 RGB)",
+   "from": "3개 튜토리얼 + dobby_touch 스크린샷"
+  },
+  {
+   "name": "이미지 적용 — 혼합(Blending) [8비트]",
+   "meaning": "High − Low = 질감만",
+   "typical_value": "빼기(Subtract)",
+   "from": "3개 튜토리얼"
+  },
+  {
+   "name": "이미지 적용 — 비율(Scale) [8비트]",
+   "meaning": "차이값을 2로 나눠 회색 범위에 담음",
+   "typical_value": "2",
+   "from": "3개 튜토리얼"
+  },
+  {
+   "name": "이미지 적용 — 오프셋(Offset) [8비트]",
+   "meaning": "차이 0을 중간 회색으로 올림. 128 = 0~255의 중간값",
+   "typical_value": "128",
+   "from": "3개 튜토리얼 (dobby_touch가 이유 설명)"
+  },
+  {
+   "name": "이미지 적용 — 불투명도",
+   "meaning": "",
+   "typical_value": "100",
+   "from": "hopesos"
+  },
+  {
+   "name": "이미지 적용 [16비트 이미지]",
+   "meaning": "16비트에선 빼기+128을 쓰면 회색/검정으로 망가짐 → 더하기에 반전을 켜서 같은 계산을 함",
+   "typical_value": "혼합 더하기(Add) · 반전(Invert) 체크 · 비율 2 · 오프셋 0 (레이어 Low)",
+   "from": "Adobe Community 스레드(공식 문서 아님)"
+  },
+  {
+   "name": "High 레이어 혼합 모드",
+   "meaning": "회색 128을 '변화 없음'으로 보고 질감을 Low에 다시 더함 → 원본과 동일",
+   "typical_value": "선형 라이트(Linear Light)",
+   "from": "3개 튜토리얼"
+  },
+  {
+   "name": "Low 보정 — 영역 흐림",
+   "meaning": "비슷한 피부톤끼리 올가미로 잡고(페더) 가우시안 흐림 추가. 전체를 한 번에 잡지 않음",
+   "typical_value": "페더 20~30px (fbdntp), 흐림은 처음보다 조금 높게(hopesos), Ctrl+Alt+F / Ctrl+Shift+T로 반복",
+   "from": "fbdntp·hopesos·dobby_touch"
+  },
+  {
+   "name": "Low 보정 — 혼합 브러시(Mixer Brush)",
+   "meaning": "물감 펴 바르듯 톤 얼룩을 섞음. 밝은 곳 → 어두운 곳 방향으로",
+   "typical_value": "fbdntp: 습도 20~30 · 로드 30 · 혼합 30 · 흐름 30 (브러시 청소 켬) / hopesos: Wet 10 · Load 75 · Mix 90 · Flow 100 (Clean Brush) — 자료마다 다름",
+   "from": "fbdntp·hopesos 본문"
+  },
+  {
+   "name": "High 보정 — 복제 도장",
+   "meaning": "샘플 '현재 레이어'로 질감만 복사 → 색 번짐 없음",
+   "typical_value": "불투명도 50~70%, 샘플 = 현재 레이어(Current Layer)",
+   "from": "fbdntp"
+  },
+  {
+   "name": "사전 작업",
+   "meaning": "큰 여드름·점·잔머리는 분리 전에 스팟 복구(내용 인식)·패치로 먼저 지우고 병합",
+   "typical_value": "",
+   "from": "fbdntp·hopesos"
+  }
+ ],
+ "practice_lessons": [
+  "레이어: 배경 → Low(사본) → High(Low의 사본, 맨 위). layer.duplicate는 {'layer':id} 반환",
+  "Low: filter.blur.gaussianBlur 6 (928px 인물 기준) — 색·톤만 남김",
+  "High: image.applyImage {source:{layer:'Low', channel:'composite'}, blending:'subtract', scale:2, offset:128} → 회색 엠보스(질감만). 그다음 High 블렌드 LinearLight",
+  "검증: 재합성 결과와 원본의 평균 차이 1.5/255 → 사실상 동일해야 정상(값이 크면 Low/High 순서나 8/16비트 값이 틀림)",
+  "보정은 Low에서: 볼 올가미(feather 25) → 흐림 14 → 붉은 얼룩이 고르게, High의 모공은 그대로 → '피부 결 살린 보정'",
+  "트러블 질감은 High에서 복제 도장(현재 레이어 샘플)으로 — 색은 건드리지 않고 질감만 바뀜"
+ ],
+ "photocraft": {
+  "commands": [
+   "paint.spotHealing",
+   "layer.duplicate",
+   "layer.setProps",
+   "filter.blur.gaussianBlur",
+   "image.applyImage",
+   "layer.groupLayers",
+   "select.lasso",
+   "paint.mixerBrush",
+   "paint.cloneStamp",
+   "image.mode.bits16"
+  ],
+  "unsupported": [
+   "image.mode.bits16(8→16비트 전환) — 데스크톱 제어 채널이 image.mode.* 를 거부(protocol-notes). 16비트 공식은 처음부터 16비트로 연 파일이거나 헤드리스/CLI에서만",
+   "이미지 적용의 실시간 미리보기 — 값은 한 번에 넣고 결과를 화면 캡처로 확인",
+   "액션 녹화(F키 한 번으로 분리 세팅) — 대신 위 단계를 스크립트 함수로 묶으면 됨"
+  ]
+ },
+ "pitfalls": [
+  "High가 Low보다 아래면 선형 라이트가 엉뚱하게 합쳐짐 — 순서 확인",
+  "8비트 값(빼기·128)을 16비트 문서에 쓰면 회색/검게 망가짐 → 더하기 + 반전 + 오프셋 0",
+  "Low 흐림 반경이 너무 작으면 질감이 Low에 남아 나중에 흐릴 때 모공이 같이 뭉개지고, 너무 크면 High에 색 얼룩까지 넘어감",
+  "Low 영역 흐림을 얼굴 전체 한 번에 걸면 이마·볼·그림자 톤이 섞여 탁해짐 — 비슷한 톤끼리 나눠서",
+  "눈·코 경계에 걸치면 윤곽이 번짐 — 올가미에서 빼기",
+  "혼합 브러시 값은 자료마다 크게 다름(30/30/30/30 vs 10/75/90/100) — 낮게 시작",
+  "포토샵 줌 66.7% 미만 미리보기는 8비트로 합성돼 16비트 결과가 달라 보일 수 있음(Adobe Community) — 100%로 판단"
+ ],
+ "from": "_묶음/frequency_separation.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/frequency_separation.jpg",
+  "match": "모공 유지·붉은 얼룩 완화",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/78_주파수분리.jpg"
+ }
+}

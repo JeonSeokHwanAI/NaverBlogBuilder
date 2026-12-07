@@ -1,0 +1,309 @@
+{
+ "id": "denim_twill_bg",
+ "name": "데님(청바지) 사선 능직 질감 배경 (+ 금색 스티치)",
+ "category": "texture",
+ "looks_like": [
+  "파란 청바지 천을 가까이 찍은 듯한 배경 — 45° 사선으로 촘촘한 줄(능직 결)이 화면 전체에 반복",
+  "줄마다 밝은 하늘색 실과 짙은 남색 골이 번갈아, 실 위로 흰 잔점(노이즈)이 자글자글",
+  "색은 채도 중간의 인디고·데님 블루(#4A6FB0 근처), 전체 톤이 고르게 평평함(조명·얼룩 거의 없음)",
+  "(선택) 가장자리 안쪽에 황토·금색 점선 스티치가 볼록하게 박혀 청바지 솔기처럼 보임"
+ ],
+ "use_for": [
+  "캐주얼·패션·여름 썸네일 배경",
+  "청바지·의류 리뷰 글 제목 바탕",
+  "데님 라벨/패치 배지(패턴으로 등록해 도형에 덮기)"
+ ],
+ "source": [
+  {
+   "title": "포토샵 효과, 데님 질감 만들기 (deburden)",
+   "url": "https://blog.naver.com/deburden/222505031597"
+  },
+  {
+   "title": "포토샵기초_청바지(데님)질감 배경 이미지 만들기 (grimgel5162, 이미지 깨짐·본문 수치만)",
+   "url": "https://blog.naver.com/grimgel5162/221364476440"
+  },
+  {
+   "title": "How to Make a Photoshop Action to Create a Stitched Jeans Text Effect (Envato Tuts+)",
+   "url": "https://design.tutsplus.com/tutorials/how-to-make-a-photoshop-action-to-create-a-stitched-jeans-text-effect--cms-32577"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  1000
+ ],
+ "key_idea": "흑백 기본색에서 하프톤 패턴(점, 크기 4·대비 10)으로 바둑판 점 → 동작 흐림 45°·10px로 점을 사선 줄로 잇기 → 노이즈 15% 가우시안 단색으로 실 보풀 → 색조/채도 '색상화'(219/49/+12)로 데님 블루.",
+ "photoshop_original": {
+  "A_deburden(주 방법)": {
+   "new": {
+    "width": 1000,
+    "height": 1000
+   },
+   "colors": "전경 검정/배경 흰색 기본(D)",
+   "halftonePattern": {
+    "menu": "필터 갤러리 > 스케치 효과 > 하프톤 패턴",
+    "size": 4,
+    "contrast": 10,
+    "patternType": "점(dot)",
+    "note": "크기를 작게 할수록 촘촘한 결"
+   },
+   "motionBlur": {
+    "angle": 45,
+    "distance": 10,
+    "note": "각도 = 결 방향(자유), 거리 = 점이 선으로 이어질 정도"
+   },
+   "addNoise": {
+    "amount": 15,
+    "distribution": "gaussian",
+    "monochromatic": true
+   },
+   "hueSaturation_adjLayer": {
+    "colorize": true,
+    "hue": 219,
+    "saturation": 49,
+    "lightness": 12
+   }
+  },
+  "B_grimgel5162(레이어 겹침 방식, 본문 수치)": {
+   "layer1": "새 레이어 #1c8bd2 칠 → Add Noise 14% Uniform Monochromatic",
+   "layer2": "새 레이어 #868686 칠 → Add Noise 172% → 복제(Ctrl+J)",
+   "motionBlur_top": {
+    "angle": 0,
+    "distance": 25
+   },
+   "motionBlur_bottom": {
+    "angle": 90,
+    "distance": 25
+   },
+   "blend": "두 흐림 레이어 모두 Soft Light",
+   "diagonal_layer": "흰색 칠 + 칠 불투명도 0% + Pattern Overlay(사선 패턴) → 고급 개체 → 래스터화",
+   "diagonal_dropShadow": {
+    "blend": "multiply",
+    "opacity": 44,
+    "angle": 120,
+    "distance": 9,
+    "spread": 7,
+    "size": 2
+   },
+   "diagonal_bevel": {
+    "style": "outer",
+    "depth": 541,
+    "size": 2,
+    "angle": 90,
+    "altitude": 30,
+    "highlight": "Color Dodge 45%",
+    "shadow": "Multiply 30%"
+   },
+   "clouds_layer": "새 레이어 검정 칠 → Render > Clouds → Soft Light",
+   "finish": "Hue/Saturation 조정 레이어로 청바지 색(수치 이미지 깨짐)"
+  },
+  "C_tuts_stitched_jeans(데님+스티치)": {
+   "new": {
+    "width": 1024,
+    "height": 1024,
+    "ppi": 72
+   },
+   "halftonePattern": {
+    "size": 2,
+    "contrast": 20,
+    "patternType": "dot"
+   },
+   "mezzotint": "Fine Dots",
+   "motionBlur": {
+    "angle": -45,
+    "distance": 20
+   },
+   "addNoise": {
+    "amount": 10,
+    "distribution": "gaussian",
+    "monochromatic": true
+   },
+   "gaussianBlur": 0.5,
+   "levels": {
+    "inBlack": 21,
+    "gamma": 0.52,
+    "inWhite": 199,
+    "outBlack": 53,
+    "outWhite": 163
+   },
+   "definePattern": "denim-texture",
+   "stitch": "바탕 선택을 24px 축소 → 패스 → 스티치 브러시로 획",
+   "stitch_bevel": {
+    "style": "pillow",
+    "technique": "smooth",
+    "depth": 200,
+    "direction": "up",
+    "size": 9,
+    "soften": 5,
+    "useGlobalLight": false,
+    "angle": 90,
+    "altitude": 30,
+    "highlight": "Linear Dodge #FFFFFF 24%",
+    "shadow": "Linear Burn #000000 18%"
+   },
+   "stitch_colorOverlay": {
+    "color": "#d19f5f"
+   }
+  }
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "새 문서(흰 배경)",
+    "cmd": "file.new",
+    "params": {
+     "width": 1000,
+     "height": 1000,
+     "background": "white"
+    }
+   },
+   {
+    "do": "50% 회색으로 칠하기(필수)",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#808080"
+    },
+    "note": "흰 바탕 그대로 하프톤을 걸면 결과가 전부 흰색(검증)"
+   },
+   {
+    "do": "하프톤 점 바둑판",
+    "cmd": "filter.gallery.halftonePattern",
+    "params": {
+     "size": 4,
+     "contrast": 10,
+     "patternType": "dot",
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "점을 사선 줄로",
+    "cmd": "filter.blur.motionBlur",
+    "params": {
+     "angle": 45,
+     "distance": 10
+    }
+   },
+   {
+    "do": "실 보풀 노이즈",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 15,
+     "distribution": "gaussian",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "데님 블루 색상화",
+    "cmd": "layer.newAdjustmentLayer.hueSaturation",
+    "params": {
+     "colorize": true,
+     "hue": 219,
+     "saturation": 49,
+     "lightness": 12,
+     "name": "데님색"
+    }
+   },
+   {
+    "do": "(선택) 패턴으로 등록",
+    "cmd": "edit.definePattern",
+    "params": {
+     "name": "데님"
+    },
+    "note": "미검증 — 조정 레이어까지 반영하려면 layer.flattenImage 후"
+   },
+   {
+    "do": "스티치 점선(맨 위 레이어 선택 후)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "roundedRect",
+     "rect": [
+      24,
+      24,
+      952,
+      952
+     ],
+     "radii": 30,
+     "fill": null,
+     "stroke": {
+      "width": 6,
+      "color": "#d19f5f",
+      "cap": "round",
+      "dashes": [
+       2.5,
+       1.5
+      ]
+     },
+     "name": "스티치"
+    }
+   },
+   {
+    "do": "스티치 볼록(쿠션)",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "layer": "<스티치 id>",
+     "style": "pillow",
+     "technique": "smooth",
+     "depth": 200,
+     "direction": "up",
+     "size": 9,
+     "soften": 5,
+     "angle": 90,
+     "altitude": 30,
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "스티치 금색",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "layer": "<스티치 id>",
+     "color": "#d19f5f",
+     "opacity": 100,
+     "add": true
+    }
+   },
+   {
+    "do": "제목 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 500,
+     "y": 550,
+     "align": "center",
+     "text": "NaverBlog",
+     "size": 150,
+     "color": "#FFFFFF",
+     "font": "Pretendard",
+     "weight": 900,
+     "name": "NaverBlog"
+    }
+   },
+   {
+    "do": "글자 그림자(가독성)",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "layer": "<글자 id>",
+     "opacity": 55,
+     "distance": 6,
+     "size": 12,
+     "angle": 90,
+     "useGlobalLight": false
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "동작 흐림은 가장자리에서 결이 끊기거나 번짐(완성 이미지 위쪽 가장자리에도 보임) → 캔버스를 크게 만들고 마지막에 image.crop으로 테두리 몇 px 잘라내기(Tuts 권장, 수치 추정)",
+  "하프톤 크기를 키우면 결이 굵어져 '줄무늬 셔츠'처럼 보임 — 4 이하 유지",
+  "색상화 채도를 올리면 형광 파랑이 됨 → 49 근처, 명도 +12로 워싱 느낌",
+  "B 방식의 사선 패턴은 별도 튜토리얼 링크(깨짐)라 재현 생략",
+  "흰 바탕에 halftonePattern을 걸면 점이 안 생기고 전부 흰색 — 먼저 #808080로 칠해야 함(검증)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_denim_twill_bg.jpg",
+  "match": "사선 능직 결 데님 + 금색 쿠션 스티치 — 원본과 같음"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn3/tex_denim1/01.png"
+}

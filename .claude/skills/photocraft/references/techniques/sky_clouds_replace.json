@@ -1,0 +1,264 @@
+{
+ "no": 17,
+ "id": "sky_clouds_replace",
+ "name": "하늘 바꾸고 뭉게구름 얹기 (구름 브러시)",
+ "category": "background",
+ "looks_like": [
+  "풍경 사진의 하늘이 균일하고 짙은 청색(약간 청록 기운의 #126BA0 근처) 단색에 가까움",
+  "그 위에 하얀 뭉게구름(적운) 덩어리가 위쪽 절반에 띄엄띄엄, 아래쪽은 회청색 그늘",
+  "구름마다 불투명도가 달라 멀리 있는 건 반투명하게 하늘에 녹아듦",
+  "지평선(나무줄·건물) 경계는 원래 사진 그대로 또렷",
+  "실제 사진보다 하늘 색이 진하고 단정해 '보정한 풍경' 느낌"
+ ],
+ "use_for": [
+  "여행·캠핑·날씨 글 썸네일 배경",
+  "흐린 날 사진을 맑은 날로",
+  "글자 넣을 하늘 여백 만들기"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 배우기 강좌 예제9) 브러쉬를 활용한 구름만들기",
+   "url": "https://blog.naver.com/jhk8967/221288716748"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  805
+ ],
+ "key_idea": "구름을 '그리지' 않는다. ① 하늘을 색상 범위로 골라 마스크로 숨김 → ② 원본 아래에 청색 그라데이션 → ③ 검은 바탕 구름 사진에서 구름을 하나씩 잘라 와 Screen으로 얹고(검정이 사라짐) 레이어 불투명도로 원근.",
+ "photoshop_original": {
+  "brush_file": "Cloud Brushes by Blazter [JavierZhX].abr (게시글 첨부; brusheezy.com 등에서 구름 브러시 받기) → Brush Preset › Load",
+  "sky_cut": "Background 더블클릭 → Layer 0, Quick Selection으로 하늘 선택 → Delete",
+  "sky_color": "Layer 0 아래 새 레이어, 청량한 파란색 채움 (스크린샷 기준 약 #126BA0)",
+  "clouds": "B(브러시) → 구름 브러시 선택, 새 레이어에 흰색으로 한 번 찍기, 크기는 [ ] 키, 다른 구름 브러시로 새 레이어 추가, 레이어 Opacity로 어색하지 않게 조절",
+  "numbers": "브러시 크기·불투명도 구체 수치는 스크린샷에 없음(감으로 조절)"
+ },
+ "photocraft": {
+  "needs": [
+   "구름 소재(우선): 제미나이 구름 시트 — docs/90.reference/97.guides/견본소재_제미나이프롬프트.md 15번 프롬프트(순검정 배경 위 흰 적운 여러 개). 검증 소재 = 소재_15.jpg",
+   "(대안) 구름 .abr 브러시 → brush.presets.importAbr",
+   "(최후) 아무것도 없으면 작은 흰 원 20~30개 도장 + 바닥 자르기 + 클리핑 그늘(이전 검증 방식 — 만화풍이 됨)"
+  ],
+  "steps": [
+   {
+    "do": "풍경 사진 열기 + 일반 레이어로",
+    "cmd": "app.open + image.imageSize",
+    "params": {
+     "path": "소재_09.jpg",
+     "width": 1200
+    },
+    "then": [
+     {
+      "cmd": "layer.new.layerFromBackground",
+      "params": {
+       "ifPresent": true
+      }
+     }
+    ],
+    "note": "검증: 소재_09(초록 들판+맑은 하늘) → width 1200(=1200x805). 이후 layer.new.layerFromBackground {ifPresent:true}, 반환 = P"
+   },
+   {
+    "do": "하늘 선택(여러 점 샘플)",
+    "cmd": "select.colorRange",
+    "params": {
+     "select": "sampledColors",
+     "points": [
+      [
+       300,
+       60
+      ],
+      [
+       900,
+       250
+      ],
+      [
+       600,
+       440
+      ],
+      [
+       100,
+       480
+      ],
+      [
+       1100,
+       470
+      ]
+     ],
+     "fuzziness": 60,
+     "sampleAllLayers": false
+    },
+    "note": "위(진함)~지평선(연함) 하늘을 고루 찍어야 그라데이션 하늘 전체가 잡힘"
+   },
+   {
+    "do": "경계 정리",
+    "cmd": "select.modify.feather",
+    "params": {
+     "radius": 1
+    }
+   },
+   {
+    "do": "하늘을 마스크로 숨김",
+    "cmd": "layer.layerMask.hideSelection",
+    "params": {
+     "layer": "P"
+    }
+   },
+   {
+    "do": "새 하늘(위가 진한 세로 그라데이션)",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "angle": 90,
+     "stops": [
+      [
+       0,
+       "#3A8CC0"
+      ],
+      [
+       1,
+       "#0E5C8C"
+      ]
+     ]
+    },
+    "then": [
+     {
+      "cmd": "layer.moveTo",
+      "params": {
+       "target": "P",
+       "position": "below"
+      }
+     }
+    ],
+    "note": "angle 90: stop 0 = 아래(연함), stop 1 = 위(진함)"
+   },
+   {
+    "do": "구름 소재를 구름 하나씩 잘라 오기(구름마다 반복)",
+    "cmd": "app.open + image.crop + image.imageSize + layer.copyToDocument",
+    "params": {
+     "path": "소재_15.jpg",
+     "clouds": [
+      {
+       "name": "구름1",
+       "crop": [
+        50,
+        60,
+        940,
+        560
+       ],
+       "width": 520,
+       "center": [
+        330,
+        170
+       ],
+       "opacity": 1.0
+      },
+      {
+       "name": "구름2",
+       "crop": [
+        1470,
+        60,
+        1010,
+        520
+       ],
+       "width": 470,
+       "center": [
+        840,
+        120
+       ],
+       "opacity": 0.92
+      },
+      {
+       "name": "구름3",
+       "crop": [
+        860,
+        520,
+        780,
+        340
+       ],
+       "width": 300,
+       "center": [
+        640,
+        330
+       ],
+       "opacity": 0.7
+      },
+      {
+       "name": "구름4",
+       "crop": [
+        1120,
+        120,
+        300,
+        180
+       ],
+       "width": 150,
+       "center": [
+        960,
+        365
+       ],
+       "opacity": 0.55
+      }
+     ]
+    },
+    "note": "검은 바탕 위 흰 적운 시트(2528x1696)에서 구름 상자 크롭 → 소재 문서에서 줄임 → copyToDocument {document:0, source:1} → file.closeOthers {document:0}. 크롭 상자는 PIL로 50px 격자를 그려 잼. 별 표시(오른쪽 아래) 근처 구름은 쓰지 않음"
+   },
+   {
+    "do": "구름 위치 맞추기",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<구름 id>",
+     "dx": "center_x - (bx + bw/2)",
+     "dy": "center_y - (by + bh/2)"
+    },
+    "note": "bounds [x,y,w,h]로 중심 계산. 가까운(큰) 구름은 위쪽·크게, 먼 구름은 지평선 쪽·작게"
+   },
+   {
+    "do": "풍경 아래·하늘 위로",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "<구름 id>",
+     "target": "P",
+     "position": "below"
+    },
+    "note": "그래야 지평선 나무가 구름을 가림"
+   },
+   {
+    "do": "검정 없애기 = Screen + 원근 불투명도",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<구름 id>",
+     "blend": "Screen",
+     "opacity": "1.0 / 0.92 / 0.7 / 0.55"
+    },
+    "note": "검증 핵심: Screen이면 검정 바탕이 완전히 사라지고 구름 아래 회청 그늘·솜털 가장자리가 사진 그대로 남음 → 누끼·그늘·질감 레이어가 필요 없음"
+   },
+   {
+    "do": "별 표시 피해 자르기",
+    "cmd": "image.crop",
+    "params": {
+     "x": 0,
+     "y": 0,
+     "width": 1110,
+     "height": 720
+    },
+    "note": "자르기 전에 구름을 1110x720 안에 두기 — crop은 캔버스 밖 픽셀을 지워서 나중에 옮기면 잘린 단면이 보임"
+   }
+  ]
+ },
+ "pitfalls": [
+  "구름을 한 레이어에 다 찍으면 불투명도로 원근 조절 불가 → 구름 하나당 레이어 하나",
+  "하늘 선택이 나무 끝까지 먹으면 지평선에 파란 틈이 생김 — fuzziness를 낮추고 select.quick로 보충",
+  "단색 하늘만 쓰면 평면적 → 위가 진한 세로 그라데이션이 더 자연스러움",
+  "filter.render.clouds 단독(흑백 노이즈 구름)은 뭉게구름이 아니라 안개/연기처럼 보임 — 질감 보조로만",
+  "base_canvas는 검증 캔버스(1200x805, 견본은 제미나이 별 표시를 피해 1110x720로 잘라 저장) 기준으로 바꿈 — 튜토리얼 원본은 745x490",
+  "검증: 하늘 교체(colorRange 다점 샘플 + hideSelection + 그라데이션 채우기)는 지평선까지 깔끔하게 한 번에 됨",
+  "(최후 대체 방식) 검증: 부드러운 큰 점 5개 정도로 그리면 '솜뭉치/알약'(1차 시도) → 작은 원 20~30개(hardness 0.55) + 바닥 평평하게 자르기 + 클리핑 그늘이 적운 윤곽을 만듦",
+  "검증(재): 검정 배경 구름 사진 + Screen이 정답 — 원 도장 방식(만화풍)보다 훨씬 사실적. 핵심 소재는 제미나이 구름 시트(15번 프롬프트)",
+  "구름 시트를 통째로 얹으면 격자처럼 늘어선 구름이 부자연스러움 → 2~4개만 골라 크기·위치·불투명도를 다르게",
+  "크롭 상자에 이웃 구름 조각이 걸리면 하늘에 흰 점이 뜸 → 상자를 구름에 딱 맞게"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_sky_clouds_replace.jpg",
+  "match": "원본과 거의 같음 — 진한 청색으로 바꾼 하늘에 실사 뭉게구름 4개(멀수록 작고 옅게), 지평선 나무는 또렷"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221288716748/16.png"
+}

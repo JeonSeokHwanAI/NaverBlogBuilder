@@ -1,0 +1,135 @@
+{
+ "id": "text_highlighter",
+ "name": "형광펜 강조 글자 (단어 뒤 노란 띠)",
+ "category": "text",
+ "looks_like": [
+  "검정·진한 글자 중 한 단어/구절 뒤에만 노란(또는 형광 분홍·연두) 띠",
+  "띠가 글자 높이 전체 또는 아래 절반만 덮음(밑줄형 형광펜)",
+  "띠 끝이 살짝 비뚤거나 기울어 손으로 칠한 느낌인 경우도 있음",
+  "띠 아래 글자가 그대로 선명(띠가 글자 뒤에 있음)",
+  "흰 배경·노트·카드뉴스 스타일"
+ ],
+ "use_for": [
+  "썸네일 핵심 단어 강조",
+  "카드뉴스 요점",
+  "정보형 글 본문 이미지의 키워드"
+ ],
+ "source": [
+  {
+   "title": "Envato Tuts+ — How to Highlight Text in Photoshop",
+   "url": "https://design.tutsplus.com/tutorials/how-to-highlight-text-in-photoshop--cms-93056"
+  },
+  {
+   "title": "Medialoot — How to Create Highlighted Text in Photoshop (밑줄 방식, 대문자엔 좋고 g·y 같은 하강 글자엔 약함) [검색 요약으로 확인]",
+   "url": "https://medialoot.com/blog/how-to-create-highlighted-text-in-photoshop/"
+  }
+ ],
+ "base_canvas": [
+  1280,
+  720
+ ],
+ "font_basis": "글자 크기 S 기준: 전체형 띠 높이 ≈ 1.0~1.1S, 밑줄형 ≈ 0.45S(아래 절반) — 비율은 추정",
+ "key_idea": "가장 단순·확실: 강조할 단어 크기만큼 사각형 도형(#ffff00, 테두리 없음)을 글자 레이어 '아래'에 깔고 자유 변형으로 여백 조절. 손맛을 원하면 1~2° 회전, Multiply로 겹치면 글자가 띠 위에서 더 또렷(추정).",
+ "photoshop_original": {
+  "shape": {
+   "tool": "Rectangle Tool (U)",
+   "fill": "#ffff00",
+   "stroke": "No Color",
+   "layer_order": "Background 위, 글자 아래"
+  },
+  "resize": "Ctrl+T, Width/Height로 글자 밖 여백 조절(링크 켜면 사방 같은 비율)",
+  "numbers_not_given": "띠 크기·블렌드·불투명도는 원문 미기재"
+ },
+ "photocraft": {
+  "needs": [
+   "강조 단어의 위치·폭: 글자 레이어 bounds 조회(layer.info 등) 또는 글자 크기×글자 수로 계산"
+  ],
+  "steps": [
+   {
+    "do": "글자(가운데 정렬)",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 370,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 150,
+     "color": "#111111",
+     "align": "center"
+    },
+    "note": "검증: 1200x630 흰 배경, 'NaverBlog' 중 'Blog'에 형광펜. document.inspect bounds = [x, y, w, h]"
+   },
+   {
+    "do": "강조 앞 부분 폭 재기",
+    "cmd": "type.create",
+    "params": {
+     "x": "<문장 bounds x>",
+     "y": 370,
+     "text": "Naver",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 150
+    },
+    "note": "같은 글꼴로 '강조 앞 부분'만 왼쪽 정렬로 만들어 bounds로 폭을 잰 뒤 layer.delete. 띠 시작 x = 앞부분 오른끝(+ 띄어쓰기가 있으면 0.12S), 끝 x = 문장 오른끝"
+   },
+   {
+    "do": "형광펜 띠(밑줄형)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "rect",
+     "rect": [
+      "시작x-0.08S",
+      "baseline-0.42S",
+      "폭+0.16S",
+      "0.5S"
+     ],
+     "fill": "#ffff00"
+    },
+    "note": "검증 값: 'NaverBlog'의 'Blog' 뒤 → rect [644, 307, 331, 75] (S=150, baseline 370, 문장 bounds [237,263,726,140])"
+   },
+   {
+    "do": "띠를 글자 아래로",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "<띠>",
+     "target": "<글자>",
+     "position": "below"
+    }
+   },
+   {
+    "do": "손으로 칠한 느낌",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "<띠>",
+     "rotate": -1.5
+    }
+   },
+   {
+    "do": "Multiply",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Multiply"
+    },
+    "note": "app.props(띠, blend='Multiply')"
+   }
+  ]
+ },
+ "pitfalls": [
+  "띠가 글자 위에 있으면 글자가 노랗게 가려짐 — 반드시 글자 아래 레이어",
+  "밑줄형은 g·y·p 같은 하강 글자(영문)에서 어색 — 한글은 하강부가 없어 괜찮음",
+  "여러 줄 강조는 줄마다 띠를 따로(포토샵에서도 까다롭다고 Medialoot 언급)",
+  "띠 크기(0.5S, 기준선-0.42S)·회전 -1.5°는 검증으로 정한 값(원문 미기재)",
+  "말풍선 강조가 필요하면 shape.create kind 'roundedRect'(흰 채움 + stroke) + 꼬리용 polygon(sides 3)으로 조합(추정, 별도 출처 없음)",
+  "검증(2026-11-24): 강조 위치는 '앞 문구만 임시 글자로 만들어 bounds 측정 → 삭제'가 가장 정확(글자 수×크기 계산은 띄어쓰기·자간 때문에 어긋남)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_highlighter.jpg",
+  "match": "원본과 같음 — 단어(Blog) 뒤 노란 밑줄형 띠, 살짝 기울임. 단순 기법이라 차이 거의 없음"
+ },
+ "learn": {
+  "role": "레시피",
+  "note": "도형 띠 + 글자 배치 레시피. 새 기능 없음"
+ }
+}

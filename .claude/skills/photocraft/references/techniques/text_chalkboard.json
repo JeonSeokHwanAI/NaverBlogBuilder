@@ -1,0 +1,270 @@
+{
+ "id": "text_chalkboard",
+ "name": "칠판 분필 글씨 (+녹색 칠판 배경)",
+ "category": "text",
+ "looks_like": [
+  "짙은 녹색 칠판(가운데가 조금 밝은 원형 그라데이션) 위 흰 글씨",
+  "글씨 획이 꽉 차지 않고 자잘한 점으로 부서져 가루처럼 희끗희끗, 가장자리가 까슬까슬",
+  "손글씨(필기체) 글꼴이 많음",
+  "칠판 바탕에 고운 노이즈 + 덜 지운 분필 자국이 뿌옇게 번져 있음",
+  "가는 흠집(스크래치) 선이 군데군데"
+ ],
+ "use_for": [
+  "공부·강의·육아·학교·메뉴판 주제 썸네일",
+  "카페 메뉴·오늘의 추천 느낌 안내 이미지",
+  "레트로·아날로그 감성 제목"
+ ],
+ "source": [
+  {
+   "title": "기털이 — 포토샵tip :: 분필효과 / 포토샵 분필글씨",
+   "url": "https://blog.naver.com/hhj_950715/221350547824"
+  },
+  {
+   "title": "엘나인 — [포토샵강좌] 포토샵으로 칠판 만들기",
+   "url": "https://blog.naver.com/l_nine/220579878794"
+  },
+  {
+   "title": "엘나인 — [포토샵강좌] 칠판에 분필로 쓴 글씨, 분필로 색칠한 느낌의 글씨",
+   "url": "https://blog.naver.com/l_nine/220580594924"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  630
+ ],
+ "font_basis": "분필 효과 수치는 %·모드라 크기 무관(노이즈 150%, 확산). 손글씨 120~180px 권장.",
+ "key_idea": "글자 선택영역을 알파 채널로 저장 → 그 채널(선택 유지)에 노이즈 150% 균일 + 확산(Normal) → 다시 선택으로 불러 흰색 칠하기. 즉 '흰 글자에 노이즈로 구멍 + 확산으로 거친 가장자리'. 칠판은 녹색 원형 그라데이션 + 흰 노이즈 레이어 곱하기 30% + 흐린 분필자국 오버레이 10%.",
+ "photoshop_original": {
+  "board": {
+   "gradient": "radial, 시작 어두운 녹색 → 끝 더 어두운 녹색 (색 코드 미표기)",
+   "noise_layer": {
+    "fill": "#ffffff",
+    "addNoise": {
+     "amount": 12.03,
+     "distribution": "uniform",
+     "monochromatic": true
+    },
+    "blend": "multiply",
+    "opacity": 30
+   },
+   "chalk_residue": {
+    "brush": "Dry Media Brushes로 막 그림",
+    "gaussianBlur": "적당히(미표기)",
+    "blend": "overlay",
+    "opacity": 10
+   },
+   "scratches": "새 레이어에 연필 1px로 흠집 선"
+  },
+  "text_chalk_method": {
+   "font": "필기체(종류 무관)",
+   "saveSelection": "Ctrl+글자 썸네일 클릭 → Select > Save Selection → Alpha 1",
+   "on_alpha": {
+    "addNoise": {
+     "amount": 150,
+     "distribution": "uniform"
+    },
+    "diffuse": {
+     "mode": "normal"
+    }
+   },
+   "then": "텍스트 레이어 숨김 → Ctrl+Alpha1 썸네일로 선택 → 새 레이어에 전경색(흰색) Alt+Backspace"
+  },
+  "alt_simple": {
+   "source": "엘나인",
+   "text_layer_blend": "dissolve",
+   "opacity": 99
+  },
+  "alt_fill": {
+   "source": "엘나인",
+   "method": "글자 선택영역 안을 Dry Media 36px 브러시로 한 번만 지나가게 칠함"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "손글씨 글꼴: NanumBarunpen(설치됨)"
+  ],
+  "steps": [
+   {
+    "do": "어두운 캔버스",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 630,
+     "background": "#16261D"
+    }
+   },
+   {
+    "do": "녹색 칠판 원형 그라데이션",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "style": "radial",
+     "stops": [
+      [
+       0,
+       "#2F4F3E"
+      ],
+      [
+       1,
+       "#16261D"
+      ]
+     ],
+     "scale": 130
+    }
+   },
+   {
+    "do": "고운 노이즈 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "칠판 노이즈"
+    }
+   },
+   {
+    "do": "흰색 채우기",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#ffffff"
+    }
+   },
+   {
+    "do": "노이즈",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 12.03,
+     "distribution": "uniform",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "곱하기 30%",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Multiply",
+     "opacity": 0.3
+    }
+   },
+   {
+    "do": "덜 지운 분필자국",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "분필자국"
+    }
+   },
+   {
+    "do": "구름(분필자국 대체)",
+    "cmd": "filter.render.clouds",
+    "params": {
+     "seed": 7,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "분필자국 오버레이 10%",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Overlay",
+     "opacity": 0.1
+    }
+   },
+   {
+    "do": "손글씨",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 380,
+     "text": "NaverBlog",
+     "font": "NanumBarunpen",
+     "size": 200,
+     "color": "#ffffff",
+     "align": "center",
+     "weight": 700,
+     "name": "글씨원본"
+    }
+   },
+   {
+    "do": "분필 재료 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "분필"
+    }
+   },
+   {
+    "do": "재료 레이어 검정",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#000000"
+    }
+   },
+   {
+    "do": "글자 모양 선택",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "transparency",
+     "layer": "글씨원본"
+    }
+   },
+   {
+    "do": "글자 모양 흰색",
+    "cmd": "edit.fill",
+    "params": {
+     "contents": "color",
+     "color": "#ffffff"
+    },
+    "note": "선택 유지"
+   },
+   {
+    "do": "노이즈 150%",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 150,
+     "distribution": "uniform",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "확산(가장자리 까슬)",
+    "cmd": "filter.stylize.diffuse",
+    "params": {
+     "mode": "normal"
+    },
+    "note": "선택 유지한 채로 적용(검증)"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {}
+   },
+   {
+    "do": "검정은 사라지고 흰 가루만",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Screen"
+    }
+   },
+   {
+    "do": "원본 글씨 숨김",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "글씨원본",
+     "visible": false
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "노이즈를 칼라로 넣으면 분필에 색 점이 생김 → monochromatic true(원본은 알파 채널이라 원래 흑백)",
+  "선택영역 없이 노이즈 150을 걸면 검은 바탕 전체에 흰 점이 뿌려짐 → 글자 선택 유지한 채로",
+  "Screen 합성은 어두운 칠판에서만 자연스러움",
+  "가장 간단한 대안(엘나인): 텍스트 레이어 블렌드 Dissolve + 불투명도 99% — PhotoCraft에 Dissolve 모드가 있는지 미확인",
+  "칠판 흠집(연필 1px)은 생략 — 필요하면 shape line weight 1 흰색 15% 몇 개(추정)",
+  "검증(2026-11-24): 단계 그대로 한 번에 동작. 구름은 foreground/background를 직접 지정"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_chalkboard.jpg",
+  "match": "원본과 같음 — 짙은 녹색 칠판 위 가루처럼 부서진 흰 분필 손글씨. 흠집 선은 생략"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/text_chalk2/01.png"
+}

@@ -1,0 +1,372 @@
+{
+ "id": "vector_mask_custom_shape",
+ "name": "벡터 마스크 · 패스 연산(합치기/빼기/교차/오버랩 제외) · 사용자 정의 모양 정의·재사용",
+ "area": "도형·마스크",
+ "photoshop_menu": [
+  "벡터 마스크: 레이어 > 벡터 마스크 > 모두 나타내기 / 모두 숨기기 / 현재 패스 (Layer > Vector Mask > Reveal All / Hide All / Current Path), 또는 레이어 패널 '마스크 추가' 버튼을 두 번(첫 번째=레이어 마스크, 두 번째=벡터 마스크)",
+  "벡터 마스크 다듬기: 속성 패널 밀도(Density)·페더(Feather)",
+  "패스 연산: 도형/펜/패스 선택 도구 옵션 막대 '패스 작업' — 모양 결합 · 전면 모양 빼기 · 모양 영역 교차 · 모양 오버랩 제외 · 모양 구성 요소 병합",
+  "단축키: 도형 그릴 때 Shift+드래그=합치기, Alt+드래그=빼기, Shift+Alt+드래그=교차",
+  "사용자 정의 모양 정의: 도형/패스 선택 → 편집 > 사용자 정의 모양 정의 (Edit > Define Custom Shape) → 이름 → 사용자 정의 모양 도구(U)·모양 패널에서 재사용"
+ ],
+ "what_it_does": "벡터 마스크는 픽셀이 아니라 패스로 레이어를 가린다 — 펜/도형 패스를 선택 영역으로 바꾸지 않고 바로 마스크로 쓰며, 확대해도 가장자리가 깨지지 않고 나중에 기준점을 고칠 수 있다. 패스 연산은 여러 도형을 더하고·빼고·겹친 부분만 남겨 한 모양(리본의 V자 홈, 쿠폰의 반원 홈, 구멍 뚫린 창)을 만든다. 사용자 정의 모양 정의는 그렇게 만든 모양을 이름 붙여 등록해 다음 글에서 한 번에 다시 꺼내 쓰게 한다.",
+ "when_to_use_blog": [
+  "끝이 V자로 갈라진 리본 띠(제목 띠·'BEST' 띠)를 매번 같은 모양으로",
+  "절취선 + 양옆 반원 홈 쿠폰(할인·이벤트 안내)",
+  "별·톱니 모양 할인 배지('30% OFF')",
+  "사진을 별·하트·리본 모양 안에 넣되(벡터 마스크) 나중에 모양만 수정"
+ ],
+ "source": [
+  {
+   "title": "포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법",
+   "url": "https://blog.naver.com/leeseok_place/224338354709"
+  },
+  {
+   "title": "[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)",
+   "url": "https://blog.naver.com/roundart/222205116530"
+  },
+  {
+   "title": "포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)",
+   "url": "https://blog.naver.com/shy6298/223879455000"
+  }
+ ],
+ "options": [
+  {
+   "name": "벡터 마스크 추가 방식",
+   "meaning": "모두 나타내기(빈 마스크=전부 보임) / 모두 숨기기(반전=전부 숨김) / 현재 패스(선택한 패스로 바로)",
+   "typical_value": "현재 패스 또는 모두 나타내기 후 패스 붙여넣기",
+   "from": "leeseok_place 본문"
+  },
+  {
+   "name": "마스크 추가 버튼 두 번 클릭",
+   "meaning": "첫 클릭 레이어(비트맵) 마스크, 두 번째 벡터 마스크 — 버튼으로는 비트맵 마스크가 먼저 꼭 생김. 벡터만 원하면 메뉴로",
+   "typical_value": "-",
+   "from": "leeseok_place 본문"
+  },
+  {
+   "name": "패스 작업(연산) 변경으로 구멍 반전",
+   "meaning": "벡터 마스크에 붙인 패스가 원하는 것과 반대로(구멍처럼) 나오면 패스 선택 도구로 패스를 고르고 옵션 막대의 패스 작업을 바꾸면 해결",
+   "typical_value": "결합 ↔ 빼기 중 원하는 결과",
+   "from": "leeseok_place 본문"
+  },
+  {
+   "name": "모양 결합 (Combine Shapes)",
+   "meaning": "새 모양을 기존 모양에 합침",
+   "typical_value": "Shift+드래그",
+   "from": "roundart · shy6298"
+  },
+  {
+   "name": "전면 모양 빼기 (Subtract Front Shape)",
+   "meaning": "기존 모양에서 새 모양 영역을 뺌 — 반원 홈·V자 홈",
+   "typical_value": "Alt+드래그",
+   "from": "roundart · shy6298"
+  },
+  {
+   "name": "모양 영역 교차 (Intersect Shape Areas)",
+   "meaning": "겹친 부분만 남김",
+   "typical_value": "Shift+Alt+드래그",
+   "from": "roundart · shy6298"
+  },
+  {
+   "name": "모양 오버랩 제외 (Exclude Overlapping Shapes)",
+   "meaning": "겹치지 않은 부분만 남김",
+   "typical_value": "-",
+   "from": "roundart"
+  },
+  {
+   "name": "모양 획 유형 (Stroke Type, 실선/점선)",
+   "meaning": "도형 테두리를 점선으로 — 쿠폰 절취선",
+   "typical_value": "점선 (간격 값은 튜토리얼에 없음)",
+   "from": "roundart 본문"
+  },
+  {
+   "name": "다각형 별 옵션 (Star / 비율)",
+   "meaning": "다각형 도구 톱니바퀴의 별 옵션. Symmetric 체크하면 상자 안에 맞춤",
+   "typical_value": "튜토리얼 수치 없음 — 별 비율은 실습으로",
+   "from": "shy6298 본문(Symmetric)"
+  },
+  {
+   "name": "사용자 정의 모양 정의 > 이름",
+   "meaning": "등록할 모양 이름. 모양 패널·사용자 정의 모양 도구에 추가됨",
+   "typical_value": "예: '리본_V홈', '쿠폰_반원홈', '배지_톱니별'",
+   "from": "shy6298 본문"
+  },
+  {
+   "name": "벡터 마스크 밀도 / 페더 (속성 패널)",
+   "meaning": "밀도<100이면 가려진 부분이 (100−밀도)%만큼 비침, 페더는 가장자리 흐림(px)",
+   "typical_value": "튜토리얼 수치 없음 — 기본 밀도 100, 페더 0",
+   "from": "PhotoCraft 파라미터 설명 (layer.vectorMask.edit)"
+  }
+ ],
+ "steps_photoshop": [
+  "[리본] 사각형 도구로 긴 띠 → 펜 도구 '전면 모양 빼기'로 양 끝에 삼각형(V자 홈)을 그려 뺌 → 모양 구성 요소 병합",
+  "[쿠폰] 둥근 사각형 → 원형 도구 Alt+드래그로 좌우 가장자리 중앙에 반원 홈 빼기 → 선 도구/획 유형 '점선'으로 절취선",
+  "[별 배지] 다각형 도구 별 옵션(꼭짓점 수 많게)으로 톱니별 → 가운데 원 결합 또는 그대로",
+  "각 모양 레이어(또는 패스)를 선택한 채 편집 > 사용자 정의 모양 정의 → 이름 입력",
+  "다른 문서에서 사용자 정의 모양 도구(U) → 모양 피커/모양 패널에서 선택 → 드래그로 다시 그림",
+  "[벡터 마스크] 사진 레이어 선택 → 패스 패널에서 패스 선택 → 레이어 > 벡터 마스크 > 현재 패스",
+  "결과가 반대(구멍)면 패스 선택 도구로 패스 클릭 → 옵션 막대 패스 작업 변경",
+  "속성 패널에서 페더로 가장자리를 살짝 부드럽게(선택)"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "shape.edit",
+   "path.set",
+   "path.setOperation",
+   "path.mergeShapeComponents",
+   "path.toShape",
+   "edit.defineCustomShape",
+   "shape.presets.new",
+   "shape.presets.place",
+   "shape.presets.list",
+   "shape.presets.edit",
+   "layer.vectorMask.add",
+   "layer.vectorMask.fromPath",
+   "layer.vectorMask.edit",
+   "layer.vectorMask.info",
+   "layer.rasterize.vectorMask"
+  ],
+  "steps": [
+   {
+    "do": "리본 띠: 사각형 + 양 끝 V자 홈을 한 path에서 빼기",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "path",
+     "fill": "#E2453C",
+     "name": "리본",
+     "path": {
+      "subpaths": [
+       {
+        "closed": true,
+        "knots": [
+         [
+          100,
+          260
+         ],
+         [
+          700,
+          260
+         ],
+         [
+          700,
+          340
+         ],
+         [
+          100,
+          340
+         ]
+        ]
+       },
+       {
+        "closed": true,
+        "op": "subtract",
+        "knots": [
+         [
+          90,
+          250
+         ],
+         [
+          140,
+          300
+         ],
+         [
+          90,
+          350
+         ]
+        ]
+       },
+       {
+        "closed": true,
+        "op": "subtract",
+        "knots": [
+         [
+          710,
+          250
+         ],
+         [
+          660,
+          300
+         ],
+         [
+          710,
+          350
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    "note": "V홈 깊이 40px·띠 높이 80px는 연습용 설계값(튜토리얼 수치 아님). 홈 삼각형은 띠보다 위아래 10px 크게 그려 가장자리 찌꺼기 방지"
+   },
+   {
+    "do": "연산을 구워 순수 외곽선 하나로",
+    "cmd": "path.mergeShapeComponents",
+    "params": {
+     "name": "layer",
+     "layer": "<리본 id>",
+     "tolerance": 0.1
+    },
+    "note": "Photoshop '모양 구성 요소 병합'. 등록 전에 하면 모양이 단순해짐"
+   },
+   {
+    "do": "쿠폰: 둥근 사각형 + 좌우 반원 홈 빼기(addTo/op)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      70,
+      270,
+      60,
+      60
+     ],
+     "addTo": "<쿠폰 id>",
+     "op": "subtract"
+    },
+    "note": "쿠폰 본체는 shape.create {kind:'roundedRect', rect:[100,150,600,300], radii:16}. 오른쪽 홈도 같은 방식. (shape_window_photo.json 메모엔 addTo가 presets.place에만 있다고 되어 있으나 현재 shape.create params에 addTo/op 있음 — 실습으로 확인)"
+   },
+   {
+    "do": "쿠폰 절취선(점선)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "line",
+     "from": [
+      520,
+      170
+     ],
+     "to": [
+      520,
+      430
+     ],
+     "weight": 1,
+     "fill": null,
+     "stroke": {
+      "width": 3,
+      "color": "#1E2A4A",
+      "dashes": [
+       2,
+       2
+      ],
+      "cap": "round"
+     }
+    },
+    "note": "dashes는 선 굵기의 배수. 간격값은 연습용"
+   },
+   {
+    "do": "별 할인 배지",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "star",
+     "rect": [
+      200,
+      200,
+      300,
+      300
+     ],
+     "sides": 16,
+     "starRatio": 0.85,
+     "fill": "#F2B33D",
+     "name": "톱니별"
+    },
+    "note": "sides·starRatio는 톱니 모양 연습용 값(튜토리얼 수치 없음). 뾰족한 5각 별은 sides 5, starRatio 0.5"
+   },
+   {
+    "do": "이미 있는 패스의 연산 바꾸기(구멍 반전 해결)",
+    "cmd": "path.setOperation",
+    "params": {
+     "name": "layer",
+     "layer": "<도형 id>",
+     "subpaths": [
+      1
+     ],
+     "op": "combine"
+    },
+    "note": "leeseok_place의 '패스 작업을 바꾸면 해결'에 해당. 첫 구성요소는 항상 combine"
+   },
+   {
+    "do": "사용자 정의 모양으로 등록",
+    "cmd": "shape.presets.new",
+    "params": {
+     "name": "리본_V홈",
+     "group": "NaverBlog",
+     "path": "<도형 레이어를 활성으로 두고 생략 = 활성 도형 경로>"
+    },
+    "note": "또는 edit.defineCustomShape {name:'리본_V홈', path:'work'|저장 패스명} — 이 명령은 path 인자가 작업/저장 패스뿐이라 도형이면 path.list로 확인 후 사용"
+   },
+   {
+    "do": "다른 문서에서 재사용",
+    "cmd": "shape.presets.place",
+    "params": {
+     "preset": "리본_V홈",
+     "group": "NaverBlog",
+     "rect": [
+      100,
+      500,
+      600,
+      80
+     ],
+     "keepAspect": false,
+     "fill": "#2E7D5B"
+    },
+    "note": "앱 재시작 후에도 남는지 확인(프리셋 저장 위치)"
+   },
+   {
+    "do": "사진을 별 모양 안에: 벡터 마스크",
+    "cmd": "layer.vectorMask.add",
+    "params": {
+     "layer": "<사진 id>",
+     "name": "work"
+    },
+    "note": "작업 패스(path.set으로 그린 별)를 복사해 마스크로. path:{subpaths…}로 직접 줘도 됨. hide:true = 모두 숨기기(반전)"
+   },
+   {
+    "do": "벡터 마스크 가장자리 부드럽게·반전",
+    "cmd": "layer.vectorMask.edit",
+    "params": {
+     "layer": "<사진 id>",
+     "feather": 2,
+     "density": 100
+    },
+    "note": "feather 2는 연습값. invert:true로 반전"
+   }
+  ],
+  "unsupported": [
+   "Shift/Alt 드래그 같은 대화형 연산 단축키 없음 — op 파라미터로 지정",
+   "다각형 도구 'Symmetric' 옵션 대응 파라미터 확인 못함(star는 rect 안 starRatio만)",
+   "사용자 정의 모양 '모양 피커'·대화상자 UI 없음 — 이름으로 place",
+   "벡터 마스크 '현재 패스'는 layer.vectorMask.fromPath/ add {name} 로 대응(지원)"
+  ]
+ },
+ "exercise": {
+  "task": "1200×630 캔버스에 ① 끝이 V자로 갈라진 빨간 리본 띠에 흰 글자 'NaverBlog', ② 크림색 쿠폰(둥근 사각형, 좌우 반원 홈, 오른쪽 1/4 지점 세로 점선 절취선, 왼쪽 '10% OFF' 오른쪽 'NaverBlog'), ③ 노란 톱니별 배지 '30%'. 세 모양을 각각 shape.presets.new로 'NaverBlog' 그룹에 등록 → 새 문서에서 shape.presets.place로 다시 꺼내 크기를 바꿔도 모양이 같은지 확인. ④ 아무 음식 사진을 톱니별 벡터 마스크로 오리기.",
+  "material": "④용 Gemini prompt: \"Top-down photo of a bowl of Korean bibimbap with colorful vegetables, a fried egg in the center and red gochujang, on a dark wooden table, soft natural light, 1:1, photorealistic\"",
+  "success_check": [
+   "리본 양 끝 V자 홈이 투명(아래 배경 보임), 테두리 찌꺼기 없음",
+   "쿠폰 반원 홈이 정확히 반원이고 본체와 한 레이어(획을 주면 홈을 따라 한 줄로 이어짐)",
+   "presets.place로 다시 꺼낸 모양이 원본과 같고 rect 크기만 바뀜",
+   "벡터 마스크 레이어를 확대해도 별 가장자리가 매끈(벡터), layer.vectorMask.info로 path 확인"
+  ]
+ },
+ "pitfalls": [
+  "구멍 subpath에 op를 안 주면 두 모양이 그냥 합쳐짐 — 감는 방향 반대로도 안 됨, \"op\":\"subtract\" 필수(recipes 10번)",
+  "벡터 마스크에 붙인 패스가 반대로(구멍) 나오면 패스 작업(연산)을 바꾼다(leeseok_place)",
+  "레이어 패널 마스크 버튼은 비트맵 마스크를 먼저 만든다 — 벡터만 필요하면 메뉴(=layer.vectorMask.add)",
+  "빈 벡터 마스크는 일반 마스크와 구분이 안 된다 — layer.vectorMask.info로 확인(leeseok_place)",
+  "모양 등록 전 path.mergeShapeComponents로 연산을 구워 두면 다른 앱/다른 크기에서 연산이 꼬이지 않음",
+  "등록할 땐 사용자 정의 모양 도구가 아니라 일반 도형 도구로 만든 모양을 선택한 상태(shy6298)"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/75_벡터마스크_사용자정의모양.jpg",
+  "match": "동작 — 리본 V홈(빼기), 쿠폰 반원 홈(addTo/op), 점선 절취선, 톱니별, 모양 등록→재사용, 사진을 별 벡터 마스크로"
+ },
+ "practice_lessons": [
+  "구멍·홈은 한 path 안 subpath에 op:'subtract' (리본 양 끝 V홈 = 삼각형 2개 빼기). 홈 삼각형은 본체보다 위아래로 크게 그려 찌꺼기 방지",
+  "기존 도형에 모양을 빼기: shape.create {kind:'ellipse', rect, addTo:본체 id, op:'subtract'} — 동작 확인(조사 때 '확인 필요'였던 것)",
+  "점선: shape.create {kind:'line', stroke:{width:3, dashes:[2,2], cap:'round'}} → 절취선",
+  "톱니 배지: kind:'star', sides 16, starRatio 0.85 / 뾰족한 별은 sides 5, starRatio 0.45",
+  "모양 등록: 도형 레이어 선택 → shape.presets.new {name, group:'NaverBlog'} (등록 전 path.mergeShapeComponents로 연산을 구워 둠) → 다른 곳에서 shape.presets.place {preset, group, rect, keepAspect:false, fill}로 색만 바꿔 재사용",
+  "벡터 마스크는 레이어에 '연결(linked)'되어 함께 변형됨 → 사진 위치·크기를 먼저 잡고 나서 layer.vectorMask.add {path}. 순서를 바꾸면 마스크까지 같이 줄어 사진이 안 보임",
+  "edit.transform에는 x,y가 없음 → quad(네 모서리 목표 좌표) 또는 scaleX/Y + dx/dy. rect는 레이어의 '현재' 경계를 넣어야 함(원본 크기를 넣으면 두 번 줄어듦)"
+ ]
+}

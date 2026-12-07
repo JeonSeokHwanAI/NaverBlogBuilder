@@ -1,0 +1,238 @@
+{
+ "id": "manga_speed_lines_burst",
+ "name": "만화 집중선 (방사형 선 배경)",
+ "category": "background",
+ "looks_like": [
+  "가운데가 하얗게 비어 있고 바깥으로 갈수록 검은 가는 선이 빽빽하게 뻗어 나감",
+  "선 굵기·길이가 제각각(노이즈 기반) — 자로 그린 선버스트가 아니라 만화 효과선 느낌",
+  "선 끝이 바깥 모서리에서 굵고 안쪽으로 갈수록 가늘게 뾰족",
+  "사진 위에 Multiply로 얹으면 흰 곳은 사라지고 검은 선만 남아 '달려라!' 속도감"
+ ],
+ "use_for": [
+  "놀람·강조·속도감 썸네일",
+  "인물·제품을 가운데 집중시키는 배경",
+  "레트로 만화 스타일 제목 뒤"
+ ],
+ "source": [
+  {
+   "title": "포토샵강좌 : 포토샵에서 만화같은 집중선 만들기 (이음컴퓨터디자인학원 소녀쌤)",
+   "url": "https://blog.naver.com/kosoodream/222012336198"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "검정 바탕 노이즈 400% → 가로 띠만 잘라 세로로 늘려 '세로 줄무늬' → 극좌표(직교→극)로 방사형 → 가운데 흰 원형 그라데이션 → 방사형 흐림(줌 100) → 한계값으로 흑백 선 → 다시 줌 흐림.",
+ "photoshop_original": {
+  "new": {
+   "width": 1000,
+   "height": 1000,
+   "resolution": 72,
+   "background": "black"
+  },
+  "addNoise": {
+   "amount": 400,
+   "distribution": "gaussian",
+   "monochromatic": true
+  },
+  "stretch": "사각 선택으로 가로로 긴 얇은 띠 선택 → Ctrl+T로 위아래를 늘려 화면 가득(띠 높이 ≈ 캔버스의 3~4%, 스크린샷 추정)",
+  "polarCoordinates": "Rectangular to Polar",
+  "gradient": "흰색→투명, Radial, 중앙에 동그랗게(여러 번 덧칠 가능)",
+  "radialBlur_1": {
+   "amount": 100,
+   "method": "zoom",
+   "quality": "good"
+  },
+  "threshold": {
+   "level": 96
+  },
+  "radialBlur_2": {
+   "amount": 100,
+   "method": "zoom",
+   "quality": "good",
+   "repeat": "1~3번 마음에 들 때까지"
+  },
+  "use": "사진 위에 얹고 블렌드 Multiply, 불투명도 67%"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "메인 캔버스(먼저 = 0번 문서)",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 800,
+     "background": "white"
+    },
+    "note": "검증: 흰 바탕 + 제목. 사진 위면 app.open(사진)"
+   },
+   {
+    "do": "검정 새 문서(정사각 — 극좌표는 정사각이 원형)",
+    "cmd": "file.new",
+    "params": {
+     "width": 1000,
+     "height": 1000,
+     "background": "black",
+     "name": "집중선"
+    }
+   },
+   {
+    "do": "노이즈 최대",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 400,
+     "distribution": "gaussian",
+     "monochromatic": true,
+     "seed": 7
+    }
+   },
+   {
+    "do": "가로 띠만 남기기",
+    "cmd": "image.crop",
+    "params": {
+     "x": 0,
+     "y": 480,
+     "width": 1000,
+     "height": 35
+    },
+    "note": "Ctrl+T로 띠를 늘리는 대신 띠만 잘라서"
+   },
+   {
+    "do": "세로로 늘려 줄무늬",
+    "cmd": "image.imageSize",
+    "params": {
+     "width": 1000,
+     "height": 1000
+    }
+   },
+   {
+    "do": "극좌표 → 방사형",
+    "cmd": "filter.distort.polarCoordinates",
+    "params": {
+     "mode": "rectangularToPolar"
+    },
+    "note": "검증 ✅ — 이 단계에선 가운데가 노이즈 범벅이지만 흰 원 + 줌 흐림 + 한계값 뒤 깨끗해짐"
+   },
+   {
+    "do": "가운데 흰 원(흰→투명)",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      500,
+      500
+     ],
+     "to": [
+      500,
+      150
+     ],
+     "style": "radial",
+     "stops": [
+      [
+       0,
+       "#FFFFFF"
+      ],
+      [
+       1,
+       "#FFFFFF"
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "note": "원문은 여러 번 덧칠 — 반경(to)으로 흰 영역 크기 조절"
+   },
+   {
+    "do": "줌 흐림 1",
+    "cmd": "filter.blur.radialBlur",
+    "params": {
+     "amount": 100,
+     "method": "zoom",
+     "quality": "good",
+     "centerX": 0.5,
+     "centerY": 0.5
+    }
+   },
+   {
+    "do": "흑백 선으로",
+    "cmd": "image.adjustments.threshold",
+    "params": {
+     "level": 96
+    },
+    "note": "검증 ✅ 96 그대로"
+   },
+   {
+    "do": "줌 흐림 2(선 끝을 부드럽게, 1~3회)",
+    "cmd": "filter.blur.radialBlur",
+    "params": {
+     "amount": 30,
+     "method": "zoom",
+     "quality": "good"
+    },
+    "note": "검증: 100이면 선이 회색으로 뭉개짐 → 30이 검은 선 + 부드러운 끝"
+   },
+   {
+    "do": "메인 문서로 복사 후 합성",
+    "cmd": "layer.copyToDocument",
+    "params": {
+     "document": 0,
+     "source": 1,
+     "layers": [
+      "<선 레이어 id>"
+     ],
+     "name": "집중선"
+    },
+    "note": "file.closeOthers {document:0} 후 edit.transform {rect:[0,0,1000,1000], scaleX:125, scaleY:125} → bounds 중심이 (600,400)이 되게 dx/dy. 가로 캔버스를 덮으려면 125%"
+   },
+   {
+    "do": "사진 위에 곱하기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "집중선",
+     "blend": "Multiply",
+     "opacity": 1.0
+    },
+    "note": "흰 바탕이면 100%, 사진 위면 원문 0.67"
+   },
+   {
+    "do": "가운데 제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 450,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 900,
+     "size": 150,
+     "color": "#111111"
+    },
+    "note": "layer.layerStyle.stroke {size:10, color:'#FFFFFF', position:'outside'}로 선 위에서도 읽힘"
+   }
+  ]
+ },
+ "pitfalls": [
+  "캔버스가 직사각형이면 극좌표 결과가 타원 — 정사각(1000)으로 만들고 나중에 늘리거나 잘라 씀",
+  "한계값은 '원하는 느낌'에 맞춰 조절(원문 96). 낮추면 흰 영역↑ 선이 가늘고 적음, 올리면 선이 빽빽",
+  "띠 높이(35px)는 스크린샷에서 눈대중 — 띠가 낮을수록 선이 길고 가늘어짐(추정)",
+  "중심을 인물 얼굴에 맞추려면 radialBlur centerX/Y와 그라데이션 from을 같이 옮김",
+  "색 집중선: Multiply 대신 선 레이어에 colorOverlay, 또는 흰 선이면 이미지 반전 후 Screen",
+  "검증: 레시피 그대로 동작(노이즈→띠 크롭→imageSize 늘리기→극좌표→흰 원→줌→한계값). 마지막 줌 흐림은 30 정도로 약하게 — 100이면 선이 회색",
+  "base_canvas는 검증 캔버스(1200x800, 집중선 원본 1000²를 125%) 기준으로 바꿈 — 튜토리얼 원본은 1000x1000"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_manga_speed_lines_burst.jpg",
+  "match": "원본과 같음 — 가운데 흰 공간에서 바깥으로 굵기·길이 제각각인 검은 만화 집중선"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/prev/sunburst.png"
+}

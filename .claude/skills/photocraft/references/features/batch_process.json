@@ -1,0 +1,141 @@
+{
+ "id": "batch_process",
+ "name": "일괄 처리 (폴더 사진 한 번에)",
+ "category": "feature",
+ "looks_like": [
+  "PhotoCraft 데스크톱은 일괄 처리 명령 거부",
+  "대안: 파이썬으로 열기 → 액션 재생 → 저장 (6장 1초)",
+  "저장 경로는 '/'만"
+ ],
+ "use_for": [
+  "블로그 사진 20장 정리",
+  "썸네일 일괄 리사이즈"
+ ],
+ "photoshop_menu": "파일 > 자동화 > 일괄 처리 / 파일 > 스크립트 > 이미지 프로세서",
+ "what_it_does": "기록한 액션을 폴더의 사진 전체에 차례로 적용하고 저장",
+ "source": [
+  {
+   "title": "[포토샵 꿀팁#1] 사진에 워터마크 한번에 자동 삽입하는 법 액션 기능 활용하기 (선팡)",
+   "url": "https://blog.naver.com/dltjsals0323/223879346681"
+  },
+  {
+   "title": "[포토샵] 단순 반복 작업 끝! 액션(Actions) & 일괄 처리(Batch)로 대량 사진 리사이즈·워터마크 (fbdntp)",
+   "url": "https://blog.naver.com/fbdntp/224386180661"
+  },
+  {
+   "title": "포토샵 일괄 저장, 사진 여러 장을 같은 규격으로 바꾸는 법 (이미지 프로세서, yun_edit)",
+   "url": "https://blog.naver.com/yun_edit/224468546006"
+  }
+ ],
+ "options": [
+  {
+   "name": "[일괄 처리] 세트 / 액션",
+   "meaning": "실행할 녹화 액션 선택",
+   "typical_value": "-",
+   "from": "dltjsals0323 IMG17"
+  },
+  {
+   "name": "[일괄 처리] 소스: 폴더 + '동작 \"열기\" 명령 무시'",
+   "meaning": "원본 폴더 지정. 액션에 열기 단계가 기록돼 있으면 매번 같은 파일을 여는 사고 방지",
+   "typical_value": "폴더, 열기 명령 무시 ✔",
+   "from": "fbdntp/224386180661"
+  },
+  {
+   "name": "[일괄 처리] 대상: 폴더 + Override Action 'Save As' Commands",
+   "meaning": "결과 저장 폴더. 체크하면 액션 안의 '다른 이름으로 저장' 대화상자가 매번 뜨지 않고 대상 폴더로 저장(그래서 액션에 저장 단계를 넣어 둔다)",
+   "typical_value": "체크 ✔ (화면 캡처)",
+   "from": "dltjsals0323 IMG18"
+  },
+  {
+   "name": "[일괄 처리] 파일 이름 규칙",
+   "meaning": "원본 덮어쓰기 방지용 이름(파일명 + _resize + 일련번호)",
+   "typical_value": "문서 이름 + '_resize' + 일련번호",
+   "from": "fbdntp/224386180661"
+  },
+  {
+   "name": "[이미지 프로세서] ① 처리할 이미지",
+   "meaning": "열린 이미지 사용 또는 폴더 선택. 모든 하위 폴더 포함, 설정을 적용할 첫 번째 이미지 열기",
+   "typical_value": "폴더 01_original, 하위 폴더 ☐",
+   "from": "yun_edit/224468546006 IMG4"
+  },
+  {
+   "name": "[이미지 프로세서] ② 저장 위치",
+   "meaning": "같은 위치 또는 폴더 선택(폴더 구조 유지). JPEG로 저장하면 그 안에 'JPEG' 하위 폴더가 생김",
+   "typical_value": "폴더 02_export",
+   "from": "yun_edit"
+  },
+  {
+   "name": "[이미지 프로세서] ③ JPEG로 저장 + 품질",
+   "meaning": "품질 0~12",
+   "typical_value": "10에서 시험(화면 기본 5)",
+   "from": "yun_edit IMG4"
+  },
+  {
+   "name": "[이미지 프로세서] 크기 조정하여 맞추기 W/H",
+   "meaning": "가로·세로 상한 안에 비율 유지로 넣음(찌그러뜨리거나 여백 붙이지 않음). 1200×1200이면 가로 사진 1200×805, 세로 805×1200",
+   "typical_value": "W 1200 / H 1200 px",
+   "from": "yun_edit"
+  },
+  {
+   "name": "[이미지 프로세서] 프로필을 sRGB로 변환 + ICC 프로필 포함",
+   "meaning": "웹용 색 일치",
+   "typical_value": "둘 다 ✔",
+   "from": "yun_edit"
+  },
+  {
+   "name": "[이미지 프로세서] ④ 액션 실행 / 저작권 정보",
+   "meaning": "변환과 함께 액션(보정·워터마크)을 돌리거나 메타데이터에 저작권 문구",
+   "typical_value": "보정 계획 없으면 ☐",
+   "from": "yun_edit IMG4"
+  }
+ ],
+ "practice_lessons": [
+  "file.automate.batch는 데스크톱에서 '경로 명령'이라 거부 → 대안: 파이썬에서 사진마다 app.open → actions.play {action} → app.save('폴더/이름.jpg') — 6장 1초",
+  "app.save 경로는 '/'만 허용(역슬래시 거부), 쓰기 폴더 기준 상대 경로",
+  "(11-26) 가로/세로 분기: '가로형'(width 600)·'세로형'(height 600) 액션을 따로 기록 → 빈 액션에 actions.insert {id:'actions.conditional', params:{if:'portrait', then:'세로형', else:'가로형'}}",
+  "⚠ actions.conditional을 기록 중에 실행하면 조건이 아니라 그 순간 결과(actions.play '가로형')만 기록됨 → 조건 단계는 actions.insert로 넣는다",
+  "⚠ 기록한 액션은 앱을 다시 켜도 남음(환경설정) → 같은 이름 record는 'already exists'로 거부, 재실습 전 actions.delete {action}로 지우기",
+  "워터마크 위치는 좌표로 기록하지 말 것(type.create 좌표는 xPercent로 저장됨) → layer.align.rightEdges/bottomEdges {to:'canvas'} + layer.translate {dx:-20, dy:-20}로 크기가 다른 사진에서도 같은 모서리"
+ ],
+ "photocraft": {
+  "commands": [
+   "actions.newSet",
+   "actions.record",
+   "actions.stop",
+   "actions.get",
+   "actions.play",
+   "actions.save",
+   "actions.load",
+   "file.automate.batch",
+   "file.scripts.imageProcessor",
+   "file.automate.fitImage",
+   "image.imageSize",
+   "file.placeEmbedded",
+   "layer.align.horizontalCenters",
+   "layer.align.bottomEdges"
+  ],
+  "unsupported": [
+   "이미지 프로세서 '④ 액션 실행'·'저작권 정보' — file.scripts.imageProcessor 파라미터에 없음(액션이 필요하면 file.automate.batch)",
+   "이미지 프로세서 '설정을 적용할 첫 번째 이미지 열기' — 없음",
+   "액션 기능 키(F2~F12) 지정 — 해당 명령 미확인(actions.setColor는 버튼 색만)",
+   "데스크톱 제어 채널에서 file.automate.*, file.scripts.imageProcessor, file.placeEmbedded(경로) 실행 — 모두 ⛔",
+   "Photoshop .atn 액션 중 PhotoCraft에 없는 단계 — actions.photoshopStep으로 들어오지만 재생 시 실패"
+  ]
+ },
+ "pitfalls": [
+  "액션에 저장 단계가 없거나 Override 'Save As'를 안 켜면 장마다 저장 창이 뜸",
+  "액션에 '열기' 단계가 기록되면 매번 같은 파일을 엶 → '열기 명령 무시'",
+  "결과를 원본 폴더에 같은 이름으로 저장하면 원본 덮어씀 → 결과 폴더 분리 + 이름 규칙",
+  "워터마크가 너무 크면 사진을 가림. 가장자리에 붙지 않게 여백",
+  "'크기 조정하여 맞추기'는 상한 안에 비율 유지 — 정사각형으로 자르는 기능이 아님",
+  "가로 사진 기준으로 '가로 1200'만 기록하면 세로 사진이 1789px처럼 길어짐 → 긴 변 기준(fitImage)",
+  "본 작업 전 2~3장 시험",
+  "PhotoCraft: 데스크톱 채널은 경로 명령(⛔)을 거부하므로 폴더 단위 자동화는 헤드리스 쪽에서. 헤드리스 JPG quality는 1~100, 데스크톱 app.save는 0~12(recipes §11)"
+ ],
+ "from": "_묶음/actions_batch.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/batch_process.jpg",
+  "match": "조건부 액션으로 가로·세로 사진 6장을 긴 변 600 + 오른쪽 아래 워터마크"
+ }
+}

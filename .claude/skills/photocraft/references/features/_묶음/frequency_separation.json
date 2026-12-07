@@ -1,0 +1,326 @@
+{
+ "id": "frequency_separation",
+ "name": "주파수 분리(Frequency Separation) 피부 보정",
+ "area": "리터칭",
+ "photoshop_menu": "필터 > 흐림 효과 > 가우시안 흐림(Low) + 이미지 > 이미지 적용(Apply Image)(High) + 레이어 혼합 모드 선형 라이트(Linear Light)",
+ "what_it_does": "사진을 두 레이어로 쪼갠다: Low(저주파) = 흐린 사본 → 피부 톤·색 얼룩, High(고주파) = 원본 − Low → 모공·결·잔머리 같은 질감만 남은 회색 이미지. High를 선형 라이트로 올리면 원본과 똑같아지고, 이후 Low만 흐리게/문지르면 얼룩만 펴지고 모공은 그대로 남는다(도자기 인형 피부 방지). 질감 쪽 트러블은 High에서 복제 도장(현재 레이어)으로 덮는다.",
+ "when_to_use_blog": [
+  "피부과·에스테틱·뷰티 시술 후기 사진(결은 살리고 붉은 얼룩·잡티만 정돈)",
+  "프로필·증명사진 느낌의 블로그 인물 사진",
+  "패션 룩북의 구겨진 옷 주름, 제품 표면 스크래치·먼지 정리(fbdntp 팁)"
+ ],
+ "source": [
+  {
+   "title": "[포토샵 인물 보정] 모공 결은 살리고 잡티만 싹 지우는 주파수 분리 피부 보정 완벽 가이드 (fbdntp)",
+   "url": "https://blog.naver.com/fbdntp/224380771692"
+  },
+  {
+   "title": "포토샵 피부보정 질감 유지하면서 보정하기 주파수 분리법 (dobby_touch)",
+   "url": "https://blog.naver.com/dobby_touch/224204010779"
+  },
+  {
+   "title": "주파수 분리 보정 (hopesos)",
+   "url": "https://blog.naver.com/hopesos/224197960736"
+  },
+  {
+   "title": "Adobe Community — Image different after frequency separation (16비트: Add·Invert·Scale 2·Offset 0)",
+   "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/image-different-after-frequency-separation-darker-or-lighter/m-p/10974515"
+  },
+  {
+   "title": "Adobe Community — Frequency separation doesn't work (apply image subtract, 16비트)",
+   "url": "https://community.adobe.com/t5/photoshop/frequency-separation-doesn-t-work-apply-image-subtruct/m-p/9884741"
+  }
+ ],
+ "options": [
+  {
+   "name": "레이어 구성",
+   "meaning": "원본을 Ctrl+J로 2번 복제. 아래 = Low(톤/색), 위 = High(질감). High가 반드시 위.",
+   "typical_value": "배경 / Low / High (+ 확인용으로 둘을 그룹으로 묶기)",
+   "from": "3개 튜토리얼 공통"
+  },
+  {
+   "name": "Low: 가우시안 흐림 반경",
+   "meaning": "모공·잔결이 사라지고 큰 명암 덩어리·색만 남는 값. 사진 해상도마다 다름.",
+   "typical_value": "4~8px (fbdntp), 6 정도 (hopesos 영상), dobby_touch 화면 3px로 읽힘(작은 이미지). '디테일 확인이 힘들 정도'",
+   "from": "본문 + dobby_touch 스크린샷"
+  },
+  {
+   "name": "이미지 적용 — 레이어(Source Layer)",
+   "meaning": "High에 적용할 원본 = Low 레이어",
+   "typical_value": "Low (채널 RGB)",
+   "from": "3개 튜토리얼 + dobby_touch 스크린샷"
+  },
+  {
+   "name": "이미지 적용 — 혼합(Blending) [8비트]",
+   "meaning": "High − Low = 질감만",
+   "typical_value": "빼기(Subtract)",
+   "from": "3개 튜토리얼"
+  },
+  {
+   "name": "이미지 적용 — 비율(Scale) [8비트]",
+   "meaning": "차이값을 2로 나눠 회색 범위에 담음",
+   "typical_value": "2",
+   "from": "3개 튜토리얼"
+  },
+  {
+   "name": "이미지 적용 — 오프셋(Offset) [8비트]",
+   "meaning": "차이 0을 중간 회색으로 올림. 128 = 0~255의 중간값",
+   "typical_value": "128",
+   "from": "3개 튜토리얼 (dobby_touch가 이유 설명)"
+  },
+  {
+   "name": "이미지 적용 — 불투명도",
+   "meaning": "",
+   "typical_value": "100",
+   "from": "hopesos"
+  },
+  {
+   "name": "이미지 적용 [16비트 이미지]",
+   "meaning": "16비트에선 빼기+128을 쓰면 회색/검정으로 망가짐 → 더하기에 반전을 켜서 같은 계산을 함",
+   "typical_value": "혼합 더하기(Add) · 반전(Invert) 체크 · 비율 2 · 오프셋 0 (레이어 Low)",
+   "from": "Adobe Community 스레드(공식 문서 아님)"
+  },
+  {
+   "name": "High 레이어 혼합 모드",
+   "meaning": "회색 128을 '변화 없음'으로 보고 질감을 Low에 다시 더함 → 원본과 동일",
+   "typical_value": "선형 라이트(Linear Light)",
+   "from": "3개 튜토리얼"
+  },
+  {
+   "name": "Low 보정 — 영역 흐림",
+   "meaning": "비슷한 피부톤끼리 올가미로 잡고(페더) 가우시안 흐림 추가. 전체를 한 번에 잡지 않음",
+   "typical_value": "페더 20~30px (fbdntp), 흐림은 처음보다 조금 높게(hopesos), Ctrl+Alt+F / Ctrl+Shift+T로 반복",
+   "from": "fbdntp·hopesos·dobby_touch"
+  },
+  {
+   "name": "Low 보정 — 혼합 브러시(Mixer Brush)",
+   "meaning": "물감 펴 바르듯 톤 얼룩을 섞음. 밝은 곳 → 어두운 곳 방향으로",
+   "typical_value": "fbdntp: 습도 20~30 · 로드 30 · 혼합 30 · 흐름 30 (브러시 청소 켬) / hopesos: Wet 10 · Load 75 · Mix 90 · Flow 100 (Clean Brush) — 자료마다 다름",
+   "from": "fbdntp·hopesos 본문"
+  },
+  {
+   "name": "High 보정 — 복제 도장",
+   "meaning": "샘플 '현재 레이어'로 질감만 복사 → 색 번짐 없음",
+   "typical_value": "불투명도 50~70%, 샘플 = 현재 레이어(Current Layer)",
+   "from": "fbdntp"
+  },
+  {
+   "name": "사전 작업",
+   "meaning": "큰 여드름·점·잔머리는 분리 전에 스팟 복구(내용 인식)·패치로 먼저 지우고 병합",
+   "typical_value": "",
+   "from": "fbdntp·hopesos"
+  }
+ ],
+ "steps_photoshop": [
+  "1. (사전) 큰 잡티를 스팟 복구 브러시(내용 인식)·패치로 지운 뒤 병합(Ctrl+E).",
+  "2. Ctrl+J 두 번 → 아래 'Low', 위 'High'.",
+  "3. High 눈 끄기 → Low 선택 → 가우시안 흐림(모공이 사라지는 값, 보통 4~8px).",
+  "4. High 눈 켜고 선택 → 이미지 > 이미지 적용: 레이어 Low, 채널 RGB, 혼합 빼기, 불투명도 100, 비율 2, 오프셋 128 (16비트면 더하기 + 반전 + 비율 2 + 오프셋 0).",
+  "5. High 혼합 모드를 선형 라이트로 → 원본과 똑같아 보이면 정상. 둘을 그룹으로 묶어 전/후 확인.",
+  "6. Low: 비슷한 톤 영역을 올가미(페더 20~30)로 잡고 가우시안 흐림 추가(반복 단축키), 또는 혼합 브러시로 문지르기.",
+  "7. High: 복제 도장(샘플 현재 레이어, 불투명도 50~70%)으로 튀어나온 여드름·패인 흉터의 질감만 덮기."
+ ],
+ "photocraft": {
+  "commands": [
+   "paint.spotHealing",
+   "layer.duplicate",
+   "layer.setProps",
+   "filter.blur.gaussianBlur",
+   "image.applyImage",
+   "layer.groupLayers",
+   "select.lasso",
+   "paint.mixerBrush",
+   "paint.cloneStamp",
+   "image.mode.bits16"
+  ],
+  "steps": [
+   {
+    "do": "인물 사진 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "피부_샘플.png"
+    },
+    "note": "반환 = 배경 id"
+   },
+   {
+    "do": "Low 만들기",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "name": "Low"
+    },
+    "note": "사본이 위에 생기고 활성화됨"
+   },
+   {
+    "do": "High 만들기",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "name": "High"
+    },
+    "note": "High가 Low보다 위인지 확인 — 아니면 Low를 복제해 High로"
+   },
+   {
+    "do": "High 잠시 숨김",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<High id>",
+     "visible": false
+    },
+    "note": ""
+   },
+   {
+    "do": "Low 흐림",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 6
+    },
+    "note": "app.select(Low) 먼저. 4~8px(1000~1500px 인물 기준 추정) — 모공이 사라지는지 화면 캡처로 확인"
+   },
+   {
+    "do": "High 보이기·선택",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<High id>",
+     "visible": true
+    },
+    "note": "app.select(High)"
+   },
+   {
+    "do": "High = 원본 − Low (8비트)",
+    "cmd": "image.applyImage",
+    "params": {
+     "source": {
+      "layer": "Low",
+      "channel": "composite"
+     },
+     "blending": "subtract",
+     "opacity": 100,
+     "scale": 2,
+     "offset": 128
+    },
+    "note": "결과가 회색 엠보스 이미지면 정상"
+   },
+   {
+    "do": "(16비트 문서일 때) High = 원본 − Low",
+    "cmd": "image.applyImage",
+    "params": {
+     "source": {
+      "layer": "Low",
+      "channel": "composite",
+      "invert": true
+     },
+     "blending": "add",
+     "opacity": 100,
+     "scale": 2,
+     "offset": 0
+    },
+    "note": "8비트 값과 둘 중 하나만. 문서 비트 수는 문서 정보로 확인"
+   },
+   {
+    "do": "질감 다시 합치기",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<High id>",
+     "blend": "linearLight"
+    },
+    "note": "원본과 픽셀 차이가 거의 없어야 정상"
+   },
+   {
+    "do": "(선택) 확인용 그룹",
+    "cmd": "layer.groupLayers",
+    "params": {
+     "name": "주파수분리"
+    },
+    "note": "Low·High를 선택한 상태에서"
+   },
+   {
+    "do": "Low: 볼 영역 잡기",
+    "cmd": "select.lasso",
+    "params": {
+     "points": [
+      [
+       "<볼 윤곽 좌표들>"
+      ]
+     ],
+     "feather": 25
+    },
+    "note": "비슷한 톤끼리(이마/볼/턱 따로). 페더 20~30 (fbdntp)"
+   },
+   {
+    "do": "Low: 영역 흐림 추가",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 12
+    },
+    "note": "app.select(Low). 처음보다 높게 — 값은 튜토리얼에 없음(눈으로)"
+   },
+   {
+    "do": "Low: 혼합 브러시로 톤 펴기(대안)",
+    "cmd": "paint.mixerBrush",
+    "params": {
+     "points": [
+      [
+       "<밝은 곳→어두운 곳>"
+      ]
+     ],
+     "wet": 25,
+     "load": 30,
+     "mix": 30,
+     "flow": 30,
+     "cleanAfterStroke": true
+    },
+    "note": "fbdntp 값. hopesos 값(10/75/90/100)은 더 셈"
+   },
+   {
+    "do": "High: 튀어나온 트러블 질감 덮기",
+    "cmd": "paint.cloneStamp",
+    "params": {
+     "points": [
+      [
+       "<트러블 위치>"
+      ]
+     ],
+     "opacity": 60,
+     "source": [
+      "<깨끗한 모공 x>",
+      "<y>"
+     ]
+    },
+    "note": "app.select(High). '현재 레이어 샘플' 옵션 이름은 파라미터 목록에서 잘림 → pcraft.py find paint.cloneStamp로 확인"
+   }
+  ],
+  "unsupported": [
+   "image.mode.bits16(8→16비트 전환) — 데스크톱 제어 채널이 image.mode.* 를 거부(protocol-notes). 16비트 공식은 처음부터 16비트로 연 파일이거나 헤드리스/CLI에서만",
+   "이미지 적용의 실시간 미리보기 — 값은 한 번에 넣고 결과를 화면 캡처로 확인",
+   "액션 녹화(F키 한 번으로 분리 세팅) — 대신 위 단계를 스크립트 함수로 묶으면 됨"
+  ]
+ },
+ "exercise": {
+  "task": "잡티·붉은 얼룩이 있는 인물 사진을 주파수 분리로 보정한다. 왼쪽 얼굴 절반만 Low 영역 흐림을 적용해 오른쪽(원본)과 비교하고, 확대해 모공이 남아 있는지 확인. 결과 이미지 아래에 작은 글자 'NaverBlog' 워터마크.",
+  "material": "Gemini prompt: \"A photorealistic studio headshot of a fictional East Asian woman in her late 20s, facing the camera with a neutral soft smile, plain light beige background, soft even beauty lighting, sharp focus on the face showing natural skin texture with visible pores, mild uneven redness on the cheeks, a few small acne spots and freckles on the cheeks and forehead, no makeup, hair tied back, navy crew-neck top, 4:5 aspect ratio, high resolution, not retouched\"",
+  "success_check": "① High 레이어만 보면 50% 회색 바탕에 모공·윤곽선만 보인다. ② Low·High 합친 직후 원본과 구분 불가. ③ 보정 후 볼의 붉은 얼룩은 고르게, 100% 확대 시 모공 결은 그대로(뭉개졌으면 High를 건드린 것). ④ 눈·눈썹·입술 경계가 흐려지지 않았다(영역을 피부만 잡았는지)."
+ },
+ "pitfalls": [
+  "High가 Low보다 아래면 선형 라이트가 엉뚱하게 합쳐짐 — 순서 확인",
+  "8비트 값(빼기·128)을 16비트 문서에 쓰면 회색/검게 망가짐 → 더하기 + 반전 + 오프셋 0",
+  "Low 흐림 반경이 너무 작으면 질감이 Low에 남아 나중에 흐릴 때 모공이 같이 뭉개지고, 너무 크면 High에 색 얼룩까지 넘어감",
+  "Low 영역 흐림을 얼굴 전체 한 번에 걸면 이마·볼·그림자 톤이 섞여 탁해짐 — 비슷한 톤끼리 나눠서",
+  "눈·코 경계에 걸치면 윤곽이 번짐 — 올가미에서 빼기",
+  "혼합 브러시 값은 자료마다 크게 다름(30/30/30/30 vs 10/75/90/100) — 낮게 시작",
+  "포토샵 줌 66.7% 미만 미리보기는 8비트로 합성돼 16비트 결과가 달라 보일 수 있음(Adobe Community) — 100%로 판단"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/78_주파수분리.jpg",
+  "match": "동작 — 8비트 이미지 적용(빼기·2·128)+선형 라이트로 재합성 차이 평균 1.5/255, 왼볼 Low만 흐림 14 → 모공 유지·붉은 얼룩 완화"
+ },
+ "practice_lessons": [
+  "레이어: 배경 → Low(사본) → High(Low의 사본, 맨 위). layer.duplicate는 {'layer':id} 반환",
+  "Low: filter.blur.gaussianBlur 6 (928px 인물 기준) — 색·톤만 남김",
+  "High: image.applyImage {source:{layer:'Low', channel:'composite'}, blending:'subtract', scale:2, offset:128} → 회색 엠보스(질감만). 그다음 High 블렌드 LinearLight",
+  "검증: 재합성 결과와 원본의 평균 차이 1.5/255 → 사실상 동일해야 정상(값이 크면 Low/High 순서나 8/16비트 값이 틀림)",
+  "보정은 Low에서: 볼 올가미(feather 25) → 흐림 14 → 붉은 얼룩이 고르게, High의 모공은 그대로 → '피부 결 살린 보정'",
+  "트러블 질감은 High에서 복제 도장(현재 레이어 샘플)으로 — 색은 건드리지 않고 질감만 바뀜"
+ ]
+}

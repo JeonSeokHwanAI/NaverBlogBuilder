@@ -1,0 +1,242 @@
+{
+ "id": "type_on_path_warp_text",
+ "name": "패스 위 문자(원형 배지 둘레 글자) · 문자 뒤틀기(아치·부채꼴 등)",
+ "area": "문자",
+ "photoshop_menu": [
+  "패스 위 문자: 펜 도구/원형 도구를 '패스' 모드로 → 문자 도구(T)를 패스 위에 가져가 커서가 물결 모양으로 바뀌면 클릭 → 입력",
+  "글자 위치·뒤집기: 패스 선택 도구(A)로 글자 시작점을 패스를 따라 드래그, 패스 반대편으로 끌면 안쪽/바깥쪽 뒤집힘",
+  "문자 뒤틀기: 문자 레이어 선택 → 옵션 막대 '뒤틀어진 텍스트 만들기' 버튼 또는 문자 > 텍스트 뒤틀기 (Type > Warp Text)"
+ ],
+ "what_it_does": "패스 위 문자는 글자를 곡선·원·도형 외곽선을 따라 흐르게 한다(글자는 계속 편집 가능, 문자 레이어를 선택하고 있을 때만 패스가 보임). 문자 뒤틀기는 글자 레이어 전체를 미리 정해진 15가지 스타일(부채꼴·아치·깃발 등)로 휘게 하며 '구부리기·가로 왜곡·세로 왜곡' %로 세기를 조절한다. 원형 배지 둘레 글자 = 패스 위 문자, 아치형 제목 한 줄 = 문자 뒤틀기.",
+ "when_to_use_blog": [
+  "원형 스탬프·인증 배지 둘레에 'NaverBlog · REVIEW · 2026' 같은 글자 두르기",
+  "썸네일 제목을 무지개처럼 아치형으로 휘게(부채꼴/아치)",
+  "말풍선·물결선을 따라 흐르는 손글씨 문구",
+  "깃발·파형 스타일로 들뜬 느낌의 이벤트 문구"
+ ],
+ "source": [
+  {
+   "title": "포토샵 기초 강좌 53 < 그려준 패스위에 자유롭게 폰트,글쓰기 > (펜 물결·원형 도형 위 글쓰기)",
+   "url": "https://blog.naver.com/designgoood/90092574759"
+  },
+  {
+   "title": "포토샵 글자 왜곡 자유자재로! Warp Text 설정값 완벽 가이드 (텍스트 뒤틀기 대화상자 + 15개 스타일 결과)",
+   "url": "https://blog.naver.com/dreamdestar2/223446301607"
+  },
+  {
+   "title": "Adobe Community — Typing in a circle / text flip (위·아래 글자를 다른 패스로, 드래그로 뒤집기, 기준선 이동)",
+   "url": "https://community.adobe.com/t5/photoshop-ecosystem-discussions/typing-in-a-circle/m-p/9466920"
+  },
+  {
+   "title": "Adobe Help — Warp and unwarp text",
+   "url": "https://helpx.adobe.com/lv/photoshop/desktop/text-typography/text-on-paths-shapes/warp-and-unwarp-text.html"
+  }
+ ],
+ "options": [
+  {
+   "name": "도구 모드 '패스'(칠 없는 모드)",
+   "meaning": "원형/펜 도구가 칠 레이어가 아닌 패스만 만들게 함",
+   "typical_value": "패스",
+   "from": "designgoood 본문(컬러가 채워지지 않는 펜툴모드)"
+  },
+  {
+   "name": "패스 위 클릭 위치(시작점)",
+   "meaning": "클릭한 지점부터 글자가 패스 진행 방향(원은 시계 방향)으로 흐름",
+   "typical_value": "원 위쪽 왼편 — 글자 길이의 절반만큼 12시 왼쪽에서 시작하면 12시 중앙 정렬",
+   "from": "designgoood 본문(시작을 원하는 패스 위 클릭). 중앙 정렬 계산은 일반 원리(튜토리얼 수치 없음)"
+  },
+  {
+   "name": "뒤집기(Flip, 패스 선택 도구로 반대편 드래그)",
+   "meaning": "글자를 패스 반대쪽·반대 방향으로. 원 아래쪽 글자를 바로 읽히게 할 때",
+   "typical_value": "아래쪽 글자만 뒤집기 + 기준선 이동으로 원 둘레에 맞춤",
+   "from": "Adobe Community"
+  },
+  {
+   "name": "기준선 이동 (Baseline Shift, 문자 패널)",
+   "meaning": "패스에서 글자를 위/아래로 띄움. 뒤집힌 아래 글자를 위 글자와 같은 원 둘레에 맞출 때",
+   "typical_value": "미확인(글자 크기에 따라 몇 pt) — 실습으로 확정",
+   "from": "Adobe Community"
+  },
+  {
+   "name": "자간 (Tracking)",
+   "meaning": "원 둘레 글자 간격. 원을 꽉 채울 때 조절",
+   "typical_value": "미확인 — 튜토리얼은 '폰트 컬러·자간·자평·크기 모두 변경 가능'만 언급",
+   "from": "designgoood 본문"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 스타일",
+   "meaning": "부채꼴(Arc) · 아래 부채꼴(Arc Lower) · 위 부채꼴(Arc Upper) · 아치(Arch) · 돌출(Bulge) · 아래가 넓은 조개(Shell Lower) · 위가 넓은 조개(Shell Upper) · 깃발(Flag) · 파형(Wave) · 물고기(Fish) · 상승(Rise) · 어안(Fisheye) · 부풀리기(Inflate) · 양쪽 누르기(Squeeze) · 비틀기(Twist) — 15개",
+   "typical_value": "아치형 제목 = 부채꼴(글자 높이 유지하며 휨) 또는 아치(아래쪽도 함께 휨)",
+   "from": "dreamdestar2 스타일별 결과 이미지"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 가로 / 세로",
+   "meaning": "휘는 축 방향",
+   "typical_value": "가로",
+   "from": "dreamdestar2 대화상자 스크린샷"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 구부리기 (Bend)",
+   "meaning": "휘는 정도 -100~+100%. +는 위로 볼록, -는 아래로 볼록",
+   "typical_value": "+50% (대화상자 기본·튜토리얼 예시)",
+   "from": "dreamdestar2 대화상자 스크린샷"
+  },
+  {
+   "name": "텍스트 뒤틀기 > 가로 왜곡 / 세로 왜곡 (Horizontal/Vertical Distortion)",
+   "meaning": "원근처럼 한쪽을 크게/작게(-100~+100%)",
+   "typical_value": "0% / 0%",
+   "from": "dreamdestar2 대화상자 스크린샷"
+  }
+ ],
+ "steps_photoshop": [
+  "[원형 배지 둘레 글자] 원형 도구(U)를 '패스' 모드로 → Shift 드래그로 정원 패스",
+  "문자 도구(T)를 패스 위에 가져가 커서가 물결 표시로 바뀌면 시작점 클릭 → 'NaverBlog · REVIEW ·' 입력",
+  "패스 선택 도구로 시작점을 드래그해 12시 중앙에 오게 위치 조정, 자간으로 간격 조절",
+  "아래쪽 글자는 원 패스를 하나 더(또는 문자 레이어 복제) → 패스 선택 도구로 원 안쪽으로 끌어 뒤집기 → 기준선 이동으로 위 글자와 같은 둘레에 맞춤",
+  "문자 레이어 선택 해제 시 패스가 사라지는지 확인(패스는 화면 표시용)",
+  "[아치형 제목] 문자 입력 → 옵션 막대 '뒤틀어진 텍스트 만들기' → 스타일 부채꼴, 가로, 구부리기 +50%, 가로/세로 왜곡 0 → 확인",
+  "뒤틀린 문자도 계속 글자 수정 가능(문자 레이어 유지)"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "path.set",
+   "type.create",
+   "type.attachToPath",
+   "type.setPathPlacement",
+   "type.setStyle",
+   "type.warpText",
+   "type.createWorkPath",
+   "type.convertToShape"
+  ],
+  "steps": [
+   {
+    "do": "배지 원판(도형)과 글자용 원 패스(도형 레이어, 칠 없음) 만들기",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      300,
+      300,
+      400,
+      400
+     ],
+     "fill": null,
+     "stroke": null,
+     "name": "글자원"
+    },
+    "note": "type.attachToPath의 shape는 도형 레이어 id. 생략하면 작업 패스(path.set으로 만든 원)를 씀"
+   },
+   {
+    "do": "글자 만들기",
+    "cmd": "type.create",
+    "params": {
+     "x": 0,
+     "y": 0,
+     "text": "NaverBlog · REVIEW ·",
+     "font": "Pretendard",
+     "size": 40,
+     "color": "#1E2A4A"
+    },
+    "note": "위치는 패스에 붙이면 무시됨"
+   },
+   {
+    "do": "글자를 원 패스에 붙이기",
+    "cmd": "type.attachToPath",
+    "params": {
+     "layer": "<글자 id>",
+     "shape": "<글자원 id>",
+     "subpath": 0,
+     "at": [
+      500,
+      300
+     ]
+    },
+    "note": "at = Photoshop 문자 도구로 패스 위를 클릭한 지점(12시). start(px, 패스 길이 위치)로 대신 가능"
+   },
+   {
+    "do": "시작/끝 위치 조정 — 12시 중앙 정렬",
+    "cmd": "type.setPathPlacement",
+    "params": {
+     "layer": "<글자 id>",
+     "start": 0,
+     "end": null
+    },
+    "note": "start = 원 둘레(πd) 위치 px. 글자 폭 절반만큼 당겨 중앙 정렬. 값은 실습으로 확정"
+   },
+   {
+    "do": "아래쪽 글자: 다른 문자 레이어를 붙인 뒤 뒤집기",
+    "cmd": "type.attachToPath",
+    "params": {
+     "layer": "<아래 글자 id>",
+     "shape": "<아래용 원 id>",
+     "at": [
+      500,
+      700
+     ],
+     "flip": true
+    },
+    "note": "flip = Photoshop에서 패스 반대편으로 드래그. 이미 붙은 글자는 type.setPathPlacement {flip:true}"
+   },
+   {
+    "do": "뒤집힌 글자를 같은 둘레에 맞추기·자간",
+    "cmd": "type.setStyle",
+    "params": {
+     "layer": "<아래 글자 id>",
+     "baselineShift": -10,
+     "tracking": 100
+    },
+    "note": "-10·100은 출발값(튜토리얼 수치 없음) — 실습 후 기록. 또는 아래용 원 지름을 글자 높이만큼 다르게 만들어 해결"
+   },
+   {
+    "do": "아치형 제목",
+    "cmd": "type.warpText",
+    "params": {
+     "layer": "<제목 id>",
+     "style": "arc",
+     "orientation": "horizontal",
+     "bend": 50,
+     "horizontalDistortion": 0,
+     "verticalDistortion": 0
+    },
+    "note": "style 영문 키: arc(부채꼴) arcLower arcUpper arch(아치) bulge shellLower shellUpper flag wave fish rise fisheye inflate squeeze twist"
+   }
+  ],
+  "unsupported": [
+   "문자 도구 커서로 패스를 클릭하는 동작은 없음 — attachToPath의 at/start 좌표로 대신",
+   "패스 선택 도구로 글자를 드래그하는 대화형 조작은 없음 — setPathPlacement start/end/flip 수치로",
+   "Photoshop 자체에도 Illustrator식 '패스 위 문자 옵션(정렬 기준 Ascender 등)'은 없음(Adobe Community) — PhotoCraft도 해당 파라미터 없음"
+  ]
+ },
+ "exercise": {
+  "task": "① 600×600 캔버스에 지름 400 원형 배지(진한 남색 #1E2A4A 원판 + 흰 2px 테두리)를 만들고, 둘레 위쪽에 'NaverBlog' (흰색, 굵게)를 12시 중앙에, 아래쪽에 'REVIEW 2026'을 뒤집어 바로 읽히게 두른다. 가운데에 별 아이콘. ② 별도 1200×630 캔버스에 'NaverBlog' 제목을 부채꼴 +50 / 아치 +50 / 깃발 +50 세 가지로 뒤틀어 나란히 비교.",
+  "material": "소재 불필요(도형·글자만)",
+  "success_check": [
+   "위 글자가 12시를 중심으로 좌우 대칭(ui.screenshot에서 첫·마지막 글자 높이가 같음)",
+   "아래 글자가 거꾸로가 아니라 왼쪽→오른쪽으로 바로 읽힘, 위 글자와 원판 가장자리까지 거리가 같음",
+   "글자 레이어가 여전히 문자 레이어(type.setStyle로 글자 수정 가능)",
+   "부채꼴은 글자 높이 유지·위로 볼록, 아치는 아래 기준선도 휘는 차이가 보임"
+  ]
+ },
+ "pitfalls": [
+  "원형 도구를 '모양' 모드로 그리면 칠 레이어가 생김 — 글자용 원은 칠·획 없음(designgoood: 칠 없는 모드)",
+  "원 패스의 시작점·방향 때문에 글자가 엉뚱한 곳에서 시작 — at 좌표로 12시를 지정",
+  "아래 글자를 같은 원에 붙이면 거꾸로 뒤집혀 읽힘 — flip + 기준선 이동 또는 별도 원",
+  "문자 레이어를 선택하지 않으면 패스가 안 보임 — 정상(designgoood)",
+  "Adobe 도움말 기억: 가짜 굵게(Faux Bold) 서식이 있거나 윤곽 데이터 없는 비트맵 글꼴은 뒤틀 수 없음 — 웹 확인 못함(helpx 403). PhotoCraft에서는 weight로 굵기 지정",
+  "뒤틀기는 레이어 단위 — 글자 일부만 휘게 할 수 없음"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/74_패스위문자_문자뒤틀기.jpg",
+  "match": "동작 — 원형 배지 둘레 위·아래 글자(아래는 flip으로 바로 읽힘), 가운데 정렬, 문자 뒤틀기 arc·arch·flag·bulge"
+ },
+ "practice_lessons": [
+  "패스 위 문자 순서: 칠·획 없는 원 도형(shape.create ellipse fill:null) → 직선 글자 type.create → type.attachToPath {layer, shape:원 id, at:[x,y]}",
+  "at은 글자의 '시작점'이지 가운데가 아님 → 같은 글자를 직선으로 만들어 type.info bounds 폭 w를 재고, type.setPathPlacement {start: 시작값 − w/2}로 가운데 정렬 (12시는 start 0 → 둘레 2πr − w/2)",
+  "아래쪽 글자: 같은 원에 붙이면 거꾸로 읽힘 → 반지름을 글자 높이만큼(+34px) 키운 원을 따로 만들고 attachToPath {at: 6시, flip:true} → 바로 읽히고 원판 둘레에 딱 맞음",
+  "글자용 원 도형은 붙인 뒤 숨겨도(visible false) 글자는 그대로",
+  "문자 뒤틀기: type.warpText {style, bend} — arc 50은 크게 휨, arch 30은 완만, flag는 물결, bulge는 가운데가 커짐. 글자는 계속 편집 가능(텍스트 레이어 유지)",
+  "뒤틀기 arc는 위로 솟아 옆 요소와 겹칠 수 있음 → 휜 뒤 bounds로 다시 배치"
+ ]
+}

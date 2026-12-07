@@ -1,0 +1,112 @@
+{
+ "id": "healing_brush",
+ "name": "복구 브러시 (샘플 찍고 얼룩 지우기)",
+ "category": "feature",
+ "looks_like": [
+  "Alt+클릭으로 깨끗한 곳 샘플 → 얼룩 위를 칠함",
+  "아스팔트·피부처럼 질감 있는 곳의 얼룩에 좋음",
+  "밝은 물체(흰 별)는 유령처럼 남음 → 내용 인식 채우기로"
+ ],
+ "use_for": [
+  "바닥 얼룩",
+  "피부 붉은 자국",
+  "벽 얼룩"
+ ],
+ "photoshop_menu": "도구 모음 반창고 아이콘(J) > 복구 브러시 (Alt+클릭으로 샘플)",
+ "what_it_does": "찍어 둔 샘플의 '질감'을 가져오고 색·밝기는 그 자리에 맞춰 섞음",
+ "source": [
+  {
+   "title": "포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224341678040"
+  },
+  {
+   "title": "포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224418534239"
+  },
+  {
+   "title": "포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224399656247"
+  },
+  {
+   "title": "포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224395905217"
+  },
+  {
+   "title": "포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)",
+   "url": "https://blog.naver.com/mueon_on/224486624287"
+  },
+  {
+   "title": "[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)",
+   "url": "https://blog.naver.com/ssyong201/221618089472"
+  },
+  {
+   "title": "Adobe: Content-Aware Patch / Move (Structure 1~7, Color)",
+   "url": "https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html"
+  },
+  {
+   "title": "Expert Photography: Content-Aware Fill / Patch Color 0~10",
+   "url": "https://expertphotography.com/content-aware-fill-photoshop"
+  }
+ ],
+ "options": [
+  {
+   "name": "[복구 브러시] 샘플 지정",
+   "meaning": "Alt(Mac Option)+클릭으로 가져올 깨끗한 곳을 먼저 찍고 흠을 칠한다. 경계선이 있으면 '같은 라인'의 깨끗한 곳을 찍는다",
+   "typical_value": "보정 부위와 가깝고 질감·밝기가 비슷한 곳",
+   "from": "eum_ja/224418534239"
+  },
+  {
+   "name": "[복구 브러시·복제 도장] 샘플(Sample)",
+   "meaning": "현재 레이어 / 현재 및 이하 / 모든 레이어. 새 빈 레이어 위에서 '현재 및 이하'로 칠하면 원본은 그대로 두고 보정만 따로 남는다",
+   "typical_value": "현재 및 이하 (새 빈 레이어 위)",
+   "from": "eum_ja/224418534239 IMG5 옵션 막대 '샘플: 현재 및 이하'"
+  }
+ ],
+ "practice_lessons": [
+  "레이어 구성: 원본 / 원본 복제(채우기·패치 — 픽셀 필요) / 빈 레이어(스팟·힐링·도장 — sampleAllLayers·currentAndBelow). 실패한 부분은 select.rect + edit.clear {layer}로 그 레이어만 지우고 다시 → 원본 손대지 않고 반복 가능",
+  "도로 기름 얼룩: paint.healingBrush {offset:[-260,0], points, size:36, sampleLayer:'currentAndBelow'} → 질감 유지하며 얼룩만 옅어짐",
+  "힐링 브러시는 주변 밝기에 맞춰 섞기만 함 → 어두운 바탕 위 밝은 물체(제미나이 별)는 밝은 모양이 유령처럼 남음 → 내용 인식 채우기로",
+  "(11-26 재실습) 힐링 브러시(aligned)는 샘플 자리에 있는 물건까지 그대로 옮겨 옴 — offset -260 자리의 꽁초·파란 물체가 얼룩 위에 복제됨 → 샘플 자리를 먼저 스팟 복구로 정리(아래 레이어)한 뒤 sampleLayer 'currentAndBelow'로 힐링",
+  "얼룩 전체를 8px 간격 가로 획(size 30)으로 덮으면 얼룩이 한 번에 사라지고 아스팔트 결은 유지"
+ ],
+ "photocraft": {
+  "commands": [
+   "paint.spotHealing",
+   "paint.healingBrush",
+   "paint.cloneStamp",
+   "paint.patch",
+   "paint.contentAwareMove",
+   "paint.remove",
+   "edit.fill",
+   "edit.contentAwareFill",
+   "select.lasso",
+   "select.rect",
+   "select.inverse",
+   "select.deselect",
+   "layer.new.layer"
+  ],
+  "unsupported": [
+   "복구 브러시 '소스: 패턴'(샘플 대신 패턴으로 복구) — paint.healingBrush에 pattern 파라미터 없음",
+   "복구 브러시 '확산(Diffusion)' 슬라이더 — 파라미터 없음",
+   "패치 '일반 모드 확산(Diffusion)'·'투명(Transparent)' — paint.patch에 없음 (structure/color는 내용 인식 모드만)",
+   "복제 도장 '조정 레이어 무시' 버튼·복제 원본 패널(회전·크기 조절된 샘플) — 파라미터 없음",
+   "스팟 복구 '확산' — 파라미터 없음(브러시 size/hardness로 대신)"
+  ]
+ },
+ "pitfalls": [
+  "브러시가 잡티보다 너무 크면 주변 질감까지 뭉개진다 — 살짝만 크게",
+  "넓게 한 번에 문지르지 말고 작게 나눠서. 원단 결·주름이 있으면 특히",
+  "같은 샘플 위치만 쓰면 무늬 반복 → 복사 흔적. 샘플을 계속 옮긴다",
+  "경계선(옷 밑단, 벽-바닥 경계) 근처는 아무 곳이나 샘플하면 선이 끊기거나 색이 섞인다 → 같은 라인을 샘플",
+  "패치·내용 인식은 배경이 복잡하거나 지울 대상이 넓으면 엉뚱한 물체를 가져온다 → 샘플링 영역에서 빼거나 복제 도장으로 마무리",
+  "PhotoCraft: patch/contentAwareFill/contentAwareMove/remove는 백그라운드 작업 — 기본 대기, 오래 걸리면 wait:false + jobs.list",
+  "PhotoCraft: 빈 레이어에 작업하려면 healing/clone은 sampleLayer, spotHealing은 sampleAllLayers를 꼭 켠다(안 켜면 빈 레이어에서 아무것도 안 가져옴)",
+  "PhotoCraft 좌표는 눈대중이 10~15px 틀림(recipes §10) → PIL로 50px 격자를 그려 Read로 확인 후 points 지정"
+ ],
+ "from": "_묶음/retouch_healing_clone.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/healing_brush.jpg",
+  "match": "연석 아래 기름 얼룩 제거(질감 유지) — 샘플 자리 먼저 정리"
+ }
+}

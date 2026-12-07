@@ -1,0 +1,11 @@
+{
+  "name": "simple-opener",
+  "displayName": "NBB Simple Browser Opener",
+  "description": "vscode://nbb.simple-opener/open?url=http://127.0.0.1:PORT/... 링크로 VS Code Simple Browser를 연다 (로컬 주소만).",
+  "version": "0.0.1",
+  "publisher": "nbb",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onUri"],
+  "contributes": {}
+}

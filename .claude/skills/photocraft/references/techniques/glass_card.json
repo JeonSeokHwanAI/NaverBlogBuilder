@@ -1,0 +1,270 @@
+{
+ "id": "glass_card",
+ "name": "글래스모피즘 유리 카드 (뒤가 흐리게 비치는 반투명 판 + 글자)",
+ "category": "light",
+ "looks_like": [
+  "둥근 모서리 사각 카드 안쪽만 뒤 배경이 뿌옇게 흐려져 비침(바깥은 선명)",
+  "카드 테두리에 얇은 흰 선, 한쪽 모서리(왼쪽 위)에서 밝고 반대쪽으로 사라지는 그라데이션 테두리",
+  "카드 면이 아주 살짝 하얗게 뜸(흰 색 덮기 3% 수준)",
+  "카드 아래 은은하고 넓게 퍼진 배경색 계열 그림자",
+  "뒤에 진한 그라데이션·원형 블롭이 있어야 유리감이 살고, 그 위에 흰 글자"
+ ],
+ "use_for": [
+  "사진 위 제목 카드(가독성)",
+  "iOS 느낌 세련된 정보 카드",
+  "카드뉴스 표지",
+  "가격·요약 박스"
+ ],
+ "source": [
+  {
+   "title": "그래픽 디자인 트렌드 : 아이폰 디자인과 UI를 바꾼 글래스모피즘, 리퀴드 글래스 (어도비 코리아)",
+   "url": "https://blog.naver.com/adobe_kr/223903127536"
+  },
+  {
+   "title": "포토샵 글래스모피즘! 유리 효과 카드 만들기 (지구인/씨에이치소프트)",
+   "url": "https://blog.naver.com/chsoft2022/223103625039"
+  },
+  {
+   "title": "포토샵 글래스모피즘 만드는 방법과 PSD 파일 공유 (jjdiary)",
+   "url": "https://blog.naver.com/yunaspin33/223064913518"
+  }
+ ],
+ "base_canvas": [
+  1080,
+  1080
+ ],
+ "key_idea": "배경 복제 → 가우시안 흐림 30px → 카드 도형 위로 올려 클리핑 마스크(카드 안만 흐림) → 카드에 흰 그라데이션 획(안쪽 3px 50%) + 배경색 그림자(곱하기 50%, 크기 50).",
+ "photoshop_original": {
+  "adobe_kr": {
+   "shape": "사각형 도구로 카드",
+   "bg_copy": "배경 Ctrl+J → 스마트 오브젝트로 변환 → 카드 위로",
+   "gaussianBlur": {
+    "radius": 30
+   },
+   "clip": "흐린 배경 복사본 → 클리핑 마스크 만들기",
+   "stroke": {
+    "size": 3,
+    "position": "inside",
+    "blend": "normal",
+    "opacity": 50,
+    "fillType": "gradient",
+    "gradient": "전경색에서 투명으로, 색 #FFFFFF",
+    "style": "linear",
+    "angle": -45,
+    "scale": 100
+   },
+   "dropShadow": {
+    "blend": "multiply",
+    "color": "배경 이미지와 유사한 색",
+    "opacity": 50,
+    "distance": 0,
+    "spread": 0,
+    "size": 50
+   }
+  },
+  "chsoft2022": {
+   "bg_blur": "가우시안 20~25px (너무 많으면 어지러움)",
+   "card": "획 없음, 칠 아무 색(클리핑용)",
+   "innerShadow": {
+    "blend": "overlay",
+    "color": "#FFFFFF",
+    "opacity": 20,
+    "angle": 120,
+    "useGlobalLight": false,
+    "distance": 0,
+    "choke": 0,
+    "size": 0
+   },
+   "innerGlow": {
+    "blend": "overlay",
+    "opacity": 40,
+    "noise": 0,
+    "color": "#FFFFFF",
+    "technique": "softer",
+    "source": "edge",
+    "choke": 0,
+    "size": 1,
+    "range": 50,
+    "jitter": 0
+   },
+   "colorOverlay": {
+    "blend": "normal",
+    "color": "#FFFFFF",
+    "opacity": 3
+   },
+   "dropShadow": {
+    "blend": "multiply",
+    "color": "연하늘 #A8C8D8 근처(바탕색과 어울리는 색)",
+    "opacity": 30,
+    "angle": 120,
+    "useGlobalLight": false,
+    "distance": 3,
+    "spread": 0,
+    "size": 6
+   },
+   "tip": "그림자는 검정 금지, 바탕색 계열의 진한 색"
+  },
+  "jjdiary": {
+   "card_fill": "#12171F (어두운 카드)",
+   "border_copy": "카드 복사본 맨 위, 칠 없음, 획 = 흰색 그라데이션(왼쪽 불투명도 60 / 오른쪽 80), reflected, 각도 36, 안쪽, 두께 4(영상) 또는 0.66(파일)",
+   "blob": "그라데이션 원을 카드 밖용·카드 안용(클리핑 + 가우시안 흐림) 두 장 겹쳐 유리 너머 굴절처럼"
+  }
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "배경 사진",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_07.jpg",
+     "crop": [
+      0,
+      0,
+      2250,
+      1500
+     ],
+     "size": [
+      1200,
+      800
+     ]
+    },
+    "note": "검증: 도심 보케(진한 색) 위. 크롭으로 별 제거"
+   },
+   {
+    "do": "카드 도형",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "roundedRect",
+     "rect": [
+      250,
+      210,
+      700,
+      380
+     ],
+     "radii": 36,
+     "fill": "#FFFFFF",
+     "name": "카드"
+    }
+   },
+   {
+    "do": "배경 복제",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "name": "흐린 배경"
+    },
+    "note": "app.select(배경) 후"
+   },
+   {
+    "do": "카드 위로 이동",
+    "cmd": "layer.moveTo",
+    "params": {
+     "layer": "<흐린 배경 id>",
+     "target": "<카드 id>",
+     "position": "above"
+    }
+   },
+   {
+    "do": "흐림 30px",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 30
+    }
+   },
+   {
+    "do": "카드 안에만 보이게",
+    "cmd": "layer.createClippingMask",
+    "params": {
+     "layer": "<흐린 배경 id>"
+    }
+   },
+   {
+    "do": "흰 테두리(카드에)",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "layer": "<카드 id>",
+     "size": 3,
+     "position": "inside",
+     "blend": "normal",
+     "opacity": 50,
+     "from": "#FFFFFF",
+     "to": "#FFFFFF",
+     "style": "linear",
+     "angle": -45
+    },
+    "note": "검증: 카드 효과(테두리·그림자)가 클리핑된 흐린 배경 위에도 보임"
+   },
+   {
+    "do": "면이 살짝 하얗게",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "color": "#FFFFFF",
+     "opacity": 3,
+     "blend": "normal",
+     "add": true
+    }
+   },
+   {
+    "do": "가장자리 반사광",
+    "cmd": "layer.layerStyle.innerGlow",
+    "params": {
+     "color": "#FFFFFF",
+     "blend": "overlay",
+     "opacity": 40,
+     "technique": "softer",
+     "source": "edge",
+     "choke": 0,
+     "size": 1,
+     "range": 50,
+     "add": true
+    }
+   },
+   {
+    "do": "배경색 계열 넓은 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#0B1730",
+     "blend": "multiply",
+     "opacity": 50,
+     "angle": 120,
+     "distance": 0,
+     "spread": 0,
+     "size": 50,
+     "add": true
+    },
+    "note": "보케 배경의 남색"
+   },
+   {
+    "do": "흰 글자(맨 위)",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 425,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 96,
+     "color": "#FFFFFF"
+    },
+    "note": "검증: 반드시 app.select(흐린 배경) 후 만들 것 — 카드가 활성이면 글자가 카드와 흐린 배경 사이에 생겨 가려짐"
+   }
+  ]
+ },
+ "pitfalls": [
+  "흐린 복제본을 클리핑하지 않으면 화면 전체가 흐려짐 — 카드 바로 위에 있어야 clip 됨",
+  "배경이 단색·연한 색이면 유리감이 전혀 안 남(원본 경고) → 진한 그라데이션·색 블롭·사진 위에서만",
+  "PhotoCraft 획 그라데이션은 from/to가 #rrggbb뿐 — '흰→투명' 대신 from #FFFFFF / to 배경 밝은색, 또는 테두리용 카드 복제본(칠 없음)에 흰 획 + 그 레이어 gradient 마스크로 대체(추정)",
+  "카드 효과(색 덮기·내부 광선)가 클리핑된 흐린 배경 위에 그려지는지 미검증 — PhotoCraft 기본값 'clipped layers as group' on이라 보일 것으로 추정. 안 보이면 효과를 흐린 배경 레이어로 옮기거나 테두리 전용 복제 레이어를 맨 위에",
+  "chsoft 내부 그림자는 거리·크기 0이라 사실상 효과 미미 — 생략해도 됨",
+  "흐림 30px는 원본(어도비) 해상도 기준. 1080px 썸네일이면 25~40 사이에서 확인",
+  "검증: 새 레이어는 '활성 레이어 바로 위'에 생김 → 클리핑 묶음 중간 레이어가 활성이면 글자가 묶음 안에 끼어 안 보임. 맨 위 레이어를 먼저 선택"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_glass_card.jpg",
+  "match": "원본과 거의 같음 — 카드 안만 흐린 보케 + 반투명 흰 테두리 + 은은한 그림자의 글래스모피즘"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_19/05.png"
+}

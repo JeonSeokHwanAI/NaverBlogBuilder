@@ -1,0 +1,27 @@
+{
+  "sample_it": {
+    "name": "샘플 IT 블로그",
+    "nickname": "샘플러",
+    "url": "https://blog.naver.com/sample_it",
+    "description": "여기에 블로그 설명을 적습니다 (예: AI 활용, 개발 팁)",
+    "topics": {
+      "main": "지식·동향",
+      "sub": [
+        "IT·컴퓨터"
+      ]
+    }
+  },
+  "sample_life": {
+    "name": "샘플 생활 블로그",
+    "nickname": "예시",
+    "url": "https://blog.naver.com/sample_life",
+    "description": "일상, 살림, 리뷰 등 생활 콘텐츠 블로그",
+    "topics": {
+      "main": "생활·노하우·쇼핑",
+      "sub": [
+        "일상·생각",
+        "상품리뷰"
+      ]
+    }
+  }
+}

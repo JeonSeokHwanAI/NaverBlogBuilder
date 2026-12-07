@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BLOG_NAME}} 블로그 분석 리포트</title>
+<style>
+:root{--main:#4F46E5;--sub:#10B981;--bg:#F9FAFB;--text:#1F2937;--muted:#6B7280;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+section{padding:48px 0;border-bottom:1px solid #eee;}
+.hero{text-align:center;background:linear-gradient(135deg,var(--main),#7C73E6);color:#fff;padding:72px 20px;}
+.hero h1{font-size:2rem;margin-bottom:12px;}
+.hero p{opacity:.92;}
+.dash{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.card{background:#fff;border-radius:16px;padding:24px 36px;box-shadow:0 4px 16px rgba(0,0,0,.06);text-align:center;}
+.card .big{font-size:2.4rem;font-weight:700;color:var(--main);}
+.card .sub{color:var(--muted);font-size:.9rem;margin-top:4px;}
+h2{font-size:1.35rem;margin-bottom:20px;}
+.bar-row{margin:11px 0;}
+.bar-row .label{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:5px;}
+.bar-row .label b{color:var(--main);}
+.bar{height:12px;background:#E5E7EB;border-radius:6px;overflow:hidden;}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--main),var(--sub));}
+ul{list-style:none;}
+li{padding:9px 0 9px 28px;position:relative;}
+li:before{content:'✓';position:absolute;left:0;color:var(--sub);font-weight:700;}
+.improve li:before{content:'!';color:#F59E0B;}
+.actions li:before{content:'☐';color:var(--main);}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:36px 0;}
+footer .slogan{color:var(--main);font-weight:600;margin:6px 0;}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>{{BLOG_NAME}} 블로그 분석 리포트</h1>
+    <p>분석일 {{DATE}} · 종합 {{SCORE}}/100 {{CHANGE}}</p>
+  </div>
+</header>
+
+<section><div class="wrap dash">
+  <div class="card"><div class="big">{{SCORE}}</div><div class="sub">종합 점수 / 100</div></div>
+  <div class="card"><div class="big">{{TOTAL_POSTS}}</div><div class="sub">분석 포스트</div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>12가지 평가 항목</h2>
+  {{SCORE_BARS}}
+</div></section>
+
+<section><div class="wrap">
+  <h2>콘텐츠 주제 분포</h2>
+  {{TOPIC_BARS}}
+</div></section>
+
+<section><div class="wrap">
+  <h2>성장 포인트</h2>
+  <ul>{{GROWTH}}</ul>
+</div></section>
+
+<section class="improve"><div class="wrap">
+  <h2>개선 필요 영역</h2>
+  <ul>{{IMPROVE}}</ul>
+</div></section>
+
+<section class="actions"><div class="wrap">
+  <h2>추천 액션</h2>
+  <ul>{{ACTIONS}}</ul>
+</div></section>
+
+<footer>
+  <p>Powered by AI Blog Writer</p>
+  <p class="slogan">AI는 펜이고, 당신이 작가입니다.</p>
+  <p>분석일 {{DATE}}</p>
+</footer>
+</body>
+</html>

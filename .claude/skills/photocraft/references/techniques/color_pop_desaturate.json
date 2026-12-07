@@ -1,0 +1,100 @@
+{
+ "no": 21,
+ "id": "color_pop_desaturate",
+ "name": "부분 흑백 / 컬러 포인트 (조정 레이어 + 마스크)",
+ "category": "photo",
+ "looks_like": [
+  "사진 속 한 대상(꽃·사람·물건)만 흑백이고 주변은 컬러 — 또는 그 반대(대상만 컬러, 주변 흑백 = 컬러 포인트)",
+  "흑백/컬러 경계가 대상 윤곽을 정확히 따라감",
+  "흑백 부분도 명암·디테일은 그대로(채도만 0)",
+  "자연스러운 원본 사진에 시선이 한 곳으로 쏠림"
+ ],
+ "use_for": [
+  "주인공 강조 썸네일(대상만 컬러)",
+  "Before/After·비교 이미지",
+  "감성·회상 분위기"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 15) 어드저스트먼트 레이어",
+   "url": "https://blog.naver.com/jhk8967/221280626961"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  805
+ ],
+ "key_idea": "Image › Adjustments(Ctrl+U)로 원본을 직접 바꾸지 말고 Hue/Saturation '조정 레이어'(Saturation -100)를 쓰고 그 마스크로 적용 범위를 정한다. 반대로 바꾸려면 마스크만 반전(Ctrl+I) — 흑백→컬러 되돌리기가 공짜.",
+ "photoshop_original": {
+  "destructive_way": "Quick Selection(W)로 꽃잎 선택 → Ctrl+U Hue/Saturation, Saturation -100 (비추천: 원본 손상)",
+  "adjustment_layer": {
+   "type": "Hue/Saturation",
+   "hue": 0,
+   "saturation": -100,
+   "lightness": 0
+  },
+  "mask": "꽃잎 선택 → Ctrl+Shift+I 반전 → 조정 레이어 마스크 선택 상태에서 Alt+Del(검정 채움) → 꽃만 흑백",
+  "invert": "선택 해제 후 마스크 선택 + Ctrl+I → 꽃만 컬러, 주변 흑백"
+ },
+ "photocraft": {
+  "needs": [
+   "대상이 분명한 사진"
+  ],
+  "steps": [
+   {
+    "do": "사진 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "장미.jpg"
+    },
+    "note": "검증: 소재_06(장미+잎) → 1200x805"
+   },
+   {
+    "do": "대상만 색 범위로 선택",
+    "cmd": "select.colorRange",
+    "params": {
+     "select": "reds",
+     "sampleAllLayers": true
+    },
+    "note": "대상이 뚜렷한 한 색이면 reds/yellows… 프리셋이 정확. select.subject는 장미+옆 잎 2장까지 '주제'로 잡아 버림(검증)"
+   },
+   {
+    "do": "경계 살짝 부드럽게",
+    "cmd": "select.modify.feather",
+    "params": {
+     "radius": 1
+    }
+   },
+   {
+    "do": "(컬러 포인트) 반전 → 주변만",
+    "cmd": "select.inverse",
+    "params": {}
+   },
+   {
+    "do": "흑백 조정 레이어(선택 = 마스크)",
+    "cmd": "layer.newAdjustmentLayer.hueSaturation",
+    "params": {
+     "saturation": -100,
+     "lightness": -10,
+     "name": "주변 흑백"
+    },
+    "note": "lightness -10으로 주변을 약간 눌러 대상이 더 쨍함. 대상만 흑백이면 select.inverse 생략"
+   }
+  ]
+ },
+ "pitfalls": [
+  "Saturation -100만 쓰면 흑백이 약간 밋밋 — 주변 흑백일 땐 같은 조정 레이어에 lightness -10 정도로 대상과 대비를 주면 더 쨍함",
+  "선택이 꽃잎 사이 틈을 놓치면 경계에 색 테두리(혹은 회색 테두리)가 남음 — feather 1~2, 필요하면 select.modify.expand",
+  "image.adjustments.hueSaturation(직접 적용)은 되돌릴 수 없음 → 썸네일 반복 수정이면 항상 조정 레이어",
+  "조정 레이어는 아래 모든 레이어에 적용 — 특정 사진에만 걸려면 clipToPrevious:true",
+  "base_canvas는 검증 캔버스(1200x805, 견본은 제미나이 별 표시를 피해 1110x730로 잘라 저장) 기준으로 바꿈 — 튜토리얼 원본은 780x515",
+  "검증: select.subject는 '눈에 띄는 것 전체'(꽃+앞 잎)를 잡음 → 한 색 대상은 select.colorRange {select:'reds'} 같은 색 프리셋이 깔끔",
+  "layer.newAdjustmentLayer.hueSaturation은 현재 선택을 그대로 마스크로 씀(검증) — name 파라미터는 적용됨"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_color_pop_desaturate.jpg",
+  "match": "원본과 같음 — 빨간 장미만 컬러, 잎·배경은 흑백(연꽃 대신 장미 사진)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221280626961/19.png"
+}

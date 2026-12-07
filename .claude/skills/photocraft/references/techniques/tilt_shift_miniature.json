@@ -1,0 +1,126 @@
+{
+ "id": "tilt_shift_miniature",
+ "name": "미니어처·틸트시프트 효과",
+ "category": "photo",
+ "looks_like": [
+  "높은 곳에서 내려다본 도시·풍경이 장난감 모형(디오라마)처럼 보임",
+  "화면 가운데 가로(또는 살짝 기운) 띠만 선명하고 위·아래로 갈수록 점점 흐려짐",
+  "흐림이 서서히 증가 — 선명 띠와 흐린 부분 사이 전환이 부드러움",
+  "색이 쨍하고 대비가 강해 플라스틱 모형 같은 색감",
+  "(변형) 한 지점만 둥글게 선명하고 주변이 흐린 조리개 흐림"
+ ],
+ "use_for": [
+  "여행·도시 풍경 썸네일",
+  "'작은 세상' 콘셉트 글",
+  "드론·전망대 사진 재가공"
+ ],
+ "source": [
+  {
+   "title": "사진편집프로그램 어도비포토샵 활용한 미니어처효과 (UltraOrange)",
+   "url": "https://blog.naver.com/lightsout/221641045258"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "필터 › 흐림 효과 갤러리 › 기울기-이동(Tilt-Shift) 한 번. 선명 띠를 주인공(빌딩 밀집·다리)에 두고 건물 배치 방향대로 기울여, 흐림 30px(약 4500px 사진 기준). 채도·대비를 먼저 올려야 모형 느낌이 산다.",
+ "photoshop_original": {
+  "filter": "필터 › 흐림 효과 갤러리 › 기울기-이동 (Filter › Blur Gallery › Tilt-Shift)",
+  "blur": "30 픽셀 (스크린샷, 눈금자상 약 4500px 폭 원본)",
+  "distortion": "0% (대칭 왜곡 체크 안 함)",
+  "bokeh": "효과 탭: 보케 광원 0%, 보케 색상 0%, 조명 범위 191~255(기본)",
+  "focus_band": "중앙 핀을 빌딩 밀집부로 이동 → 실선(선명 영역)·점선(전환 영역)을 건물 배치 방향대로 기울임(스크린샷상 오른쪽이 올라간 약 15° 기울기, 실선 간격은 화면 높이의 약 1/5 — 눈대중)",
+  "prep": "채도·대비 높은 사진일수록 효과가 두드러짐 → 미리 보정 권장. 높은 곳에서 내려다본 사진이 효과 큼",
+  "variant": "조리개 흐림(Iris Blur): 특정 부위만 원형·사각으로 선명"
+ },
+ "photocraft": {
+  "needs": [
+   "높은 곳에서 내려다본 도시·광장·항구·도로 사진(사람·차가 작게 많이). 제미나이: 'high angle aerial view of a city street from a rooftop, many small cars and people, bright daylight, saturated colors'"
+  ],
+  "steps": [
+   {
+    "do": "사진 열기 + 별 자르기 + 축소",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_11.jpg",
+     "crop": [
+      0,
+      0,
+      2250,
+      1500
+     ],
+     "width": 1200
+    },
+    "note": "검증: 항공 교차로 1200x800. 반환 = P(사진 레이어 id)"
+   },
+   {
+    "do": "채도 먼저 올리기(모형 색감)",
+    "cmd": "layer.newAdjustmentLayer.vibrance",
+    "params": {
+     "vibrance": 40,
+     "saturation": 15
+    },
+    "note": "검증 ✅ 그대로 — 쨍한 모형 색감. name:'채도'"
+   },
+   {
+    "do": "대비 올리기",
+    "cmd": "layer.newAdjustmentLayer.brightnessContrast",
+    "params": {
+     "brightness": 5,
+     "contrast": 25
+    },
+    "note": "검증 ✅ 그대로. name:'대비'"
+   },
+   {
+    "do": "사진 레이어 선택",
+    "cmd": "layer.select",
+    "params": {
+     "layer": "P"
+    },
+    "note": "조정 레이어가 활성이면 필터가 안 먹음 — app.select(P)"
+   },
+   {
+    "do": "틸트시프트",
+    "cmd": "filter.blurGallery.tiltShift",
+    "params": {
+     "blur": 12,
+     "centerX": 0.5,
+     "centerY": 0.55,
+     "angle": -15,
+     "focus": 0.1,
+     "transition": 0.15
+    },
+    "note": "검증: 1200px에 blur 12가 적당(8은 약함 예상). angle -15 = 선명 띠가 오른쪽으로 갈수록 내려감(오른쪽 아래로 기움). 교차로 방향에 맞춤"
+   },
+   {
+    "do": "(변형) 한 곳만 선명 — 조리개 흐림",
+    "cmd": "filter.blurGallery.irisBlur",
+    "params": {
+     "blur": 8,
+     "centerX": 0.55,
+     "centerY": 0.6,
+     "radiusX": 0.25,
+     "radiusY": 0.18,
+     "feather": 0.5
+    },
+    "note": "원본 카를교 예시. 수치 추정(미검증)"
+   }
+  ]
+ },
+ "pitfalls": [
+  "blur 값은 픽셀 단위 — 원본 30은 4500px 사진 기준, 작은 캔버스에 그대로 넣으면 뭉개짐",
+  "정면 눈높이 사진은 모형처럼 안 보임 — 높은 곳에서 내려다본 사진 필수",
+  "선명 띠가 주인공(건물 밀집부)에서 벗어나면 그냥 흐린 사진 → centerY를 주인공 높이에",
+  "필터는 조정 레이어가 아닌 사진 픽셀 레이어를 선택하고 실행",
+  "채도 보정을 안 하면 효과가 약함 — 원본 저자도 미리 보정 권장",
+  "검증: angle 음수 = 띠가 오른쪽 아래로 기움(-15). 양수면 오른쪽 위로",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 약 4500x3000"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_tilt_shift_miniature.jpg",
+  "match": "원본과 같음 — 교차로 띠만 선명하고 위·아래가 서서히 흐린 장난감 모형 같은 도시"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/photo_8/24.png"
+}

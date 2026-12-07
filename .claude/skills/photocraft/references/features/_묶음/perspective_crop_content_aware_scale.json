@@ -1,0 +1,246 @@
+{
+ "id": "perspective_crop_content_aware_scale",
+ "name": "원근 자르기 · 내용 인식 비율",
+ "area": "변형",
+ "photoshop_menu": "원근 자르기: 자르기 도구(C) 길게 누르기 > 원근 자르기 도구 (Shift+C로 순환) · 내용 인식 비율: 편집 > 내용 인식 비율 (Alt+Shift+Ctrl+C, 일부 글은 +E로 표기) / 보호용 알파 채널: 선택 > 선택 영역 저장 또는 채널 패널 '선택 영역을 채널로 저장'",
+ "what_it_does": "원근 자르기는 비스듬히 찍힌 사각형(메뉴판·문서·간판)의 네 모서리를 찍으면 그 사각형을 정면에서 본 직사각형으로 펴면서 잘라 준다. 내용 인식 비율은 가로·세로를 늘리거나 줄일 때 사람·건물 같은 중요한 내용은 거의 그대로 두고 하늘·바다 같은 단조로운 배경 픽셀 위주로 늘린다(알파 채널로 보호 영역 지정 가능).",
+ "when_to_use_blog": [
+  "식당 메뉴판·가격표·영수증·안내문을 비스듬히 찍은 사진을 반듯하게(글자 읽히게)",
+  "간판·포스터·책 페이지·전단지 정면화",
+  "세로 사진을 가로 썸네일(예: 16:9)로 쓸 때 양옆 배경만 늘리기",
+  "인물이 한쪽에 치우친 바다·노을 사진의 배경 늘려 글자 자리 만들기"
+ ],
+ "source": [
+  {
+   "title": "비뚤어진 문서·간판, 한 방에 정리! '원근 자르기 도구' 사용하는 법 (davidsbook)",
+   "url": "https://blog.naver.com/davidsbook/223979174428"
+  },
+  {
+   "title": "Photoshop Essentials: The Perspective Crop Tool in Photoshop",
+   "url": "https://www.photoshopessentials.com/?p=1105"
+  },
+  {
+   "title": "[포토샵 샅샅이] 내용 인식(content-aware) - 2. 비율 (Adobe 도움말 번역 포함)",
+   "url": "https://blog.naver.com/ssyong201/221619771455"
+  },
+  {
+   "title": "[포토샵] 사진의 '배경'만 자연스럽게 늘리기 (brusher3063)",
+   "url": "https://blog.naver.com/brusher3063/221338494418"
+  },
+  {
+   "title": "[포토샵 - 1주차] Select > Save Selection 이미지 늘림없이 이미지 늘리기 (bijin1107)",
+   "url": "https://blog.naver.com/bijin1107/224140036588"
+  }
+ ],
+ "options": [
+  {
+   "name": "[원근 자르기] 네 모서리 찍기",
+   "meaning": "일반 자르기와 달리 테두리가 자동으로 생기지 않음. 왜곡된 사각형의 네 귀퉁이(문서·간판 모서리)를 정확히 찍고 Enter",
+   "typical_value": "확대해서 모서리를 정확히",
+   "from": "davidsbook/223979174428 · photoshopessentials"
+  },
+  {
+   "name": "[원근 자르기] 격자 표시(Show Grid)",
+   "meaning": "옵션 막대 체크박스. 격자를 대상의 가로·세로 선(글줄, 테두리)에 맞춰 보며 모서리를 조정",
+   "typical_value": "체크",
+   "from": "photoshopessentials"
+  },
+  {
+   "name": "[원근 자르기] 폭·높이·해상도",
+   "meaning": "결과 크기를 직접 지정. 비우면 사각형 비율대로",
+   "typical_value": "미확인(튜토리얼 값 없음 — 비워 두는 게 보통)",
+   "from": "PhotoCraft image.perspectiveCrop 파라미터 (Photoshop 옵션 막대 표기는 이번 조사에서 확인 못 함)"
+  },
+  {
+   "name": "[원근 자르기] 적용 대상",
+   "meaning": "사각형(네 모서리) 모양에만. 원형·복잡한 모양은 다른 도구",
+   "typical_value": "-",
+   "from": "davidsbook"
+  },
+  {
+   "name": "[내용 인식 비율] 준비: 캔버스 넓히기",
+   "meaning": "늘릴 만큼 이미지 > 캔버스 크기로 먼저 키움. 배경 레이어는 더블클릭해 일반 레이어로(또는 선택 > 모두)",
+   "typical_value": "960px 사진 → 캔버스 폭 2882px (약 3배)",
+   "from": "brusher3063/221338494418"
+  },
+  {
+   "name": "[내용 인식 비율] 보호(Protect)",
+   "meaning": "보호할 영역(인물)을 올가미로 선택 → 선택 영역을 채널로 저장(Alpha 1) → 옵션 막대 보호에서 그 채널 선택. 지정 안 하면 인물도 늘어남",
+   "typical_value": "Alpha 1 (또는 저장한 이름 '보호')",
+   "from": "brusher3063 IMG5 · bijin1107"
+  },
+  {
+   "name": "[내용 인식 비율] 피부 톤 보호(사람 아이콘)",
+   "meaning": "피부색 영역을 보존",
+   "typical_value": "켬",
+   "from": "brusher3063 IMG5 · bijin1107"
+  },
+  {
+   "name": "[내용 인식 비율] 양(Amount)",
+   "meaning": "내용 인식 비율과 일반 비율 사이의 비율. 100% = 전부 내용 인식",
+   "typical_value": "100% (화면 캡처)",
+   "from": "brusher3063 IMG5 · ssyong201(Adobe)"
+  },
+  {
+   "name": "[내용 인식 비율] W/H 백분율",
+   "meaning": "원래 크기 대비 비율. 핸들을 캔버스 끝까지 끌면 자동 입력",
+   "typical_value": "W 301.88%, H 100% (960 → 2882px)",
+   "from": "brusher3063 IMG5"
+  },
+  {
+   "name": "[내용 인식 비율] 참조점 위치",
+   "meaning": "비율 조정의 고정점. 기본은 이미지 중심",
+   "typical_value": "중심",
+   "from": "ssyong201(Adobe)"
+  },
+  {
+   "name": "[내용 인식 비율] 마무리 크기",
+   "meaning": "늘린 뒤 이미지 크기로 원하는 폭에 맞춤",
+   "typical_value": "폭 980px, 비율 제한, 바이큐빅(더 매끄럽게)",
+   "from": "brusher3063"
+  }
+ ],
+ "steps_photoshop": [
+  "원근 자르기: 자르기 도구(C) 길게 → 원근 자르기 도구 → 메뉴판 네 모서리를 차례로 클릭 → 격자가 글줄과 나란한지 보며 모서리 핸들 미세 조정(확대) → Enter",
+  "결과가 가로·세로로 눌려 보이면 이미지 크기에서 비율만 조정(원근 자르기는 실제 종이 비율을 모름)",
+  "내용 인식 비율: 배경 레이어를 더블클릭해 일반 레이어로",
+  "보호할 대상(인물)을 올가미로 선택 → 채널 패널 '선택 영역을 채널로 저장' (Alpha 1) → Ctrl+D",
+  "이미지 > 캔버스 크기로 폭을 목표만큼 키움(예: 3배, 기준 가운데)",
+  "편집 > 내용 인식 비율 → 옵션 막대 보호: Alpha 1, 사람 아이콘(피부 톤 보호) 켬, 양 100% → 좌우 핸들을 캔버스 끝까지 끌기 → ✔",
+  "이미지 > 이미지 크기로 최종 폭(예: 980px 또는 썸네일 규격)"
+ ],
+ "photocraft": {
+  "commands": [
+   "image.perspectiveCrop",
+   "image.canvasSize",
+   "select.lasso",
+   "select.subject",
+   "select.saveSelection",
+   "select.deselect",
+   "select.all",
+   "edit.contentAwareScale",
+   "image.imageSize",
+   "image.crop"
+  ],
+  "steps": [
+   {
+    "do": "메뉴판 네 모서리 좌표 재기",
+    "cmd": "(PIL 격자)",
+    "params": {},
+    "note": "recipes §10: 눈대중은 10~15px 틀림 → 사진에 50px 격자를 그려 Read로 보고 좌상·우상·우하·좌하 좌표를 잰다"
+   },
+   {
+    "do": "원근 자르기",
+    "cmd": "image.perspectiveCrop",
+    "params": {
+     "corners": [
+      [
+       212,
+       148
+      ],
+      [
+       905,
+       190
+      ],
+      [
+       880,
+       1160
+      ],
+      [
+       168,
+       1105
+      ]
+     ],
+     "interpolation": "bicubic"
+    },
+    "note": "순서: 좌상, 우상, 우하, 좌하(볼록 사각형). width/height를 안 주면 사각형이 보여 주는 비율, 하나만 주면 비율 유지. A4 메뉴판이면 width:1240,height:1754처럼 실제 비율로 지정. 글자·도형·스마트 오브젝트 레이어는 래스터화됨. 좌표는 예시"
+   },
+   {
+    "do": "보호할 인물 선택",
+    "cmd": "select.subject",
+    "params": {},
+    "note": "정확하지 않으면 select.lasso {points:[…]}로 실루엣"
+   },
+   {
+    "do": "선택 영역을 알파 채널로 저장",
+    "cmd": "select.saveSelection",
+    "params": {
+     "name": "보호",
+     "channel": "new"
+    },
+    "note": "Photoshop '선택 영역 저장'/'채널로 저장'과 같음"
+   },
+   {
+    "do": "선택 해제",
+    "cmd": "select.deselect",
+    "params": {},
+    "note": ""
+   },
+   {
+    "do": "캔버스를 가로로 넓히기",
+    "cmd": "image.canvasSize",
+    "params": {
+     "width": 2882,
+     "height": 720,
+     "anchor": "center"
+    },
+    "note": "원문 960×720 → 2882 예. 썸네일이면 목표 비율(예: 1600×900 기준)로. 넓힌 부분은 투명/배경색 → 다음 단계에서 덮임. 배경 레이어는 layer.new.layerFromBackground로 일반 레이어로"
+   },
+   {
+    "do": "내용 인식 비율로 배경만 늘리기",
+    "cmd": "edit.contentAwareScale",
+    "params": {
+     "scaleX": 301.88,
+     "scaleY": 100,
+     "amount": 100,
+     "protect": "보호",
+     "protectSkinTones": true
+    },
+    "note": "원문 W 301.88%·Amount 100%·Protect Alpha 1·피부 보호 켬 그대로. scaleX 상한 400. width/height(px)로 줘도 됨. x/y = 참조점"
+   },
+   {
+    "do": "최종 크기",
+    "cmd": "image.imageSize",
+    "params": {
+     "width": 980,
+     "resample": "bicubicSmoother"
+    },
+    "note": "원문 980px·더 매끄럽게. 블로그 썸네일이면 규격(thumbnail-guide.md)에 맞춰"
+   }
+  ],
+  "unsupported": [
+   "원근 자르기 '격자 표시'·모서리 핸들 미세 조정(화면 조작) — 좌표를 직접 주므로 해당 없음, 대신 격자 이미지로 좌표 측정",
+   "원근 자르기 '앞면 이미지(Front Image)'(다른 문서 크기·해상도 가져오기) — 파라미터 없음(width/height/resolution 직접 지정으로 대신)",
+   "내용 인식 비율 '참조점의 상대 위치 사용' 토글 — x/y 절대 좌표만",
+   "내용 인식 비율 Shift+모서리 비례 드래그 — scaleX=scaleY로 같은 효과"
+  ]
+ },
+ "exercise": {
+  "task": "① 비스듬히 찍은 식당 메뉴판 사진을 원근 자르기로 정면 직사각형으로 펴서 글자가 수평이 되게 만든다 ② 세로(3:4) 바닷가 인물 사진을 인물 보호 알파 채널 + 내용 인식 비율로 16:9 가로 썸네일 배경으로 늘린다(인물 비율 유지)",
+  "material": "Gemini 생성 2장 — (1) 'A smartphone photo of a printed paper menu board for a small Korean restaurant, taped on a light wooden wall, photographed from the lower left at a strong oblique angle of about 35 degrees so the rectangular menu appears as a trapezoid. The menu is white A4 paper with a thin black border, a bold title at the top and eight neat rows of dish names with prices in clean black Korean text, simple layout. Even indoor lighting, slight shadow on the right, the wall visible around all four corners of the paper so every corner is clearly visible, no hands, photographic, 4:3 landscape.' (2) 'A vertical 3:4 photo of a calm beach at sunset with a wide plain orange-and-pink sky and a flat sea horizon at about 60 percent height; a single young woman in a white dress stands small near the right third, seen from the side, looking at the sea. Most of the frame is empty sky and smooth water and sand, no other people, no boats, no text, no logos, photographic.'",
+  "success_check": "① 메뉴판 네 변이 결과 이미지 가장자리와 평행, 글줄이 수평이며 글자가 좌우로 눌리거나 늘어나 보이지 않음(실제 A4 비율 1:1.414 근처) ② 결과가 16:9, 인물의 키·얼굴 비율이 원본과 같고(가로로 퍼지지 않음) 수평선이 휘거나 끊기지 않으며 하늘·바다에 반복 얼룩(같은 무늬 줄)이 눈에 띄지 않음"
+ },
+ "pitfalls": [
+  "원근 자르기는 사각형에만 — 모서리가 가려진(손·그림자) 사진은 모서리를 추정해야 해서 기울어짐",
+  "모서리를 대충 찍으면 반듯해지지 않음 → 확대(PhotoCraft는 격자 이미지로 좌표 측정)",
+  "결과 비율은 실제 종이 비율을 모름 → 알면 width/height로 지정",
+  "PhotoCraft perspectiveCrop은 문서 전체·모든 레이어에 적용, 글자·스마트 오브젝트는 래스터화 — 합성 전에 먼저",
+  "내용 인식 비율에서 보호를 안 하면 인물·건물도 늘어남 → 알파 채널 + 피부 톤 보호",
+  "Photoshop: 조정 레이어·레이어 마스크·스마트 오브젝트·레이어 그룹·여러 레이어에는 안 됨 → 픽셀 레이어 1장으로",
+  "배경에 무늬·사물이 많으면 늘어난 자국이 보임 → 3배처럼 크게 늘릴 땐 하늘·바다처럼 단조로운 사진, 아니면 두 번에 나눠 늘리거나 내용 인식 채우기로 보충",
+  "image.crop은 캔버스 밖 픽셀을 지움(recipes §10) — 늘리기 전 위치를 다 잡은 뒤 마지막에 자르기"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/72_원근자르기_내용인식비율.jpg",
+  "match": "동작 — 비스듬한 메뉴판을 A4 정면으로, 세로 바닷가 사진을 인물 비율 유지한 채 16:9로"
+ },
+ "practice_lessons": [
+  "원근 자르기: 격자로 네 모서리 측정 → image.perspectiveCrop {corners:[좌상,우상,우하,좌하], width:700, height:990} — 실제 종이 비율(A4 1:1.414)을 주면 글자가 반듯",
+  "모서리를 테이프 위가 아니라 종이 끝에 찍어야 가장자리가 안 잘림",
+  "내용 인식 비율 순서: 보호할 대상 올가미 → select.saveSelection {name:'보호', channel:'new'} → layer.new.layerFromBackground → image.canvasSize {anchor:'left'} → edit.contentAwareScale {scaleX:238, protect:'보호', protectSkinTones:true}",
+  "canvasSize anchor를 center로 하면 레이어가 가운데(x 619)에 있어 오른쪽으로만 늘어나 왼쪽에 빈칸 → anchor 'left'로 레이어를 0에 두고 늘린다",
+  "보호 영역 밖의 반영·그림자는 늘어나며 번짐 → 반영까지 보호 선택에 넉넉히 포함",
+  "그냥 늘리기(edit.transform scaleX)는 인물까지 뚱뚱해짐 — 비교용"
+ ]
+}

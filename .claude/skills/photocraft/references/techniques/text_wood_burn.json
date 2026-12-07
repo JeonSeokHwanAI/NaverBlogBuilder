@@ -1,0 +1,237 @@
+{
+ "id": "text_wood_burn",
+ "name": "나무 음각 각인·그을린 글씨 (바람 필터 나뭇결 + 외부 경사)",
+ "category": "text",
+ "looks_like": [
+  "밝은 나무판 위 글자·로고가 짙은 갈색으로 타 들어간(인두·레이저 각인) 모습",
+  "글자 안에도 나뭇결 줄무늬가 그대로 비치고, 가장자리가 가로결 방향으로 살짝 번져 그을림",
+  "글자가 판보다 살짝 파여 들어간 음각 — 위쪽 가장자리에 그림자, 아래쪽에 밝은 턱",
+  "검정이 아니라 탄 갈색(오버레이로 나무색과 섞인 색)"
+ ],
+ "use_for": [
+  "목공·캠핑·인테리어·수제품 리뷰 썸네일",
+  "카페·공방 간판 느낌 로고/제목",
+  "빈티지·내추럴 감성 제목"
+ ],
+ "source": [
+  {
+   "title": "찐감자 — 포토샵 나무에 음각 각인 새기는 방법: 바람 필터와 레이어스타일 활용하기",
+   "url": "https://blog.naver.com/dolldolle/224261378603"
+  }
+ ],
+ "base_canvas": [
+  900,
+  700
+ ],
+ "font_basis": "원본 900x700 나무판 사진, 로고 글자 높이 약 100px. 다른 크기면 확대 3px·bevel size 5·soften 4·innerShadow 6/8·blur 1.5를 비례.",
+ "key_idea": "로고 선택영역을 3px 넓혀 검정 단색 칠 레이어 → 고급개체(픽셀화) 후 바람 필터 좌2·우2회 + 가우시안 1.5로 가로결 번짐 → 오버레이로 나무와 섞기. 이 레이어에 외부 경사(방향 아래, 높이 0, Cove-Deep) + 내부 그림자로 파인 입체. 원본 로고는 칠 30%.",
+ "photoshop_original": {
+  "base": "나무판 사진 + 그 위 로고/텍스트(고급 개체로 변환)",
+  "selection": {
+   "from": "Ctrl+레이어 썸네일",
+   "expand": 3
+  },
+  "burn_layer": {
+   "type": "단색 칠 조정 레이어 #000000 → 고급 개체로 변환",
+   "wind": "필터 > 스타일화 > 바람: 왼쪽 방향 2번, 오른쪽 방향 2번",
+   "gaussianBlur": 1.5,
+   "blend": "overlay"
+  },
+  "logo_layer": {
+   "fill": 30
+  },
+  "bevelEmboss": {
+   "style": "outer",
+   "technique": "smooth",
+   "depth": 240,
+   "direction": "down",
+   "size": 5,
+   "soften": 4,
+   "angle": 55,
+   "useGlobalLight": false,
+   "altitude": 0,
+   "glossContour": "Cove - Deep",
+   "highlight": "screen #ffffff 65",
+   "shadow": "multiply #000000 35",
+   "screenshot_differs": "스크린샷 값은 depth 400, size 6, soften 4, shadow 32% — 본문 값 우선 기록"
+  },
+  "innerShadow": {
+   "blend": "multiply",
+   "color": "#000000",
+   "opacity": 35,
+   "angle": 135,
+   "distance": 6,
+   "spread": 0,
+   "size": 8,
+   "contour": "Linear"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "나무판 사진(입력 폴더 — 결이 가로인 밝은 소나무 판). 없으면 대체: filter.render.fibers(전경 #C9A57A/배경 #8A5A2E) 후 90° 회전 + motionBlur(추정)",
+   "둥글고 굵은 글꼴: NanumSquare Neo 800 또는 Pretendard 800"
+  ],
+  "steps": [
+   {
+    "do": "나무판 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "소재_14.jpg"
+    },
+    "note": "image.imageSize {width:1200} → image.crop {x:0,y:40,width:1200,height:630} (오른쪽 아래 제미나이 별 잘림)"
+   },
+   {
+    "do": "로고 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 385,
+     "text": "NaverBlog",
+     "font": "NanumSquare Neo",
+     "size": 190,
+     "color": "#000000",
+     "align": "center",
+     "weight": 800,
+     "name": "로고"
+    },
+    "note": "글자 높이 ≈135px → 원본(100px) 대비 k≈1.35로 px 값 확대"
+   },
+   {
+    "do": "로고 칠 30%",
+    "cmd": "layer.setProps",
+    "params": {
+     "fill": 0.3
+    }
+   },
+   {
+    "do": "로고 모양 선택",
+    "cmd": "select.loadSelection",
+    "params": {
+     "channel": "transparency",
+     "layer": "로고"
+    }
+   },
+   {
+    "do": "넓히기",
+    "cmd": "select.modify.expand",
+    "params": {
+     "radius": 4
+    }
+   },
+   {
+    "do": "검정 칠 레이어(선택=마스크)",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#000000"
+    },
+    "note": "이름은 setProps {name:'탄자국'}"
+   },
+   {
+    "do": "칠 내용 픽셀화",
+    "cmd": "layer.rasterize.fillContent",
+    "params": {}
+   },
+   {
+    "do": "마스크를 투명도로 확정",
+    "cmd": "layer.layerMask.apply",
+    "params": {}
+   },
+   {
+    "do": "바람 ←(1)",
+    "cmd": "filter.stylize.wind",
+    "params": {
+     "method": "wind",
+     "direction": "fromRight",
+     "seed": 1
+    }
+   },
+   {
+    "do": "바람 ←(2)",
+    "cmd": "filter.stylize.wind",
+    "params": {
+     "method": "wind",
+     "direction": "fromRight",
+     "seed": 2
+    }
+   },
+   {
+    "do": "바람 →(1)",
+    "cmd": "filter.stylize.wind",
+    "params": {
+     "method": "wind",
+     "direction": "fromLeft",
+     "seed": 3
+    }
+   },
+   {
+    "do": "바람 →(2)",
+    "cmd": "filter.stylize.wind",
+    "params": {
+     "method": "wind",
+     "direction": "fromLeft",
+     "seed": 4
+    }
+   },
+   {
+    "do": "살짝 흐리게",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 2
+    }
+   },
+   {
+    "do": "나무와 섞기",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Overlay"
+    }
+   },
+   {
+    "do": "파인 입체(외부 경사, 아래로)",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "outer",
+     "technique": "smooth",
+     "depth": 240,
+     "direction": "down",
+     "size": 7,
+     "soften": 5,
+     "angle": 55,
+     "altitude": 0,
+     "glossContour": "Cove - Deep",
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "안쪽 그림자",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#000000",
+     "opacity": 35,
+     "angle": 135,
+     "distance": 8,
+     "choke": 0,
+     "size": 11,
+     "contour": "Linear",
+     "add": true,
+     "useGlobalLight": false
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "단색 칠 레이어에 그대로 바람을 걸면 꽉 찬 검정이라 아무 변화 없음 — 마스크 모양을 픽셀(투명도)로 확정한 뒤 필터",
+  "바람 방향 이름(fromLeft/fromRight)과 원본 '왼쪽/오른쪽 방향' 매핑은 미검증 — 좌우 2번씩이면 결과는 대칭이라 영향 작음",
+  "오버레이 블렌드라 어두운 나무 위에선 거의 안 보임 → 밝은 나무판 사진 필수",
+  "효과가 오버레이 레이어에 붙어 있어 레이어 스타일도 오버레이로 합성될 수 있음(PS는 '내부 효과 그룹 혼합' 꺼짐 기본) — 그림자가 약하면 효과용 사본을 Normal로",
+  "외부 경사는 글자 밖으로 그려짐 — 글자 사이 간격이 좁으면 경사끼리 겹침",
+  "검증(2026-11-24): 단계 그대로 한 번에 동작 — 오버레이 레이어에 붙은 경사·그림자도 잘 보임(효과용 사본 불필요)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_wood_burn.jpg",
+  "match": "원본과 같음 — 밝은 소나무 판에 탄 갈색으로 파인 글자, 글자 속 나뭇결 비침·위쪽 그림자"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/text_wood1/final_crop.png"
+}

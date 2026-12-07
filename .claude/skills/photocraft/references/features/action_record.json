@@ -1,0 +1,105 @@
+{
+ "id": "action_record",
+ "name": "액션 기록·재생 (작업 순서 저장)",
+ "category": "feature",
+ "looks_like": [
+  "크기 줄이기 + 워터마크를 한 번 기록",
+  "글자 위치는 비율로 기록돼 사진 크기가 달라도 같은 자리",
+  "가로/세로는 조건 분기로"
+ ],
+ "use_for": [
+  "블로그 사진 크기 맞추기",
+  "워터마크",
+  "반복 보정"
+ ],
+ "photoshop_menu": "창 > 액션(Alt+F9) — 새 세트 → 새 액션 → ● 기록 → ■ 정지 → ▶ 재생",
+ "what_it_does": "한 번 한 작업 순서를 기록해 두고 다른 사진에 그대로 재생",
+ "source": [
+  {
+   "title": "[포토샵 꿀팁#1] 사진에 워터마크 한번에 자동 삽입하는 법 액션 기능 활용하기 (선팡)",
+   "url": "https://blog.naver.com/dltjsals0323/223879346681"
+  },
+  {
+   "title": "[포토샵] 단순 반복 작업 끝! 액션(Actions) & 일괄 처리(Batch)로 대량 사진 리사이즈·워터마크 (fbdntp)",
+   "url": "https://blog.naver.com/fbdntp/224386180661"
+  },
+  {
+   "title": "포토샵 일괄 저장, 사진 여러 장을 같은 규격으로 바꾸는 법 (이미지 프로세서, yun_edit)",
+   "url": "https://blog.naver.com/yun_edit/224468546006"
+  }
+ ],
+ "options": [
+  {
+   "name": "[액션] 새 세트 / 새 액션 / 기능 키",
+   "meaning": "세트(폴더)를 만들고 +로 액션 생성. 이름과 F2~F12 기능 키를 지정하면 버튼 하나로 실행",
+   "typical_value": "예: 세트 '블로그', 액션 '워터마크', F2",
+   "from": "fbdntp/224386180661"
+  },
+  {
+   "name": "[액션] 기록(Record) → 정지(■)",
+   "meaning": "기록 중에는 패널 하단에 빨간 불. 기록된 단계 예: Place(워터마크) → Set Selection(전체 선택) → Transform Selection(95%) → Align current layer(정렬) → Save",
+   "typical_value": "선택 영역 변형 95%(가장자리에 붙지 않게), 하단 중앙 정렬",
+   "from": "dltjsals0323/223879346681"
+  },
+  {
+   "name": "[액션] 단계 수정",
+   "meaning": "잘못된 단계는 휴지통으로 지우고 그 단계부터 다시 기록",
+   "typical_value": "-",
+   "from": "dltjsals0323"
+  },
+  {
+   "name": "[액션 기록 내용] 이미지 크기",
+   "meaning": "Ctrl+Alt+I로 웹 가로 폭 입력",
+   "typical_value": "가로 1000px(예)",
+   "from": "fbdntp/224386180661"
+  }
+ ],
+ "practice_lessons": [
+  "기록: actions.newSet {name:'블로그'} → actions.record {name, set} → (평소처럼 명령 실행) → actions.stop → actions.get으로 단계 확인([[명령, 인자]…])",
+  "기록하면 글자 위치가 비율로 바뀜(x 580 → xPercent 96.7) → 크기가 다른 사진에 재생해도 오른쪽 위 같은 자리",
+  "image.imageSize {width:600}만 기록하면 세로 사진은 600×804처럼 가로만 600 → 긴 변 기준이면 actions.conditional {if:'portrait'|'landscape', then, else}로 가로용/세로용 액션 분기",
+  "액션·세트는 앱에 기억됨(다시 기록하면 '이미 있음' 실패) → 고칠 땐 actions.delete 후 재기록, 또는 actions.recordAgain으로 단계 값만 변경"
+ ],
+ "photocraft": {
+  "commands": [
+   "actions.newSet",
+   "actions.record",
+   "actions.stop",
+   "actions.get",
+   "actions.play",
+   "actions.save",
+   "actions.load",
+   "file.automate.batch",
+   "file.scripts.imageProcessor",
+   "file.automate.fitImage",
+   "image.imageSize",
+   "file.placeEmbedded",
+   "layer.align.horizontalCenters",
+   "layer.align.bottomEdges"
+  ],
+  "unsupported": [
+   "이미지 프로세서 '④ 액션 실행'·'저작권 정보' — file.scripts.imageProcessor 파라미터에 없음(액션이 필요하면 file.automate.batch)",
+   "이미지 프로세서 '설정을 적용할 첫 번째 이미지 열기' — 없음",
+   "액션 기능 키(F2~F12) 지정 — 해당 명령 미확인(actions.setColor는 버튼 색만)",
+   "데스크톱 제어 채널에서 file.automate.*, file.scripts.imageProcessor, file.placeEmbedded(경로) 실행 — 모두 ⛔",
+   "Photoshop .atn 액션 중 PhotoCraft에 없는 단계 — actions.photoshopStep으로 들어오지만 재생 시 실패"
+  ]
+ },
+ "pitfalls": [
+  "액션에 저장 단계가 없거나 Override 'Save As'를 안 켜면 장마다 저장 창이 뜸",
+  "액션에 '열기' 단계가 기록되면 매번 같은 파일을 엶 → '열기 명령 무시'",
+  "결과를 원본 폴더에 같은 이름으로 저장하면 원본 덮어씀 → 결과 폴더 분리 + 이름 규칙",
+  "워터마크가 너무 크면 사진을 가림. 가장자리에 붙지 않게 여백",
+  "'크기 조정하여 맞추기'는 상한 안에 비율 유지 — 정사각형으로 자르는 기능이 아님",
+  "가로 사진 기준으로 '가로 1200'만 기록하면 세로 사진이 1789px처럼 길어짐 → 긴 변 기준(fitImage)",
+  "본 작업 전 2~3장 시험",
+  "PhotoCraft: 데스크톱 채널은 경로 명령(⛔)을 거부하므로 폴더 단위 자동화는 헤드리스 쪽에서. 헤드리스 JPG quality는 1~100, 데스크톱 app.save는 0~12(recipes §11)"
+ ],
+ "from": "_묶음/actions_batch.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/action_record.jpg",
+  "match": "기록한 액션(가로 600 + 워터마크) 재생",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/71_액션_일괄처리.jpg"
+ }
+}

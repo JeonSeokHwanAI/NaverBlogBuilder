@@ -1,0 +1,126 @@
+{
+ "no": 12,
+ "id": "outline_hollow_text",
+ "name": "속이 빈 테두리 글자 (Fill 0% + Stroke)",
+ "category": "text",
+ "looks_like": [
+  "글자 안쪽이 투명해서 뒤 배경(벽돌·사진)이 그대로 비침",
+  "글자 윤곽만 회색/흰색 선으로 또렷하게 남음",
+  "배경 위에 스텐실·네온 간판처럼 얹힌 가벼운 제목"
+ ],
+ "use_for": [
+  "사진 위에 가볍게 얹는 제목·워터마크",
+  "배경을 가리지 않는 블로그명 표기",
+  "굵은 제목 뒤의 보조 장식 글자"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제7) 레이어스타일 오브젝트배치",
+   "url": "https://blog.naver.com/jhk8967/221273990855"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  805
+ ],
+ "key_idea": "Opacity가 아니라 Fill(칠) 불투명도를 0으로 — 글자 픽셀은 사라지지만 레이어 스타일(Stroke)은 그대로 남는다.",
+ "photoshop_original": {
+  "text": {
+   "color": "#FFFFFF",
+   "font": "둥근 고딕 계열(결과 이미지 기준)"
+  },
+  "stroke": {
+   "position": "outside 추정",
+   "color": "회색 계열",
+   "size": "미표시(결과상 글자 높이의 약 4%)"
+  },
+  "layer": {
+   "blend": "normal",
+   "opacity": 100,
+   "fill": 0
+  }
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "배경 사진(벽돌벽 등) 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "벽돌벽.jpg"
+    },
+    "note": "검증: 소재_10 → image.imageSize 1200x805"
+   },
+   {
+    "do": "흰 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 560,
+     "y": 340,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "size": 170,
+     "color": "#FFFFFF",
+     "align": "center"
+    },
+    "then": [
+     {
+      "cmd": "type.setStyle",
+      "params": {
+       "font": "Pretendard",
+       "weight": 800
+      }
+     }
+    ]
+   },
+   {
+    "do": "테두리 효과",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 5,
+     "position": "outside",
+     "color": "#7A7A7A",
+     "opacity": 100
+    },
+    "note": "글자 170px 기준 5px(≈글자 높이의 3~4%)"
+   },
+   {
+    "do": "칠 0% (테두리만 남김)",
+    "cmd": "layer.setProps",
+    "params": {
+     "fill": 0
+    },
+    "note": "fill은 0..1. opacity를 0으로 하면 테두리까지 사라짐"
+   },
+   {
+    "do": "(선택) 살짝 떠 보이게",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "opacity": 35,
+     "distance": 3,
+     "size": 5,
+     "add": true
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "layer.setProps의 opacity와 fill 혼동 — fill만 0",
+  "Stroke position inside면 얇은 글꼴에서 윤곽이 거의 안 보임 → outside/center",
+  "glyph가 가는 글꼴은 효과가 약함 — 굵은(700+) 둥근 글꼴 권장",
+  "base_canvas는 검증 캔버스(1200x805, 견본은 제미나이 별 표시를 피해 1120x730로 잘라 저장) 기준으로 바꿈 — 튜토리얼 원본은 2000x1300",
+  "검증(2026-11-24): JSON 단계 그대로 한 번에 동작 — app.props(layer, fill=0)로 글자 칠만 사라지고 stroke 효과는 남음",
+  "글자는 'NaverBlog'(영문)로 검증 — 원본 '김c의 3d그래픽' 한글 둥근 고딕과 글자 모양만 다름"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_outline_hollow_text.jpg",
+  "match": "원본과 같음 — 흰 벽돌벽 위 회색 윤곽만 남은 투명 글자. 글꼴(Pretendard 800)이 원본 둥근 고딕보다 각짐"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221273990855/03.png",
+ "learn": {
+  "role": "응용",
+  "core": 8,
+  "note": "획 여러 겹과 같은 기능. 새로 배우는 것은 '칠 0% + 획' 개념 하나"
+ }
+}

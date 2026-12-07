@@ -1,0 +1,314 @@
+{
+ "id": "camera_raw_hdr_toning",
+ "name": "Camera Raw 필터 · HDR 토닝",
+ "area": "보정",
+ "photoshop_menu": "필터 > Camera Raw 필터…(Ctrl+Shift+A) / 이미지 > 조정 > HDR 토닝…",
+ "what_it_does": "Camera Raw 필터는 라이트룸처럼 한 창에서 화이트 밸런스(온도·색조), 밝기(노출·대비·밝은 영역·어두운 영역·흰색·검정 계열), 효과(텍스처·명료도·디헤이즈), 색(활기·채도·HSL 색상 혼합)을 슬라이더로 조절한다. 고급 개체(스마트 필터)에 걸면 나중에 다시 열어 고칠 수 있다. HDR 토닝은 한 장의 사진에서 가장자리 광선(반경·강도)과 세부 묘사로 국부 대비를 극단적으로 키워 그림·게임 그래픽 같은 고대비 HDR 느낌을 만든다(이미지를 병합함).",
+ "when_to_use_blog": [
+  "어둡고 누렇게 나온 실내·인테리어·매장 사진을 밝고 깨끗하게(노출↑·그림자↑·온도 파랑 쪽)",
+  "흐린 날 외관·풍경 사진의 뿌연 기운 걷기(디헤이즈·활기)",
+  "칙칙한 하늘을 시원한 파랑으로(HSL 파랑 계열만)",
+  "음식·식물 사진 질감 살리기(텍스처)",
+  "HDR 토닝: 건물 외벽·골목·자동차 사진을 강렬한 '그림 같은' 썸네일로 — 원본 위에 30~50%로 섞어 과하지 않게"
+ ],
+ "source": [
+  {
+   "title": "포토샵으로 구름있는 하늘사진 보정, 변경하는 방법 (카메라로우) (woonunu)",
+   "url": "https://blog.naver.com/woonunu/223396003048"
+  },
+  {
+   "title": "포토샵 Camera Raw 활용하는 법 (brush3-3)",
+   "url": "https://blog.naver.com/brush3-3/224473343428"
+  },
+  {
+   "title": "20250929_내일배움캠프_21일차 TIL — 카메라 로우 필터 정리 (finaltopbest)",
+   "url": "https://blog.naver.com/finaltopbest/224026100234"
+  },
+  {
+   "title": "포토샵 [HDR Toning]으로 그림 같은 사진 만들기 (infopub, 정보문화사)",
+   "url": "https://blog.naver.com/infopub/222571611797"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 'HDR 토닝' 강좌 (bigbrushart)",
+   "url": "https://blog.naver.com/bigbrushart/224437075123"
+  }
+ ],
+ "options": [
+  {
+   "name": "[CR] 온도(Temperature)",
+   "meaning": "파랑(차가움) ↔ 노랑(따뜻함). 누런 실내 → 파랑 쪽, 푸르스름 → 노랑 쪽. 흰 창문이 깨끗한 흰색이 되면 맞춘 것",
+   "typical_value": "-5 (woonunu 하늘)",
+   "from": "woonunu 스크린샷, brush3-3·finaltopbest 설명"
+  },
+  {
+   "name": "[CR] 색조(Tint)",
+   "meaning": "초록 ↔ 마젠타. 형광등·LED 초록끼 → 마젠타 쪽",
+   "typical_value": "0 (woonunu)",
+   "from": "finaltopbest·woonunu"
+  },
+  {
+   "name": "[CR] 노출(Exposure)",
+   "meaning": "전체 밝기. 가장 먼저 맞춤",
+   "typical_value": "+0.50 (woonunu)",
+   "from": "woonunu 스크린샷"
+  },
+  {
+   "name": "[CR] 대비 / 밝은 영역 / 어두운 영역 / 흰색 계열 / 검정 계열",
+   "meaning": "대비 = 펀치감, 밝은 영역↓ = 날아간 창문·하늘 살리기, 어두운 영역↑ = 역광·어두운 구석 살리기, 흰색/검정 = 극단만 미세 조정",
+   "typical_value": "모두 0 (woonunu). 순서: 노출 → 밝은 영역↓ → 어두운 영역↑ → 대비 살짝 (brush3-3) — 수치 없음",
+   "from": "brush3-3·finaltopbest"
+  },
+  {
+   "name": "[CR] 텍스처(Texture)",
+   "meaning": "잔 질감(풍경·음식·식물)",
+   "typical_value": "20~40 (finaltopbest 강의 정리), 판타지 포스터는 100 (anglepd 검색 요약)",
+   "from": "finaltopbest"
+  },
+  {
+   "name": "[CR] 명료도(Clarity)",
+   "meaning": "중간톤 대비 — 윤곽을 또렷하게",
+   "typical_value": "10~30 (finaltopbest)",
+   "from": "finaltopbest"
+  },
+  {
+   "name": "[CR] 디헤이즈(Dehaze, 안개 현상 제거)",
+   "meaning": "뿌연 기운 걷기(안개·흐린 날)",
+   "typical_value": "+20 (woonunu 하늘, finaltopbest '20 정도')",
+   "from": "woonunu 스크린샷·finaltopbest"
+  },
+  {
+   "name": "[CR] 활기(Vibrance) / 채도(Saturation)",
+   "meaning": "활기 = 연한 색 위주로 올려 피부 보호 → 먼저. 부족하면 채도",
+   "typical_value": "활기 +10, 채도 +20 (woonunu)",
+   "from": "woonunu 스크린샷·brush3-3"
+  },
+  {
+   "name": "[CR] 색상 혼합 HSL (색조/채도/광도 × 빨강·주황·노랑·녹색·아쿠아·파랑·자주·마젠타)",
+   "meaning": "특정 색만 바꿈(하늘 파랑만, 누런 노랑만)",
+   "typical_value": "파랑 계열: 색조 -10, 채도 +6, 광도 +8 (woonunu 하늘)",
+   "from": "woonunu 스크린샷"
+  },
+  {
+   "name": "[CR] 고급 필터(스마트 필터)로 변환",
+   "meaning": "필터 > 고급 필터용으로 변환 후 적용 → 레이어 아래 'Camera Raw 필터' 더블클릭으로 재수정",
+   "typical_value": "",
+   "from": "brush3-3·finaltopbest"
+  },
+  {
+   "name": "[CR] 자동 버튼 / P키 전후 비교",
+   "meaning": "자동으로 밝기·대비 맞춘 뒤 아쉬운 부분만 수동",
+   "typical_value": "",
+   "from": "brush3-3"
+  },
+  {
+   "name": "[HDR] 방법(Method)",
+   "meaning": "로컬 적응(Local Adaptation)이 기본 — 슬라이더로 세밀 조절. 사전 설정(Preset)에 '비현실적'·'단색' 등",
+   "typical_value": "Local Adaptation, Preset Custom",
+   "from": "bigbrushart 본문, infopub 스크린샷"
+  },
+  {
+   "name": "[HDR] 가장자리 광선 반경 / 강도 (Edge Glow Radius / Strength)",
+   "meaning": "국부 대비를 계산하는 범위와 세기 — 윤곽·입체감",
+   "typical_value": "반경 90px, 강도 0.35 (infopub)",
+   "from": "infopub 스크린샷"
+  },
+  {
+   "name": "[HDR] 가장자리 매끄럽게 (Smooth Edges)",
+   "meaning": "체크하면 경계 후광이 부드러워짐",
+   "typical_value": "체크 (infopub)",
+   "from": "infopub"
+  },
+  {
+   "name": "[HDR] 감마 / 노출 / 세부 묘사 (Gamma / Exposure / Detail)",
+   "meaning": "감마 = 중간톤 대비, 세부 묘사 = 표면 질감(구름·벽·바위) 강조. 인물은 세부 묘사 과하면 모공·주름이 튐",
+   "typical_value": "감마 0.86, 노출 +0.50, 세부 묘사 +300% (infopub)",
+   "from": "infopub 스크린샷"
+  },
+  {
+   "name": "[HDR] 고급: 그림자 / 밝은 영역 / 활기 / 채도",
+   "meaning": "",
+   "typical_value": "그림자 -50%, 밝은 영역 -35%, 활기 +50%, 채도 +20% (infopub)",
+   "from": "infopub 스크린샷"
+  },
+  {
+   "name": "[HDR] 원본 위에 섞기",
+   "meaning": "HDR 결과를 원본 레이어 위에 두고 불투명도를 낮춰 자연스럽게",
+   "typical_value": "불투명도 30~50%",
+   "from": "bigbrushart"
+  }
+ ],
+ "steps_photoshop": [
+  "[Camera Raw] 1. Ctrl+J 복제 → 필터 > 고급 필터용으로 변환(스마트 오브젝트).",
+  "2. 필터 > Camera Raw 필터(Ctrl+Shift+A). 필요하면 '자동' 먼저.",
+  "3. 기본 탭: 온도(누런 실내는 파랑 쪽) → 노출 → 밝은 영역↓ → 어두운 영역↑ → 대비 살짝.",
+  "4. 효과: 텍스처 20~40, 명료도 10~30, 디헤이즈 ~20.",
+  "5. 활기 먼저(+10), 부족하면 채도(+20). 색상 혼합(HSL)에서 문제 색만(예: 파랑 색조 -10·채도 +6·광도 +8).",
+  "6. P키로 전후 비교 → 확인. 나중에 레이어의 'Camera Raw 필터' 더블클릭으로 재수정.",
+  "[HDR 토닝] 1. 원본을 복제해 백업(병합되므로).",
+  "2. 이미지 > 조정 > HDR 토닝: 방법 로컬 적응.",
+  "3. 가장자리 광선 반경 90px·강도 0.35, 가장자리 매끄럽게 체크 / 감마 0.86·노출 +0.50·세부 묘사 300% / 그림자 -50·밝은 영역 -35·활기 +50·채도 +20 (infopub 예).",
+  "4. 결과를 원본 위에 올려 불투명도 30~50%."
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.duplicate",
+   "layer.smartObjects.convertToSmartObject",
+   "filter.cameraRaw",
+   "layer.smartFilter.setParams",
+   "image.adjustments.hdrToning",
+   "layer.setProps"
+  ],
+  "steps": [
+   {
+    "do": "실내 사진 열기",
+    "cmd": "app.open",
+    "params": {
+     "path": "인테리어_어두움.png"
+    },
+    "note": ""
+   },
+   {
+    "do": "복제(전후 비교용)",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "name": "CR"
+    },
+    "note": ""
+   },
+   {
+    "do": "(선택) 스마트 오브젝트로",
+    "cmd": "layer.smartObjects.convertToSmartObject",
+    "params": {
+     "layer": "<CR id>"
+    },
+    "note": "Camera Raw가 스마트 필터로 붙는지는 미검증 — 붙으면 layer.smartFilter.setParams로 재조정"
+   },
+   {
+    "do": "Camera Raw — 하늘 예(woonunu 값 그대로)",
+    "cmd": "filter.cameraRaw",
+    "params": {
+     "temperature": -5,
+     "exposure": 0.5,
+     "dehaze": 20,
+     "vibrance": 10,
+     "saturation": 20,
+     "hslHue": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -10,
+      0,
+      0
+     ],
+     "hslSat": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     "hslLum": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0
+     ]
+    },
+    "note": "hsl 배열 8칸 순서를 빨강·주황·노랑·녹색·아쿠아·파랑·자주·마젠타로 가정(Camera Raw 순서) — 실습 때 확인"
+   },
+   {
+    "do": "Camera Raw — 실내 예(튜토리얼 범위에서 고른 시작값)",
+    "cmd": "filter.cameraRaw",
+    "params": {
+     "temperature": -10,
+     "exposure": 0.5,
+     "highlights": -20,
+     "shadows": 30,
+     "texture": 20,
+     "clarity": 15,
+     "dehaze": 10,
+     "vibrance": 10
+    },
+    "note": "실내 전용 튜토리얼 수치는 없음 — 방향(온도 파랑 쪽·노출↑·밝은 영역↓·어두운 영역↑)은 brush3-3/finaltopbest, 효과 값은 finaltopbest 범위 하단. 결과 보고 조정"
+   },
+   {
+    "do": "HDR 토닝용 사본",
+    "cmd": "layer.duplicate",
+    "params": {
+     "layer": "<배경 id>",
+     "name": "HDR"
+    },
+    "note": "hdrToning은 '이미지를 병합함' — 사본 문서에서 하거나 결과를 복사해 오는 방식 권장"
+   },
+   {
+    "do": "HDR 토닝(infopub 값)",
+    "cmd": "image.adjustments.hdrToning",
+    "params": {
+     "radius": 90,
+     "strength": 0.35,
+     "gamma": 0.86,
+     "exposure": 0.5,
+     "detail": 300,
+     "shadow": -50,
+     "highlight": -35,
+     "vibrance": 50,
+     "saturation": 20
+    },
+    "note": "병합 주의. 반경은 px — 큰 사진이면 비율로 키울지 실습 때 확인"
+   },
+   {
+    "do": "원본 위에 은은하게",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "<HDR 결과 id>",
+     "opacity": 0.4
+    },
+    "note": "30~50% (bigbrushart). 병합된 뒤라면 원본을 다른 문서에 남겨 두고 copyToDocument로 겹침"
+   }
+  ],
+  "unsupported": [
+   "[CR] 화이트 밸런스 프리셋(사용자 정의/자동)·흰색 균형 스포이드 — 파라미터 없음(temperature/tint 수치만, -100..100 상대값)",
+   "[CR] '자동' 버튼 — 파라미터 없음",
+   "[CR] 마스킹(하늘 선택·인물 선택)·렌즈 교정·변환(원근)·프로필 선택 — 파라미터 목록에 없음",
+   "[CR] P키 전후 비교 — 캡처 두 장으로 대신",
+   "[HDR] 방법(Method: 로컬 적응/노출 및 감마/하이라이트 압축/히스토그램 평활화)·사전 설정(Preset) — 파라미터 없음(로컬 적응 슬라이더만 있음으로 보임)",
+   "[HDR] 가장자리 매끄럽게(Smooth Edges) 체크 — 파라미터 없음"
+  ]
+ },
+ "exercise": {
+  "task": "누렇고 어두운 카페 인테리어 사진을 Camera Raw로 '밝고 깨끗한 블로그용'으로, 같은 사진의 사본은 HDR 토닝(infopub 값) 후 40%로 섞어 비교. 세 장(원본/CR/HDR 섞음)을 나란히 놓고 상단에 'NaverBlog' 제목.",
+  "material": "Gemini prompt: \"A photorealistic smartphone-style photo of a small cozy cafe interior in the late afternoon, wooden tables and chairs, white walls, a bright window on the right side that is slightly overexposed, the room is underexposed with a strong warm yellow-orange color cast from tungsten bulbs, slightly hazy and low contrast, plants and ceramic cups on the tables, no people, no text, no logos, 4:3 aspect ratio\"",
+  "success_check": "① CR: 흰 벽이 누렇지 않고 흰색에 가깝다. ② 창문 밖이 다 날아가지 않고 형태가 보인다(밝은 영역↓). ③ 구석 그림자 속 의자 결이 보인다(어두운 영역↑). ④ 화분 초록·나무색이 과포화 없이 산다(활기). ⑤ HDR 섞음: 나무 결·벽 질감이 강해지되 40%라 후광(헤일로)이 거슬리지 않는다."
+ },
+ "pitfalls": [
+  "슬라이더 끝까지 밀지 말 것 — 조금씩(brush3-3)",
+  "채도 먼저 올리면 흙·피부까지 이상한 색 → 활기 먼저",
+  "명료도·텍스처·HDR 세부 묘사를 인물에 과하게 쓰면 모공·주름이 튐",
+  "HDR 토닝은 이미지를 병합(flatten)함 — 레이어 작업 중인 문서에 바로 걸지 말고 사본에서",
+  "HDR 결과 100%는 게임 그래픽처럼 과함 → 원본 위 30~50%",
+  "PhotoCraft의 cameraRaw temperature는 켈빈이 아닌 -100..100 — JPG/PNG 보정의 포토샵 슬라이더와 같은 상대값으로 보임(미검증)",
+  "hslHue/hslSat/hslLum 배열 순서는 가정 — 첫 실습에서 파랑 칸(5번)만 바꿔 하늘만 변하는지 확인"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/79_CameraRaw_HDR.jpg",
+  "match": "동작 — Camera Raw 실내 보정, HSL 칸 순서 확인, HDR 토닝(별도 문서→원본 문서로 복사 40%)"
+ },
+ "practice_lessons": [
+  "filter.cameraRaw는 한 번에 여러 슬라이더: {temperature:-25, exposure:0.6, highlights:-30, shadows:35, texture:20, clarity:15, dehaze:10, vibrance:10} — 누런 실내가 밝고 조금 깨끗해짐(은은한 편)",
+  "HSL 8칸 순서 확인: hslSat 2번째 칸 −80 → 주황·노랑이 빠짐 = [빨강, 주황, 노랑, 녹색, 아쿠아, 파랑, 자주, 마젠타]. 누런 조명 잡기엔 2번째(주황) 칸 채도·밝기가 가장 효과적",
+  "HDR 토닝은 문서를 병합함 → 같은 사진을 새 문서로 열어 적용 → layer.copyToDocument {document:0, source:1}로 원본 문서에 레이어로 가져와 불투명도 조절",
+  "튜토리얼 HDR 값(디테일 300·활기 50)은 작은 사진에서 매우 강함(노랗고 지글지글) → 원래 누런 사진엔 vibrance 0, 섞기 30% 이하",
+  "layer.duplicate 결과는 숫자가 아니라 {'layer': id} → ['layer']로 꺼내 써야 setProps가 됨"
+ ]
+}

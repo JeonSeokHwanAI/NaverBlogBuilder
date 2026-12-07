@@ -1,0 +1,186 @@
+{
+ "id": "bokeh_background",
+ "name": "보케 배경 (흐린 빛망울)",
+ "category": "background",
+ "looks_like": [
+  "초점이 완전히 나간 흐린 배경 위에 크고 작은 동그란 빛망울이 여기저기 떠 있음",
+  "빛망울은 크기가 제각각(큰 것 몇 개 + 작은 것 다수), 일부는 테두리가 살짝 진한 링 모양",
+  "빛망울 색은 크림·노랑·주황 등 비슷한 계열에서 살짝씩 다름",
+  "겹친 곳은 더 밝고, 경계는 약간 부드러움(완전 선명하지 않음)",
+  "해질녘·야경·크리스마스 조명 같은 따뜻한 분위기"
+ ],
+ "use_for": [
+  "감성·연말·축하 분위기 썸네일 배경",
+  "인물·제품 뒤 배경 보강",
+  "글자 넣을 분위기 배경"
+ ],
+ "source": [
+  {
+   "title": "[포토샵] 쉽고 간단하게 보케(Bokeh) 브러시 만들기 (윤크리에이티브)",
+   "url": "https://blog.naver.com/3dmotions/70114377692"
+  },
+  {
+   "title": "포토샵 효과 보케만들기",
+   "url": "https://blog.naver.com/commeng/221895590291"
+  },
+  {
+   "title": "포토샵 빛 내림 효과 (브러시 크기 지터·분산 설정)",
+   "url": "https://blog.naver.com/yunaspin33/222382676650"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  800
+ ],
+ "key_idea": "배경 사진을 가우시안으로 흐린 뒤, 새 레이어에 '하드 원형 + 크기 지터 50% + 분산 1000% + 색상 지터' 브러시로 클릭해 빛망울을 흩뿌리고 블렌드 Overlay. PhotoCraft에선 브러시 동역학 대신 파이썬 루프로 원을 하나씩 찍는다.",
+ "photoshop_original": {
+  "brush": {
+   "tip": "Hard Round 30 → Size 150px, Hardness 80%, Spacing 300%",
+   "shapeDynamics": {
+    "sizeJitter": 50
+   },
+   "scattering": {
+    "bothAxes": true,
+    "scatter": 1000,
+    "control": "Fade 1"
+   },
+   "colorDynamics": {
+    "hueJitter": 50,
+    "brightnessJitter": 15
+   },
+   "wetEdges": true,
+   "save": "Create new brush → 'Bokeh Brush'"
+  },
+  "color": "전경색 R255 G255 B244 (#FFFFF4)",
+  "background": "불러온 이미지에 Gaussian Blur(수치 미표기)",
+  "paint": "새 레이어에 보케 브러시로 빛망울 낼 만큼 클릭",
+  "blend": "Overlay, 불투명도 100%",
+  "variant_commeng": "원형 선택 → Edit Stroke + Fill로 링 브러시 등록 → 그린 뒤 블러 → 새 레이어에 다시 그리기(앞뒤 깊이) → 새 레이어 그라데이션 Overlay로 색 입힘 (스크린샷 수치는 이미지가 안 받아져 미확인)",
+  "variant_yunaspin": "Size Jitter 100, Scatter 양축 1000"
+ },
+ "photocraft": {
+  "needs": [
+   "배경 사진(야경·조명·노을 등 어두운~중간 톤). 제미나이: 'city street at dusk with warm lights, out of focus' 또는 어두운 그라데이션 배경도 가능",
+   "점 좌표 생성: 파이썬 random으로 x,y, 크기 = 150×(1-0.5×random) (크기 지터 50%), 색 = 크림 #FFFFF4 기준 팔레트 랜덤(색상 지터 대체)"
+  ],
+  "steps": [
+   {
+    "do": "배경 사진 열기 + 별 자르기 + 축소",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_07.jpg",
+     "crop": [
+      0,
+      0,
+      2250,
+      1500
+     ],
+     "width": 1200
+    },
+    "note": "검증: 도심 보케 야경 1200x800"
+   },
+   {
+    "do": "배경 크게 흐리기(원래 망울을 색 번짐으로)",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 40
+    },
+    "note": "1200px 기준. 원본 수치 미표기"
+   },
+   {
+    "do": "보케 레이어(뒤쪽, 큰 망울)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "보케_뒤"
+    }
+   },
+   {
+    "do": "큰 망울 32개 하나씩 찍기(루프)",
+    "cmd": "paint.stroke",
+    "params": {
+     "points": [
+      [
+       120,
+       90
+      ]
+     ],
+     "size": 200,
+     "hardness": 0.8,
+     "opacity": 0.8,
+     "color": "#FFFFF4"
+    },
+    "note": "random.seed(4); size = 200×(1-0.5·rand), opacity 0.5~1, 색 #FFFFF4·#FFE9A8·#FFC98A·#FFB6A0 랜덤, 위치 화면 전체 랜덤. 점 1개 = paint.stroke 1회(32회 ≈ 수 초)"
+   },
+   {
+    "do": "뒤쪽 망울 살짝 흐림",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 6
+    }
+   },
+   {
+    "do": "Overlay",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "보케_뒤",
+     "blend": "Overlay",
+     "opacity": 1.0
+    }
+   },
+   {
+    "do": "앞쪽 작은 망울 레이어 + 22개",
+    "cmd": "layer.new.layer + paint.stroke",
+    "params": {
+     "name": "보케_앞",
+     "size": "50~110 랜덤",
+     "hardness": 0.8,
+     "opacity": "0.6~1"
+    },
+    "note": "블러 없이 → 앞뒤 깊이감. 이후 layer.setProps {blend:'Overlay'}"
+   },
+   {
+    "do": "링 테두리(Wet Edges 흉내)",
+    "cmd": "layer.layerStyle.innerGlow",
+    "params": {
+     "color": "#FFFFFF",
+     "opacity": 45,
+     "blend": "screen",
+     "source": "edge",
+     "size": 5
+    },
+    "note": "app.select(보케_앞) 후. 검증: 픽셀 레이어의 각 망울 가장자리에 흰 링이 생김"
+   },
+   {
+    "do": "제목",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 440,
+     "text": "NaverBlog",
+     "align": "center",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 120,
+     "color": "#FFFFFF"
+    },
+    "note": "dropShadow {color:'#0B1730', opacity:45, distance:0, size:30}로 가독성"
+   }
+  ]
+ },
+ "pitfalls": [
+  "Overlay는 흰 배경·아주 밝은 배경에선 거의 안 보임 → 어두운~중간 톤 배경에서 쓰거나 Screen으로 바꿈",
+  "모든 망울을 같은 크기·같은 불투명도로 찍으면 스티커처럼 인위적 → 크기·불투명도 랜덤 필수",
+  "hardness 1.0이면 납작한 동전, 0이면 솜뭉치 — 0.8이 원본 값",
+  "망울이 너무 많으면 화면이 하얗게 뜸 — 550px 기준 30개 안팎",
+  "PhotoCraft 브러시 동역학(크기 지터·분산) 필드명은 미확인 → brush.get으로 확인 전까지 루프 방식",
+  "검증: 망울을 1개씩 paint.stroke로 찍는 루프로 충분히 빠름(54개 수 초)",
+  "검증: 어두운 하늘 쪽 Overlay 망울은 회색 + 흰 링 = 비눗방울처럼 보임 → 망울은 밝은(주황·노랑) 영역 위주로, 어두운 곳엔 Screen 레이어를 따로 두면 밝게 뜸",
+  "base_canvas는 검증 캔버스(1200x800) 기준으로 바꿈 — 튜토리얼 원본은 550x411"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_bokeh_background.jpg",
+  "match": "원본과 거의 같음 — 흐린 야경 위 크기·색이 다른 빛망울(앞 작은 망울엔 링 테두리) + 흰 제목"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/photo_6/01.png"
+}

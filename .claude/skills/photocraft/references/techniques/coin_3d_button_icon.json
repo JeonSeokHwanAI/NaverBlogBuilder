@@ -1,0 +1,259 @@
+{
+ "no": 13,
+ "id": "coin_3d_button_icon",
+ "name": "동전처럼 두께 있는 입체 원형 버튼 아이콘 (그라데이션 + 뒤로 밀린 복제 원)",
+ "category": "shape",
+ "looks_like": [
+  "어두운 회색 배경, 오른쪽 위 구석에서 흰빛이 퍼지는 원형 그라데이션 조명",
+  "진한 색(초록·분홍·파랑) 원형 버튼: 오른쪽 위가 어둡고 왼쪽 아래가 밝은 대각선 그라데이션",
+  "버튼 오른쪽 위로 살짝 비어져 나온 초승달 모양 옆면(두께) — 가운데가 밝은 하이라이트, 위아래가 어두움",
+  "버튼 왼쪽 아래로 크고 흐린 검은 그림자",
+  "가운데에 블로그·카톡·유튜브 같은 로고, 로고에도 같은 방향의 어둑한 음영",
+  "여러 버튼이 흩어져 있는 SNS 아이콘 세트"
+ ],
+ "use_for": [
+  "SNS 링크 아이콘(블로그·카톡·유튜브)",
+  "썸네일 안 '버튼' 강조 요소",
+  "입체감 있는 숫자·뱃지"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제11) 입체 버튼아이콘 만들어보기",
+   "url": "https://blog.naver.com/jhk8967/221325301915"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  667
+ ],
+ "key_idea": "두께는 레이어 스타일(베벨)이 아니라 '같은 원을 복제해 뒤로 보내고 빛 반대쪽(오른쪽 위)으로 몇 px 밀어' 만든다. 앞면과 아이콘 모두 같은 방향의 '전경색→투명' 선형 그라데이션을 얹어 조명 방향을 통일한다.",
+ "photoshop_original": {
+  "canvas": [
+   900,
+   500
+  ],
+  "background": {
+   "fill": "#A6A6A6",
+   "then": "나중에 약 #4D4D4D까지 더 어둡게"
+  },
+  "light": {
+   "tool": "Gradient",
+   "type": "radial",
+   "preset": "Foreground(흰색)→Transparent",
+   "mode": "normal",
+   "opacity": 100,
+   "dither": true,
+   "transparency": true,
+   "drag": "오른쪽 위 모서리 → 캔버스 가운데쯤(대각선)"
+  },
+  "face": {
+   "shape": "Elliptical Marquee 정원(지름 약 133px, 900px 캔버스 기준) + 채우기 #19F225(밝은 초록)",
+   "gradient": {
+    "type": "linear",
+    "preset": "Foreground(진녹 ~#003D00)→Transparent",
+    "mode": "normal",
+    "opacity": 100,
+    "drag": "원 오른쪽 위 바깥 → 왼쪽 아래(선택 영역 안에서)"
+   },
+   "result": "오른쪽 위 #034A06 ~ 왼쪽 아래 #14C41C"
+  },
+  "rim": {
+   "how": "원 레이어 복제 → 아래로 배치 → 오른쪽 위로 약 6~8px 이동(흰색으로 보임) → 원형 선택 후 브러시로 진녹(스포이드) 위·아래 두 번 톡톡",
+   "result": "초승달 옆면: 가운데 연한 녹/흰 하이라이트, 위아래 진녹"
+  },
+  "shadow": "버튼 뒤 왼쪽 아래로 크고 흐린 검정 그림자(브러시/블러, 수치 미표시)",
+  "icon": "다운받은 로고 배치 → 같은 방향(오른쪽 위→왼쪽 아래) 검정→투명 그라데이션으로 음영",
+  "organize": "버튼마다 그룹(버튼1·2·3)"
+ },
+ "photocraft": {
+  "needs": [
+   "로고 아이콘 PNG(블로그·카톡·유튜브 등) — SVG로 그려 photocraft-cli convert 하거나 사용자 제공"
+  ],
+  "steps": [
+   {
+    "do": "새 캔버스 + 어두운 회색",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 667,
+     "background": "white"
+    },
+    "then": [
+     {
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#4D4D4D"
+      }
+     }
+    ]
+   },
+   {
+    "do": "오른쪽 위 조명(큰 소프트 흰 점)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "조명"
+    },
+    "then": [
+     {
+      "cmd": "paint.stroke",
+      "params": {
+       "points": [
+        [
+         1200,
+         0
+        ]
+       ],
+       "size": 1400,
+       "hardness": 0,
+       "opacity": 0.9,
+       "color": "#FFFFFF"
+      }
+     }
+    ],
+    "note": "newFillLayer.gradient radial(투명 스톱, scale 150, offset)은 원 가장자리에 경계 호가 보여 브러시로 대체"
+   },
+   {
+    "do": "옆면(두께) 원 — 앞면보다 오른쪽 +9, 위 -8",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      239,
+      172,
+      177,
+      177
+     ],
+     "fill": {
+      "gradient": {
+       "stops": [
+        [
+         0,
+         "#0B5A0E"
+        ],
+        [
+         0.5,
+         "#CFE8CF"
+        ],
+        [
+         1,
+         "#0B5A0E"
+        ]
+       ],
+       "angle": 90,
+       "style": "linear"
+      }
+     },
+     "name": "옆면1"
+    },
+    "note": "지름 133×(1200/900)=177"
+   },
+   {
+    "do": "버튼 그림자(왼쪽 아래)",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#000000",
+     "opacity": 70,
+     "blend": "multiply",
+     "angle": 45,
+     "useGlobalLight": false,
+     "distance": 29,
+     "size": 53
+    },
+    "note": "useGlobalLight:false 필수 — 없으면 angle이 무시되고 전역 120°(오른쪽 아래)로 그려짐(검증). false면 Photoshop 규칙 그대로(45 = 빛 오른쪽 위 → 그림자 왼쪽 아래)"
+   },
+   {
+    "do": "앞면 원(대각선 그라데이션)",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "ellipse",
+     "rect": [
+      230,
+      180,
+      177,
+      177
+     ],
+     "fill": {
+      "gradient": {
+       "stops": [
+        [
+         0,
+         "#14C41C"
+        ],
+        [
+         1,
+         "#034A06"
+        ]
+       ],
+       "angle": 45,
+       "style": "linear"
+      }
+     },
+     "name": "앞면1"
+    }
+   },
+   {
+    "do": "아이콘(흰 프리셋 도형 = 로고 자리)",
+    "cmd": "shape.presets.place",
+    "params": {
+     "preset": "Speech Bubble",
+     "rect": [
+      274,
+      224,
+      88,
+      88
+     ],
+     "fill": "#FFFFFF",
+     "name": "아이콘1"
+    },
+    "note": "로고 PNG가 있으면 bring. 검증은 Speech Bubble·Heart·Arrow Right"
+   },
+   {
+    "do": "아이콘에 같은 방향 음영",
+    "cmd": "layer.layerStyle.gradientOverlay",
+    "params": {
+     "from": "#000000",
+     "to": "#000000",
+     "opacityStops": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       55
+      ]
+     ],
+     "angle": 45,
+     "style": "linear",
+     "blend": "normal",
+     "opacity": 100
+    }
+   },
+   {
+    "do": "버튼 2·3: 같은 단계를 위치·색만 바꿔 반복",
+    "cmd": "(파이썬 루프)",
+    "params": {},
+    "note": "분홍: 옆면 #6E0A6A/#F4CFF2, 앞면 #F03AE8→#5E0659 @ (560,300) · 파랑: 옆면 #0B2F6E/#CFDDF4, 앞면 #3A7CF0→#06245E @ (880,170). 그룹 복제 + 색 교체보다 루프가 간단"
+   }
+  ]
+ },
+ "pitfalls": [
+  "옆면 원을 앞면과 같은 위치에 두면 두께가 안 보임 — 빛 반대쪽(오른쪽 위)으로 5~8px 밀어야 함(900px 기준)",
+  "옆면을 단색으로 두면 납작한 원 두 개로 보임 — 가운데 하이라이트가 있어야 금속 테두리 같은 입체감",
+  "앞면 그라데이션과 로고 음영 방향이 다르면 조명이 어긋나 어색함(원본 강조점)",
+  "배경이 너무 밝으면 그림자가 안 살아 원본도 #A6A6A6 → 더 어둡게 바꿈",
+  "dropShadow angle 규칙이 Photoshop(빛이 오는 방향)과 같은지 미검증 — 미리보기로 확인",
+  "원본 그림자·옆면은 브러시 손작업이라 정확한 수치 없음",
+  "base_canvas는 검증 캔버스(1200x667) 기준으로 바꿈 — 튜토리얼 원본은 900x500",
+  "검증: dropShadow의 angle은 useGlobalLight:false를 함께 줘야 적용됨 — 안 주면 전역광(120°)으로 그려져 그림자가 오른쪽 아래로 감",
+  "옆면 원 세로 그라데이션(진-밝-진)만으로 금속 테 같은 두께가 충분히 보임",
+  "로고 대신 프리셋 도형(Speech Bubble·Heart·Arrow Right)으로 검증 — 글자 없음"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_coin_3d_button_icon.jpg",
+  "match": "원본과 거의 같음 — 대각 그라데이션 앞면 + 오른쪽 위 초승달 옆면 + 왼쪽 아래 그림자, 로고 대신 흰 도형 아이콘"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221325301915/13.png"
+}

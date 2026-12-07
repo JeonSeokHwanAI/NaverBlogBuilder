@@ -1,0 +1,53 @@
+# === 비밀값 / 개인 설정 (절대 커밋 금지) ===
+config/me.json
+config/*.local.json
+# keyword_config.json / trend_config.json 은 placeholder 템플릿만 포함.
+# 실제 키를 넣은 뒤에는 추적되지 않도록 아래를 유지하세요.
+# (템플릿을 처음 커밋한 뒤 git rm --cached 로 추적 해제 권장)
+
+# === 런타임/개인 데이터 (구조만 유지, 내용은 미공유) ===
+docs/10.input/*
+!docs/10.input/.gitkeep
+docs/20.working/21.scraped/*
+!docs/20.working/21.scraped/.gitkeep
+docs/20.working/22.state/*
+!docs/20.working/22.state/.gitkeep
+docs/30.output/34.dialog/*
+docs/30.output/31.posts/*
+!docs/30.output/31.posts/.gitkeep
+docs/30.output/32.reviews/*
+!docs/30.output/32.reviews/.gitkeep
+docs/30.output/33.reports/*
+!docs/30.output/33.reports/.gitkeep
+
+# === 실운영 페르소나 (샘플만 공유) ===
+config/personas/*.json
+!config/personas/샘플페르소나.json
+
+# === 파이썬/OS 캐시 ===
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# === 수집한 참고 이미지 (남의 블로그 이미지, 용량 큼 — 로컬에만) ===
+docs/90.reference/92.clips/thumbnails/
+
+# I'm not AI(humanize-korean) 작업 폴더 (2026-12-02)
+_workspace/
+
+# 개인 용도 — 배포·git 모두 제외 (2026-12-02)
+docs/90.reference/99.private/
+
+# 릴스 참고 수집 이미지 (남의 릴스 캡처, 용량 큼 — 로컬에만, 2026-12-07)
+docs/90.reference/92.clips/reels/**/img/
+docs/90.reference/92.clips/reels/*/covers*/
+
+# write 첫 초안 (글 본문 — 31.posts 와 같이 미공유, 2026-12-07)
+docs/20.working/23.drafts/*
+
+# 블로그 플래너 데이터 (개인 일정·할 일, 2026-12-07) — 스크립트는 .claude/skills/planner/ 에서 추적
+docs/30.output/플래너/
+
+# 시작 탭 임시 페이지 (start_tabs.py 가 만들고 지움, 2026-12-07)
+.vscode-tab/

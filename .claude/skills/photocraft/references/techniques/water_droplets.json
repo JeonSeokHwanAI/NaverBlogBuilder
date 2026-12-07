@@ -1,0 +1,253 @@
+{
+ "no": 16,
+ "id": "water_droplets",
+ "name": "이슬 물방울 (투명한 물방울을 사진 위에)",
+ "category": "photo",
+ "looks_like": [
+  "나뭇잎·유리·과일 사진 위에 맺힌 동그란 투명 물방울 여러 개(크기 제각각, 일부는 타원으로 눌림)",
+  "물방울 안쪽은 바탕 색이 비치되 한쪽(왼쪽 위)은 밝고 반대쪽(오른쪽 아래)은 어둡게 그라데이션",
+  "물방울 가장자리 한쪽에 작고 또렷한 흰 점 하이라이트(반사광) 하나",
+  "물방울 오른쪽 아래로 짧고 흐릿한 그림자가 잎 위에 떨어짐",
+  "물방울 아래 잎맥이 렌즈처럼 살짝 부풀어 휘어 보임(굴절)"
+ ],
+ "use_for": [
+  "싱그러움·여름·청량 느낌 썸네일",
+  "화장품·음료·과일 사진 연출",
+  "비 오는 날·촉촉함 강조"
+ ],
+ "source": [
+  {
+   "title": "김c 포토샵 기초 배우기 강좌 예제8) 이슬맺힌 나뭇잎 표현",
+   "url": "https://blog.naver.com/jhk8967/221286046195"
+  }
+ ],
+ "base_canvas": [
+  1200,
+  805
+ ],
+ "key_idea": "물방울 = '원형 선택 + 흑백 대각 그라데이션'을 Overlay(80%)로 얹어 바탕을 비치게 하고, 드롭섀도(Normal 검정) + 이너섀도(Lighten 흰색)로 두께를 준 뒤 '흰 점 하나'를 찍는 것이 결정타. 굴절은 물방울 모양 선택 안에서 바탕을 Bloat(Liquify)로 부풀림.",
+ "photoshop_original": {
+  "base": "나뭇잎 사진(구글), 배경 레이어 더블클릭 → Layer 0",
+  "drop_body": {
+   "selection": "Elliptical Marquee로 정원",
+   "fill": "Gradient Tool 선형, 원 안 왼쪽 위(밝은 회백) → 오른쪽 아래(어두운 회흑) 대각선으로 드래그",
+   "layer": {
+    "opacity": 80,
+    "blend": "overlay"
+   },
+   "dropShadow": {
+    "blend": "normal",
+    "color": "#000000",
+    "opacity": 29,
+    "angle": 30,
+    "useGlobalLight": true,
+    "distance": 7,
+    "spread": 24,
+    "size": 13,
+    "contour": "Linear",
+    "antiAliased": false,
+    "noise": 17,
+    "layerKnocksOut": true
+   },
+   "innerShadow": {
+    "blend": "lighten",
+    "color": "#FFFFFF",
+    "opacity": 28,
+    "angle": 30,
+    "useGlobalLight": true,
+    "distance": 5,
+    "choke": 24,
+    "size": 10,
+    "contour": "Linear",
+    "antiAliased": false,
+    "noise": 15
+   }
+  },
+  "highlight": "새 레이어, 원형 마키로 작은 원(물방울 지름의 약 1/8~1/6) → 흰색 채움, 물방울 왼쪽 위 안쪽에",
+  "refraction": "물방울 레이어 Ctrl+클릭(선택) → 나뭇잎 레이어에서 Filter › Liquify: Forward Warp + Bloat Tool로 왜곡",
+  "finish": "물방울+점 그룹 복사·배치, Free Transform으로 크기·찌그러짐 변형"
+ },
+ "photocraft": {
+  "needs": [
+   "바탕 사진(잎·과일 등 질감 있는 것)"
+  ],
+  "steps": [
+   {
+    "do": "바탕 사진 열기 + 일반 레이어로",
+    "cmd": "app.open",
+    "params": {
+     "path": "잎.jpg"
+    },
+    "then": [
+     {
+      "cmd": "layer.new.layerFromBackground",
+      "params": {
+       "ifPresent": true
+      }
+     }
+    ],
+    "note": "검증: 소재_06 1200x805, 잎 위 물방울 5개 (중심x,y,가로,세로) = (840,560,120,120) (760,470,60,56) (900,660,70,60) (930,280,90,84) (800,300,44,44). 반환 = LEAF"
+   },
+   {
+    "do": "굴절 먼저: 물방울 자리 선택 → 잎 부풀리기",
+    "cmd": "filter.liquify",
+    "params": {
+     "strokes": [
+      {
+       "tool": "bloat",
+       "size": 126,
+       "rate": 80,
+       "points": [
+        [
+         840,
+         560,
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         840,
+         560,
+         1,
+         0,
+         0,
+         0,
+         600
+        ]
+       ]
+      }
+     ]
+    },
+    "note": "LEAF 선택 + select.rect {x:780,y:500,width:120,height:120,ellipse:true} 후. size = 물방울 지름×1.05"
+   },
+   {
+    "do": "물방울 몸통 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "물방울1"
+    }
+   },
+   {
+    "do": "원 선택 + 대각 그라데이션",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      790,
+      510
+     ],
+     "to": [
+      890,
+      610
+     ],
+     "style": "linear",
+     "stops": [
+      [
+       0,
+       "#E8ECE8"
+      ],
+      [
+       1,
+       "#101410"
+      ]
+     ]
+    },
+    "note": "select.rect {x:780,y:500,width:120,height:120,ellipse:true} 먼저. from/to = 원 상자의 8%/92% 지점. 이후 select.deselect"
+   },
+   {
+    "do": "Overlay 80%",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Overlay",
+     "opacity": 0.8
+    }
+   },
+   {
+    "do": "물방울 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#000000",
+     "blend": "normal",
+     "opacity": 29,
+     "angle": 30,
+     "distance": 13,
+     "spread": 24,
+     "size": 24,
+     "noise": 17,
+     "knocksOut": true
+    },
+    "note": "px는 지름/66배(120px → ×1.8). 주의: useGlobalLight 기본 true라 angle 30이 무시되고 전역 120(오른쪽 아래 그림자)으로 그려짐 — 원본처럼 30을 쓰려면 useGlobalLight:false"
+   },
+   {
+    "do": "안쪽 밝은 테",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "color": "#FFFFFF",
+     "blend": "lighten",
+     "opacity": 28,
+     "angle": 30,
+     "distance": 9,
+     "choke": 24,
+     "size": 18,
+     "noise": 15,
+     "add": true
+    }
+   },
+   {
+    "do": "반사점(작은 흰 원, 지름/6)",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "반사점1"
+    },
+    "then": [
+     {
+      "cmd": "select.rect",
+      "params": {
+       "x": 806,
+       "y": 522,
+       "width": 20,
+       "height": 20,
+       "ellipse": true
+      }
+     },
+     {
+      "cmd": "edit.fill",
+      "params": {
+       "contents": "color",
+       "color": "#FFFFFF"
+      }
+     },
+     {
+      "cmd": "select.deselect",
+      "params": {}
+     }
+    ],
+    "note": "원 상자의 (22%,18%) 위치"
+   },
+   {
+    "do": "물방울마다 반복",
+    "cmd": "(파이썬 루프)",
+    "params": {},
+    "note": "복제·변형 대신 물방울마다 같은 단계를 좌표만 바꿔 반복 — 크기별로 그림자 px 비율 계산이 쉬움"
+   }
+  ]
+ },
+ "pitfalls": [
+  "Overlay라서 바탕이 매우 밝거나(흰 배경) 매우 어두우면 물방울이 거의 안 보임 — 중간 톤의 질감 있는 바탕에서만 효과가 남",
+  "그라데이션·그림자만으로는 '구멍'처럼 보임. 반드시 흰 반사점(작고 또렷하게, 페더 없음)을 찍어야 물방울로 읽힘",
+  "레이어 블렌드(Overlay)가 드롭섀도에도 걸리는지는 앱 구현에 따라 다름 — 그림자가 사라지면 그림자를 별도 레이어(검정 타원+가우시안 블러, Multiply 30%)로 분리",
+  "튜토리얼 px 값은 지름 약 66px 물방울 기준 → 물방울이 크면 distance·size를 지름 비율대로 키움",
+  "포토샵 angle은 '빛이 오는 방향'(30 = 오른쪽 위에서 빛 → 그림자는 왼쪽 아래). 원본은 반사점을 왼쪽 위에 찍어 방향이 엄밀히 맞진 않음 — 장면 조명에 맞추려면 빛 왼쪽 위 기준 angle 120~135로 바꾸고 반사점은 왼쪽 위",
+  "base_canvas는 검증 캔버스(1200x805, 견본은 제미나이 별 표시를 피해 1110x730로 잘라 저장) 기준으로 바꿈 — 튜토리얼 원본은 640x420",
+  "검증: JSON 단계대로 동작 — Overlay 레이어에서도 dropShadow·innerShadow가 보임(분리 불필요)",
+  "검증: 그림자 효과에 angle만 주면 useGlobalLight(기본 true)가 우선해 전역 120°로 그려짐 → 각도를 바꾸려면 useGlobalLight:false",
+  "bloat liquify는 선택 영역 안에서만 적용돼 잎맥이 렌즈처럼 살짝 휨(효과 약함 — 더 원하면 rate·ms 증가)"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_water_droplets.jpg",
+  "match": "원본과 비슷 — 잎 위 투명 물방울(밝은 왼쪽 위·흰 반사점·짧은 그림자), 굴절은 약함"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/221286046195/17.png"
+}

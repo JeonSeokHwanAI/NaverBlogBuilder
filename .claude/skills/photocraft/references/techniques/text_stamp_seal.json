@@ -1,0 +1,378 @@
+{
+ "id": "text_stamp_seal",
+ "name": "도장·낙관 스탬프 글자 (빨간 인주 + 거친 가장자리)",
+ "category": "text",
+ "looks_like": [
+  "빨간(주홍) 인주색 글자와 둥근 모서리 사각 테두리 — 전서체·붓글씨 낙관",
+  "글자·테두리 가장자리가 찢긴 듯 오돌토돌, 획 중간중간 잉크가 덜 묻어 희끗희끗",
+  "세로쓰기 한자/한글 2~4자가 사각 안에 꽉 참",
+  "음각(빨간 바탕에 흰 글자) 또는 양각(흰 바탕에 빨간 글자)",
+  "사진·종이 위에 곱하기로 얹혀 바탕 질감이 비침"
+ ],
+ "use_for": [
+  "블로그 서명·워터마크·낙관",
+  "전통·한식·서예·인증(합격·확인) 느낌의 강조 배지",
+  "썸네일 한 귀퉁이 '추천'·'인증' 도장"
+ ],
+ "source": [
+  {
+   "title": "etruelove — 워터마크(낙관)만들기-도장 (펌: 포토샵 완전정복)",
+   "url": "https://blog.naver.com/etruelove/140032848415"
+  },
+  {
+   "title": "꼬키오 — 포토샵 도장 만들기, 도장 색입히기, 적용하기",
+   "url": "https://blog.naver.com/umchicken7/220312972453"
+  }
+ ],
+ "base_canvas": [
+  300,
+  300
+ ],
+ "font_basis": "etruelove 원본 300x300, HJ한전서B 100(pt≈px), 테두리 stroke 5px. 큰 도장이면 stroke·smooth만 비례(필터 값은 그대로).",
+ "key_idea": "깨끗한 빨간 글자+둥근 사각 테두리를 평탄화한 뒤 '찢긴 가장자리(Torn Edges) → 도장(Stamp) → 찢긴 가장자리' 필터를 겹쳐 인주 번짐을 만들고, 색 부분만 골라 떼어 노이즈 3으로 잉크 얼룩. 색은 나중에 색상 오버레이로.",
+ "photoshop_original": {
+  "canvas": [
+   300,
+   300
+  ],
+  "text": {
+   "tool": "세로 문자 도구",
+   "font": "HJ한전서B",
+   "size": 100,
+   "color": "#FF0000",
+   "fauxBold": true
+  },
+  "rasterize": "Layer > Rasterize > Type",
+  "border": {
+   "selection": "글자를 감싸는 사각 선택",
+   "smooth": {
+    "sampleRadius": 5
+   },
+   "editStroke": {
+    "width": 5,
+    "color": "#FF0000"
+   },
+   "then": "Ctrl+T로 크기 조절 → Flatten Image"
+  },
+  "tornEdges_1": {
+   "imageBalance": 45,
+   "smoothness": 12,
+   "contrast": 16
+  },
+  "filterGallery_stack": [
+   {
+    "stamp": {
+     "lightDarkBalance": 3,
+     "smoothness": 1
+    }
+   },
+   {
+    "tornEdges": {
+     "imageBalance": 45,
+     "smoothness": 14,
+     "contrast": 18
+    }
+   }
+  ],
+  "pick_color": {
+   "magicWand": {
+    "tolerance": 100,
+    "contiguous": false
+   },
+   "then": "Ctrl+J(선택 부분만 새 레이어)"
+  },
+  "addNoise": {
+   "amount": 3.0,
+   "distribution": "gaussian",
+   "monochromatic": true
+  },
+  "recolor": "꼬키오: fx → 색상 오버레이(원하는 색) — 음각은 혼합모드 '밝게 하기' 또는 '스크린'",
+  "use": "png로 저장(배경 끄고) → 사진에 드래그해 크기 조절"
+ },
+ "photocraft": {
+  "needs": [
+   "도장 글꼴: HYPMokGak-Bold(목각)·HYGungSo-Bold(궁서)·전주 완판본 각B 설치됨 — 한글 낙관이면 이 중에서. 영문 견본은 HYPMokGak-Bold",
+   "필터 갤러리 필터는 별도 흰 배경 문서에서 만든 뒤 copyToDocument로 본 문서에"
+  ],
+  "steps": [
+   {
+    "do": "도장 작업용 흰 문서",
+    "cmd": "file.new",
+    "params": {
+     "width": 600,
+     "height": 600,
+     "background": "white"
+    },
+    "note": "원본 300px의 2배 → 크기값 ×2"
+   },
+   {
+    "do": "글자(검정으로)",
+    "cmd": "type.create",
+    "params": {
+     "x": 300,
+     "y": 300,
+     "text": "Naver\nBlog",
+     "font": "HYPMokGak-Bold",
+     "size": 108,
+     "color": "#000000",
+     "align": "center",
+     "leading": 118
+    },
+    "note": "HYPMokGak-Bold(목각체) 설치됨 — 도장 느낌. bounds 중심을 (300,300)으로 edit.transform. 필터가 어차피 흑백으로 다시 그리므로 처음부터 검정"
+   },
+   {
+    "do": "글자 래스터화",
+    "cmd": "layer.rasterize.type",
+    "params": {}
+   },
+   {
+    "do": "테두리 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "테두리"
+    }
+   },
+   {
+    "do": "사각 선택",
+    "cmd": "select.rect",
+    "params": {
+     "x": 90,
+     "y": 90,
+     "width": 420,
+     "height": 420
+    }
+   },
+   {
+    "do": "모서리 둥글게",
+    "cmd": "select.modify.smooth",
+    "params": {
+     "radius": 10
+    }
+   },
+   {
+    "do": "테두리 그리기",
+    "cmd": "edit.stroke",
+    "params": {
+     "width": 16,
+     "color": "#000000",
+     "location": "center"
+    },
+    "note": "이후 select.deselect"
+   },
+   {
+    "do": "평탄화",
+    "cmd": "layer.flattenImage",
+    "params": {}
+   },
+   {
+    "do": "찢긴 가장자리 1",
+    "cmd": "filter.gallery.tornEdges",
+    "params": {
+     "imageBalance": 45,
+     "smoothness": 12,
+     "contrast": 16,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    },
+    "note": "foreground/background 지정 필수 — 없으면 전부 흰색이 됨"
+   },
+   {
+    "do": "도장 필터",
+    "cmd": "filter.gallery.stamp",
+    "params": {
+     "lightDarkBalance": 3,
+     "smoothness": 1,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "찢긴 가장자리 2",
+    "cmd": "filter.gallery.tornEdges",
+    "params": {
+     "imageBalance": 45,
+     "smoothness": 14,
+     "contrast": 18,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    },
+    "note": "600px에선 이 세 필터만으로는 거의 깨끗한 글자 — 아래 4단계로 거칠게"
+   },
+   {
+    "do": "가장자리 번짐",
+    "cmd": "filter.gallery.spatter",
+    "params": {
+     "sprayRadius": 6,
+     "smoothness": 4
+    }
+   },
+   {
+    "do": "잉크 입자",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 70,
+     "distribution": "gaussian",
+     "monochromatic": true,
+     "seed": 3
+    }
+   },
+   {
+    "do": "입자 뭉치기",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 2.4
+    }
+   },
+   {
+    "do": "다시 흑백으로",
+    "cmd": "image.adjustments.threshold",
+    "params": {
+     "level": 120
+    },
+    "note": "→ 가장자리가 오돌토돌"
+   },
+   {
+    "do": "잉크 빠짐 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "잉크빠짐"
+    }
+   },
+   {
+    "do": "구름",
+    "cmd": "filter.render.clouds",
+    "params": {
+     "seed": 11,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "구름에 입자",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 100,
+     "distribution": "gaussian",
+     "monochromatic": true,
+     "seed": 4
+    }
+   },
+   {
+    "do": "살짝 흐림",
+    "cmd": "filter.blur.gaussianBlur",
+    "params": {
+     "radius": 1.5
+    }
+   },
+   {
+    "do": "밝은 곳만 흰 얼룩",
+    "cmd": "image.adjustments.threshold",
+    "params": {
+     "level": 200
+    },
+    "note": "170이면 글자 절반이 날아감, 200 = 획 몇 군데만 희끗"
+   },
+   {
+    "do": "흰 얼룩만 덮기",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Lighten"
+    },
+    "note": "이후 layer.flattenImage"
+   },
+   {
+    "do": "잉크만 선택",
+    "cmd": "select.magicWand",
+    "params": {
+     "x": 84,
+     "y": 280,
+     "tolerance": 100,
+     "contiguous": false
+    },
+    "note": "x,y = 테두리 위 검정 픽셀(미리보기에서 확인)"
+   },
+   {
+    "do": "잉크만 새 레이어",
+    "cmd": "layer.new.layerViaCopy",
+    "params": {}
+   },
+   {
+    "do": "잉크 얼룩 노이즈",
+    "cmd": "filter.noise.addNoise",
+    "params": {
+     "amount": 3,
+     "distribution": "gaussian",
+     "monochromatic": true
+    }
+   },
+   {
+    "do": "인주색 입히기",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "color": "#E0251B",
+     "opacity": 100
+    }
+   },
+   {
+    "do": "종이 문서",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 630,
+     "background": "#F4EEE0"
+    },
+    "note": "+ addNoise 4 gaussian mono로 종이 결"
+   },
+   {
+    "do": "도장 옮기기",
+    "cmd": "layer.copyToDocument",
+    "params": {
+     "document": 1,
+     "source": 0,
+     "layers": [
+      "잉크"
+     ],
+     "name": "도장",
+     "at": [
+      600,
+      315
+     ]
+    },
+    "note": "이후 file.closeOthers {document:1}"
+   },
+   {
+    "do": "종이에 찍힌 느낌",
+    "cmd": "layer.setProps",
+    "params": {
+     "blend": "Multiply",
+     "opacity": 0.9
+    }
+   },
+   {
+    "do": "살짝 기울이기",
+    "cmd": "edit.transform",
+    "params": {
+     "layer": "도장",
+     "rect": "도장 bounds",
+     "rotate": -6
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "Torn Edges·Stamp는 전경/배경색으로 결과를 다시 그림 → 빨간 글자가 검정이 됨. 색은 색상 오버레이로 되돌린다",
+  "magicWand contiguous:true면 첫 글자만 선택됨 — 반드시 false",
+  "도장 필터를 흰 배경 없이(투명) 쓰면 결과가 달라짐 → 흰 배경에서 평탄화 후 필터",
+  "음각(빨간 바탕 흰 글자): 검은 사각 위 흰 글자로 만든 뒤 색상 오버레이 혼합 '밝게 하기/스크린'(꼬키오)",
+  "etruelove 원본 이미지는 깨져 수치는 본문 텍스트로만 확인 — 미리보기는 꼬키오 완성본",
+  "검증(2026-11-24): filter.gallery.tornEdges/stamp에 foreground·background를 안 주면 결과가 통째로 흰색 — {foreground:'#000000', background:'#FFFFFF'} 필수",
+  "원본 수치(600px 환산)의 Torn Edges·Stamp는 PhotoCraft에서 효과가 약해 거의 깨끗한 글자 → Spatter + 노이즈 70 + 흐림 + Threshold로 가장자리, 구름+노이즈+Threshold 200 레이어를 Lighten으로 덮어 잉크 빠짐",
+  "한 줄 'NaverBlog'은 정사각 도장에 안 들어가 'Naver/Blog' 두 줄 가로쓰기"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_stamp_seal.jpg",
+  "match": "원본과 비슷 — 둥근 사각 테두리 인주 도장, 오돌토돌한 가장자리와 잉크 빠짐. 전서체 대신 목각체 영문(NaverBlog 두 줄)"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/text_stamp4/15.png"
+}

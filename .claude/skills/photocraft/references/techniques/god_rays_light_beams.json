@@ -1,0 +1,244 @@
+{
+ "id": "god_rays_light_beams",
+ "name": "빛줄기·빛내림 (구름 필터 → 한계값 → 방사형 흐림)",
+ "category": "light",
+ "looks_like": [
+  "화면 한쪽 위 모서리(해·창문)에서 부채꼴로 퍼져 내려오는 여러 갈래의 흰 빛줄기",
+  "줄기마다 굵기·밝기가 들쭉날쭉하고 끝으로 갈수록 흐려짐",
+  "광원 쪽은 하얗게 타서 뿌옇고, 빛줄기 사이로 원래 풍경이 비침",
+  "숲·실내·풍경 사진 위에 얹혀 아침 햇살·신비로운 분위기",
+  "(변형) 숲 사진 + 빛줄기 + 반딧불 같은 작은 빛 점"
+ ],
+ "use_for": [
+  "숲·공원·실내 창가 사진 분위기",
+  "'희망·시작' 같은 메시지 썸네일",
+  "제품·인물 위 스포트 햇살"
+ ],
+ "source": [
+  {
+   "title": "포토샵, 빛내림 효과 만들기",
+   "url": "https://blog.naver.com/deburden/222503090120"
+  },
+  {
+   "title": "포토샵 강의 : 빛광선 효과 만드는 방법",
+   "url": "https://blog.naver.com/acheter_sss/222540829150"
+  },
+  {
+   "title": "47.포토샵강좌-빛효과 만들기 (브러시 + 잔물결 + 방사형 흐림)",
+   "url": "https://blog.naver.com/oxygen70/223748332328"
+  },
+  {
+   "title": "포토샵 빛 내림 효과 (브러시, 방사형 흐림 효과)",
+   "url": "https://blog.naver.com/yunaspin33/222382676650"
+  }
+ ],
+ "base_canvas": [
+  900,
+  1043
+ ],
+ "key_idea": "빛줄기 = '흑백 얼룩' + 방사형 흐림(돋보기/Zoom, 양 100). 구름 효과 1 → 한계값 140으로 흰 얼룩만 남기고 → 광원을 중심으로 Radial Blur Zoom 100 → Screen 60%. 흰 얼룩이 많을수록 빛이 많다.",
+ "photoshop_original": {
+  "method_A_clouds": {
+   "layer": "사진 위 새 레이어 '빛', 전경/배경색 기본(검정/흰색)",
+   "clouds": "필터 › 렌더 › 구름 효과 1",
+   "threshold": "이미지 › 조정 › 한계값 레벨 140 (acheter: 138, '케바케' — 흰색=빛, 검정=사라짐)",
+   "radialBlur": {
+    "amount": 100,
+    "method": "돋보기(Zoom)",
+    "quality": "양호(Good)",
+    "center": "빛이 나올 광원 쪽으로 드래그"
+   },
+   "blend": "Screen",
+   "opacity": 60,
+   "finish": "빛을 좌상단 쪽으로 확대·이동, 광원 부분은 흰색 '그라디언트' 레이어(마스크 포함) + 빛 레이어에 흰 브러시로 더 밝게, 지우개로 다듬기"
+  },
+  "method_B_brush_ripple": {
+   "brush": "흰색 브러시 불투명도 75%로 광원에서 뻗는 굵은 직선 4~5개",
+   "ripple": "필터 › 왜곡 › 잔물결: 양 최대(999%), 크기 대(Large)",
+   "radialBlur": {
+    "amount": 100,
+    "method": "돋보기",
+    "quality": "최적(Best)",
+    "center": "광원"
+   },
+   "repeat": "효과 반복해 원하는 모양, 렌즈플레어 추가, 반딧불(작은 점 + 외부광선)"
+  },
+  "method_C_brush_dots": {
+   "brush": "Shape Dynamics 크기 지터 100%, Scattering 양축 1000%, 간격 적당 → 새 레이어에 마구 찍기",
+   "radialBlur": "Zoom, 광원 위치",
+   "copies": "레이어 3개 복사, 불투명도 50 / 30 / 20 후 병합",
+   "mask": "레이어 마스크에 소프트 브러시로 주변을 자연스럽게 지움",
+   "color": "단색(Solid Color) 베이지를 클리핑해 빛 색 바꾸기",
+   "soften": "필드 흐림 효과 Blur 15",
+   "highlight": "같은 색 브러시 점 → Color Dodge, 칠(Fill) 조절"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "숲·창가·실내 사진(광원이 위쪽 모서리에 있으면 좋음). 제미나이: 'misty forest, soft morning light from top right, no visible light rays' — 빛줄기는 직접 넣는 게 통제 쉬움"
+  ],
+  "steps": [
+   {
+    "do": "숲 사진 열기 + 별 자르기 + 축소",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_03.jpg",
+     "crop": [
+      0,
+      0,
+      1856,
+      2150
+     ],
+     "width": 900
+    },
+    "note": "검증: 900x1043. 위쪽이 밝은 안개 숲"
+   },
+   {
+    "do": "사진을 조금 어둡게(빛줄기가 뜨게)",
+    "cmd": "image.adjustments.levels",
+    "params": {
+     "inBlack": 30,
+     "gamma": 0.75,
+     "inWhite": 255
+    },
+    "note": "검증: 안개 낀 밝은 사진은 그대로 두면 Screen 빛이 묻힘"
+   },
+   {
+    "do": "빛 레이어",
+    "cmd": "layer.new.layer",
+    "params": {
+     "name": "빛"
+    }
+   },
+   {
+    "do": "구름(색 직접 지정)",
+    "cmd": "filter.render.clouds",
+    "params": {
+     "seed": 7,
+     "foreground": "#000000",
+     "background": "#FFFFFF"
+    }
+   },
+   {
+    "do": "한계값 160(흰 얼룩 적게 → 줄기가 또렷)",
+    "cmd": "image.adjustments.threshold",
+    "params": {
+     "level": 160
+    },
+    "note": "검증: 140이면 흰 얼룩이 많아 화면 전체가 뿌옇게 뜸"
+   },
+   {
+    "do": "방사형 흐림 Zoom 100(광원 = 위 오른쪽)",
+    "cmd": "filter.blur.radialBlur",
+    "params": {
+     "amount": 100,
+     "method": "zoom",
+     "quality": "good",
+     "centerX": 0.8,
+     "centerY": 0.0
+    }
+   },
+   {
+    "do": "흐려서 회색이 된 줄기를 다시 밝게",
+    "cmd": "image.adjustments.levels",
+    "params": {
+     "inBlack": 10,
+     "gamma": 1.0,
+     "inWhite": 120
+    },
+    "note": "검증 핵심: 줌 흐림 뒤 줄기가 회색(≈120)이라 Screen이 약함 → inWhite 120으로 끌어올림"
+   },
+   {
+    "do": "줌 흐림 한 번 더(줄기 끝 부드럽게)",
+    "cmd": "filter.blur.radialBlur",
+    "params": {
+     "amount": 60,
+     "method": "zoom",
+     "quality": "good",
+     "centerX": 0.8,
+     "centerY": 0.0
+    }
+   },
+   {
+    "do": "Screen 70%",
+    "cmd": "layer.setProps",
+    "params": {
+     "layer": "빛",
+     "blend": "Screen",
+     "opacity": 0.7
+    }
+   },
+   {
+    "do": "빛 마스크",
+    "cmd": "layer.layerMask.revealAll",
+    "params": {
+     "layer": "빛"
+    }
+   },
+   {
+    "do": "광원에서 멀수록 흐리게",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      720,
+      0
+     ],
+     "to": [
+      150,
+      1043
+     ],
+     "colors": [
+      "#FFFFFF",
+      "#383838"
+     ],
+     "target": "mask"
+    }
+   },
+   {
+    "do": "광원 밝은 덩어리(큰 소프트 브러시 한 번)",
+    "cmd": "layer.new.layer + paint.stroke",
+    "params": {
+     "name": "광원",
+     "points": [
+      [
+       740,
+       0
+      ]
+     ],
+     "size": 700,
+     "hardness": 0,
+     "opacity": 0.85,
+     "color": "#FFF6E0"
+    },
+    "note": "그 뒤 layer.setProps {blend:'Screen'}. 원형 그라데이션(투명 스톱)은 호 경계가 생겨 브러시로(recipes §10)"
+   },
+   {
+    "do": "햇살색(빛 레이어에만)",
+    "cmd": "layer.newAdjustmentLayer.photoFilter",
+    "params": {
+     "filter": "warming85",
+     "density": 25,
+     "clipToPrevious": true,
+     "name": "햇살색"
+    },
+    "note": "app.select(빛) 후. 원본 yunaspin의 베이지 단색 클리핑 대체"
+   }
+  ]
+ },
+ "pitfalls": [
+  "radialBlur 중심 좌표는 0~1 비율 — 픽셀로 넣으면 엉뚱한 곳에서 퍼짐",
+  "한계값을 너무 높이면(160+) 흰 얼룩이 적어 빛줄기가 몇 가닥만, 너무 낮으면 화면 전체가 뿌예짐",
+  "Normal 블렌드면 검정이 사진을 덮음 → Screen",
+  "빛이 사진 속 그림자 방향과 반대면 어색 — 광원 위치를 사진 빛 방향에 맞출 것",
+  "큰 캔버스에서 quality best는 느림 — good으로 충분",
+  "검증: 방사형 흐림 뒤 빛줄기는 회색으로 약해짐 → 빛 레이어에 levels inWhite 120으로 다시 밝힌 뒤 한 번 더 줌 흐림(60)",
+  "검증: 밝은 안개 사진은 levels(inBlack 30, gamma 0.75)로 먼저 눌러야 빛줄기가 보임",
+  "base_canvas는 검증 캔버스(소재_03 900x1043) 기준으로 바꿈 — 튜토리얼 원본은 966x642"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_god_rays_light_beams.jpg",
+  "match": "원본과 거의 같음 — 오른쪽 위에서 부채꼴로 내려오는 굵기 다른 빛줄기 + 밝게 탄 광원, 숲 위 아침 햇살"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/photo_3/12.png"
+}

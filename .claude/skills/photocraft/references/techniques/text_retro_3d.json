@@ -1,0 +1,315 @@
+{
+ "no": 10,
+ "id": "text_retro_3d",
+ "name": "레트로 3D 입체 글자 (색 글자 + 회색 돌출 옆면)",
+ "category": "text",
+ "looks_like": [
+  "앞면은 선명한 색(빨강 #f65252 등) 글자 + 얇은 흰 테두리",
+  "글자 바로 뒤 아래쪽으로 밝은 회색 두께(돌출 옆면)가 붙어 있어 블록/스티커처럼 두꺼움",
+  "옆면 모서리가 각지게 깎여(Chisel) 빛·그늘 면이 나뉨",
+  "옆면 아래로 짧은 그림자가 여러 겹(가까이 진하고 멀리 옅게)",
+  "민트·파스텔 원형 그라데이션 배경, 장난감·복고 느낌"
+ ],
+ "use_for": [
+  "귀여운·복고 썸네일 제목",
+  "아이 교육·장난감·간식 글",
+  "숫자 강조(TOP 3 등)"
+ ],
+ "source": [
+  {
+   "title": "Envato Tuts+ — 10 Useful Layer Style Text Effects (8. Retro Text Effect)",
+   "url": "https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372"
+  },
+  {
+   "title": "Envato Tuts+ — 4 Ways to Create Long Shadow Effects (Method 3: 1px 복제 이동 = 다른 각도 돌출)",
+   "url": "https://design.tutsplus.com/tutorials/4-ways-to-create-long-shadow-effects-in-photoshop--psd-30308"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  500
+ ],
+ "font_basis": "Mon Cheri 250pt 기준. 돌출 두께 = 드롭섀도 distance 10(글자 크기의 4%). 다른 크기면 distance·bevel size를 (글자크기/250)배.",
+ "key_idea": "돌출을 3D 기능 없이: 아래 글자 레이어에 '불투명 100%·spread 100·distance 10' 드롭섀도를 주면 글자+단단한 그림자가 한 덩어리 → 그것을 스마트 오브젝트(=래스터화)로 굳힌 뒤 회색 색덮기 + Chisel Hard 베벨로 옆면을 만들고, 위에 원래 색 글자(흰 테두리 3)를 얹음.",
+ "photoshop_original": {
+  "background": {
+   "gradient": "radial #aad1cf → #3accc7, scale 200",
+   "pattern": "texturetastic gray, Linear Burn"
+  },
+  "text": {
+   "font": "Mon Cheri",
+   "size_pt": 250,
+   "color": "#f65252",
+   "layers": "원본(아래)·사본(위)"
+  },
+  "original_layer_step1": {
+   "dropShadow": {
+    "blend": "normal",
+    "opacity": 100,
+    "distance": 10,
+    "spread": 100,
+    "size": 5
+   },
+   "then": "Convert to Smart Object"
+  },
+  "extrusion_smart_object": {
+   "bevelEmboss": {
+    "technique": "chiselHard",
+    "size": 18,
+    "angle": 149,
+    "altitude": 58,
+    "contour": "Log"
+   },
+   "innerShadow": {
+    "blend": "linearBurn",
+    "color": "#383838",
+    "opacity": 15,
+    "angle": -77,
+    "distance": 10,
+    "size": 1
+   },
+   "innerGlow": {
+    "blend": "softLight",
+    "color": "#ffffff",
+    "opacity": 100,
+    "technique": "precise",
+    "source": "center",
+    "size": 16
+   },
+   "colorOverlay": {
+    "color": "#d8d8d8"
+   },
+   "dropShadow1": {
+    "blend": "linearBurn",
+    "color": "#010101",
+    "opacity": 15,
+    "distance": 5,
+    "size": 3
+   },
+   "dropShadow2": {
+    "color": "#010101",
+    "opacity": 25,
+    "distance": 15,
+    "size": 1
+   },
+   "dropShadow3": {
+    "color": "#010101",
+    "opacity": 10,
+    "distance": 25,
+    "size": 20
+   }
+  },
+  "face_copy_layer": {
+   "stroke": {
+    "size": 3,
+    "color": "#ffffff"
+   },
+   "innerShadow": {
+    "blend": "linearBurn",
+    "color": "#383838",
+    "opacity": 50,
+    "distance": 2,
+    "choke": 50,
+    "size": 1
+   },
+   "patternOverlay": {
+    "blend": "divide",
+    "pattern": "Pattern 11"
+   }
+  },
+  "angle_note": "첫 드롭섀도 각도는 원문 미기재(기본 전역 조명 120°로 추정)"
+ },
+ "photocraft": {
+  "needs": [
+   "둥글고 굵은 글꼴: NanumSquare Neo 900 또는 Pretendard 900 (Mon Cheri 대체)"
+  ],
+  "steps": [
+   {
+    "do": "배경",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "style": "radial",
+     "stops": [
+      [
+       0,
+       "#aad1cf"
+      ],
+      [
+       1,
+       "#3accc7"
+      ]
+     ],
+     "scale": 150
+    }
+   },
+   {
+    "do": "글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 370,
+     "text": "NaverBlog",
+     "font": "NanumSquare Neo",
+     "weight": 900,
+     "size": 170,
+     "color": "#f65252",
+     "align": "center"
+    },
+    "note": "검증: 1200x630, NanumSquare Neo 900 170px(k=0.68)"
+   },
+   {
+    "do": "앞면용 사본(위)",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "face"
+    },
+    "note": "사본이 위에 생기고 활성화됨 → 아래 원본(두께)은 app.select로 다시 선택"
+   },
+   {
+    "do": "아래 원본: 단단한 그림자로 두께 만들기",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "normal",
+     "color": "#000000",
+     "opacity": 100,
+     "angle": 120,
+     "distance": 14,
+     "spread": 100,
+     "size": 3
+    },
+    "note": "검증: 원본 비율(글자의 4%, 7px)은 흰 테두리 3px에 가려 두께가 거의 안 보임 → 글자 크기의 8%(14px). angle 120 그대로"
+   },
+   {
+    "do": "글자+그림자를 한 덩어리로 굳힘(스마트 오브젝트 대신)",
+    "cmd": "layer.rasterize.layerStyle",
+    "params": {},
+    "note": "검증: rasterize 후에도 레이어 이름 유지(Type→Pixel). 효과가 픽셀로 굳음"
+   },
+   {
+    "do": "옆면 회색",
+    "cmd": "layer.layerStyle.colorOverlay",
+    "params": {
+     "color": "#d8d8d8",
+     "opacity": 100
+    }
+   },
+   {
+    "do": "옆면 깎인 모서리",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "inner",
+     "technique": "chiselHard",
+     "size": 12,
+     "angle": 149,
+     "altitude": 58,
+     "contour": true,
+     "contourName": "Half Round",
+     "add": true
+    },
+    "note": "Log 등고선 없음 → Half Round(추정)"
+   },
+   {
+    "do": "옆면 결",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "linearBurn",
+     "color": "#383838",
+     "opacity": 15,
+     "angle": -77,
+     "distance": 3,
+     "size": 1,
+     "add": true
+    },
+    "note": "검증: distance 10×k(7)면 얇은 옆면이 통째로 어두워짐 → 3"
+   },
+   {
+    "do": "옆면 속 빛",
+    "cmd": "layer.layerStyle.innerGlow",
+    "params": {
+     "blend": "softLight",
+     "color": "#ffffff",
+     "opacity": 100,
+     "technique": "precise",
+     "source": "center",
+     "size": 11,
+     "add": true
+    }
+   },
+   {
+    "do": "그림자 1(가까이)",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "linearBurn",
+     "color": "#010101",
+     "opacity": 15,
+     "distance": 3,
+     "size": 3,
+     "add": true
+    }
+   },
+   {
+    "do": "그림자 2",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#010101",
+     "opacity": 25,
+     "distance": 10,
+     "size": 1,
+     "add": true
+    }
+   },
+   {
+    "do": "그림자 3(멀리 번짐)",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#010101",
+     "opacity": 10,
+     "distance": 17,
+     "size": 14,
+     "add": true
+    }
+   },
+   {
+    "do": "앞면(face) 흰 테두리",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 3,
+     "position": "outside",
+     "color": "#ffffff"
+    },
+    "note": "face 레이어를 선택한 상태에서. position 원문 미기재 → outside 추정"
+   },
+   {
+    "do": "앞면 안쪽 그늘",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "linearBurn",
+     "color": "#383838",
+     "opacity": 50,
+     "distance": 2,
+     "choke": 50,
+     "size": 1,
+     "add": true
+    }
+   }
+  ],
+  "alt_deep_extrude": "더 깊은 돌출(10px 이상, 각도 자유): text_long_shadow의 복제+edit.transform {dx:1,dy:1} + edit.transform.againCopy N회 → 병합 → 회색 colorOverlay. 이때 N = 돌출 깊이(px)"
+ },
+ "pitfalls": [
+  "rasterize 없이 같은 레이어에 베벨을 주면 그림자가 아니라 글자 윤곽에만 베벨이 걸려 '두께'가 안 생김",
+  "rasterize.layerStyle 후엔 글자 수정 불가 — 문구 확정 후 실행(수정하려면 face만 고치고 아래는 다시 만들기)",
+  "PhotoCraft 등고선 목록에 Log 없음 → Half Round 대체(추정)",
+  "Pattern Overlay(Divide, Pattern 11)·배경 패턴은 생략 — 질감 없어도 형태는 동일",
+  "원문 dropShadow2·3의 blend 미기재 → 기본 multiply로 둠",
+  "검증(2026-11-24): 돌출 두께는 글자 크기의 8% 정도라야 보임(4%는 흰 테두리에 묻힘)",
+  "옆면 innerShadow distance가 두께와 비슷하면 옆면 전체가 짙은 회색 — 3px 이하로",
+  "Half Round 등고선·chiselHard 베벨은 rasterize된 덩어리에 정상 적용됨"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_retro_3d.jpg",
+  "match": "꽤 비슷함 — 빨강 앞면+흰 테두리+회색 깎인 옆면+겹 그림자. 원본보다 돌출이 얕고 질감 패턴 없음 (견본 글자 NaverBlog로 재저장)"
+ }
+}

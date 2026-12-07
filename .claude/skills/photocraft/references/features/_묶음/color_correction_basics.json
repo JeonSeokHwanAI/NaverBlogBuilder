@@ -1,0 +1,307 @@
+{
+ "id": "color_correction_basics",
+ "name": "보정 기본: 곡선·색상 균형·선택 색상·어두운 영역/밝은 영역·활기",
+ "area": "보정",
+ "photoshop_menu": "이미지 > 조정 > 곡선(Ctrl+M) / 색상 균형(Ctrl+B) / 선택 색상 / 어두운 영역/밝은 영역 / 활기 — 원본 보존은 레이어 패널 하단 '새 칠 또는 조정 레이어' 아이콘에서 같은 이름의 조정 레이어로",
+ "what_it_does": "곡선은 입력 밝기(0~255)를 출력 밝기로 바꾸는 그래프로 점을 올리면 그 밝기대가 밝아지고(S자 = 대비↑), 채널별(빨강 등)로 하면 색이 바뀐다. 색상 균형은 어두운/중간/밝은 영역별로 녹청↔빨강·마젠타↔녹색·노랑↔파랑을 밀고, 선택 색상은 특정 색 계열 안의 CMYK 잉크 양만 바꾸며, 어두운 영역/밝은 영역은 어두운 곳만 끌어올리고 밝은 곳만 눌러 주고, 활기는 채도가 낮은 색 위주로 채도를 올려 피부색을 지킨다.",
+ "when_to_use_blog": [
+  "어두운·답답한 음식 사진을 밝고 맛있게: 곡선(S자) → 색상 균형 빨강·노랑 쪽 → 붉어진 초록은 빨강 채널 곡선으로 정리",
+  "역광 인물(얼굴 까맣고 하늘 밝음): 어두운 영역/밝은 영역",
+  "하늘만 더 파랗게, 풀만 더 진하게, 얼굴 붉은기만 빼기: 선택 색상",
+  "SNS·블로그용으로 칙칙한 사진을 자연스럽게 화사하게(피부 안 붉어지게): 활기",
+  "합성 소재와 배경 톤 맞추기(보조): 선택 색상 '중간색(Neutrals)'"
+ ],
+ "source": [
+  {
+   "title": "[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)",
+   "url": "https://blog.naver.com/ithopenanum/220772079204"
+  },
+  {
+   "title": "음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)",
+   "url": "https://blog.naver.com/wnwnhani/220300242644"
+  },
+  {
+   "title": "포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)",
+   "url": "https://blog.naver.com/dolldolle/224240423728"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '활기' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224330489046"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '선택 색상' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224418580276"
+  },
+  {
+   "title": "2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)",
+   "url": "https://blog.naver.com/blueonme91/224450754730"
+  }
+ ],
+ "options": [
+  {
+   "name": "[곡선] 채널 RGB, 점 찍기",
+   "meaning": "가로=입력, 세로=출력(빛 0~255). 아래쪽 점을 내리고 위쪽 점을 올리면 S자 → 밝기 약간↑ + 대비↑",
+   "typical_value": "음식(햄버거): 아래 점 입력 51 → 출력 44, 위 점은 대각선보다 '약간' 위(정확한 수치 화면에 없음)",
+   "from": "ithopenanum/220772079204 IMG9"
+  },
+  {
+   "name": "[곡선] S자 강하게(어두운 음식)",
+   "meaning": "같은 원리로 더 크게 휘게 → 밝고 선명",
+   "typical_value": "피자: 위 점 입력 169 → 출력 190, 아래 점은 대각선보다 아래(수치 미표시)",
+   "from": "wnwnhani/220300242644 IMG4"
+  },
+  {
+   "name": "[곡선] 채널 빨강",
+   "meaning": "빨강 채널 아래 점을 내리면 어두운 부분의 붉은기가 빠짐 → 색상 균형으로 붉어진 초록(피클 등)을 되돌림",
+   "typical_value": "입력 42 → 출력 24, 위쪽은 그대로",
+   "from": "ithopenanum/220772079204 IMG14"
+  },
+  {
+   "name": "[색상 균형] 색조 균형 영역",
+   "meaning": "어두운 영역 / 중간 영역 / 밝은 영역 중 고쳐 줄 밝기대. 기본 중간 영역",
+   "typical_value": "중간 영역",
+   "from": "ithopenanum IMG11"
+  },
+  {
+   "name": "[색상 균형] 색상 레벨 (녹청↔빨강, 마젠타↔녹색, 노랑↔파랑)",
+   "meaning": "음식은 빨강·노랑 쪽으로 치우치게 하면 맛있어 보인다",
+   "typical_value": "+22 / 0 / -29 (햄버거) · +10 / 0 / -20 (피자, '보통 이 값을 중심으로')",
+   "from": "ithopenanum IMG11 · wnwnhani 본문"
+  },
+  {
+   "name": "[색상 균형] 광도 유지",
+   "meaning": "색을 바꿔도 밝기는 그대로",
+   "typical_value": "체크",
+   "from": "ithopenanum IMG11"
+  },
+  {
+   "name": "[선택 색상] 색상(Colors) 목록",
+   "meaning": "빨강·노랑·녹색·녹청·파랑·마젠타 계열·흰색·중간색·검정 중 고칠 색 계열을 먼저 고른다",
+   "typical_value": "피부 붉은기 → 빨강/노랑 계열에서 마젠타·노랑을 '살짝' 낮춤(수치 없음)",
+   "from": "bigbrushart/224418580276"
+  },
+  {
+   "name": "[선택 색상] 녹청/마젠타/노랑/검정 슬라이더",
+   "meaning": "그 색 계열 안의 잉크 양. 예) 녹색 계열에서 노랑·녹청을 바꾸면 초록의 농도·깊이가 바뀜",
+   "typical_value": "합성 톤 맞추기 중간색: 녹청 +6, 마젠타 +21, 노랑 +34, 검정 +54 (사진마다 다름)",
+   "from": "blueonme91/224450754730 IMG25"
+  },
+  {
+   "name": "[선택 색상] 상대치 / 절대치",
+   "meaning": "상대 = 기존 양에 비례해 조금, 절대 = 수치만큼 강하게. 정교한 보정은 상대",
+   "typical_value": "상대치",
+   "from": "bigbrushart/224418580276 · blueonme91 IMG25"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 어두운 영역 양",
+   "meaning": "어두운 부분을 얼마나 밝힐지",
+   "typical_value": "기본 35% (최종 값은 원문에 없음 — '살짝씩 올리는 게 포인트')",
+   "from": "dolldolle/224240423728 IMG7·8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 톤(어두운 쪽)",
+   "meaning": "어느 밝기까지 '어두운 영역'으로 볼지. 높이면 더 넓게 밝아지나 너무 높으면 전체가 뿌옇게 뜸",
+   "typical_value": "기본 50% → 살짝 올림",
+   "from": "dolldolle IMG8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 반경",
+   "meaning": "보정이 퍼지는 범위. 낮으면 경계가 보여 합성 티, 넉넉히 주면 자연스러움",
+   "typical_value": "기본 30px → 넉넉하게(수치 미표시)",
+   "from": "dolldolle IMG8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 밝은 영역 양·톤·반경",
+   "meaning": "하늘 등 밝은 부분을 누름",
+   "typical_value": "기본 0% / 50% / 30px → 양을 올려 하늘을 누름",
+   "from": "dolldolle IMG8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 색상 / 중간 톤 / 검정·흰색 클립",
+   "meaning": "밝힌 부분의 채도 보정, 중간 대비, 양 끝 잘림 비율",
+   "typical_value": "기본 +20 / 0 / 0.01% / 0.01%",
+   "from": "dolldolle IMG8 ('기타 옵션 표시' 체크해야 보임)"
+  },
+  {
+   "name": "[활기] 활기",
+   "meaning": "채도 낮은 색은 많이, 이미 진한 색은 조금만 올림 → 피부톤 왜곡 방지",
+   "typical_value": "슬라이더를 오른쪽으로(수치 없음)",
+   "from": "bigbrushart/224330489046"
+  },
+  {
+   "name": "[활기] 채도",
+   "meaning": "모든 색을 똑같이 올림. 활기로 부족할 때 '아주 살짝'만",
+   "typical_value": "소량(수치 없음)",
+   "from": "bigbrushart/224330489046"
+  }
+ ],
+ "steps_photoshop": [
+  "레이어 패널 하단 반원 아이콘 → 조정 레이어로 만든다(원본 보존·나중에 수정 가능)",
+  "곡선: RGB에서 아래쪽 점을 약간 내리고 위쪽 점을 약간 올려 S자(밝기·대비). 너무 어두우면 위 점을 더 올림",
+  "색상 균형(Ctrl+B): 중간 영역, 광도 유지 체크 → 녹청↔빨강을 빨강 쪽(+10~+22), 노랑↔파랑을 노랑 쪽(-20~-29)",
+  "색이 번진 곳(초록이 붉어짐)은 곡선 → 채널 빨강 → 아래 점을 내려(42→24) 어두운 부분 붉은기 제거",
+  "특정 색만: 선택 색상 → 색상 목록에서 계열 선택 → 상대치로 C/M/Y/K를 조금씩",
+  "역광: 이미지 > 조정 > 어두운 영역/밝은 영역(조정 레이어 없음 → 레이어를 스마트 오브젝트로 바꾸면 수정 가능) → '기타 옵션 표시' 체크 → 어두운 영역 양↑, 밝은 영역 양↑, 톤 조금↑, 반경 넉넉히",
+  "마무리: 활기를 올리고 부족하면 채도를 아주 살짝"
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.newAdjustmentLayer.curves",
+   "layer.newAdjustmentLayer.colorBalance",
+   "layer.newAdjustmentLayer.selectiveColor",
+   "layer.newAdjustmentLayer.vibrance",
+   "image.adjustments.curves",
+   "image.adjustments.colorBalance",
+   "image.adjustments.selectiveColor",
+   "image.adjustments.shadowsHighlights",
+   "image.adjustments.vibrance"
+  ],
+  "steps": [
+   {
+    "do": "곡선 S자(조정 레이어)",
+    "cmd": "layer.newAdjustmentLayer.curves",
+    "params": {
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       51,
+       44
+      ],
+      [
+       190,
+       205
+      ],
+      [
+       255,
+       255
+      ]
+     ],
+     "name": "곡선 S"
+    },
+    "note": "아래 점 51→44는 튜토리얼 값, 위 점 190→205는 '약간 올림'의 추정값(원문 수치 없음). 어두운 사진은 [169,190]처럼 더 크게"
+   },
+   {
+    "do": "색상 균형 중간 영역 빨강·노랑",
+    "cmd": "layer.newAdjustmentLayer.colorBalance",
+    "params": {
+     "midtones": [
+      22,
+      0,
+      -29
+     ],
+     "preserveLuminosity": true,
+     "name": "따뜻하게"
+    },
+    "note": "[녹청-빨강, 마젠타-녹색, 노랑-파랑]. 약하게는 [10,0,-20]. shadows/highlights도 같은 형식"
+   },
+   {
+    "do": "빨강 채널 곡선으로 붉은기 정리",
+    "cmd": "layer.newAdjustmentLayer.curves",
+    "params": {
+     "red": [
+      [
+       0,
+       0
+      ],
+      [
+       42,
+       24
+      ],
+      [
+       255,
+       255
+      ]
+     ],
+     "name": "붉은기 정리"
+    },
+    "note": "튜토리얼 값 그대로"
+   },
+   {
+    "do": "선택 색상(예: 하늘 파랑 진하게 / 피부 붉은기 빼기)",
+    "cmd": "layer.newAdjustmentLayer.selectiveColor",
+    "params": {
+     "method": "relative",
+     "reds": [
+      0,
+      -8,
+      -5,
+      0
+     ],
+     "blues": [
+      10,
+      0,
+      -10,
+      5
+     ],
+     "name": "선택 색상"
+    },
+    "note": "값은 연습용 예시(원문에 수치 없음). 범위별 [c,m,y,k] 배열. 합성 톤 맞추기 원문 값: neutrals [6,21,34,54] + clipToPrevious:true"
+   },
+   {
+    "do": "역광 살리기(픽셀에 직접)",
+    "cmd": "image.adjustments.shadowsHighlights",
+    "params": {
+     "shadowAmount": 50,
+     "shadowTone": 55,
+     "shadowRadius": 60,
+     "highlightAmount": 15,
+     "highlightTone": 50,
+     "highlightRadius": 60,
+     "color": 20,
+     "midtone": 0,
+     "blackClip": 0.01,
+     "whiteClip": 0.01
+    },
+    "note": "기본값(35/50/30, 0/50/30, 20, 0, 0.01, 0.01)은 튜토리얼 화면과 PhotoCraft가 같음. 위 숫자는 '양 살짝↑·톤 살짝↑·반경 넉넉히' 원칙의 출발값(추정) → 실습에서 확정. 조정 레이어 없음 → 먼저 layer.duplicate로 사본에"
+   },
+   {
+    "do": "활기로 마무리",
+    "cmd": "layer.newAdjustmentLayer.vibrance",
+    "params": {
+     "vibrance": 25,
+     "saturation": 5,
+     "name": "활기"
+    },
+    "note": "수치는 추정 출발값(원문은 '오른쪽으로', 채도 '아주 살짝')"
+   }
+  ],
+  "unsupported": [
+   "곡선 대화상자의 '자동'·'옵션(자동 색상 보정 알고리즘)' 버튼 — 대응 파라미터 없음(eyedropper로 검정/회색/흰색 점 지정은 가능)",
+   "곡선 '사전 설정'(대비 증가 등 프리셋 목록) — 없음, points로 직접",
+   "선택 색상 '사전 설정' 저장/불러오기 — 없음",
+   "어두운 영역/밝은 영역 조정 레이어 — Photoshop에도 없음(스마트 필터로 대신). PhotoCraft의 스마트 필터 적용 여부는 미확인",
+   "어두운 영역/밝은 영역 '기본값으로 저장' — 없음"
+  ]
+ },
+ "exercise": {
+  "task": "어둡고 푸르스름하게 찍힌 김치찌개 사진을 곡선 S자 → 색상 균형(빨강·노랑) → 빨강 채널 정리 → 활기 순서로 조정 레이어 4장을 쌓아 따뜻하고 밝게 만들고, 역광 인물 사진은 어두운 영역/밝은 영역으로 얼굴을 살린다",
+  "material": "Gemini 생성 2장 — (1) 'An underexposed, slightly blue-tinted smartphone photo of Korean kimchi jjigae served in a black earthenware pot (ttukbaegi) on a wooden restaurant table, shot from a 45-degree angle under dim cool fluorescent light. Visible ingredients: red broth, sliced pork, soft tofu cubes, chopped green onions on top. Small side dishes around it: a white plate of yellow pickled radish, a bowl of white rice, a metal spoon and chopsticks. The whole image is dull and flat with low contrast, colors look cold and greyish, no text, no logos, photographic.' (2) 'A backlit smartphone photo of a young Korean woman in a light beige knit sweater standing by a large cafe window at midday; bright overexposed sky and street outside the window, her face and front body are very dark in silhouette-like shadow but details are still faintly visible. Shot at eye level, natural light only, no text, no logos, photographic, 3:4 portrait.'",
+  "success_check": "찌개: 국물이 붉고 따뜻해 보이고, 두부·밥의 흰색이 회색/파랑으로 뜨지 않으며, 단무지 노랑·파 초록이 붉게 물들지 않음. 히스토그램 양 끝이 잘려 하얗게 날아간 부분이 없음. 인물: 얼굴 이목구비가 보이고 창밖 하늘이 하얗게 날아가지 않으며, 얼굴 주변에 밝은 띠(후광, 반경 부족 신호)가 없음."
+ },
+ "pitfalls": [
+  "음식 사진에 인물·풍경용 필터를 쓰면 오히려 맛없어 보임 — 빨강·노랑 쪽으로",
+  "색상 균형으로 빨강·노랑을 올리면 초록(피클·채소)까지 붉어짐 → 빨강 채널 곡선 또는 선택 색상 녹색 계열로 되돌림",
+  "어두운 영역/밝은 영역: 톤을 너무 올리면 전체가 뿌옇게 뜨고, 반경이 낮으면 경계가 보여 합성 티",
+  "채도(Saturation)를 크게 올리면 피부가 붉어지고 색이 뭉침 → 활기 먼저, 채도는 아주 살짝",
+  "선택 색상 '절대치'는 변화가 셈 — 기본은 상대치",
+  "PhotoCraft: image.adjustments.*는 픽셀을 직접 바꿈(되돌리기 어려움) → 되도록 layer.newAdjustmentLayer.*. shadowsHighlights는 조정 레이어가 없으니 layer.duplicate 사본에",
+  "PhotoCraft: 조정 레이어를 한 레이어에만 걸려면 clipToPrevious:true (recipes §7)"
+ ],
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/70_보정기본_단계별.jpg",
+  "match": "동작 — 조정 레이어 4장(곡선 S·색상 균형·빨강 채널·활기) 단계별, 역광 인물 그림자/하이라이트(사본 레이어). 비교: 70_그림자하이라이트.jpg"
+ },
+ "practice_lessons": [
+  "보정 순서 = 밝기(곡선) → 색 온도(색상 균형) → 채널 정리(빨강 곡선) → 채도(활기). 조정 레이어로 쌓으면 원본은 그대로, 단계마다 켜고 끄며 비교 가능",
+  "곡선: layer.newAdjustmentLayer.curves {points:[[0,0],[51,44],[190,215],[255,255]]} — 어두운 점은 조금 내리고 밝은 점은 올리면 S자(대비+밝기)",
+  "색상 균형: {midtones:[빨강+, 0, 파랑−]} = [녹청↔빨강, 마젠타↔녹색, 노랑↔파랑]. +22/0/−29가 음식 '따뜻하게'의 기준값",
+  "빨강 채널만 곡선: {red:[[0,0],[42,24],[255,255]]} — 따뜻하게 한 뒤 어두운 부분의 붉은 기를 뺌",
+  "그림자/하이라이트는 조정 레이어가 없음 → layer.duplicate 사본에 image.adjustments.shadowsHighlights. 50·55·60(양·톤·반경)이 역광 얼굴을 자연스럽게 살림",
+  "그림자/하이라이트를 과하게(100·100·반경 5)하면 머리카락이 회색으로 뜨고 뿌옇게 됨 — 반경은 넉넉히, 양은 조금씩",
+  "결과 라벨에 '−'(U+2212)는 맑은 고딕에서 네모 → 일반 '-' 사용"
+ ]
+}

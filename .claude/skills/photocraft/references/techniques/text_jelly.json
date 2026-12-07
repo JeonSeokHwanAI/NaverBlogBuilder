@@ -1,0 +1,285 @@
+{
+ "id": "text_jelly",
+ "name": "젤리·아쿠아 글자 (말랑한 반투명 3D)",
+ "category": "text",
+ "looks_like": [
+  "통통하고 둥근 글자가 젤리·구미처럼 말랑하게 부풀어 보임",
+  "글자 위·안쪽 가장자리에 흰 광택 하이라이트 줄, 반대쪽은 같은 계열 진한 색(빨강·분홍) 그늘",
+  "단색이 아니라 가장자리 진하고 안쪽 밝은 색 그라데이션 — 속이 비치는 듯 반투명",
+  "가장자리에 얇은 진한 색 테두리, 아래로 같은 색 옅은 그림자",
+  "파스텔 배경(연분홍 등)과 잘 어울림"
+ ],
+ "use_for": [
+  "귀여운·달달한·여름·키즈 주제 썸네일 제목",
+  "디저트·간식·화장품(틴트) 리뷰 강조",
+  "SNS 카드뉴스 표지 한 단어"
+ ],
+ "source": [
+  {
+   "title": "부룸스 — [Photoshop] 포토샵 말랑 말랑한 젤리 느낌의 젤리 폰트, 아쿠아 폰트 효과 만드는 방법",
+   "url": "https://blog.naver.com/bulums/223482240888"
+  },
+  {
+   "title": "brusher — [포토샵] 젤리 느낌의 말랑한 텍스트 효과 만드는 방법",
+   "url": "https://blog.naver.com/brusher3063/223046064086"
+  }
+ ],
+ "base_canvas": [
+  720,
+  720
+ ],
+ "font_basis": "부룸스 원본 720x720@300ppi, 여기어때 잘난체 51.71pt ≈ 215px. 다른 크기면 bevel size·innerShadow distance/size·innerGlow size를 (글자크기/215)배.",
+ "key_idea": "통통한 글꼴 + 매끄러운 내부 경사(depth 667, 높이 42, 하이라이트 흰 Screen·그림자도 '같은 색 Screen'이라 어두워지지 않음) + 진한 같은 색 내부 그림자(거리 15, 크기 20)로 아래쪽 두께 + 가장자리 내부 광선(곱하기)으로 테두리 진하게. 광택은 사본(칠 0%, 그림자·광선 끔)으로 한 번 더.",
+ "photoshop_original": {
+  "bulums": {
+   "text": {
+    "font": "여기어때 잘난체",
+    "size_pt": 51.71,
+    "ppi": 300,
+    "tracking": -10,
+    "color": "#FF8A8A(스와치 눈대중, 추정)"
+   },
+   "bevelEmboss": {
+    "style": "inner",
+    "technique": "smooth",
+    "depth": 667,
+    "direction": "up",
+    "size": 9,
+    "soften": 4,
+    "angle": 149,
+    "useGlobalLight": true,
+    "altitude": 42,
+    "glossContour": "Linear",
+    "highlight": "screen #ffffff 100",
+    "shadow": "screen #FF4646(눈대중) 50",
+    "contour": "체크(모양 미표기)"
+   },
+   "innerShadow": {
+    "blend": "normal",
+    "color": "#FF3B3B(눈대중)",
+    "opacity": 100,
+    "angle": 149,
+    "distance": 15,
+    "choke": 0,
+    "size": 20,
+    "contour": "Linear"
+   },
+   "innerGlow": {
+    "blend": "multiply",
+    "color": "#FF3B3B(눈대중)",
+    "opacity": 22,
+    "noise": 0,
+    "technique": "softer",
+    "source": "edge",
+    "choke": 0,
+    "size": 13,
+    "range": 50,
+    "jitter": 0
+   },
+   "gloss_copy": "Ctrl+J 사본 → 내부 그림자·내부 광선 숨김 → 칠 0% → 불투명도로 광택 조절"
+  },
+  "brusher": {
+   "colorOverlay": {
+    "blend": "normal",
+    "color": "#FF7F7F(눈대중)",
+    "opacity": 100
+   },
+   "innerShadow": {
+    "blend": "multiply",
+    "color": "#FF4D4D",
+    "opacity": 50,
+    "angle": 120,
+    "distance": 15,
+    "choke": 0,
+    "size": 20
+   },
+   "innerGlow": {
+    "blend": "multiply",
+    "opacity": 60,
+    "fill": "빨강→투명 그라데이션",
+    "technique": "softer",
+    "source": "edge",
+    "choke": 0,
+    "size": 30,
+    "range": 100
+   },
+   "stroke": {
+    "size": 1,
+    "position": "outside",
+    "blend": "normal",
+    "opacity": 60,
+    "color": "#FF4D4D"
+   },
+   "bevelEmboss": {
+    "style": "inner",
+    "technique": "smooth",
+    "depth": 500,
+    "direction": "up",
+    "size": 10,
+    "soften": 2,
+    "angle": 90,
+    "useGlobalLight": false,
+    "altitude": 50,
+    "glossContour": "Linear",
+    "highlight": "screen #F0F4FF 100",
+    "shadow": "screen #FF4D4D 50"
+   },
+   "dropShadow": {
+    "blend": "multiply",
+    "color": "#FF4D4D",
+    "opacity": 20,
+    "angle": 120,
+    "distance": 5,
+    "spread": 0,
+    "size": 5
+   }
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "통통하고 둥근 글꼴: Cooper Black(영문, 설치됨)이 가장 젤리다움. 한글은 NanumSquareRound 800(설치됨)"
+  ],
+  "steps": [
+   {
+    "do": "연분홍 배경",
+    "cmd": "file.new",
+    "params": {
+     "width": 1200,
+     "height": 630,
+     "background": "#FDEDEA"
+    }
+   },
+   {
+    "do": "통통한 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 400,
+     "text": "NaverBlog",
+     "font": "Cooper Black",
+     "size": 180,
+     "color": "#FF8A8A",
+     "align": "center",
+     "tracking": -10,
+     "name": "젤리"
+    },
+    "note": "k = 180/215. 한글이면 NanumSquareRound weight 800(덜 통통함)"
+   },
+   {
+    "do": "아래쪽 두께(진한 같은 색)",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "normal",
+     "color": "#FF3B3B",
+     "opacity": 100,
+     "angle": 149,
+     "distance": 13,
+     "choke": 0,
+     "size": 17,
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "가장자리 진하게",
+    "cmd": "layer.layerStyle.innerGlow",
+    "params": {
+     "blend": "multiply",
+     "color": "#FF3B3B",
+     "opacity": 22,
+     "technique": "softer",
+     "source": "edge",
+     "choke": 0,
+     "size": 11,
+     "range": 50,
+     "add": true
+    }
+   },
+   {
+    "do": "얇은 진한 테",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 1,
+     "position": "outside",
+     "color": "#FF4D4D",
+     "opacity": 60,
+     "blend": "normal",
+     "add": true
+    }
+   },
+   {
+    "do": "옅은 같은 색 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#FF4D4D",
+     "opacity": 20,
+     "angle": 120,
+     "distance": 4,
+     "spread": 0,
+     "size": 4,
+     "add": true,
+     "useGlobalLight": false
+    }
+   },
+   {
+    "do": "광택용 사본",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "젤리 광택"
+    }
+   },
+   {
+    "do": "사본 효과 비우기",
+    "cmd": "layer.layerStyle.clear",
+    "params": {
+     "layer": "젤리 광택"
+    }
+   },
+   {
+    "do": "사본 경사(약하게)",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "inner",
+     "technique": "smooth",
+     "depth": 120,
+     "direction": "up",
+     "size": 8,
+     "soften": 5,
+     "angle": 149,
+     "altitude": 60,
+     "glossContour": "Linear",
+     "useGlobalLight": false
+    },
+    "note": "경사는 이 사본에만. depth 120·altitude 60이라 그림자가 옅음"
+   },
+   {
+    "do": "사본 칠 0% + 불투명도",
+    "cmd": "layer.setProps",
+    "params": {
+     "fill": 0,
+     "opacity": 0.55
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "PhotoCraft bevel은 그림자 모드/색 지정 불가 → 원본의 '그림자도 빨강 Screen(어두워지지 않음)'이 안 되어 아래 가장자리가 탁해질 수 있음. 탁하면 depth를 300대로 낮추고 innerShadow로 두께를 맡김",
+  "가는·각진 글꼴은 젤리가 아니라 플라스틱처럼 보임 — 둥근 굵은 글꼴이 절반",
+  "내부 그림자·광선 색은 글자 색보다 진한 같은 계열(빨강 글자면 #FF3B3B). 검정 쓰면 더러워짐",
+  "글자색·그림자색은 스와치 눈대중(추정) — 계열만 맞추면 됨",
+  "검증(2026-11-24): 원본처럼 본 글자에 depth 667 경사를 넣으면 경사 그림자(검정, 색·모드 지정 불가)가 가장자리를 갈색으로 더럽힘 → 본 글자엔 경사 없이 내부 그림자·광선만, 경사는 칠 0% 사본에 depth 120·altitude 60·불투명도 55%",
+  "레이어 혼합 모드(Screen)는 경사 효과의 어두운 그림자를 없애지 못함 — 효과는 자기 모드로 따로 합성됨",
+  "Half Round 윤곽(contour)은 가장자리에 진한 고리를 만들어 뺌"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_jelly.jpg",
+  "match": "원본과 비슷 — 말랑한 분홍 젤리 글자(광택·진한 가장자리·옅은 그림자). 원본보다 하이라이트가 약함, 글꼴은 Cooper Black"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn2/text_jelly2/13.png",
+ "learn": {
+  "role": "응용",
+  "core": 10,
+  "note": "베벨 + 내부 광선 조합과 같은 기능. 등고선 값 차이로 질감만 다름"
+ }
+}

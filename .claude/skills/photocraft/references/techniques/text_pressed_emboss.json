@@ -1,0 +1,356 @@
+{
+ "id": "text_pressed_emboss",
+ "name": "눌린(음각) / 튀어나온(양각) 글자 — 종이·배경에 찍힌 느낌",
+ "category": "text",
+ "looks_like": [
+  "글자가 따로 색이 없고 배경과 같은 색·질감 — 모양만 그늘과 빛으로 보임",
+  "음각: 글자 안쪽 위 가장자리에 그늘, 아래 가장자리에 가는 흰 하이라이트 → 파인 홈",
+  "양각: 글자 바깥 둘레가 부풀고 아래로 옅은 그림자 → 도장처럼 솟음",
+  "대비가 낮고 고급스러운 톤(민트·크림·회색 단색 배경)",
+  "명함·청첩장·레터프레스 인쇄물 느낌"
+ ],
+ "use_for": [
+  "감성·미니멀 썸네일 제목",
+  "로고·워터마크",
+  "배경 위 은은한 큰 글자(장식)"
+ ],
+ "source": [
+  {
+   "title": "Envato Tuts+ — 10 Useful Layer Style Text Effects (3. Pressed & Embossed Text Effect)",
+   "url": "https://design.tutsplus.com/tutorials/10-useful-layer-style-text-effects--cms-29372"
+  },
+  {
+   "title": "Creative Beacon — letterpress inner shadow (distance 3, size 3, choke 0, opacity 100) [검색 요약으로 확인]",
+   "url": "https://creativebeacon.com/?p=3673"
+  }
+ ],
+ "base_canvas": [
+  1000,
+  500
+ ],
+ "font_basis": "Bw Modelica Extra Bold 200pt 기준. 모든 px(3,1,5,7,10)는 200pt 기준 — 작은 글자는 1~2px로 줄여야 선명.",
+ "key_idea": "Fill 0%로 글자 색을 없애고 레이어 스타일만으로 형태를 보이게. 음각 = 위에서 드리우는 Inner Shadow(각 90, 3/3, Soft Light 70) + 아래 가장자리 흰 Drop Shadow(Soft Light, distance 1). 양각 = Outer Bevel(size 5, altitude 25) + 아래 검정 Drop Shadow(distance 7, size 10).",
+ "photoshop_original": {
+  "background": {
+   "gradient": "#3c9179 → #57caaa",
+   "pattern": "Diagonal Noise, Color Burn"
+  },
+  "pressed": {
+   "text": {
+    "font": "Bw Modelica SS01 Extra Bold",
+    "size_pt": 200,
+    "fill": 0
+   },
+   "bevelEmboss": {
+    "style": "emboss",
+    "size": 0,
+    "angle": 90,
+    "altitude": 60,
+    "highlight_opacity": 20,
+    "shadow_opacity": 30
+   },
+   "innerShadow": {
+    "blend": "softLight",
+    "opacity": 70,
+    "angle": 90,
+    "distance": 3,
+    "size": 3
+   },
+   "innerGlow": {
+    "blend": "colorBurn",
+    "color": "#000000",
+    "opacity": 10,
+    "size": 10
+   },
+   "gradientOverlay": {
+    "blend": "softLight",
+    "opacity": 15,
+    "colors": "transparent → #000000 (투명 스톱 50%)"
+   },
+   "dropShadow": {
+    "blend": "softLight",
+    "color": "#ffffff",
+    "opacity": 75,
+    "angle": 90,
+    "distance": 1,
+    "spread": 5,
+    "size": 3
+   }
+  },
+  "embossed": {
+   "text": {
+    "fill": 0
+   },
+   "bevelEmboss": {
+    "style": "outer",
+    "size": 5,
+    "angle": 100,
+    "altitude": 25,
+    "highlight": "softLight 50",
+    "shadow_opacity": 15
+   },
+   "innerShadow": {
+    "blend": "vividLight",
+    "color": "#d0d0d0",
+    "opacity": 50,
+    "angle": 90,
+    "distance": 1,
+    "size": 1
+   },
+   "gradientOverlay": {
+    "blend": "softLight",
+    "opacity": 20,
+    "colors": "#ffffff → transparent (투명 스톱 40%)"
+   },
+   "dropShadow": {
+    "blend": "softLight",
+    "color": "#000000",
+    "opacity": 50,
+    "angle": 90,
+    "distance": 7,
+    "size": 10
+   }
+  },
+  "creativebeacon_letterpress": {
+   "innerShadow": {
+    "opacity": 100,
+    "distance": 3,
+    "size": 3,
+    "choke": 0,
+    "note": "각도가 '보는 사람 시점'을 결정 — 중요"
+   }
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "굵은 고딕: Pretendard 800 (Bw Modelica 대체)",
+   "배경이 단색이면 효과가 약해 보임 — 은은한 그라데이션/노이즈 배경 권장"
+  ],
+  "steps_pressed": [
+   {
+    "do": "배경",
+    "cmd": "layer.newFillLayer.gradient",
+    "params": {
+     "style": "linear",
+     "angle": 90,
+     "stops": [
+      [
+       0,
+       "#3c9179"
+      ],
+      [
+       1,
+       "#57caaa"
+      ]
+     ]
+    },
+    "note": "검증: angle 90에서 stop 0 = 아래쪽 → 아래 진한 민트, 위 밝은 민트"
+   },
+   {
+    "do": "글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 375,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "weight": 800,
+     "size": 170,
+     "color": "#ffffff",
+     "align": "center"
+    },
+    "note": "검증: 1200x630, 170px(k=0.85) — 작은 px 값(1~3)은 그대로 유지"
+   },
+   {
+    "do": "글자 채우기 0%",
+    "cmd": "layer.layerStyle.blendingOptions",
+    "params": {
+     "fillOpacity": 0
+    }
+   },
+   {
+    "do": "홈 테두리(엠보스 size 0)",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "emboss",
+     "technique": "smooth",
+     "size": 1,
+     "angle": 90,
+     "altitude": 60,
+     "depth": 100,
+     "direction": "down"
+    },
+    "note": "검증: direction 기본(up)이면 위 가장자리가 밝고 아래가 어두워 '튀어나온' 글자가 됨 → 음각은 direction:'down' 필수"
+   },
+   {
+    "do": "위에서 드리운 그늘(핵심)",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "multiply",
+     "color": "#000000",
+     "opacity": 45,
+     "angle": 90,
+     "distance": 3,
+     "size": 3,
+     "add": true
+    },
+    "note": "검증: softLight 70은 거의 안 보임 → multiply 45"
+   },
+   {
+    "do": "안쪽 어둡게",
+    "cmd": "layer.layerStyle.innerGlow",
+    "params": {
+     "blend": "colorBurn",
+     "color": "#000000",
+     "opacity": 10,
+     "size": 8,
+     "add": true
+    }
+   },
+   {
+    "do": "아래쪽 어둡게",
+    "cmd": "layer.layerStyle.gradientOverlay",
+    "params": {
+     "blend": "softLight",
+     "opacity": 15,
+     "angle": 90,
+     "stops": [
+      [
+       0,
+       "#000000"
+      ],
+      [
+       1,
+       "#000000"
+      ]
+     ],
+     "opacityStops": [
+      [
+       0,
+       100
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    "note": "검증: angle 90에서 stop 0(검정)이 아래 → '아래쪽 어둡게'와 일치",
+    "add": true
+   },
+   {
+    "do": "아래 가장자리 흰 반사",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "softLight",
+     "color": "#ffffff",
+     "opacity": 75,
+     "angle": 90,
+     "distance": 1,
+     "spread": 5,
+     "size": 3,
+     "add": true
+    }
+   }
+  ],
+  "steps_embossed": [
+   {
+    "do": "글자 + 채우기 0%",
+    "cmd": "layer.layerStyle.blendingOptions",
+    "params": {
+     "fillOpacity": 0
+    }
+   },
+   {
+    "do": "바깥 부풀림",
+    "cmd": "layer.layerStyle.bevelEmboss",
+    "params": {
+     "style": "outer",
+     "technique": "smooth",
+     "size": 5,
+     "angle": 100,
+     "altitude": 25
+    }
+   },
+   {
+    "do": "윗면 결",
+    "cmd": "layer.layerStyle.innerShadow",
+    "params": {
+     "blend": "vividLight",
+     "color": "#d0d0d0",
+     "opacity": 50,
+     "angle": 90,
+     "distance": 1,
+     "size": 1,
+     "add": true
+    }
+   },
+   {
+    "do": "위쪽 밝게",
+    "cmd": "layer.layerStyle.gradientOverlay",
+    "params": {
+     "blend": "softLight",
+     "opacity": 20,
+     "angle": 90,
+     "stops": [
+      [
+       0,
+       "#ffffff"
+      ],
+      [
+       1,
+       "#ffffff"
+      ]
+     ],
+     "opacityStops": [
+      [
+       0,
+       100
+      ],
+      [
+       0.4,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "add": true
+    }
+   },
+   {
+    "do": "바닥 그림자",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "blend": "softLight",
+     "color": "#000000",
+     "opacity": 50,
+     "angle": 90,
+     "distance": 7,
+     "size": 10,
+     "add": true
+    }
+   }
+  ]
+ },
+ "pitfalls": [
+  "Soft Light 그림자는 아주 은은함 — 배경이 밝거나 단색이면 거의 안 보일 수 있음. 그럴 때 innerShadow blend를 multiply·opacity 35~50으로(추정)",
+  "angle 90 = 빛이 위에서. 음각 innerShadow와 흰 dropShadow 각도를 반드시 같게(다르면 홈이 뒤틀려 보임)",
+  "Fill 0을 빼먹으면 흰 글자가 그대로 보여 효과가 묻힘",
+  "PhotoCraft bevel은 하이라이트/그림자 모드·불투명도 지정 불가 — 원본의 20/30% 미세 엠보스는 근사치(추정)",
+  "작은 글자(60px 이하)는 distance·size 1px로 — 3px면 글자 속이 뭉개짐",
+  "검증(2026-11-24): 음각 bevel은 direction:'down'이 핵심 — 빼면 양각처럼 보임",
+  "PhotoCraft gradient angle 90: stop 0이 아래, stop 1이 위",
+  "steps_embossed(양각)는 이번에 검증하지 않음"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_pressed_emboss.jpg",
+  "match": "꽤 비슷함 — 위 안쪽 그늘·아래 흰 반사로 파인 홈 재현. 원본보다 테두리선이 약간 진함, 양각 버전은 미검증 (견본 글자 NaverBlog로 재저장)"
+ }
+}

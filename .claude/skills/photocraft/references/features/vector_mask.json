@@ -1,0 +1,100 @@
+{
+ "id": "vector_mask",
+ "name": "벡터 마스크 (사진을 모양 안에)",
+ "category": "feature",
+ "looks_like": [
+  "사진 위치·크기를 먼저 잡고 나서 마스크",
+  "마스크는 사진과 함께 움직임(연결)",
+  "속성에서 페더로 가장자리 부드럽게"
+ ],
+ "use_for": [
+  "사진을 별·하트·원 모양으로",
+  "카드 모양 사진 창"
+ ],
+ "photoshop_menu": "레이어 > 벡터 마스크 > 현재 패스 (또는 마스크 버튼 두 번)",
+ "what_it_does": "패스 모양대로 레이어를 가림 — 해상도와 상관없이 가장자리가 매끈",
+ "source": [
+  {
+   "title": "포토샵 벡터 마스크가 생각과 다르게 구멍이 생겼을 때 반전 시키는 방법",
+   "url": "https://blog.naver.com/leeseok_place/224338354709"
+  },
+  {
+   "title": "[어도비 포토샵 기초] 셰이프 도구 옵션바 알아보기 (Path operations 4가지)",
+   "url": "https://blog.naver.com/roundart/222205116530"
+  },
+  {
+   "title": "포토샵 250527 복습 - 사용자 정의 도구, 도형 도구의 특징 (Define Custom Shape 등록, Shift/Alt 연산)",
+   "url": "https://blog.naver.com/shy6298/223879455000"
+  }
+ ],
+ "options": [
+  {
+   "name": "벡터 마스크 추가 방식",
+   "meaning": "모두 나타내기(빈 마스크=전부 보임) / 모두 숨기기(반전=전부 숨김) / 현재 패스(선택한 패스로 바로)",
+   "typical_value": "현재 패스 또는 모두 나타내기 후 패스 붙여넣기",
+   "from": "leeseok_place 본문"
+  },
+  {
+   "name": "마스크 추가 버튼 두 번 클릭",
+   "meaning": "첫 클릭 레이어(비트맵) 마스크, 두 번째 벡터 마스크 — 버튼으로는 비트맵 마스크가 먼저 꼭 생김. 벡터만 원하면 메뉴로",
+   "typical_value": "-",
+   "from": "leeseok_place 본문"
+  },
+  {
+   "name": "패스 작업(연산) 변경으로 구멍 반전",
+   "meaning": "벡터 마스크에 붙인 패스가 원하는 것과 반대로(구멍처럼) 나오면 패스 선택 도구로 패스를 고르고 옵션 막대의 패스 작업을 바꾸면 해결",
+   "typical_value": "결합 ↔ 빼기 중 원하는 결과",
+   "from": "leeseok_place 본문"
+  },
+  {
+   "name": "벡터 마스크 밀도 / 페더 (속성 패널)",
+   "meaning": "밀도<100이면 가려진 부분이 (100−밀도)%만큼 비침, 페더는 가장자리 흐림(px)",
+   "typical_value": "튜토리얼 수치 없음 — 기본 밀도 100, 페더 0",
+   "from": "PhotoCraft 파라미터 설명 (layer.vectorMask.edit)"
+  }
+ ],
+ "practice_lessons": [
+  "벡터 마스크는 레이어에 '연결(linked)'되어 함께 변형됨 → 사진 위치·크기를 먼저 잡고 나서 layer.vectorMask.add {path}. 순서를 바꾸면 마스크까지 같이 줄어 사진이 안 보임",
+  "edit.transform에는 x,y가 없음 → quad(네 모서리 목표 좌표) 또는 scaleX/Y + dx/dy. rect는 레이어의 '현재' 경계를 넣어야 함(원본 크기를 넣으면 두 번 줄어듦)"
+ ],
+ "photocraft": {
+  "commands": [
+   "shape.create",
+   "shape.edit",
+   "path.set",
+   "path.setOperation",
+   "path.mergeShapeComponents",
+   "path.toShape",
+   "edit.defineCustomShape",
+   "shape.presets.new",
+   "shape.presets.place",
+   "shape.presets.list",
+   "shape.presets.edit",
+   "layer.vectorMask.add",
+   "layer.vectorMask.fromPath",
+   "layer.vectorMask.edit",
+   "layer.vectorMask.info",
+   "layer.rasterize.vectorMask"
+  ],
+  "unsupported": [
+   "Shift/Alt 드래그 같은 대화형 연산 단축키 없음 — op 파라미터로 지정",
+   "다각형 도구 'Symmetric' 옵션 대응 파라미터 확인 못함(star는 rect 안 starRatio만)",
+   "사용자 정의 모양 '모양 피커'·대화상자 UI 없음 — 이름으로 place",
+   "벡터 마스크 '현재 패스'는 layer.vectorMask.fromPath/ add {name} 로 대응(지원)"
+  ]
+ },
+ "pitfalls": [
+  "구멍 subpath에 op를 안 주면 두 모양이 그냥 합쳐짐 — 감는 방향 반대로도 안 됨, \"op\":\"subtract\" 필수(recipes 10번)",
+  "벡터 마스크에 붙인 패스가 반대로(구멍) 나오면 패스 작업(연산)을 바꾼다(leeseok_place)",
+  "레이어 패널 마스크 버튼은 비트맵 마스크를 먼저 만든다 — 벡터만 필요하면 메뉴(=layer.vectorMask.add)",
+  "빈 벡터 마스크는 일반 마스크와 구분이 안 된다 — layer.vectorMask.info로 확인(leeseok_place)",
+  "모양 등록 전 path.mergeShapeComponents로 연산을 구워 두면 다른 앱/다른 크기에서 연산이 꼬이지 않음",
+  "등록할 땐 사용자 정의 모양 도구가 아니라 일반 도형 도구로 만든 모양을 선택한 상태(shy6298)"
+ ],
+ "from": "_묶음/vector_mask_custom_shape.json",
+ "verified": {
+  "date": "2026-11-25",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/vector_mask.jpg",
+  "match": "카페 사진을 별 모양 안에"
+ }
+}

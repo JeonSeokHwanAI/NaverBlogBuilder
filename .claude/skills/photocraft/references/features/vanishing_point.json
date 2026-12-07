@@ -1,0 +1,103 @@
+{
+ "id": "vanishing_point",
+ "name": "소실점 (원근 격자 따라 복제)",
+ "category": "feature",
+ "looks_like": [
+  "줄눈 선을 따라 평면 네 모서리 잡기",
+  "복제 원본도 평면 안에 있어야 찍힘",
+  "한 획으로 이어 그어야 줄무늬가 안 생김"
+ ],
+ "use_for": [
+  "보도블록·타일 바닥 얼룩",
+  "벽돌벽 낙서",
+  "원근 있는 바닥·벽"
+ ],
+ "photoshop_menu": "필터 > 소실점(Vanishing Point, Alt+Ctrl+V) — 평면 만들기 → 도장 도구",
+ "what_it_does": "바닥·벽의 원근 평면을 잡으면 그 원근에 맞춰 복제 — 블록·타일 줄눈이 어긋나지 않음",
+ "source": [
+  {
+   "title": "포토샵 잡티 제거 방법 | 스팟 복구 브러시 도구로 먼지·얼룩 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224341678040"
+  },
+  {
+   "title": "포토샵 복구 브러시 도구 사용법｜Alt 클릭으로 샘플 지정하는 방법 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224418534239"
+  },
+  {
+   "title": "포토샵 복제 도장 도구 사용법｜Clone Stamp Tool로 사진 자국·잡티 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224399656247"
+  },
+  {
+   "title": "포토샵 패치 도구 사용법｜Patch Tool로 사진 잡티·얼룩 자연스럽게 지우기 (은자)",
+   "url": "https://blog.naver.com/eum_ja/224395905217"
+  },
+  {
+   "title": "포토샵 철조망 제거하는 방법｜내용 인식 채우기로 자연스럽게 지우기 (무언)",
+   "url": "https://blog.naver.com/mueon_on/224486624287"
+  },
+  {
+   "title": "[포토샵 샅샅이] 내용 인식(content-aware) -1.채우기 (Adobe 도움말 번역 포함)",
+   "url": "https://blog.naver.com/ssyong201/221618089472"
+  },
+  {
+   "title": "Adobe: Content-Aware Patch / Move (Structure 1~7, Color)",
+   "url": "https://helpx.adobe.com/photoshop/using/content-aware-patch-move.html"
+  },
+  {
+   "title": "Expert Photography: Content-Aware Fill / Patch Color 0~10",
+   "url": "https://expertphotography.com/content-aware-fill-photoshop"
+  }
+ ],
+ "options": [],
+ "practice_lessons": [
+  "filter.vanishingPoint {planes:[{corners:[좌상,우상,우하,좌하]}], clone:[{source:[x,y], points:[…], size, hardness}], layer}",
+  "평면 모서리는 보도블록 줄눈 선(세로 줄눈 2개 + 가로 경계 2개)에 맞춤: [[1064,1362],[1620,1362],[1707,1475],[1040,1475]]",
+  "복제 원본(source)이 평면 밖이면 아무것도 안 찍힘(dabs 0) → 평면을 원본 쪽으로 넓힘",
+  "점은 촘촘하게(5~7px). 줄마다 따로 그으면 원본 거리가 달라 가로 줄무늬 → 지그재그 한 획 + source 하나",
+  "원본은 블록 정수 칸 거리(여기선 4칸 270px)의 깨끗한 곳 — 줄눈이 정확히 이어짐",
+  "평면 높이가 실제 블록 줄과 미세하게 다르면 100%에서 옅은 가로줄이 남음 → 모서리를 줄눈에 더 정확히",
+  "(11-26 재실습) 옅은 가로줄 원인 = 평면 윗변·아랫변을 수평으로 잡음. 실제 줄눈은 오른쪽으로 갈수록 4px 내려감(픽셀 밝기 단면으로 측정) → 모서리 [[1064,1360],[1620,1364],[1707,1478],[1040,1474]]로 기울기 반영하니 가로줄 사라짐",
+  "clone의 source는 points의 '첫 점'과 짝 — 첫 점을 블록 4칸=270px이 맞는 높이(y1421)에 두지 않으면(원근 때문에 위쪽 줄에선 270px≠4칸) 세로 줄눈이 20px 넘게 어긋남",
+  "지그재그 한 획: 줄 간격 5px·점 간격 4px, hardness 0(경계 부드럽게), size 30 → dabs 1209개, 경계 티 없음"
+ ],
+ "photocraft": {
+  "commands": [
+   "paint.spotHealing",
+   "paint.healingBrush",
+   "paint.cloneStamp",
+   "paint.patch",
+   "paint.contentAwareMove",
+   "paint.remove",
+   "edit.fill",
+   "edit.contentAwareFill",
+   "select.lasso",
+   "select.rect",
+   "select.inverse",
+   "select.deselect",
+   "layer.new.layer"
+  ],
+  "unsupported": [
+   "복구 브러시 '소스: 패턴'(샘플 대신 패턴으로 복구) — paint.healingBrush에 pattern 파라미터 없음",
+   "복구 브러시 '확산(Diffusion)' 슬라이더 — 파라미터 없음",
+   "패치 '일반 모드 확산(Diffusion)'·'투명(Transparent)' — paint.patch에 없음 (structure/color는 내용 인식 모드만)",
+   "복제 도장 '조정 레이어 무시' 버튼·복제 원본 패널(회전·크기 조절된 샘플) — 파라미터 없음",
+   "스팟 복구 '확산' — 파라미터 없음(브러시 size/hardness로 대신)"
+  ]
+ },
+ "pitfalls": [
+  "브러시가 잡티보다 너무 크면 주변 질감까지 뭉개진다 — 살짝만 크게",
+  "넓게 한 번에 문지르지 말고 작게 나눠서. 원단 결·주름이 있으면 특히",
+  "같은 샘플 위치만 쓰면 무늬 반복 → 복사 흔적. 샘플을 계속 옮긴다",
+  "경계선(옷 밑단, 벽-바닥 경계) 근처는 아무 곳이나 샘플하면 선이 끊기거나 색이 섞인다 → 같은 라인을 샘플",
+  "패치·내용 인식은 배경이 복잡하거나 지울 대상이 넓으면 엉뚱한 물체를 가져온다 → 샘플링 영역에서 빼거나 복제 도장으로 마무리",
+  "PhotoCraft: patch/contentAwareFill/contentAwareMove/remove는 백그라운드 작업 — 기본 대기, 오래 걸리면 wait:false + jobs.list",
+  "PhotoCraft: 빈 레이어에 작업하려면 healing/clone은 sampleLayer, spotHealing은 sampleAllLayers를 꼭 켠다(안 켜면 빈 레이어에서 아무것도 안 가져옴)",
+  "PhotoCraft 좌표는 눈대중이 10~15px 틀림(recipes §10) → PIL로 50px 격자를 그려 Read로 확인 후 points 지정"
+ ],
+ "from": "_묶음/retouch_healing_clone.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/vanishing_point.jpg",
+  "match": "보도블록 기름 얼룩 제거 — 가로·세로 줄눈 모두 이어짐(가로줄 없음)"
+ }
+}

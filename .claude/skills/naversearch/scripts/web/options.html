@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>네이버 검색 — 설정</title>
+  <style>
+    body { font-family: "Segoe UI", "Malgun Gothic", sans-serif; max-width: 520px; margin: 40px auto; padding: 0 20px; color: #222; }
+    h1 { font-size: 20px; }
+    p.desc { color: #666; font-size: 13px; line-height: 1.6; }
+    label { display: block; margin: 18px 0 6px; font-weight: 600; font-size: 14px; }
+    input { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    .row { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+    button { background: #03c75a; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #02b350; }
+    #status { font-size: 13px; color: #03c75a; opacity: 0; transition: opacity .2s; }
+    #status.show { opacity: 1; }
+    .hint { font-size: 12px; color: #999; margin-top: 4px; }
+    a { color: #03c75a; }
+    a.back { display: inline-block; font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 4px; }
+    a.back:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid #eee; margin: 28px 0; }
+    h2 { font-size: 16px; margin-bottom: 4px; }
+    .my-cat { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #eee; border-radius: 6px; margin-top: 6px; }
+    .my-cat .cat-path { flex: 1 1 auto; font-size: 14px; }
+    .my-cat .cat-code { color: #999; font-size: 12px; }
+    .my-cat .del { background: #fff5f5; color: #e03131; border: 1px solid #ffc9c9; padding: 6px 12px; font-size: 13px; }
+    .my-cat .del:hover { background: #ffe3e3; }
+    .empty { color: #aaa; font-size: 13px; padding: 10px 0; }
+    .picker { position: relative; margin-top: 10px; }
+    #catSearch { width: 100%; }
+    .results-box { border: 1px solid #eee; border-radius: 6px; margin-top: 6px; max-height: 260px; overflow-y: auto; }
+    .pick-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #f3f3f3; cursor: pointer; }
+    .pick-row:last-child { border-bottom: none; }
+    .pick-row:hover { background: #f1fbf4; }
+    .pick-row .p-path { flex: 1 1 auto; font-size: 13.5px; }
+    .pick-row .p-code { color: #aaa; font-size: 11.5px; }
+    .pick-row .added { color: #03c75a; font-size: 12px; font-weight: 600; }
+    .small-btn { background: #f1f3f5; color: #333; border: 1px solid #e9ecef; padding: 8px 14px; font-weight: 600; }
+    .small-btn:hover { background: #e9ecef; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <a href="search.html" class="back">← 검색으로</a>
+  <h1>네이버 검색 — 설정</h1>
+  <p class="desc">
+    API 키는 이 화면에서 넣지 않습니다. 로컬 서버가 <code>config/keyword_config.local.json</code>의
+    <b>NAVER API HUB</b> 키(<code>NAVER_APIHUB_CLIENT_ID / SECRET</code>)를 읽어 대신 붙입니다.<br>
+    발급 방법: <code>docs/90.reference/97.guides/키워드API_발급가이드_20261123.pdf</code><br>
+    아래 설정(기본 개수·쇼핑 분야)은 이 브라우저에만 저장됩니다.
+  </p>
+  <p class="desc" id="keyStatus">키 상태 확인 중…</p>
+
+  <label for="display">기본 결과 개수 (1~100)</label>
+  <input id="display" type="number" min="1" max="100" value="10">
+  <div class="hint">검색 시 한 번에 가져올 결과 수입니다.</div>
+
+  <hr>
+
+  <h2>쇼핑인사이트 분야 (내 목록)</h2>
+  <p class="desc">
+    <b>이름으로 검색</b>해서 분야를 추가하세요. 코드(cat_id)를 몰라도 됩니다 —
+    네이버 데이터랩의 전체 분야 목록이 내장되어 있습니다.
+    여기에 <b>추가한 분야만</b> 쇼핑인사이트 화면에 나타납니다.
+  </p>
+
+  <div id="myCats"></div>
+
+  <div class="picker">
+    <input id="catSearch" type="text" placeholder="분야 검색 (예: 여성의류, 노트북, 커피, 등산)" autocomplete="off">
+    <div id="catResults" class="results-box" style="display:none"></div>
+  </div>
+  <div class="btn-row">
+    <button type="button" id="resetCat" class="small-btn">기본 상위분야로 채우기</button>
+    <button type="button" id="clearCat" class="small-btn">전체 비우기</button>
+  </div>
+
+  <div class="row">
+    <button id="save">저장하고 검색으로</button>
+    <span id="status">저장되었습니다 ✓</span>
+  </div>
+
+  <script src="shim.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

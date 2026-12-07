@@ -1,0 +1,255 @@
+{
+ "no": 9,
+ "id": "text_long_shadow",
+ "name": "롱 섀도우 글자 (45° 대각선으로 길게 뻗은 평면 그림자)",
+ "category": "text",
+ "looks_like": [
+  "흰 글자에서 오른쪽 아래 45° 방향으로 길게 뻗은 그림자 띠(플랫 디자인)",
+  "그림자는 흐림 없이 딱딱한 모서리, 글자 모양 그대로 비스듬히 늘어난 기둥",
+  "그림자가 멀어질수록 옅어지며(검정→투명) 배경색에 녹아듦",
+  "단색 배경(빨강·파랑·민트 등) 또는 둥근 사각 카드 위, 그림자가 카드 밖으로는 안 나감(클리핑)",
+  "아이콘·플랫 UI 풍"
+ ],
+ "use_for": [
+  "플랫 디자인 썸네일 제목",
+  "숫자·아이콘 배지",
+  "정보형 카드 뉴스 표지"
+ ],
+ "source": [
+  {
+   "title": "Envato Tuts+ — 4 Ways to Create Long Shadow Effects in Photoshop (Method 3: 복제+1px 이동)",
+   "url": "https://design.tutsplus.com/tutorials/4-ways-to-create-long-shadow-effects-in-photoshop--psd-30308"
+  },
+  {
+   "title": "Layers Magazine — Create a Long Shadow Text Effect in Photoshop Using Layer Styles",
+   "url": "https://layersmagazine.com/create-a-long-shadow-text-effect-in-photoshop-using-layer-styles.html"
+  }
+ ],
+ "base_canvas": [
+  750,
+  750
+ ],
+ "font_basis": "Bebas 100pt + Pacifico 100pt, 450x450 둥근 사각(#e74c3c) 위. 그림자 길이 ≥ 대상 대각선의 2.5배.",
+ "key_idea": "글자를 검정 사본으로 1px 오른쪽·1px 아래 옮기며 수십~수백 번 '변형 반복 복사' → 병합 → 검정→투명 그라데이션 오버레이(-45°, 15%)로 옅게 + 카드에 클리핑 마스크. (레이어 스타일만 쓰는 법: 드롭섀도 여러 개를 distance만 조금씩 늘려 겹침 — 간격이 넓으면 계단짐)",
+ "photoshop_original": {
+  "canvas": {
+   "size": [
+    750,
+    750
+   ],
+   "background": "#cf3f30"
+  },
+  "card": {
+   "shape": "rounded rect 450x450, radius 10",
+   "color": "#e74c3c"
+  },
+  "text": {
+   "line1": "Bebas 100pt white",
+   "line2": "Pacifico 100pt white, leading 100",
+   "align": "horizontal center"
+  },
+  "shadow_angle": 45,
+  "shadow_length": "대상 대각선의 2.5배 이상",
+  "method3_duplicate": {
+   "copy_color": "#000000",
+   "nudge": "Free Transform → ↓1px, →1px",
+   "repeat": "Ctrl+Alt+Shift+T 반복(횟수 미지정, 카드 오른쪽 아래 모서리까지)",
+   "then": "사본 전부 Merge → Gradient Overlay → Clipping Mask"
+  },
+  "gradientOverlay_on_shadow": {
+   "colors": "black → transparent",
+   "angle": -45,
+   "opacity": 15,
+   "scale_for_fade": 30,
+   "solid_alternative": "Color Overlay"
+  },
+  "layer_style_method_layersmagazine": {
+   "canvas": [
+    800,
+    600
+   ],
+   "font": "Gobold",
+   "shadow_color": "#182542",
+   "drop_shadows": "최대 10개, 두 번째 distance 5px, 이후 조금씩 증가(간격 촘촘히)",
+   "stroke": "#182542 (그림자와 같은 색)",
+   "extend": "글자 레이어를 그룹에 넣고 그룹에 드롭섀도 추가로 길이 2배"
+  }
+ },
+ "photocraft": {
+  "needs": [
+   "굵은 글꼴: Pretendard 800~900 (Bebas 대체)"
+  ],
+  "steps": [
+   {
+    "do": "배경",
+    "cmd": "layer.newFillLayer.solidColor",
+    "params": {
+     "color": "#cf3f30"
+    }
+   },
+   {
+    "do": "카드",
+    "cmd": "shape.create",
+    "params": {
+     "kind": "roundedRect",
+     "rect": [
+      90,
+      85,
+      1020,
+      460
+     ],
+     "radii": 24,
+     "fill": "#e74c3c"
+    },
+    "note": "1200x630 검증 값"
+   },
+   {
+    "do": "흰 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 600,
+     "y": 372,
+     "text": "NaverBlog",
+     "font": "Pretendard",
+     "weight": 900,
+     "size": 160,
+     "color": "#ffffff",
+     "align": "center"
+    }
+   },
+   {
+    "do": "그림자용 사본 → 글자 아래로",
+    "cmd": "layer.duplicate",
+    "params": {
+     "name": "긴 그림자"
+    },
+    "note": "layer.moveTo {layer:사본, target:글자, position:'below'}"
+   },
+   {
+    "do": "검정으로",
+    "cmd": "type.setStyle",
+    "params": {
+     "color": "#000000"
+    }
+   },
+   {
+    "do": "픽셀로",
+    "cmd": "layer.rasterize.type",
+    "params": {}
+   },
+   {
+    "do": "2배씩 늘리기 반복(L=0에서 시작, L<255 동안)",
+    "cmd": "layer.duplicate + edit.transform + layer.moveTo + layer.mergeDown",
+    "params": {
+     "repeat": "사본을 dx=dy=L+1 이동 → 원본 아래로 → mergeDown {layer:원본} → L=2L+1"
+    },
+    "note": "검증: 1,3,7,…,255px — 8번 반복만으로 255px 연속 그림자(1px 간격이라 계단 없음). againCopy 수백 번보다 훨씬 가벼움"
+   },
+   {
+    "do": "카드에 클리핑 + 옅게",
+    "cmd": "layer.setProps",
+    "params": {
+     "clipped": true,
+     "opacity": 0.35
+    },
+    "note": "그림자 레이어가 카드 바로 위여야 함. app.props(layer, clipped=True, opacity=0.35)"
+   },
+   {
+    "do": "검정→투명 페이드(마스크)",
+    "cmd": "layer.layerMask.revealAll",
+    "params": {}
+   },
+   {
+    "do": "마스크에 흰→검정 그라데이션",
+    "cmd": "paint.gradient",
+    "params": {
+     "from": [
+      300,
+      250
+     ],
+     "to": [
+      760,
+      710
+     ],
+     "stops": [
+      [
+       0,
+       "#ffffff"
+      ],
+      [
+       1,
+       "#000000"
+      ]
+     ],
+     "transparency": [
+      [
+       0,
+       100
+      ],
+      [
+       1,
+       100
+      ]
+     ],
+     "target": "mask"
+    },
+    "note": "검증: gradientOverlay(opacityStops)로는 페이드 안 됨 — 투명 부분에 원래 검정 픽셀이 비침. 마스크 그라데이션이 정답"
+   }
+  ],
+  "alt_layer_style_only": [
+   {
+    "do": "드롭섀도 첫 장",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#182542",
+     "opacity": 100,
+     "blend": "normal",
+     "angle": 135,
+     "distance": 2,
+     "spread": 100,
+     "size": 0
+    },
+    "note": "blend·opacity·spread·size는 원문 스크린샷 값 미확인 — 딱딱한 그림자를 위한 추정"
+   },
+   {
+    "do": "드롭섀도 추가(최대 9개 더, distance 5, 8, 11 … 3px 간격)",
+    "cmd": "layer.layerStyle.dropShadow",
+    "params": {
+     "color": "#182542",
+     "opacity": 100,
+     "blend": "normal",
+     "angle": 135,
+     "distance": 5,
+     "spread": 100,
+     "size": 0,
+     "add": true
+    },
+    "note": "3px 간격은 추정(원문: 두 번째 5px, '촘촘히')"
+   },
+   {
+    "do": "같은 색 테두리",
+    "cmd": "layer.layerStyle.stroke",
+    "params": {
+     "size": 2,
+     "position": "outside",
+     "color": "#182542",
+     "add": true
+    },
+    "note": "크기 추정"
+   }
+  ]
+ },
+ "pitfalls": [
+  "Photoshop angle 표기: 그림자가 오른쪽 아래로 가려면 dropShadow angle 135(광원이 왼쪽 위). PhotoCraft도 같은 규칙으로 가정 — 첫 실행 때 방향 확인",
+  "드롭섀도 방식은 간격이 넓으면 계단(톱니)이 생김 — 길게 하려면 복제 방식이 깔끔",
+  "클리핑 마스크를 안 하면 그림자가 카드 밖 배경까지 뻗음",
+  "검증(2026-11-24): 페이드는 gradientOverlay 투명 스톱으로 안 됨(효과 아래 픽셀이 그대로 보임) → 레이어 마스크 + paint.gradient target:'mask'",
+  "복제는 '2배씩 늘리기'(사본을 L+1 이동 후 병합, L=2L+1)로 8번이면 255px — CPU 부담 거의 없음",
+  "페이드 그라데이션은 화면 전체 방향이라 오른쪽 끝 글자의 그림자는 빨리 옅어짐 — 고르게 하려면 to 지점을 더 멀리"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_text_long_shadow.jpg",
+  "match": "원본과 거의 같음 — 45° 긴 딱딱한 그림자·카드 클리핑·점점 옅어짐 재현. 글꼴만 Bebas→Pretendard (견본 글자 NaverBlog로 재저장)"
+ }
+}

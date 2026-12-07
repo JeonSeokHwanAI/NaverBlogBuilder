@@ -1,0 +1,147 @@
+{
+ "id": "duotone_gradient_map",
+ "name": "듀오톤 사진 (그라디언트 맵 2~3색)",
+ "category": "photo",
+ "looks_like": [
+  "사진이 원래 색을 잃고 두 가지(또는 세 가지) 색만으로 칠해져 있음",
+  "어두운 부분 = 진한 색(진핑크·남색), 밝은 부분 = 밝은 색(노랑·민트)",
+  "명암·형태는 그대로인데 포스터처럼 강렬한 색감(스포티파이·힙한 그래픽 느낌)",
+  "여러 사진이 같은 2색으로 통일되어 있음"
+ ],
+ "use_for": [
+  "브랜드 색에 맞춘 썸네일 통일",
+  "인물 사진 위 큰 제목 포스터",
+  "카드뉴스 표지",
+  "서로 다른 사진들의 톤 맞추기"
+ ],
+ "source": [
+  {
+   "title": "포토샵 그라디언트 맵으로 듀오톤 이미지 만들기 (jin7227jin)",
+   "url": "https://blog.naver.com/jin7227jin/223024873753"
+  },
+  {
+   "title": "포토샵 듀오톤 Duotone 강좌 그라디언트 맵 Gradient Map (funnyshownet)",
+   "url": "https://blog.naver.com/funnyshownet/221433726452"
+  }
+ ],
+ "base_canvas": [
+  900,
+  600
+ ],
+ "key_idea": "그라디언트 맵 조정 레이어 하나: 왼쪽(어둠)=진한 색, 오른쪽(밝음)=밝은 색. 그림자 쪽에 세 번째 색을 넣으면 깊이가 생김.",
+ "photoshop_original": {
+  "gradientMap_2color": {
+   "stops": [
+    [
+     0,
+     "#C50A7C"
+    ],
+    [
+     1,
+     "#FEE273"
+    ]
+   ]
+  },
+  "gradientMap_3color": {
+   "stops": [
+    [
+     0,
+     "#2D5D83"
+    ],
+    [
+     0.3,
+     "#C50A7C"
+    ],
+    [
+     1,
+     "#FEE273"
+    ]
+   ],
+   "note": "핑크 정지점을 위치 30%로 옮기고 왼쪽 끝에 남색 추가"
+  },
+  "tip_source_photo": "음영이 뚜렷한 사진이 효과가 잘 남",
+  "blendIf(funnyshownet)": "조정 레이어 혼합 옵션의 '혼합 조건'으로 하이라이트·섀도 색 강도를 따로 조절, Ctrl(Alt)+클릭으로 삼각형을 쪼개 부드럽게 — 수치 없음",
+  "theory": "하이라이트에 색1, 섀도에 색2"
+ },
+ "photocraft": {
+  "needs": [],
+  "steps": [
+   {
+    "do": "사진 열기·크기",
+    "cmd": "app.open + image.crop + image.imageSize",
+    "params": {
+     "path": "소재_01.jpg",
+     "crop": [
+      0,
+      500,
+      1856,
+      1237
+     ],
+     "size": [
+      1200,
+      800
+     ]
+    },
+    "note": "검증: 소재_01(흰 배경 옆얼굴)"
+   },
+   {
+    "do": "사진 선택",
+    "cmd": "App.select (pcraft 래퍼)",
+    "params": {
+     "layer": "<사진 id>"
+    }
+   },
+   {
+    "do": "3색 듀오톤",
+    "cmd": "layer.newAdjustmentLayer.gradientMap",
+    "params": {
+     "stops": [
+      [
+       0,
+       "#2D5D83"
+      ],
+      [
+       0.3,
+       "#C50A7C"
+      ],
+      [
+       1,
+       "#FEE273"
+      ]
+     ],
+     "reverse": false,
+     "dither": false,
+     "clipToPrevious": true,
+     "name": "듀오톤"
+    },
+    "note": "검증: 흰 배경 → 노랑, 머리·옷 → 남색, 중간톤(피부 그늘) → 마젠타"
+   },
+   {
+    "do": "(선택) 글자",
+    "cmd": "type.create",
+    "params": {
+     "x": 40,
+     "y": 140,
+     "text": "NaverBlog",
+     "size": 68,
+     "weight": 800,
+     "color": "#2D5D83"
+    },
+    "note": "조정 레이어 위에 만들면 물들지 않음(clipToPrevious라 사진에만)"
+   }
+  ]
+ },
+ "pitfalls": [
+  "정지점 순서를 반대로 넣으면 네거티브처럼 됨 — 위치 0 = 어두운 색",
+  "평평한(대비 낮은) 사진은 한 색으로 뭉개짐 → 먼저 brightnessContrast로 대비를 올리거나 음영 뚜렷한 사진 선택",
+  "사진 위에 글자·도형 레이어가 있으면 clipToPrevious 없이 만들면 그것까지 물듦",
+  "혼합 조건은 layer.layerStyle.blendingOptions의 blendIf(0..255)로 가능 — 원본에 수치가 없어 값은 추정",
+  "검증: 흰 배경 사진이면 배경 전체가 밝은 정지점 색(노랑)으로 채워져 포스터처럼 됨 — 원하는 효과일 때만"
+ ],
+ "verified": {
+  "date": "2026-11-24",
+  "result": "docs/30.output/31.posts/images/20261124_견본검증/견본_duotone_gradient_map.jpg",
+  "match": "원본과 거의 같음 — 남색·마젠타·노랑 3색 그라디언트 맵. 혼합 조건(blendIf)은 미검증"
+ },
+ "preview_source": "C:/Users/user/AppData/Local/Temp/claude/1eda31ab87532d78/123cbd92-f8da-44fc-8dd3-555d2e51e6cc/scratchpad/learn/gfx_16/16.png"
+}

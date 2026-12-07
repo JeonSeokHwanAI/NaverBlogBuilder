@@ -1,0 +1,116 @@
+{
+ "id": "shadows_highlights",
+ "name": "어두운 영역/밝은 영역 (역광 살리기)",
+ "category": "feature",
+ "looks_like": [
+  "양 50 · 톤 55 · 반경 60 = 자연스러움",
+  "과하면(100·100·반경 5) 머리가 회색으로 뜨고 뿌옇게",
+  "조정 레이어가 없음 → 사본 레이어에"
+ ],
+ "use_for": [
+  "창가 역광 인물",
+  "그늘진 실내",
+  "하늘 날아간 사진"
+ ],
+ "photoshop_menu": "이미지 > 조정 > 어두운 영역/밝은 영역",
+ "what_it_does": "어두운 부분만 밝히고 밝은 부분만 누름 — 역광 얼굴 살리기",
+ "source": [
+  {
+   "title": "[포토샵]음식사진보정법, 음식 맛있게 보정하기 (나셀프)",
+   "url": "https://blog.naver.com/ithopenanum/220772079204"
+  },
+  {
+   "title": "음식 사진 포토샵으로 맛있게 보정하는 방법 (wnwnhani)",
+   "url": "https://blog.naver.com/wnwnhani/220300242644"
+  },
+  {
+   "title": "포토샵 역광 보정하는법: 어두운영역/밝은영역(Shadow/Highlights) (찐감자)",
+   "url": "https://blog.naver.com/dolldolle/224240423728"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '활기' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224330489046"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 '선택 색상' 강좌",
+   "url": "https://blog.naver.com/bigbrushart/224418580276"
+  },
+  {
+   "title": "2개 사진을 자연스럽게 합성/색감 일치 [포토샵 26] (선택 색상 Neutrals 값)",
+   "url": "https://blog.naver.com/blueonme91/224450754730"
+  }
+ ],
+ "options": [
+  {
+   "name": "[어두운 영역/밝은 영역] 어두운 영역 양",
+   "meaning": "어두운 부분을 얼마나 밝힐지",
+   "typical_value": "기본 35% (최종 값은 원문에 없음 — '살짝씩 올리는 게 포인트')",
+   "from": "dolldolle/224240423728 IMG7·8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 톤(어두운 쪽)",
+   "meaning": "어느 밝기까지 '어두운 영역'으로 볼지. 높이면 더 넓게 밝아지나 너무 높으면 전체가 뿌옇게 뜸",
+   "typical_value": "기본 50% → 살짝 올림",
+   "from": "dolldolle IMG8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 반경",
+   "meaning": "보정이 퍼지는 범위. 낮으면 경계가 보여 합성 티, 넉넉히 주면 자연스러움",
+   "typical_value": "기본 30px → 넉넉하게(수치 미표시)",
+   "from": "dolldolle IMG8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 밝은 영역 양·톤·반경",
+   "meaning": "하늘 등 밝은 부분을 누름",
+   "typical_value": "기본 0% / 50% / 30px → 양을 올려 하늘을 누름",
+   "from": "dolldolle IMG8"
+  },
+  {
+   "name": "[어두운 영역/밝은 영역] 색상 / 중간 톤 / 검정·흰색 클립",
+   "meaning": "밝힌 부분의 채도 보정, 중간 대비, 양 끝 잘림 비율",
+   "typical_value": "기본 +20 / 0 / 0.01% / 0.01%",
+   "from": "dolldolle IMG8 ('기타 옵션 표시' 체크해야 보임)"
+  }
+ ],
+ "practice_lessons": [
+  "그림자/하이라이트는 조정 레이어가 없음 → layer.duplicate 사본에 image.adjustments.shadowsHighlights. 50·55·60(양·톤·반경)이 역광 얼굴을 자연스럽게 살림",
+  "그림자/하이라이트를 과하게(100·100·반경 5)하면 머리카락이 회색으로 뜨고 뿌옇게 됨 — 반경은 넉넉히, 양은 조금씩",
+  "(11-26 카드) 적당한 값만 보면 변화가 약해 보임 → 과한 값(100·100·반경 5: 평평하고 회색 후광)과 같이 놓아야 기능의 범위가 보임"
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.newAdjustmentLayer.curves",
+   "layer.newAdjustmentLayer.colorBalance",
+   "layer.newAdjustmentLayer.selectiveColor",
+   "layer.newAdjustmentLayer.vibrance",
+   "image.adjustments.curves",
+   "image.adjustments.colorBalance",
+   "image.adjustments.selectiveColor",
+   "image.adjustments.shadowsHighlights",
+   "image.adjustments.vibrance"
+  ],
+  "unsupported": [
+   "곡선 대화상자의 '자동'·'옵션(자동 색상 보정 알고리즘)' 버튼 — 대응 파라미터 없음(eyedropper로 검정/회색/흰색 점 지정은 가능)",
+   "곡선 '사전 설정'(대비 증가 등 프리셋 목록) — 없음, points로 직접",
+   "선택 색상 '사전 설정' 저장/불러오기 — 없음",
+   "어두운 영역/밝은 영역 조정 레이어 — Photoshop에도 없음(스마트 필터로 대신). PhotoCraft의 스마트 필터 적용 여부는 미확인",
+   "어두운 영역/밝은 영역 '기본값으로 저장' — 없음"
+  ]
+ },
+ "pitfalls": [
+  "음식 사진에 인물·풍경용 필터를 쓰면 오히려 맛없어 보임 — 빨강·노랑 쪽으로",
+  "색상 균형으로 빨강·노랑을 올리면 초록(피클·채소)까지 붉어짐 → 빨강 채널 곡선 또는 선택 색상 녹색 계열로 되돌림",
+  "어두운 영역/밝은 영역: 톤을 너무 올리면 전체가 뿌옇게 뜨고, 반경이 낮으면 경계가 보여 합성 티",
+  "채도(Saturation)를 크게 올리면 피부가 붉어지고 색이 뭉침 → 활기 먼저, 채도는 아주 살짝",
+  "선택 색상 '절대치'는 변화가 셈 — 기본은 상대치",
+  "PhotoCraft: image.adjustments.*는 픽셀을 직접 바꿈(되돌리기 어려움) → 되도록 layer.newAdjustmentLayer.*. shadowsHighlights는 조정 레이어가 없으니 layer.duplicate 사본에",
+  "PhotoCraft: 조정 레이어를 한 레이어에만 걸려면 clipToPrevious:true (recipes §7)"
+ ],
+ "from": "_묶음/color_correction_basics.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/shadows_highlights.jpg",
+  "match": "역광 얼굴 밝게 — 적당한 값과 과한 값(회색 후광) 비교",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/70_그림자하이라이트.jpg"
+ }
+}

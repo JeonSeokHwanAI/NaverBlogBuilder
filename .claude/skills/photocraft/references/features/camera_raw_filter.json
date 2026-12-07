@@ -1,0 +1,146 @@
+{
+ "id": "camera_raw_filter",
+ "name": "Camera Raw 필터 (노출·명료도·HSL)",
+ "category": "feature",
+ "looks_like": [
+  "실내: 온도 -25 · 노출 +0.6 · 밝은 -30 · 어두운 +35",
+  "누런 조명은 HSL 2번째 칸(주황) 채도·밝기",
+  "텍스처·명료도는 20 안팎"
+ ],
+ "use_for": [
+  "어둡고 누런 실내",
+  "하늘·풍경 색"
+ ],
+ "photoshop_menu": "필터 > Camera Raw 필터(Ctrl+Shift+A)",
+ "what_it_does": "노출·밝은/어두운 영역·텍스처·명료도·디헤이즈·HSL을 한 화면에서",
+ "source": [
+  {
+   "title": "포토샵으로 구름있는 하늘사진 보정, 변경하는 방법 (카메라로우) (woonunu)",
+   "url": "https://blog.naver.com/woonunu/223396003048"
+  },
+  {
+   "title": "포토샵 Camera Raw 활용하는 법 (brush3-3)",
+   "url": "https://blog.naver.com/brush3-3/224473343428"
+  },
+  {
+   "title": "20250929_내일배움캠프_21일차 TIL — 카메라 로우 필터 정리 (finaltopbest)",
+   "url": "https://blog.naver.com/finaltopbest/224026100234"
+  },
+  {
+   "title": "포토샵 [HDR Toning]으로 그림 같은 사진 만들기 (infopub, 정보문화사)",
+   "url": "https://blog.naver.com/infopub/222571611797"
+  },
+  {
+   "title": "[청라 미술학원] 포토샵 'HDR 토닝' 강좌 (bigbrushart)",
+   "url": "https://blog.naver.com/bigbrushart/224437075123"
+  }
+ ],
+ "options": [
+  {
+   "name": "[CR] 온도(Temperature)",
+   "meaning": "파랑(차가움) ↔ 노랑(따뜻함). 누런 실내 → 파랑 쪽, 푸르스름 → 노랑 쪽. 흰 창문이 깨끗한 흰색이 되면 맞춘 것",
+   "typical_value": "-5 (woonunu 하늘)",
+   "from": "woonunu 스크린샷, brush3-3·finaltopbest 설명"
+  },
+  {
+   "name": "[CR] 색조(Tint)",
+   "meaning": "초록 ↔ 마젠타. 형광등·LED 초록끼 → 마젠타 쪽",
+   "typical_value": "0 (woonunu)",
+   "from": "finaltopbest·woonunu"
+  },
+  {
+   "name": "[CR] 노출(Exposure)",
+   "meaning": "전체 밝기. 가장 먼저 맞춤",
+   "typical_value": "+0.50 (woonunu)",
+   "from": "woonunu 스크린샷"
+  },
+  {
+   "name": "[CR] 대비 / 밝은 영역 / 어두운 영역 / 흰색 계열 / 검정 계열",
+   "meaning": "대비 = 펀치감, 밝은 영역↓ = 날아간 창문·하늘 살리기, 어두운 영역↑ = 역광·어두운 구석 살리기, 흰색/검정 = 극단만 미세 조정",
+   "typical_value": "모두 0 (woonunu). 순서: 노출 → 밝은 영역↓ → 어두운 영역↑ → 대비 살짝 (brush3-3) — 수치 없음",
+   "from": "brush3-3·finaltopbest"
+  },
+  {
+   "name": "[CR] 텍스처(Texture)",
+   "meaning": "잔 질감(풍경·음식·식물)",
+   "typical_value": "20~40 (finaltopbest 강의 정리), 판타지 포스터는 100 (anglepd 검색 요약)",
+   "from": "finaltopbest"
+  },
+  {
+   "name": "[CR] 명료도(Clarity)",
+   "meaning": "중간톤 대비 — 윤곽을 또렷하게",
+   "typical_value": "10~30 (finaltopbest)",
+   "from": "finaltopbest"
+  },
+  {
+   "name": "[CR] 디헤이즈(Dehaze, 안개 현상 제거)",
+   "meaning": "뿌연 기운 걷기(안개·흐린 날)",
+   "typical_value": "+20 (woonunu 하늘, finaltopbest '20 정도')",
+   "from": "woonunu 스크린샷·finaltopbest"
+  },
+  {
+   "name": "[CR] 활기(Vibrance) / 채도(Saturation)",
+   "meaning": "활기 = 연한 색 위주로 올려 피부 보호 → 먼저. 부족하면 채도",
+   "typical_value": "활기 +10, 채도 +20 (woonunu)",
+   "from": "woonunu 스크린샷·brush3-3"
+  },
+  {
+   "name": "[CR] 색상 혼합 HSL (색조/채도/광도 × 빨강·주황·노랑·녹색·아쿠아·파랑·자주·마젠타)",
+   "meaning": "특정 색만 바꿈(하늘 파랑만, 누런 노랑만)",
+   "typical_value": "파랑 계열: 색조 -10, 채도 +6, 광도 +8 (woonunu 하늘)",
+   "from": "woonunu 스크린샷"
+  },
+  {
+   "name": "[CR] 고급 필터(스마트 필터)로 변환",
+   "meaning": "필터 > 고급 필터용으로 변환 후 적용 → 레이어 아래 'Camera Raw 필터' 더블클릭으로 재수정",
+   "typical_value": "",
+   "from": "brush3-3·finaltopbest"
+  },
+  {
+   "name": "[CR] 자동 버튼 / P키 전후 비교",
+   "meaning": "자동으로 밝기·대비 맞춘 뒤 아쉬운 부분만 수동",
+   "typical_value": "",
+   "from": "brush3-3"
+  }
+ ],
+ "practice_lessons": [
+  "filter.cameraRaw는 한 번에 여러 슬라이더: {temperature:-25, exposure:0.6, highlights:-30, shadows:35, texture:20, clarity:15, dehaze:10, vibrance:10} — 누런 실내가 밝고 조금 깨끗해짐(은은한 편)",
+  "HSL 8칸 순서 확인: hslSat 2번째 칸 −80 → 주황·노랑이 빠짐 = [빨강, 주황, 노랑, 녹색, 아쿠아, 파랑, 자주, 마젠타]. 누런 조명 잡기엔 2번째(주황) 칸 채도·밝기가 가장 효과적",
+  "layer.duplicate 결과는 숫자가 아니라 {'layer': id} → ['layer']로 꺼내 써야 setProps가 됨",
+  "(11-26 값 키움) temperature -45, exposure 0.9, highlights -40, shadows 60, whites 20, texture 30, clarity 25, dehaze 20, vibrance 25 — 누런 기가 빠지고 밝아짐. 어제 값(-25·0.6)은 카드에서 약함"
+ ],
+ "photocraft": {
+  "commands": [
+   "layer.duplicate",
+   "layer.smartObjects.convertToSmartObject",
+   "filter.cameraRaw",
+   "layer.smartFilter.setParams",
+   "image.adjustments.hdrToning",
+   "layer.setProps"
+  ],
+  "unsupported": [
+   "[CR] 화이트 밸런스 프리셋(사용자 정의/자동)·흰색 균형 스포이드 — 파라미터 없음(temperature/tint 수치만, -100..100 상대값)",
+   "[CR] '자동' 버튼 — 파라미터 없음",
+   "[CR] 마스킹(하늘 선택·인물 선택)·렌즈 교정·변환(원근)·프로필 선택 — 파라미터 목록에 없음",
+   "[CR] P키 전후 비교 — 캡처 두 장으로 대신",
+   "[HDR] 방법(Method: 로컬 적응/노출 및 감마/하이라이트 압축/히스토그램 평활화)·사전 설정(Preset) — 파라미터 없음(로컬 적응 슬라이더만 있음으로 보임)",
+   "[HDR] 가장자리 매끄럽게(Smooth Edges) 체크 — 파라미터 없음"
+  ]
+ },
+ "pitfalls": [
+  "슬라이더 끝까지 밀지 말 것 — 조금씩(brush3-3)",
+  "채도 먼저 올리면 흙·피부까지 이상한 색 → 활기 먼저",
+  "명료도·텍스처·HDR 세부 묘사를 인물에 과하게 쓰면 모공·주름이 튐",
+  "HDR 토닝은 이미지를 병합(flatten)함 — 레이어 작업 중인 문서에 바로 걸지 말고 사본에서",
+  "HDR 결과 100%는 게임 그래픽처럼 과함 → 원본 위 30~50%",
+  "PhotoCraft의 cameraRaw temperature는 켈빈이 아닌 -100..100 — JPG/PNG 보정의 포토샵 슬라이더와 같은 상대값으로 보임(미검증)",
+  "hslHue/hslSat/hslLum 배열 순서는 가정 — 첫 실습에서 파랑 칸(5번)만 바꿔 하늘만 변하는지 확인"
+ ],
+ "from": "_묶음/camera_raw_hdr_toning.json",
+ "verified": {
+  "date": "2026-11-26",
+  "result": "docs/30.output/31.posts/images/20261125_기능실습/견본/camera_raw_filter.jpg",
+  "match": "누런 카페 실내 — 색온도 -45·노출 +0.9·그림자 +60·명료도 25",
+  "compare": "docs/30.output/31.posts/images/20261125_기능실습/79_CameraRaw_HDR.jpg"
+ }
+}
