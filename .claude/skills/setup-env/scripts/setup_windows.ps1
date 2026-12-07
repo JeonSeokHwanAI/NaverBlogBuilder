@@ -191,6 +191,13 @@ if ($codeC) {
   Step 'ext nbb.simple-opener' { if (@(& $codeC --list-extensions 2>$null) -contains 'nbb.simple-opener') { '/naversearch (vsix in project)' } } { & $codeC --install-extension $vsix --force | Out-Null; $script:needReload = $true } | Out-Null
 } else { Add-Result 'vscode extensions' 'SKIPPED (no code command)' '' }
 
+# 7-1b. Working folders the scripts write into (a fresh copy has none: 2026-12-07 other PC ".typing missing").
+$wd = @('docs/20.working/21.scraped', 'docs/20.working/22.state/.typing', 'docs/20.working/23.drafts', 'docs/30.output/31.posts', 'docs/30.output/32.reviews', 'docs/30.output/33.reports', 'docs/10.input')
+$miss = @($wd | Where-Object { -not (Test-Path (Join-Path $Root $_)) })
+if ($miss.Count -eq 0) { Add-Result 'working folders' 'OK' '' }
+elseif ($CheckOnly) { Add-Result 'working folders' 'MISSING' ($miss -join ', ') }
+else { $miss | ForEach-Object { New-Item -ItemType Directory -Force (Join-Path $Root $_) | Out-Null }; Add-Result 'working folders' 'INSTALLED' "$($miss.Count) created" }
+
 # 7-2. Start tabs (SessionStart hook: explorer -> chat log -> planner, 2026-12-07 "must work on window, mac").
 #      Claude Code runs hooks with Git Bash, so test the exact line the hook runs: sh .claude/hooks/py.sh ...
 $sh = $env:CLAUDE_CODE_GIT_BASH_PATH

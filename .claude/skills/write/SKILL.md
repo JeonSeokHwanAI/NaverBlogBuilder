@@ -150,7 +150,7 @@ py -3 -X utf8 ".claude/skills/write/scripts/persona_context.py"
 
 - 제목은 `/keyword` 검증(title_check)을 통과하고 **1-1b 제목_마케팅으로 작성자가 확정한 것** 하나. 통과하지 않은 제목을 넣지 않는다. 사용자가 「이걸로 확정」·「골랐어」라고 하면 **묻지 않고 바로** 글쓰기 창에 넣는다 (2026-11-27 사용자 지시).
 a. 작성창 탭을 앞으로: `py -3 .claude/skills/write/scripts/open_write_tab.py` (주소로 글쓰기 탭을 찾음). 찍어서 빈 글쓰기 화면인지 확인.
-b. title 끝의 「(실제 사례로 작성)」 같은 괄호 메모는 빼고 `docs/20.working/22.state/.typing/title.txt`에 UTF-8로 쓰고 `type_in_tab.ps1`로 「제목」 칸에 친다 (8단계 4번과 같은 방법·좌표).
+b. title 끝의 「(실제 사례로 작성)」 같은 괄호 메모는 빼고 `docs/20.working/22.state/.typing/title.txt`에 UTF-8로 쓰고(폴더가 없으면 먼저 만든다 — 새 PC 엔 없음) `type_in_tab.ps1`로 「제목」 칸에 친다 (8단계 4번과 같은 방법·좌표).
 c. 찍어서 제목이 들어간 화면을 확인하고, 읽은 내용(제목 / 검색어 / 소제목 재료)을 한 줄씩 보여 준다. 작성창은 앞에 띄워 둔 채로 둔다.
 → 8단계에서는 **제목을 다시 치지 않고 본문만** 친다.
 - 작업창이 둘째 모니터에 있으면 좌표가 어긋난다. 클릭한 뒤 `focus_check.ps1`이 `FOCUS_OK`일 때만 `type_in_tab.ps1 -X -1 -Y -1`로 친다.

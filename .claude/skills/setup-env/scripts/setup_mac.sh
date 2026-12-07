@@ -133,6 +133,13 @@ else
   res "vscode extensions" "SKIPPED (no code command)"
 fi
 
+# 7-0. Working folders the scripts write into (a fresh copy has none: 2026-12-07 other PC ".typing missing").
+MISS=0
+for d in docs/20.working/21.scraped docs/20.working/22.state/.typing docs/20.working/23.drafts docs/30.output/31.posts docs/30.output/32.reviews docs/30.output/33.reports docs/10.input; do
+  if [ ! -d "$ROOT/$d" ]; then MISS=$((MISS+1)); [ "$CHECK_ONLY" = 0 ] && mkdir -p "$ROOT/$d"; fi
+done
+if [ "$MISS" = 0 ]; then res "working folders" "OK"; elif [ "$CHECK_ONLY" = 0 ]; then res "working folders" "INSTALLED" "$MISS created"; else res "working folders" "MISSING" "$MISS"; fi
+
 # 7-1. Start tabs (SessionStart hook: explorer -> chat log -> planner, 2026-12-07 "must work on window, mac").
 #      Test the exact line the hook runs (sh .claude/hooks/py.sh ...). Needs extension >= 1.2.0 (focus-terminal) from step 7.
 ST="$(sh "$ROOT/.claude/hooks/py.sh" "$ROOT/.claude/skills/start-tabs/scripts/start_tabs.py" --check 2>&1 | tail -n 1)"

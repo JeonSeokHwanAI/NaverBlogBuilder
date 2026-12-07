@@ -9,6 +9,7 @@ import argparse, pathlib, re, subprocess, sys, time
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 TYPING = ROOT / "docs" / "20.working" / "22.state" / ".typing"
+TYPING.mkdir(parents=True, exist_ok=True)  # 새 PC 엔 이 폴더가 없음 (2026-12-07 다른 PC 「.typing 이 없어서 문제」)
 WB = HERE.parents[1] / "vscode-browser" / "scripts"   # 프로젝트 안 .claude/skills/vscode-browser (git 추적)
 
 

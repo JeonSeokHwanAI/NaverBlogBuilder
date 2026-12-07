@@ -28,6 +28,7 @@ import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
+(ROOT / "docs/20.working/22.state/.typing").mkdir(parents=True, exist_ok=True)  # 새 PC 엔 이 폴더가 없음 (2026-12-07 다른 PC 「.typing 이 없어서 문제」)
 sys.path.insert(0, str(ROOT / ".claude/skills/vscode-quiet-browser/scripts"))
 sys.dont_write_bytecode = True
 import qb  # noqa: E402

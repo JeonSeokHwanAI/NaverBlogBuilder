@@ -11,6 +11,7 @@ import pathlib, subprocess, sys, time
 W = pathlib.Path(__file__).resolve().parent
 ROOT = W.parents[3]
 TY = ROOT / "docs" / "20.working" / "22.state" / ".typing"
+TY.mkdir(parents=True, exist_ok=True)  # 새 PC 엔 이 폴더가 없음 (2026-12-07 다른 PC 「.typing 이 없어서 문제」)
 
 
 def ps(script, *a):
