@@ -24,6 +24,7 @@ allowed-tools:
 | 저장된 글 지워 | 목록(`save_count_btn`) → `[class*=popup] button` 「편집」 → 지울 글의 `[class*=popup] label` 눌러 선택 → 「선택 삭제」를 `accept="임시저장 글을 삭제하시겠습니까"` 로 누름 (`accept=True` 는 확인 창이 취소됨) → 「총0개」 확인 | 복구 안 됨. 시킨 글만 | 됨 (12-06) |
 | 비워 · 닫아 | 비우기 = `page_naver.js` 의 `clear`(먼저 보관) · 닫기 = `qb.py close --tab naver-write --force`(저장 안 함) | 됨 |
 | 사진 넣어 | 글쓰기 화면에 사진 넣기. 파일 창 안 뜸 | `$N photo <그림>…` · 문단 뒤 = `--after "문단 앞부분" [--blank]` | 문단 뒤·한 줄 띄우기 됨(같은 순서로 손으로). 이 명령으로는 아직 |
+| 예약 배너·그림에 링크 | 글 맨 끝에 그림 넣고 그 그림에 링크 걸기 (`/place-banner` 가 씀, 12-07) | `$N banner <그림> <주소>` | 그림 누르고 단추줄 링크 → 주소 → 확인 (같은 순서로 손으로) |
 | 사진 지워 | 본문 사진을 누르고 `qb.py key Delete --tab naver-write` → 라이브러리에 빗금으로 남음 → `qb.py click --tab naver-write --sel "button.se-sidebar-element-delete-button" --text 삭제 --exact --accept "라이브러리에 보관된 파일을 삭제하시겠습니까"` | 여러 장이면 먼저 `query` 로 순서를 보고 어느 것인지 확인. 라이브러리에서 지우면 **본문에서도 함께 지워진다** | 한 장 됨 |
 | 서로이웃 됐는지 봐 | 열어 보기만 | `$N visit` | 됨 |
 | 내 글 좋아요 누른 사람 | 명단 | `$N likers <주소>` | 됨 |

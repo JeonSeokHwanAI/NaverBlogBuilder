@@ -198,6 +198,7 @@ p = sp.add_parser("put"); p.add_argument("file"); p.add_argument("--title")
 p = sp.add_parser("edit"); p.add_argument("edits", nargs="+"); p.add_argument("--all", action="store_true")
 p = sp.add_parser("para"); p.add_argument("no", type=int); p.add_argument("--old", required=True); p.add_argument("--file", required=True)
 p = sp.add_parser("photo"); p.add_argument("files", nargs="+"); p.add_argument("--after"); p.add_argument("--blank", action="store_true")
+p = sp.add_parser("banner"); p.add_argument("file"); p.add_argument("url")   # 글 맨 끝에 그림 + 그 그림에 링크 (place-banner, 12-07)
 a = ap.parse_args()
 try:
     if a.cmd == "latest":
@@ -336,11 +337,59 @@ try:
             i = next(k for k, x in enumerate(L) if x.startswith(a.after)) + 1      # 네이버가 빈 줄을 사진 자리로 쓰므로 다시 띄운다
             if i < len(L) and is_tag(L[i]):
                 print("한 줄 띄움:", page("put", lines=L[:i] + [""] + L[i:]).get("sameBlocks"))
+    elif a.cmd == "banner":
+        # 글 맨 끝 문단 끝에 커서 → 그림 올리기 → 그 그림 선택 → 그림 단추줄 「링크」 → 주소 → 링크 입력 (화면으로만, 글 데이터를 다시 넣지 않아 움짤이 안 깨짐)
+        if not re.match(r"https?://", a.url):
+            sys.exit("STOP 링크는 http(s) 주소")
+        br = qb.Browser("naver-write")
+        page = lambda fn, **k: br.plugin(name="naver", fn=fn, args=k)
+        PS, IM = ".se-component.se-text .se-text-paragraph", ".se-component.se-image"
+        if br.query(sel=".se-popup-dim")["count"]:
+            sys.exit("STOP 네이버 창이 떠 있음 (작성 중인 글 이어 쓰기 등) — 사용자에게 고르게 한 뒤 다시")
+        tot = br.query(sel=PS, hidden=True, max=300)["count"]
+        if not tot or br.click(sel=PS, index=tot - 1, hidden=True)["result"] != "clicked":
+            sys.exit("STOP 마지막 문단을 못 누름")
+        br.key(key="End"); time.sleep(0.3)
+        n = br.query(sel=IM, hidden=True, max=200)["count"]
+        r = br.upload(sel="button.se-image-toolbar-button", files=[str(pathlib.Path(a.file).resolve())])
+        if r["result"] != "uploaded":
+            sys.exit(f"STOP 그림 올리기: {r}")
+        for _ in range(40):
+            if br.query(sel=IM, hidden=True, max=200)["count"] > n:
+                break
+            time.sleep(0.7)
+        else:
+            sys.exit("STOP 그림이 안 나타남")
+        time.sleep(1.5)
+        imgs = [c for c in page("data")["document"]["components"] if c["@ctype"] == "image"]
+        k = len(imgs) - 1 if imgs[-1].get("fileName") == pathlib.Path(a.file).name else next(
+            (i for i, c in enumerate(imgs) if c.get("fileName") == pathlib.Path(a.file).name and not c.get("link")), len(imgs) - 1)
+        for step in ({"sel": f"{IM} img", "index": k, "hidden": True}, {"sel": "button.se-link-toolbar-button"}):
+            if br.click(**step)["result"] != "clicked":
+                sys.exit(f"STOP 링크 칸을 못 엶 ({step['sel']})")
+            time.sleep(0.6)
+        br.type(sel="input.se-custom-layer-link-input", value=a.url, clear=True)
+        br.click(sel="button.se-custom-layer-link-apply-button")
+        time.sleep(0.8)
+        got = [c for c in page("data")["document"]["components"] if c["@ctype"] == "image"][k].get("link")
+        br.key(key="Escape")
+        if got != a.url:
+            sys.exit(f"STOP 링크가 안 걸림 (지금: {got})")
+        print("넣음", pathlib.Path(a.file).name, "| 링크", got)
     else:
         if not ME:
             sys.exit("NO_BLOG: 활성 페르소나가 없음")
         br = qb.Browser("naver-write")
-        r = br.open(f"https://blog.naver.com/PostWriteForm.naver?blogId={ME}", keep=True, guard=True)
-        print("글쓰기 화면:", "이미 열려 있어 그대로 둠" if r.get("kept") else "새 탭으로 열음", br.wait(sel=".se-documentTitle", sec=20), br.info()["dialogs"])
+        url = f"https://blog.naver.com/PostWriteForm.naver?blogId={ME}"
+        r = br.open(url, keep=True, guard=True)
+        w = br.wait(sel=".se-documentTitle", sec=20)
+        if not w["found"] and "PostWriteForm" not in br.info()["href"]:
+            # 처음 새 탭은 블로그 첫 화면으로 넘어가기도 함(12-07) — 글쓰기 화면이 아니면(쓰던 글 없음) 한 번 더 연다
+            br.open(url, force=True)
+            w = br.wait(sel=".se-documentTitle", sec=20)
+        print("글쓰기 화면:", "이미 열려 있어 그대로 둠" if r.get("kept") else "새 탭으로 열음", w, br.info()["dialogs"])
+        pop = br.query(sel=".se-popup .se-popup-title, .se-popup-content")["items"]
+        if pop:   # 「작성 중인 글이 있습니다 … 이어서 작성하시겠습니까?」 — 고르는 것은 사용자
+            print("ASK 네이버가 묻는 중:", " / ".join(x["name"] for x in pop), "→ 확인(이어 쓰기) · 취소(새 글) 중 사용자에게 묻는다")
 except qb.QBError as e:
     sys.exit(f"STOP {e}")
