@@ -33,6 +33,20 @@ ALIASES = {
     "키워드목록": KEYWORD,
     "모션견본": MOTION,
 }
+# 썸네일 수집 갤러리 (2026-12-07 사용자 「썸네일 견본을 열라고 하니 왜 포토크래프트 견본을 여노?」) — 날짜 폴더라 열 때 가장 최근 것을 찾는다
+THUMBS = "docs/90.reference/92.clips/thumbnails"
+THUMB_ALIASES = {"썸네일견본": "토픽별", "썸네일샘플": "토픽별", "썸네일모음": "토픽별", "썸네일수집": "토픽별",
+                 "썸네일갤러리": "토픽별", "토픽별썸네일": "토픽별", "업종별썸네일": "업종별", "업종별본문": "업종별"}
+
+
+def thumb_page(kind):
+    """가장 최근 <날짜>_<kind…>/index.html (없으면 아무 날짜 폴더). 없으면 None."""
+    base = ROOT / THUMBS
+    if not base.is_dir():
+        return None
+    dirs = sorted((d for d in base.iterdir() if (d / "index.html").is_file()), key=lambda d: d.name, reverse=True)
+    hit = [d for d in dirs if kind in d.name] or dirs
+    return f"{THUMBS}/{hit[0].name}/index.html" if hit else None
 
 
 def status(url):
@@ -121,11 +135,18 @@ def main():
     ap.add_argument("--list", action="store_true", help="별명 목록")
     a = ap.parse_args()
     if a.list or not a.page:
-        for k, v in ALIASES.items():
+        for k, v in list(ALIASES.items()) + [(k, f"{THUMBS}/<최근 날짜>_{v}…/index.html") for k, v in THUMB_ALIASES.items()]:
             print(f"{k} → {v}")
         return
 
-    rel = ALIASES.get(a.page.replace(" ", ""), a.page).replace("\\", "/")
+    key = a.page.replace(" ", "")
+    if key in THUMB_ALIASES:
+        rel = thumb_page(THUMB_ALIASES[key])
+        if not rel:
+            sys.exit("썸네일 수집이 아직 없습니다 — /photocraft 로 먼저 모으세요 "
+                     "(py -3 .claude/skills/photocraft/scripts/collect_thumbs.py --topics). 다른 견본을 대신 열지 않음")
+    else:
+        rel = ALIASES.get(key, a.page).replace("\\", "/")
     path = ROOT / rel
     if not path.is_file():
         sys.exit(f"파일이 없습니다: {rel}  (별명은 --list)")
