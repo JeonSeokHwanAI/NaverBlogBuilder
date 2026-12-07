@@ -120,7 +120,7 @@ step "vscode-tab extension" chk_ext ins_ext
 
 # 7-3. VS Code extensions the skills use: Office Viewer (explorer Excel/Word), Excalidraw (/sketch), simple-opener (/naversearch, vsix in project)
 if command -v code >/dev/null 2>&1; then
-  for id in cweijan.vscode-office pomdtr.excalidraw-editor; do
+  for id in cweijan.vscode-office pomdtr.excalidraw-editor ms-vscode.live-server; do
     eval "chk_x() { code --list-extensions 2>/dev/null | grep -qx '$id' && echo installed; }"
     eval "ins_x() { code --install-extension '$id' --force >/dev/null; NEED_RELOAD=1; }"
     step "ext $id" chk_x ins_x

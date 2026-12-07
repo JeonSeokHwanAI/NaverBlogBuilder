@@ -180,10 +180,10 @@ if ($pyOk) {
   if (-not (Get-Command code -ErrorAction SilentlyContinue)) { $manual.Add("'code' command missing: VS Code > Command Palette > Shell Command, then run setup again (quiet browser)") }
 } else { Add-Result 'quiet browser' 'SKIPPED (no python)' '' }
 
-# 7-3. VS Code extensions the skills use: Office Viewer (explorer Excel/Word), Excalidraw (/sketch), simple-opener (/naversearch, vsix in project)
+# 7-3. VS Code extensions the skills use: Office Viewer (explorer Excel/Word), Excalidraw (/sketch), Live Preview (2026-12-07), simple-opener (/naversearch, vsix in project)
 $codeC = Get-CodeCmd
 if ($codeC) {
-  foreach ($e in @(@('cweijan.vscode-office', 'explorer Excel/Word view'), @('pomdtr.excalidraw-editor', '/sketch'))) {
+  foreach ($e in @(@('cweijan.vscode-office', 'explorer Excel/Word view'), @('pomdtr.excalidraw-editor', '/sketch'), @('ms-vscode.live-server', 'Live Preview (HTML live view)'))) {
     $extId = $e[0]; $extUse = $e[1]
     Step "ext $extId" { if (@(& $codeC --list-extensions 2>$null) -contains $extId) { $extUse } } { & $codeC --install-extension $extId --force | Out-Null; $script:needReload = $true } | Out-Null
   }
