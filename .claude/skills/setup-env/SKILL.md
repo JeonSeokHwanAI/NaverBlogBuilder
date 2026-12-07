@@ -1,6 +1,6 @@
 ---
 name: setup-env
-description: 새 PC(Windows·Mac)를 NaverBlogBuilder 작업 환경으로 한 번에 맞춘다. Git·Python 3.12·패키지·Playwright·터미널 claude 명령(새 터미널에서 반드시 동작)·vscode-tab/vscode-browser 스킬·조용한 브라우저·VS Code 확장·Reload Window·네이버 탭 확인까지 검사→없는 것만 설치→재검사 후 결과 표. 다운로드 폴더의 naver_api_keys.json(미리 받은 API 키)을 불러와 config에 등록·호출 확인도 한다. '/setup-env', '새 PC 세팅', '환경 세팅', '환경 맞춰', '키 등록해' 요청 시 사용.
+description: 새 PC(Windows·Mac)를 NaverBlogBuilder 작업 환경으로 한 번에 맞춘다. Git·Python 3.12·패키지·Playwright·터미널 claude 명령(새 터미널에서 반드시 동작)·vscode-tab/vscode-browser 스킬·조용한 브라우저·VS Code 확장·Reload Window·네이버 탭 확인까지 검사→없는 것만 설치→재검사 후 결과 표. 다운로드 폴더의 naver_api_keys.json(미리 받은 API 키)을 불러와 config에 등록·호출 확인도 한다. '/setup-env', '새 PC 세팅', '환경 세팅', '환경 맞춰', '키 등록해', '키 입력해', '키 확인해' 요청 시 사용.
 model: sonnet
 allowed-tools:
   - Bash
@@ -58,16 +58,18 @@ allowed-tools:
 8. **Reload Window** — 확장을 새로 깔았을 때만, 키 입력으로 직접 (Mac은 손쉬운 사용 권한 필요 → 없으면 MANUAL)
 9. **확인** — `https://www.naver.com`을 VS Code 탭으로 연다 → `snap_window.ps1`(Win)로 찍어 네이버 첫 화면 확인
 
-## API 키 등록 — 다운로드 폴더의 키 파일 불러오기 (2026-12-02)
-키는 프로젝트 없이 크롬으로 미리 발급받아 **다운로드 폴더 `naver_api_keys.json`** 에 저장해 둔다(발급 프롬프트 ①API HUB ②검색광고 ③YouTube, 근거 `docs/90.reference/97.guides/키워드API_발급가이드_20261123.pdf`). 이 프로젝트에서는 불러와 등록만 한다.
-환경 세팅 끝에 그 파일이 있으면 묻고 진행하고, 「키 등록해」 「다운로드의 naver_api_keys.json 등록해」라고 하면 이것만 한다. 스크립트가 아니라 Claude가 직접 한다.
+## API 키 넣기 — 「키 입력해」 (2026-12-07)
+> 사용자 「사용자는 naver_api_keys.json을 가지고 있지 않아. 그냥 api 키만 들고 있지」 · 「키를 입력해 하면 너가 json 파일을 열어주고 하나씩 넣는게 좋을것 같은데」 · 「하나씩 넣는것은 사용자가 하고」
 
-1. 파일 찾기 — Windows `C:\Users\<사용자>\Downloads\naver_api_keys.json` / Mac `~/Downloads/naver_api_keys.json`. 없으면 발급 프롬프트로 먼저 받으라고 안내한다.
-2. `config/keyword_config.local.json`에 **합쳐 넣는다** (없으면 만든다, git 제외 확인). 항목 이름은 같다:
-   `NAVER_APIHUB_CLIENT_ID` · `NAVER_APIHUB_CLIENT_SECRET` · `NAVER_AD_API_KEY` · `NAVER_AD_SECRET_KEY` · `NAVER_AD_CUSTOMER_ID` · `YOUTUBE_API_KEY`
-   - 이미 값이 있는 항목은 덮어쓰기 전에 묻는다.
-   - **키 값은 대화창에 적지 않는다** — 등록한 항목 이름만 보여 준다.
-3. 블로그 검색(API HUB) · 데이터랩 트렌드(API HUB) · 월간 검색량(검색광고) · 유튜브 검색을 한 번씩 호출해 **되는 것 / 안 되는 것**을 표로 보여 준다. 안 되면 원인(빈 값·오타·CUSTOMER_ID를 주소창 번호로 넣음 등)을 찾아 알린다.
+1. `py -3 .claude/skills/setup-env/scripts/keys.py open` — `config/keyword_config.local.json`(git 제외)을 없으면 빈칸으로 만들고(있으면 빠진 항목만 더함, 있는 값은 그대로) **작업창 탭으로 연다**. 칸 이름·어디서 받는 키인지 표를 보여 준다.
+2. 사용자에게 한 줄: 「열린 파일의 `""` 안에 키를 붙여 넣고 저장(Ctrl+S / ⌘S)한 뒤 "확인해"라고 하세요. 없는 키는 빈칸으로 두면 그 기능만 빠집니다.」 — **키를 넣는 것은 사용자.** Claude 는 칸을 채우지 않는다.
+3. 「확인해」 → `py -3 .claude/skills/setup-env/scripts/keys.py check` — 블로그 검색·데이터랩(API HUB) · 월간 검색량(검색광고) · 유튜브를 한 번씩 불러 **표(되는 것/안 되는 것/까닭)** 로 보여 준다. 앞뒤 공백은 알아서 지움, JSON 이 깨졌으면 몇 번째 줄인지 알려 줌, CUSTOMER_ID 에 숫자 아닌 것(주소 등)이 들어가면 알려 줌.
+4. 안 되는 줄은 까닭대로 안내하고, 사용자가 고쳐 저장하면 3번을 다시.
+
+- 🔒 **키 값을 보지도 옮기지도 않는다** — 그 파일을 Read 하지 않고(키가 대화로 들어옴), 대화창·답에 값을 적지 않는다. 사용자가 채팅에 키를 붙이면 「대화 기록에 남으니 파일에 넣어 주세요」라고 하고 그 값은 쓰지 않는다.
+- 발급이 처음이면: `docs/90.reference/97.guides/키워드API_발급가이드_20261123.pdf` · `키워드API_발급프롬프트_20261202.md`
+- `/setup-env` 결과 보고 끝에 `keys.py check` 를 한 번 돌려, 키가 없으면 「키 입력해」라고 하면 된다고 알린다.
+- (작성자처럼) 다운로드 폴더에 `naver_api_keys.json` 이 있으면 「다운로드 키 파일 등록해」 → 그 파일의 같은 이름 항목을 위 파일에 합쳐 넣고(있는 값은 덮어쓰기 전에 물음) 3번 check.
 
 ## 사람이 한 번 해야 하는 것 (MANUAL로 출력됨)
 - 설치 승인 창(UAC) "예" / Mac 애플 설치 창 "설치", 손쉬운 사용 권한 켜기
