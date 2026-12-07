@@ -21,12 +21,14 @@ import make_public as MP  # noqa: E402
 
 SRC = MP.SRC
 PUB = SRC.parent / f"{SRC.name}_public"
-EXTRAS = ["docs/90.reference/92.clips/thumbnails", "docs/90.reference/92.clips/reels"]
+EXTRAS = ["docs/90.reference/92.clips/thumbnails", "docs/90.reference/92.clips/reels",
+          "docs/90.reference/97.guides/설치매뉴얼"]   # 설치 매뉴얼(PDF) — 공개판 업데이트는 스킬만 바꿔서 여기서 넣음 (12-07)
 CHECK = {  # 받은 사람이 「○○ 견본 열어」로 여는 것 — zip 안에 있어야 함
     "포토샵 (포토크래프트 견본)": "docs/90.reference/97.guides/포토크래프트_견본.html",
     "모션 견본": "docs/90.reference/97.guides/motion/motion.html",
     "인스타 릴스 모음": "docs/90.reference/92.clips/reels/index.html",
     "썸네일 견본": "docs/90.reference/92.clips/thumbnails/",
+    "설치 매뉴얼 (PDF)": "docs/90.reference/97.guides/설치매뉴얼/NaverBlogBuilder_설치매뉴얼.pdf",
 }
 TOP = "NaverBlogBuilder"
 T0 = time.time()
