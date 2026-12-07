@@ -41,8 +41,8 @@ def go_quiet():
     if sys.platform == "win32":
         import ctypes
         k = ctypes.windll.kernel32
-        k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)        # BELOW_NORMAL (자식도 물려받음)
         k.SetPriorityClass(k.GetCurrentProcess(), 0x00100000)    # 백그라운드 모드: 디스크·메모리 우선순위도 낮춤
+        k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)        # BELOW_NORMAL — 순서 바꾸면 Normal 로 보임(12-07)
     else:
         os.nice(10)
 
@@ -65,7 +65,7 @@ def stage():
         dst.mkdir(parents=True, exist_ok=True)
         if sys.platform == "win32":
             r = subprocess.run(["robocopy", str(src), str(dst), "/MIR", "/MT:4", "/R:2", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS", "/NP"],
-                               capture_output=True)
+                               capture_output=True, creationflags=0x4000)   # robocopy 도 BELOW_NORMAL — 물려받지 않음(12-07)
             if r.returncode >= 8:
                 sys.exit(f"견본 복사 실패 {e}: robocopy {r.returncode}")
         else:

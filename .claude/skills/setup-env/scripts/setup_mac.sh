@@ -133,6 +133,21 @@ else
   res "vscode extensions" "SKIPPED (no code command)"
 fi
 
+# 7-2. Quiet browser (/vscode-quiet-browser, /naver-browser): extension + ~/.vscode-quiet-browser/core.js + plugins/naver.js.
+#      Extension + localhost + CDP only (no UI Automation) -> same files as Windows (2026-12-07 "mac 은 조용한 브라우저 안 쓰나").
+if command -v code >/dev/null 2>&1; then
+  QB="$ROOT/.claude/skills/vscode-quiet-browser/scripts"; NB="$ROOT/.claude/skills/naver-browser/scripts"; QH="$HOME/.vscode-quiet-browser"
+  QV="$("$VENV/bin/python" -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$QB/extension/package.json" 2>/dev/null)"
+  chk_qb() {
+    code --list-extensions --show-versions 2>/dev/null | grep -qx "local.vscode-quiet-browser@$QV" || return
+    cmp -s "$QB/extension/core.js" "$QH/core.js" && cmp -s "$NB/page_naver.js" "$QH/plugins/naver.js" && echo "$QV"
+  }
+  ins_qb() { "$VENV/bin/python" -X utf8 "$QB/install.py"; "$VENV/bin/python" -X utf8 "$NB/install_page.py"; NEED_RELOAD=1; }
+  step "quiet browser" chk_qb ins_qb
+else
+  res "quiet browser" "SKIPPED (no code command)"
+fi
+
 # 7-0. Working folders the scripts write into (a fresh copy has none: 2026-12-07 other PC ".typing missing").
 MISS=0
 for d in docs/20.working/21.scraped docs/20.working/22.state/.typing docs/20.working/23.drafts docs/30.output/31.posts docs/30.output/32.reviews docs/30.output/33.reports docs/10.input; do
@@ -165,7 +180,7 @@ if [ "$CHECK_ONLY" = 0 ] && [ -f "$EXT/extension.js" ]; then
   "$VENV/bin/python" "$ROOT/.claude/skills/vscode-tab/scripts/open_tab.py" "https://www.naver.com" --name naver --folder "$ROOT" && res "naver tab" "REQUESTED" "check screen"
 fi
 
-MANUAL+=("Log in once inside the VS Code integrated browser: Naver, ChatGPT (Claude never types passwords)")
+MANUAL+=("Log in once inside the VS Code integrated browser: Naver, ChatGPT, Gemini (quiet browser uses these logins; Claude never types passwords)")
 MANUAL+=("Windows-only parts (UI Automation / PowerShell): vscode-browser wb_*.ps1, /write typing into the Naver tab, PhotoCraft, reels-ref")
 MANUAL+=("Mac guide (what works / what to do instead): docs/90.reference/98.setup/Mac에서 쓸 때.md")
 echo; echo "===== SUMMARY ====="; printf '%s\n' "${RESULTS[@]}"

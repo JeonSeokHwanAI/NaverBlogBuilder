@@ -90,6 +90,10 @@ def _ps(name):
 
 
 def restore(wait=0):
+    if sys.platform != "win32":   # Mac: 커서를 터미널로만 (vscode-tab 확장 1.2.0 링크). 한글 두 번 입력 문제는 Windows 것
+        r = subprocess.run(["open", "vscode://local.vscode-tab/focus-terminal"], capture_output=True)
+        print("RESTORED mac" if r.returncode == 0 else "NOT_RESTORED mac")
+        return 0 if r.returncode == 0 else 2
     end = time.time() + wait
     while True:
         o = _ps("focus_terminal.ps1")
