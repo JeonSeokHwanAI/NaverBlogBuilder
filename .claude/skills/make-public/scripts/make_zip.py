@@ -13,7 +13,7 @@
 쓰는 법: py -3 .claude/skills/make-public/scripts/make_zip.py [--out <zip>]
   기본 = G:/내 드라이브/공유자료/<폴더>_<YYYYMMDD>.zip 이 아니라, 이 폴더 두 단계 위의 「공유자료」 폴더 (없으면 --out 필수)
 """
-import argparse, datetime, pathlib, shutil, subprocess, sys, tempfile, zipfile
+import argparse, datetime, filecmp, os, time, pathlib, shutil, subprocess, sys, tempfile, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -29,23 +29,48 @@ CHECK = {  # 받은 사람이 「○○ 견본 열어」로 여는 것 — zip �
     "썸네일 견본": "docs/90.reference/92.clips/thumbnails/",
 }
 TOP = "NaverBlogBuilder"
+T0 = time.time()
+
+
+def lap(msg):
+    print(f"[{time.time() - T0:5.0f}초] {msg}", flush=True)
+
+
+def go_quiet():
+    """PC 가 뻗지 않게(12-07 「압축하는데 쓸데없는 리소스」) — CPU·디스크 순서를 뒤로 미룬다. robocopy 도 따라 낮아짐."""
+    if sys.platform == "win32":
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.SetPriorityClass(k.GetCurrentProcess(), 0x4000)        # BELOW_NORMAL (자식도 물려받음)
+        k.SetPriorityClass(k.GetCurrentProcess(), 0x00100000)    # 백그라운드 모드: 디스크·메모리 우선순위도 낮춤
+    else:
+        os.nice(10)
+
+
+def zinfo(arc, src):
+    """글 파일도 원본 시각으로 넣는다 — 내용이 같으면 zip 도 똑같이 나와서 드라이브에 다시 올리지 않게."""
+    i = zipfile.ZipInfo(arc, time.localtime(max(src.stat().st_mtime, 315532800))[:6])
+    i.compress_type = zipfile.ZIP_DEFLATED
+    return i
+LAST = pathlib.Path(tempfile.gettempdir()) / f"{SRC.name}_zip_last.zip"   # 지난번 드라이브에 올린 것과 같은 판 — 같으면 복사 안 함
 CACHE = pathlib.Path(tempfile.gettempdir()) / f"{SRC.name}_zip_extras"   # 견본을 이 PC 에 모아 두는 곳 (다음엔 바뀐 것만)
 PACKED = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".zip", ".pdf", ".psd"}   # 이미 압축된 것 — 다시 압축 안 함(빠름)
 
 
 def stage():
-    """구글 드라이브에서 하나씩 읽으면 분당 4MB(12-07) → robocopy 32개 동시로 이 PC 에 먼저 모은다. 바뀐 것만 복사."""
+    """구글 드라이브에서 하나씩 읽으면 분당 4MB(12-07) → robocopy 로 이 PC 에 먼저 모은다. 바뀐 것만 복사.
+    32개 동시(/MT:32)는 드라이브 받기·디스크를 꽉 채워 PC 가 멈춤(12-07) → 4개."""
     for e in EXTRAS:
         src, dst = SRC / e, CACHE / e
         dst.mkdir(parents=True, exist_ok=True)
         if sys.platform == "win32":
-            r = subprocess.run(["robocopy", str(src), str(dst), "/MIR", "/MT:32", "/R:2", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS", "/NP"],
+            r = subprocess.run(["robocopy", str(src), str(dst), "/MIR", "/MT:4", "/R:2", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS", "/NP"],
                                capture_output=True)
             if r.returncode >= 8:
                 sys.exit(f"견본 복사 실패 {e}: robocopy {r.returncode}")
         else:
             shutil.copytree(src, dst, dirs_exist_ok=True)
-        print(f"견본 모음 준비: {e}", flush=True)
+        lap(f"견본 모음 준비: {e}")
 
 
 def main():
@@ -59,6 +84,7 @@ def main():
     if not (PUB / ".git").is_dir():
         sys.exit(f"공개판이 없음: {PUB} — 먼저 make_public.py")
     m = MP.scrub_map()
+    go_quiet()
     stage()
     n = {"공개판": 0, "견본": 0}
     # 구글 드라이브 폴더에 큰 zip 을 바로 쓰면 seek 오류(Errno 22, 12-07) → 이 PC 임시 폴더에서 만든 뒤 한 번에 복사
@@ -74,9 +100,10 @@ def main():
                 arc = f"{TOP}/{p.relative_to(PUB).as_posix()}"
                 if p.is_dir():
                     if not any(p.iterdir()):
-                        z.writestr(arc + "/", "")
+                        z.writestr(zinfo(arc + "/", p), "")
                     continue
                 z.write(p, arc); n["공개판"] += 1
+            lap(f"공개판 넣음 {n['공개판']}개")
             for e in EXTRAS:
                 for p in sorted((CACHE / e).rglob("*")):
                     if not p.is_file() or "__pycache__" in p.parts:
@@ -84,23 +111,33 @@ def main():
                     arc = f"{TOP}/{p.relative_to(CACHE).as_posix()}"
                     if p.suffix.lower() in MP.TEXT:
                         t = p.read_bytes().decode("utf-8", "ignore")
-                        z.writestr(arc, MP.scrub(t, m).encode("utf-8"))
+                        z.writestr(zinfo(arc, p), MP.scrub(t, m).encode("utf-8"))
                     else:
                         z.write(p, arc, zipfile.ZIP_STORED if p.suffix.lower() in PACKED else None)
                     n["견본"] += 1
-    with zipfile.ZipFile(tmp) as z:
-        if z.testzip():
-            sys.exit("임시 zip 이 깨짐 — 복사하지 않음")
-    shutil.copyfile(tmp, out)
-    tmp.unlink()
+                lap(f"견본 넣음: {e}")
+    # 검사는 모두 이 PC 임시 zip 에서 — 드라이브에 올린 102MB 를 다시 내려받아 읽던 것(12-07 PC 멈춤) 뺌
     left = []
-    with zipfile.ZipFile(out) as z:
+    with zipfile.ZipFile(tmp) as z:
         names = z.namelist()
         bad = z.testzip()
         for i in names:
             if pathlib.PurePosixPath(i).suffix.lower() in MP.TEXT and "/.git/" not in i:
                 t = z.read(i).decode("utf-8", "ignore")
                 left += [(k, i) for k in m if k in t]
+    lap("임시 zip 검사 끝")
+    if left or bad:
+        print(f"남은 작성자 말: {len(left)} — {left[:5]} · 검사 {bad or 'OK'} → 드라이브에 올리지 않음")
+        sys.exit(1)
+    if out.exists() and LAST.exists() and out.stat().st_size == tmp.stat().st_size and filecmp.cmp(tmp, LAST, shallow=False):
+        lap("지난번과 내용이 같음 → 드라이브 복사 건너뜀 (다시 올리기 없음)")
+        tmp.unlink()
+    else:
+        shutil.copyfile(tmp, out)
+        if out.stat().st_size != tmp.stat().st_size:
+            sys.exit("드라이브 복사 크기가 다름 — 다시 실행")
+        tmp.replace(LAST)
+        lap("드라이브로 복사 끝")
     print(f"zip: {out}  ({out.stat().st_size / 1048576:.1f} MB · 공개판 {n['공개판']}개 + 견본 {n['견본']}개 · 검사 {bad or 'OK'})")
     print("| 견본 | zip 안 |\n|---|---|")
     for k, v in CHECK.items():
