@@ -23,7 +23,7 @@ import sys
 import urllib.parse
 import webbrowser
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 8765   # open_page.py 가 import 할 때 argv[1] 은 경로(12-07 ValueError)
 
 
 def open_in_chrome(url: str):
