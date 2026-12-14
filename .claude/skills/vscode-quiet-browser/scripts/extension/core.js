@@ -4,7 +4,7 @@
 const vscode = require('vscode');
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto');
 
-const CORE = '0.9.1';
+const CORE = '0.9.6';
 const SESSION = 'vscode-quiet-browser';
 const DIR = path.join(os.homedir(), '.vscode-quiet-browser');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -60,7 +60,10 @@ const PAGE = {
     while (e && e.tagName === 'IFRAME') { frame = true; try { e = e.contentDocument.activeElement; } catch (x) { return { same: false, crossFrame: true }; } if (!e) break; }
     return { same: !!e && !!t && (frame || e === t || t.contains(e)), frame, password: !!e && e.type === 'password', editable: !!e && (e.isContentEditable || ['INPUT', 'TEXTAREA'].includes(e.tagName)),
       length: e ? (e.value !== undefined ? e.value.length : (e.innerText || '').length) : 0 }; }`,
-  select: `a => { const L = [...document.querySelectorAll(a.sel)].filter(e => e.tagName === 'SELECT'); if (L.length !== 1) return { why: 'select-count ' + L.length };
+  select: `a => { const R = [...document.querySelectorAll(a.sel)].filter(e => e.type === 'radio');
+    if (R.length) { const lab = e => ((e.labels && e.labels[0] && e.labels[0].innerText) || '').trim(); const o = R.filter(e => lab(e) === a.option); if (o.length !== 1) return { why: 'radio-count ' + o.length, options: R.map(lab).slice(0, 60) };
+      o[0].checked = true; o[0].dispatchEvent(new Event('input', { bubbles: true })); o[0].dispatchEvent(new Event('change', { bubbles: true })); if (o[0].labels && o[0].labels[0]) o[0].labels[0].click(); return { chosen: lab(o[0]), radio: true }; }
+    const L = [...document.querySelectorAll(a.sel)].filter(e => e.tagName === 'SELECT'); if (L.length !== 1) return { why: 'select-count ' + L.length };
     const o = [...L[0].options].filter(x => x.text.trim() === a.option); if (o.length !== 1) return { why: 'option-count ' + o.length, options: [...L[0].options].map(x => x.text.trim()).slice(0, 60) };
     L[0].value = o[0].value; L[0].dispatchEvent(new Event('input', { bubbles: true })); L[0].dispatchEvent(new Event('change', { bubbles: true })); return { chosen: L[0].selectedOptions[0].text.trim() }; }`,
   selectAll: `() => { const e = document.activeElement; if (e && e.select) e.select(); else if (e && e.isContentEditable) getSelection().selectAllChildren(e); }`,
@@ -203,6 +206,23 @@ async function click(a) {
   }
   return { result: 'clicked', target: { tag: at.tag, name: at.name, type: at.type } };
 }
+// drag: press on one element, move in small steps (page sees real mousemove), release on another (or dx/dy away). Never the user's mouse.
+async function drag(a) {
+  const at = await run('aim', pick(a));
+  if (at.why) return { result: at.why, ...at };
+  let to;
+  if (a.to_sel || a.to_text) { to = await run('aim', pick({ sel: a.to_sel, text: a.to_text, exact: a.to_exact, index: a.to_index })); if (to.why) return { result: 'to-' + to.why }; }
+  else to = { x: at.x + (a.dx || 0), y: at.y + (a.dy || 0) };
+  const tx = to.x + (a.ox || 0), ty = to.y + (a.oy || 0);
+  await mouse('mouseMoved', at.x, at.y); await sleep(200);
+  await mouse('mousePressed', at.x, at.y, { button: 'left', buttons: 1, clickCount: 1 }); await sleep(200);
+  const N = 12;
+  for (let i = 1; i <= N; i++) { await mouse('mouseMoved', at.x + (tx - at.x) * i / N, at.y + (ty - at.y) * i / N, { button: 'left', buttons: 1 }); await sleep(60); }
+  await sleep(200);
+  await mouse('mouseReleased', tx, ty, { button: 'left', buttons: 0, clickCount: 1 });
+  await sleep(500);
+  return { result: 'dragged', from: { x: at.x, y: at.y, name: at.name }, to: { x: tx, y: ty } };
+}
 const KEYS = { Enter: 13, Escape: 27, Tab: 9, Backspace: 8, Delete: 46, ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, PageUp: 33, PageDown: 34, Home: 36, End: 35 };
 async function key(k) {
   if (!KEYS[k]) throw new Error('key not allowed');
@@ -295,7 +315,7 @@ const OPS = {
   // press a button that asks for a file and hand the files over, so no file window opens. Only pictures inside this project.
   upload: async a => {
     await here();
-    if ((!a.sel && !a.text) || !Array.isArray(a.files) || !a.files.length || a.files.length > 30) throw new Error('sel/text and files needed');
+    if ((!a.sel && !a.text && !(a.x >= 0 && a.y >= 0)) || !Array.isArray(a.files) || !a.files.length || a.files.length > 30) throw new Error('sel/text and files needed');
     const root = folder && fs.realpathSync(folder);
     const files = a.files.map(x => {
       const f = fs.realpathSync(path.resolve(String(x))), r = root ? path.relative(root, f) : '..';
@@ -308,7 +328,8 @@ const OPS = {
     try {
       await c.cdp.send('JsDebug.subscribe', { events: ['Page.*'] }).catch(() => {});
       await c.cdp.send('Page.setInterceptFileChooserDialog', { enabled: true }, c.sid);
-      const r = await click(pick(a));
+      // x, y: press a point (from a shot) — reaches a file button inside an iframe
+      let r; if (a.x >= 0 && a.y >= 0 && !a.sel && !a.text) { const x = Number(a.x), y = Number(a.y); await mouse('mouseMoved', x, y); await sleep(200); await mouse('mousePressed', x, y, { button: 'left', clickCount: 1 }); await mouse('mouseReleased', x, y, { button: 'left', clickCount: 1 }); r = { result: 'clicked' }; } else r = await click(pick(a));
       if (r.result !== 'clicked') return r;
       for (let i = 0; i < 25 && !opened; i++) await sleep(200);
       if (!opened) return { result: 'no-file-chooser' };
@@ -368,6 +389,12 @@ const OPS = {
   },
   // choose one option of a <select> by its exact text
   select: async a => { await here(); if (!a.sel || typeof a.option !== 'string') throw new Error('sel and option needed'); return run('select', { sel: a.sel, option: a.option }); },
+  // tap: click at a viewport point (x, y from a shot). Reaches into iframes that query/click cannot. Page-only mouse.
+  tap: async a => { await here(); const x = Number(a.x), y = Number(a.y); if (!(x >= 0 && y >= 0)) throw new Error('x and y needed');
+    const c = conn, n = c.dialogs.length; c.accept = typeof a.accept === 'string' && a.accept.length >= 6 ? a.accept : null;
+    try { await mouse('mouseMoved', x, y); await sleep(200); await mouse('mousePressed', x, y, { button: 'left', clickCount: 1 }); await mouse('mouseReleased', x, y, { button: 'left', clickCount: 1 }); await sleep(c.accept ? 1400 : 600); } finally { c.accept = null; }
+    await backToTerminal(); return { result: 'tapped', x, y, dialogs: c.dialogs.slice(n) }; },
+  drag: async a => { await here(); if (!a.sel && !a.text) throw new Error('sel or text needed'); const r = await drag({ ...a, max: undefined }); await backToTerminal(); return r; },
   key: async a => { await here(); if ((await run('focused')).password) throw new Error('password fields are never typed into'); await key(a.key); await sleep(400); return here(); },
   scroll: async a => { await here(); return { scrollY: await run('scroll', { dy: a.dy, dx: a.dx }) }; },
   wait: async a => {

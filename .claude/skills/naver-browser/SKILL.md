@@ -40,5 +40,5 @@ allowed-tools:
 - 좋아요 10명 안팎(상한 15), 신청 10명까지. 예약·반복하지 않는다. 광고·협찬·민감한 글은 빼고 알린다.
 - `STOP` 이나 제한 알림이 나오면 멈추고 다시 하지 않는다. 자동으로 하는 것이라 네이버가 제한할 수 있다.
 - 발행은 누르지 않는다. 로그인하지 않는다.
-- 글쓰기 탭(`naver-write`)은 잠겨 있다. 사용자가 닫으라고 할 때만 `qb.py close --tab naver-write --force`. 도는 탭(`naver-visit`·`naver-buddy`)은 끝나면 닫는다.
+- 글쓰기 탭(`naver-write`)은 잠겨 있다. 그 탭에 다른 글(예약 기다리는 글 등)이 있을 때 새 글은 환경변수 `NAVER_TAB=naver-write2` 로 다른 탭에서 쓴다 — naver.py 모든 명령이 그 탭을 쓴다 (12-10 12화가 링크 기다리는 중 13화). 사용자가 닫으라고 할 때만 `qb.py close --tab naver-write --force`. 도는 탭(`naver-visit`·`naver-buddy`)은 끝나면 닫는다.
 - 끝나면 `qb.py close --tab <도는 탭>`.

@@ -19,6 +19,7 @@
 """
 import argparse
 import html
+import os
 import json
 import pathlib
 import random
@@ -183,6 +184,7 @@ def buddy(a):
         print(f"{b} | 서로이웃 신청함: {t[:60]}", flush=True)
 
 
+TAB_W = os.environ.get("NAVER_TAB", "naver-write")   # 글쓰기 탭 이름 — 다른 글이 열린 탭을 두고 새 글을 쓸 때 NAVER_TAB=naver-write2 (12-10)
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 sp = ap.add_subparsers(dest="cmd", required=True)
 p = sp.add_parser("latest"); p.add_argument("ids", nargs="+")
@@ -221,7 +223,7 @@ try:
     elif a.cmd == "buddy":
         buddy(a)
     elif a.cmd in ("read", "edit", "undo", "lines", "put", "style", "quote"):
-        br = qb.Browser("naver-write")
+        br = qb.Browser(TAB_W)
         page = lambda fn, **k: br.plugin(name="naver", fn=fn, args=k)
         bak = ROOT / "docs/20.working/22.state/.typing/edit_before.json"
         if a.cmd == "lines":
@@ -274,7 +276,7 @@ try:
         for x in page("read")["paras"]:
             print(x["i"], "제목" if x["type"] == "documentTitle" else "", x["text"])
     elif a.cmd == "para":
-        br, P = qb.Browser("naver-write"), ".se-component.se-text .se-text-paragraph"
+        br, P = qb.Browser(TAB_W), ".se-component.se-text .se-text-paragraph"
         L = [e["name"] for e in br.query(sel=P, hidden=True, max=200)["items"]]
         if a.cmd == "para":
             if not (0 <= a.no < len(L)) or not L[a.no].startswith(a.old):
@@ -292,7 +294,7 @@ try:
         for i, x in enumerate(L):
             print(i, x)
     elif a.cmd == "photo":
-        br = qb.Browser("naver-write")
+        br = qb.Browser(TAB_W)
         page = lambda fn, **k: br.plugin(name="naver", fn=fn, args=k)
         is_tag = lambda x: x.startswith("[[") and x.endswith("]]")
         if a.after:
@@ -320,12 +322,14 @@ try:
                 sys.exit(f"STOP 자리를 못 누름 {r['result']} (undo 로 되돌림)")
             time.sleep(0.4)
         for f in a.files:
-            n = br.query(sel=".se-component.se-image")["count"]
+            # hidden=True: 화면 밖 사진까지 센다. 없으면 사진이 8장쯤 넘어 새 사진이 화면 밖에 생길 때 「안 나타남」으로 잘못 멈춤 (12-11 메타 뮤즈 9번째)
+            IMQ = dict(sel=".se-component.se-image", hidden=True, max=300)
+            n = br.query(**IMQ)["count"]
             r = br.upload(sel="button.se-image-toolbar-button", files=[str(pathlib.Path(f).resolve())])
             if r["result"] != "uploaded":
                 sys.exit(f"STOP {f}: {r}")
             for _ in range(40):
-                if br.query(sel=".se-component.se-image")["count"] > n:
+                if br.query(**IMQ)["count"] > n:
                     break
                 time.sleep(0.7)
             else:
@@ -341,7 +345,7 @@ try:
         # 글 맨 끝 문단 끝에 커서 → 그림 올리기 → 그 그림 선택 → 그림 단추줄 「링크」 → 주소 → 링크 입력 (화면으로만, 글 데이터를 다시 넣지 않아 움짤이 안 깨짐)
         if not re.match(r"https?://", a.url):
             sys.exit("STOP 링크는 http(s) 주소")
-        br = qb.Browser("naver-write")
+        br = qb.Browser(TAB_W)
         page = lambda fn, **k: br.plugin(name="naver", fn=fn, args=k)
         PS, IM = ".se-component.se-text .se-text-paragraph", ".se-component.se-image"
         if br.query(sel=".se-popup-dim")["count"]:
@@ -379,7 +383,7 @@ try:
     else:
         if not ME:
             sys.exit("NO_BLOG: 활성 페르소나가 없음")
-        br = qb.Browser("naver-write")
+        br = qb.Browser(TAB_W)
         url = f"https://blog.naver.com/PostWriteForm.naver?blogId={ME}"
         r = br.open(url, keep=True, guard=True)
         w = br.wait(sel=".se-documentTitle", sec=20)

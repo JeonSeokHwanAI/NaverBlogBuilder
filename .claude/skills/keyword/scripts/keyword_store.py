@@ -1474,7 +1474,13 @@ def render_index():
     ts = M.tracks(PERSONA)
     rows, tabs = [], defaultdict(int)
     cands = {c["keyword"]: c for c in M.candidates(PERSONA, latest_rec)}
-    names = list(latest_rec) + list(cands)
+    # 같은 대상을 조사한 키워드는 한 줄로 (12-08) — 대표 = 추천 제목이 있는 가장 최근 기록, 나머지는 그 줄 안 칩
+    mates = {}
+    for g in M.same_subject(list(latest_rec)):
+        adv = lambda k: (latest_rec[k].get("advice") or {})
+        rep = max(g, key=lambda k: (bool(adv(k)) and not adv(k).get("carried"), adv(k).get("at", ""), latest_rec[k]["date"] + latest_rec[k].get("time", ""), latest_rec[k]["volume"]["total"]))
+        mates[rep] = [k for k in g if k != rep]
+    names = list(mates) + [k for k in cands if k not in latest_rec]
     order = M.tree(names, lambda k: (0,) + _rank(latest_rec[k]) if k in latest_rec else (1, 0, 0, -cands[k]["volume"]))
     for kw, depth in order:
         pad = f' style="padding-left:{16 + depth * 22}px"' if depth else ""
@@ -1494,9 +1500,12 @@ def render_index():
         c = r["classify"]
         hist = f' <span class="muted">· {count[kw]}회</span>' if count[kw] > 1 else ""
         flag = f' <span class="pill p-skip">{e(why)}</span>' if why else ""
+        mate = mates.get(kw) or []
+        also = ('<div class="muted" style="font-size:12.5px">함께 조사: ' + " · ".join(
+            f'<a href="상세/{e(latest[k])}.html">{e(k)}</a> {int(latest_rec[k]["volume"]["total"]):,}' for k in mate) + "</div>") if mate else ""
         rows.append(
-            f'<tr data-k="{e(kw)}" data-b="{b}" data-d="{e(r["date"])}" data-v="{int(r["volume"]["total"])}">'
-            f'<td{pad}><a href="상세/{e(fn)}.html"><b>{e(kw)}</b></a>{hist}{flag}{up}</td>'
+            f'<tr data-k="{e(" ".join([kw] + mate))}" data-b="{b}" data-d="{e(r["date"])}" data-v="{int(r["volume"]["total"])}">'
+            f'<td{pad}><a href="상세/{e(fn)}.html"><b>{e(kw)}</b></a>{hist}{flag}{up}{also}</td>'
             f'<td title="{e(c["kind"])}">{pill(c["verdict"])}</td><td>{gold_pill(g)}</td>'
             f'<td class="num">{int(r["volume"]["total"]):,}{vol_move(r)}</td><td class="num" title="홈판 기록에서 키워드 그대로+낱말 모두 / 이어지는 말">{home_short(r)}</td><td>{e(gender_short(r["target"]))}</td>'
             f'<td>{e(age_short(r["target"]))}</td><td class="num">{"<br>".join(e(M.rank_text(t)) for t in mine[:2]) or "-"}</td><td class="num muted">{e(r["date"][5:].replace("-", "."))}</td></tr>')
@@ -1506,7 +1515,7 @@ def render_index():
 <title>키워드 목록</title><style>{CSS}</style></head><body><div class="wrap">
 <nav class="personas">{_persona_nav()}</nav>
 <header><div class="eyebrow">NaverBlogBuilder · 키워드 가이드 · 페르소나 {e(PERSONA)}</div><h1>{e(PERSONA)} 키워드 목록</h1>
-<div class="muted">키워드 {len(latest_rec)}개 · 검색 {len(recs)}회 · 갱신 {datetime.now():%Y-%m-%d %H:%M}</div></header>
+<div class="muted">키워드 {len(latest_rec)}개 (같은 대상은 한 줄 · {len(mates)}줄) · 검색 {len(recs)}회 · 갱신 {datetime.now():%Y-%m-%d %H:%M}</div></header>
 <details class="guide" id="guide"><summary>📖 이 페이지 보는 법 (처음이라면 먼저 읽어 주세요)</summary>
 <div class="guide-body">
 <h3>3단계로 쓰기</h3>

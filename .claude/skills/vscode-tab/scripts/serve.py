@@ -3,6 +3,7 @@
 추가 기능: GET /__open?url=<http(s) 주소>  → 그 주소를 크롬(없으면 기본 브라우저)으로 연다.
   갤러리의 「🌐 웹으로 열기」 버튼이 쓴다 (웹 페이지는 보안상 크롬을 직접 못 띄우므로).
   127.0.0.1 에서 온 요청만, http/https 주소만 받는다.
+GET /__play?file=<루트 기준 경로>  → 이 폴더 안 영상을 기본 미디어 플레이어로 연다.
 
 사용 (프로젝트 루트에서): py -3 .claude/skills/vscode-tab/scripts/serve.py [포트=8765]
 
@@ -68,6 +69,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+            return
+        if u.path == "/__play":   # 영상은 미디어 플레이어로 (2026-12-14): 이 폴더 안 영상 파일만
+            q = urllib.parse.parse_qs(u.query).get("file", [""])[0]
+            root, f = os.path.realpath(os.getcwd()), os.path.realpath(self.translate_path(urllib.parse.quote(q)))
+            ok = (self.client_address[0] == "127.0.0.1" and os.path.normcase(f).startswith(os.path.normcase(root) + os.sep) and os.path.isfile(f)
+                  and f.lower().endswith((".mp4", ".webm", ".mov", ".mkv")))
+            if ok:
+                os.startfile(f) if sys.platform == "win32" else subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", f])
+            self.send_response(204 if ok else 400)
+            self.end_headers()
             return
         rng = self.headers.get("Range", "")
         f = self.translate_path(self.path)

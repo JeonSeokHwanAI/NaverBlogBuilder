@@ -59,6 +59,8 @@ allowed-tools:
 9. **확인** — `https://www.naver.com`을 VS Code 탭으로 연다 → `snap_window.ps1`(Win)로 찍어 네이버 첫 화면 확인
 
 ## API 키 넣기 — 「키 입력해」 (2026-12-07)
+> 「릴스분석」(`/reels-teardown`)을 쓸 사람만: `py -3 .claude/skills/reels-teardown/scripts/teardown.py key` 가 `config/apify.local.json` 을 만들고 넣는 법을 알려 준다 (Apify 무료 가입). 안 써도 설치는 끝난 것이다.
+
 > 사용자 「사용자는 naver_api_keys.json을 가지고 있지 않아. 그냥 api 키만 들고 있지」 · 「키를 입력해 하면 너가 json 파일을 열어주고 하나씩 넣는게 좋을것 같은데」 · 「하나씩 넣는것은 사용자가 하고」
 
 1. `py -3 .claude/skills/setup-env/scripts/keys.py open` — `config/keyword_config.local.json`(git 제외)을 없으면 빈칸으로 만들고(있으면 빠진 항목만 더함, 있는 값은 그대로) **작업창 탭으로 연다**. 칸 이름·어디서 받는 키인지 표를 보여 준다.

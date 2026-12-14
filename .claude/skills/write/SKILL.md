@@ -20,7 +20,7 @@ allowed-tools:
 
 - 블로그 글: `docs/30.output/31.posts/{제목}_{YYYYMMDD}.md`
 - 첫 초안(비교용): `docs/20.working/23.drafts/{글}_초안.md` · 고친 문장 장부: `docs/20.working/21.scraped/fix_pairs.json` — 둘 다 `fix_pairs.py`로만
-- 페르소나·가이드는 읽기만: `config/personas/`, `docs/90.reference/93.context/` (예외: 9단계에서 사용자가 고른 규칙을 `style.avoid`·`config/ai_words.json`에 더함)
+- 페르소나·가이드는 읽기만: `config/personas/`, `docs/90.reference/93.context/` (예외: 9단계에서 사용자가 고른 규칙을 `style.avoid`·`config/ai_words.json`에 더함 · **작성자가 고쳐 준 꼴이나 앞 화들에서 되풀이되는 꼴은 그 자리에서 페르소나 JSON `patterns`에 한 줄로 더한다** — `persona_context.py`가 「굳어진 꼴」로 출력해 다음 글에 바로 적용. 12-11 작성자 「이건 패턴이 있구나 하면 json에 넣어놔야지. 할때마다 내가 말하는것도 힘들지 않겠니?」)
 
 블로그 글을 작성하기 위한 마크다운 파일을 생성하고, 단계별로 글을 완성합니다.
 
@@ -306,6 +306,8 @@ AskUserQuestion으로 질문:
 
 2-1. **발행 전 점검** (필수): `py -3 -X utf8 .claude/skills/write/scripts/post_check.py "<글.md>" --titles "상위제목1|상위제목2"`
    - 「고침」은 모두 고친다. 「확인」은 고칠지 판단하고 남긴 이유를 한 줄로 보고. 첫 문장 ③④는 사람이 읽는 문장으로 직접 판단한다.
+
+2-1b. **앞 화 꼴 검수** (필수, 시리즈 글, 2026-12-11 작성자 「글 쓰기전에 json 부터 확인하고 글을 쓰고 나서 앞화하고 패턴이 같은지 놓친건 없는지 검수하는게 정상아니니?」): 쓰기 **전** `persona_context.py` 의 「글 뼈대」「굳어진 꼴」을 읽고 그대로 쓴다. 쓴 **뒤** `py -3 -X utf8 .claude/skills/write/scripts/pattern_check.py "<글.md>"` → 「확인 0개」가 될 때까지 고친다. 스크립트가 못 보는 세 가지(반응 한마디·맞았다는 화면 확인·작성자 말 그대로 옮기지 않기)는 눈으로 본다. 작성자가 새로 고쳐 준 꼴은 그 자리에서 페르소나 JSON `patterns` 에 더하고, 걸러낼 수 있는 말이면 `pattern_check.py` 금지 말에도 넣는다.
 
 2-2. **고른 것 반영 점검** (필수, 2026-11-29 사용자 지시): 2-1의 `post_check.py`가 「고른 것 점검」 표를 함께 낸다. **빠짐이 0이 될 때까지** 본문을 고친다.
    - 낱말만 끼워 넣지 않는다. 그 낱말이 뜻에 맞게 쓰인 문장이어야 한다(표에 나온 문장을 읽고 확인).

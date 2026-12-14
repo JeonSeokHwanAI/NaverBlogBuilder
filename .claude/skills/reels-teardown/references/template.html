@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>인스타 계정 뜯어보기</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f4;color:#222;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1180px;margin:auto;padding:28px 20px 80px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:44px 0 12px}p{margin:6px 0}.g{color:#6b6760;font-size:14px}a{color:#b0203a}
+.box{background:#fff;border:1px solid #e7e2d8;border-radius:12px;padding:20px;margin:14px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border:1px solid #d9d3c7;background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer}button.on{background:#222;color:#fff;border-color:#222}
+.deep{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px}.mp{width:100%;margin-top:10px;background:#b0203a;color:#fff;border-color:#b0203a}.fr{width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:10px;background:#000;display:block}
+.tl{position:relative;height:96px;cursor:pointer;user-select:none;touch-action:none}.act{position:absolute;top:0;height:62px;border:1px solid #e0dacd;background:#fbfaf7;font-size:12px;padding:5px;overflow:hidden;line-height:1.3}.act.on{background:#fbe3e7;border-bottom:3px solid #b0203a}
+.cut{position:absolute;top:70px;width:2px;height:16px;background:#8b857a}.ph{position:absolute;top:-5px;width:2px;height:98px;background:#b0203a;pointer-events:none}.ph:before{content:"";position:absolute;left:-5px;top:-4px;width:12px;height:12px;border-radius:50%;background:#b0203a}
+.now{min-height:142px;border-top:1px solid #eee7da;margin-top:8px;padding-top:12px}.now h3{margin:2px 0;font-size:20px}.k{color:#b0203a;font-size:13px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ok,.no{padding:12px 14px;border-radius:10px;font-size:15px}.ok{background:#eaf5ec}.no{background:#f4efe6}li{margin:5px 0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin:10px 0 4px}.bars a{flex:1;background:#cfc8ba;border-radius:2px 2px 0 0;min-height:2px}.bars a.t{background:#b0203a}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.c{font-size:13px;line-height:1.45;color:#222;text-decoration:none}.c img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:8px;border-bottom:4px solid #b0203a;background:#ddd}.c.w img{border-color:#b9b2a4}.c b{font-size:16px;display:block}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #eae4d8;padding:8px;text-align:left;vertical-align:top}details{margin-top:12px}
+@media(max-width:820px){.deep,.two{grid-template-columns:1fr}.deep video{max-width:290px}.cards{grid-template-columns:repeat(3,1fr)}}
+
+video.fr{background:#000;border-radius:10px;display:block}img.fr{border-radius:10px;background:#000;display:block}
+.tx{max-height:330px;overflow-y:auto;border:1px solid #e7e2d8;border-radius:10px;margin-top:6px;background:#fff}.ln{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:6px 12px;cursor:pointer;align-items:start}.ln:hover{background:#f6f2ea}.ln b{color:#1a5fb4;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.ln.on{background:#fff0c2}
+.now{min-height:0}</style></head><body><main>
+<h1>인스타 계정 뜯어보기</h1><p class="g" id="sub"></p>
+<h2>릴스 깊게 보기</h2><div class="tabs" id="tabs"></div><div class="box" id="deep"></div>
+<h2>계정별로 줄 세우기</h2><p class="g">막대 하나가 릴스 하나입니다. 빨간 막대는 위 3개이고, 누르면 인스타에서 열립니다. 차이가 커서 막대 높이는 줄여 그렸습니다(로그). 못된 3개는 올린 지 닷새 넘은 것 중에서 골랐습니다.</p><div id="acc"></div>
+<h2>써 볼 공식</h2><div class="box"><table><tr><th>공식</th><th>본 곳</th><th>못된 쪽은</th></tr><tbody id="fm"></tbody></table>
+<p class="g">아직 시험 전인 가설입니다. 광고로 올린 조회수가 섞였는지는 알 수 없습니다.</p></div>
+</main><script>/*DATA*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],f=n=>n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+"만":Math.round(n).toLocaleString(),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),mm=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+$("#sub").textContent=`${DAY} · 계정 ${A.length}개, 최근 릴스 ${A.reduce((s,a)=>s+a.bars.length,0)}개(고정해 둔 릴스 제외) · 혼자 보는 분석 자료`;
+$("#fm").innerHTML=F.map(r=>`<tr><td><b>${e(r[0])}</b></td><td>${e(r[1])}</td><td>${e(r[2])}</td></tr>`).join("");
+$("#tabs").innerHTML=V.map((v,i)=>`<button data-i="${i}">${e(v.u)} · ${f(v.p)}</button>`).join("");
+let tm=0;
+function show(i){const v=V[i];clearInterval(tm);tm=0;$$("#tabs button").forEach((b,j)=>b.classList.toggle("on",i==j));
+$("#deep").innerHTML=`<p class="k">${v.x} · 조회 ${f(v.p)} · 좋아요 ${f(v.l)} · 댓글 ${f(v.m)} · ${v.d}</p><h3 style="margin:0 0 14px;font-size:22px">${e(v.n)}</h3><div class="deep"><div><img class="fr" alt="지금 장면">${v.mp4?`<button class="mp">▶ 미디어 플레이어로 영상 보기</button>`:""}<p class="g"><a href="${v.url}" target="_blank">인스타에서 보기</a></p></div><div>
+<div class="tl">${v.acts.map(a=>`<div class="act" title="${e(a[2])}" style="left:${a[0]/v.L*100}%;width:${(a[1]-a[0])/v.L*100}%">${e(a[2])}</div>`).join("")}${v.cut.map(t=>`<i class="cut" style="left:${t/v.L*100}%"></i>`).join("")}<div class="ph"></div></div>
+<p class="g">작은 세로줄은 화면이 바뀌는 때입니다 (${v.cut.length}번). 타임라인을 누르거나 끌면 그 장면으로 갑니다.</p>
+<div class="tabs"><button class="pl">▶ 재생</button>${[.25,.5,1,1.5,2].map(r=>`<button class="sp" data-r="${r}">${r}배</button>`).join("")}</div><div class="now"></div>
+<h3 style="margin:14px 0 0">대본</h3>${v.tx.length?`<div class="tx">${v.tx.map((x,j)=>`<div class="ln" data-j="${j}"><b>${mm(x[0])}</b><span>${e(x[1])}</span></div>`).join("")}</div><p class="g">시간은 화면 자막에 맞춰 매긴 것이라 1초 안팎 어긋날 수 있습니다.</p>`:`<p class="g">대본이 없습니다. 말이 없거나 받지 않은 릴스입니다.</p>`}</div></div>
+<h3>왜 됐나</h3><ul>${v.why.map(w=>`<li>${e(w)}</li>`).join("")}</ul><div class="two"><div class="ok"><b>가져올 것</b><br>${e(v.use)}</div><div class="no"><b>가져오지 않을 것</b><br>${e(v.no)}</div></div>`;
+const tl=$(".tl"),ac=$$(".act"),ln=$$(".ln"),pl=$(".pl"),im=$(".fr");let la=-1,ls=-1,t=0,sp=1,vd=null;
+const src=n=>`장면/${v.c}_${String(n).padStart(3,"0")}.jpg`;
+const up=()=>{if(vd)t=Math.min(v.L-.05,vd.currentTime);else im.src=src(Math.min(v.fn,Math.floor(t*2)+1));$(".ph").style.left=t/v.L*100+"%";
+let k=v.acts.findIndex(a=>t<a[1]);if(k<0)k=v.acts.length-1;if(k!=la){la=k;const a=v.acts[k];ac.forEach((x,j)=>x.classList.toggle("on",j==k));$(".now").innerHTML=`<p class="k">${k+1}막 · ${e(a[2])} · ${mm(a[0])} ~ ${mm(a[1])}</p><h3>${e(a[3])}</h3><p>${e(a[4])}</p>`}
+if(ln.length){let q=0;v.tx.forEach((x,j)=>{if(x[0]<=t+.05)q=j});if(q!=ls){ls=q;ln.forEach((x,j)=>x.classList.toggle("on",j==q));const b=$(".tx"),r=ln[q];b.scrollTop=r.offsetTop-b.offsetTop-b.clientHeight/2+r.clientHeight/2}}};
+const stop=()=>{clearInterval(tm);tm=0;if(vd)vd.pause();pl.textContent="▶ 재생";up()};
+const go=x=>{t=Math.max(0,Math.min(v.L-.1,x));if(vd)vd.currentTime=t;up()};
+const at=x=>{const r=tl.getBoundingClientRect();go((x.clientX-r.left)/r.width*v.L)};
+tl.onpointerdown=x=>{tl.setPointerCapture(x.pointerId);at(x)};tl.onpointermove=x=>{if(x.buttons)at(x)};ln.forEach((x,j)=>x.onclick=()=>go(v.tx[j][0]));
+pl.onclick=()=>{if(tm)return stop();if(t>=v.L-.6)go(0);pl.textContent="❚❚ 멈춤";if(vd)vd.play().catch(()=>0);tm=setInterval(()=>{if(!pl.isConnected)return clearInterval(tm);if(vd){if(vd.ended)return stop()}else{t+=.1*sp;if(t>=v.L-.1){t=v.L-.1;return stop()}}up()},100)};
+if(v.mp4){const q=document.createElement("video");q.className="fr";q.playsInline=true;q.preload="auto";q.poster=src(1);q.onloadeddata=()=>{if(!im.isConnected||!q.videoWidth)return;q.currentTime=t;q.playbackRate=sp;vd=q;im.replaceWith(q);q.onclick=()=>pl.click();q.onseeked=up};q.src=v.c+".mp4";   // 탭에서 못 트는 곳이면 장면 사진 그대로
+$(".mp").onclick=async()=>{stop();const d=decodeURIComponent(location.pathname).replace(/[^/]*$/,""),r=await fetch("/__play?file="+encodeURIComponent(d+v.c+".mp4")).catch(()=>0);if(!r||!r.ok)$(".mp").textContent="열지 못했습니다"}}
+$$(".sp").forEach(b=>{b.classList.toggle("on",b.dataset.r=="1");b.onclick=()=>{sp=+b.dataset.r;if(vd)vd.playbackRate=sp;$$(".sp").forEach(z=>z.classList.toggle("on",z==b))}});up()}
+$("#tabs").onclick=x=>{if(x.target.dataset.i)show(+x.target.dataset.i)};if(V.length)show(0);
+$("#acc").innerHTML=A.map(a=>{const M=Math.log10(Math.max(10,a.bars[0][0])),m=Math.max(0,Math.log10(Math.max(1,a.bars[a.bars.length-1][0]))-.3);return `<div class="box"><b style="font-size:18px">${e(a.u)}</b> <span class="g">보통 ${f(a.med)}회</span><div class="bars">${a.bars.map((b,i)=>`<a class="${i<3?"t":""}" href="${b[1]}" target="_blank" title="${f(b[0])} · ${e(b[2])}" style="height:${Math.max(3,(Math.log10(Math.max(1,b[0]))-m)/(M-m||1)*100)}%"></a>`).join("")}</div><div class="cards">${a.cards.map(c=>`<a class="c ${c.g?"":"w"}" href="${c.u}" target="_blank">${c.img?`<img src="표지/${c.c}.jpg" alt="">`:""}<b>${f(c.p)}</b>${c.g?"잘된 것":"못된 것"} · ${c.r}배 · ${c.s}초<br>${e(c.t)}</a>`).join("")}</div></div>`}).join("");
+</script></body></html>

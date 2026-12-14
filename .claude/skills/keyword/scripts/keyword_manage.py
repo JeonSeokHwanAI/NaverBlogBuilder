@@ -189,6 +189,41 @@ def parent_of(kw, names):
     return best or None
 
 
+GENERIC = {"공략", "약점", "후기", "추천", "방법", "초보", "입문", "솔플", "솔로", "혼자", "대검", "무기", "세팅", "장비", "정리", "뜻", "가격"}
+
+
+def same_subject(names):
+    """같은 대상(몬스터·가게 등)을 조사한 키워드끼리 묶음 — [[키워드…]] (2026-12-08 사용자 「중첩되어 있는 키워드 … 하나로 합칠수는 없나?」)
+    거의 모든 키워드에 든 공통 앞말(「게임 이름」)과 흔한 꾸밈말(공략·약점…)은 묶는 근거로 쓰지 않는다.
+    「우드 투나」=「우드투나 공략」처럼 띄어쓰기만 다른 것도 같은 대상."""
+    names = list(dict.fromkeys(names))
+    if len(names) < 2:
+        return [[n] for n in names]
+    toks = {}
+    for k in names:
+        w = k.split()
+        toks[k] = {norm(x) for x in w} | {norm(w[i] + w[i + 1]) for i in range(len(w) - 1)}
+    common = {t for t in set().union(*toks.values()) if sum(t in norm(k) for k in names) > max(3, len(names) // 3)}
+    root = {k: k for k in names}
+
+    def find(k):
+        while root[k] != k:
+            root[k] = root[root[k]]
+            k = root[k]
+        return k
+    for a in names:
+        for t in toks[a]:
+            if len(t) < 2 or t in common or t in GENERIC or any(t in norm(g) for g in GENERIC if len(t) < len(norm(g))):
+                continue
+            for b in names:
+                if b != a and t in norm(b):
+                    root[find(b)] = find(a)
+    out = {}
+    for k in names:
+        out.setdefault(find(k), []).append(k)
+    return list(out.values())
+
+
 def tree(names, rank):
     """[(키워드, 깊이)] — 부모 바로 아래에 자식. rank 는 정렬 기준 함수"""
     par = {k: parent_of(k, names) for k in names}

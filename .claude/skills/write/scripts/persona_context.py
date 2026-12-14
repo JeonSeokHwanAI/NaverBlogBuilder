@@ -131,6 +131,11 @@ def main():
         *( [f"- 쓰지 않는 것: {', '.join(style['avoid'])}"] if style.get("avoid") else [] ),
         f"- 평균 길이: {style.get('average_length','')}",
         f"- 페르소나: {p.get('persona','')}",
+        # 앞 화에서 굳어진 꼴(작성자가 고쳐 준 것) — 글 쓸 때 바로 적용 (12-11 「패턴이 있구나 하면 json에 넣어놔야지」)
+        *( ["", f"## 글 뼈대 (skeleton, {p['skeleton'].get('근거','')})", *[f"- {x}" for x in p["skeleton"].get("순서", [])],
+            f"- 분량: {p['skeleton'].get('분량','')}",
+            "- 쓴 뒤 반드시: py -3 -X utf8 .claude/skills/write/scripts/pattern_check.py \"<글.md>\" → 앞 화와 같은 꼴인지·놓친 것 검수"] if p.get("skeleton") else [] ),
+        *( ["", "## 굳어진 꼴 (patterns, 그대로 적용)", *[f"- {x}" for x in p["patterns"]]] if p.get("patterns") else [] ),
         "",
         f"## 페르소나 상세 문서 ({b['context_file_path'] or '없음'})",
         b["context_file_text"] or "(없음)",
