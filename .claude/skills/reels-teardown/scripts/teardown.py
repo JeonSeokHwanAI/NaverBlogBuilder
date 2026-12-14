@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """릴스분석 — 인스타 계정의 릴스를 모아 잘된 것과 못된 것을 견준다 (2026-12-14). 자세한 순서는 SKILL.md.
 
-  teardown.py key                         토큰 파일이 없으면 만들고, 있으면 되는지와 남은 한도를 본다
+  teardown.py key [--make]                맨 먼저: Apify 토큰이 있나 (KEY_OK / KEY_NONE / KEY_BAD). --make = 빈 토큰 파일 만들기(토큰을 받은 뒤에만)
+  teardown.py link <릴스 주소> [--file 영상.mp4] [--name 이름]   Apify 없이 릴스 하나만 (조회수·견주기·대본 없음)
   teardown.py who 1 2 3                   릴스 갤러리 번호 → 계정 이름
   teardown.py fetch 계정1,계정2 [--n 30] [--name 이름] [--go]   --go 없으면 예상 금액만
   teardown.py prep <폴더> [--deep 코드,코드] [--no-script]      표지·영상·장면·대본, 장면표_*.jpg, 분석.json 틀
@@ -22,6 +23,9 @@ REEL, START, SCRIPT = 0.0026, 0.001, 0.048          # 무료 요금제 값 (2026
 OLD_DAYS = 5                                         # 올린 지 이만큼 안 된 것은 못된 쪽에서 뺌
 
 
+NONE = "KEY_NONE Apify 토큰 없음. 다른 방법으로 알아서 하지 말고 사용자에게 묻는다: 1) Apify 로 계정 분석  2) 릴스 링크 하나만 (SKILL.md 0단계)"
+
+
 def load(p): return json.loads(pathlib.Path(p).read_text(encoding="utf-8-sig"))
 def save(p, d): pathlib.Path(p).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -29,7 +33,7 @@ def save(p, d): pathlib.Path(p).write_text(json.dumps(d, ensure_ascii=False, ind
 def api(path, body=None):
     tok = (load(KEY).get("token") or "").strip() if KEY.exists() else ""
     if not tok:
-        sys.exit("토큰 없음 → teardown.py key")
+        sys.exit(NONE)
     r = urllib.request.Request("https://api.apify.com/v2/" + path, data=None if body is None else json.dumps(body).encode(),
                                headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
     try:
@@ -95,13 +99,45 @@ def pick(v, day):
 
 
 def cmd_key(a):
-    if not KEY.exists():
+    if a.make and not KEY.exists():
         KEY.parent.mkdir(exist_ok=True)
         KEY.write_text('{\n  "token": ""\n}\n', encoding="utf-8")
-    if not (load(KEY).get("token") or "").strip():
-        print(f"KEY_EMPTY {KEY}\nhttps://console.apify.com 가입(무료, 카드 없음) → Settings → API & Integrations → 토큰 복사 → token 칸에 넣고 저장")
+        print("KEY_FILE", KEY)
+        return
+    try:
+        tok = (load(KEY).get("token") or "").strip() if KEY.exists() else ""
+    except ValueError:
+        sys.exit("KEY_BAD config/apify.local.json 모양이 깨짐 (따옴표·괄호 확인)")
+    if not tok:
+        print(NONE)
         return
     print(f"KEY_OK 이번 달 남은 한도 {left():.2f}달러")
+
+
+def cmd_link(a):
+    """Apify 없이 릴스 하나: yt-dlp 로 공개 릴스의 영상·글·좋아요·댓글 수. 막히면 사용자가 준 영상 파일(--file)"""
+    import shutil
+    m = re.search(r"instagram\.com/(?:[\w.]+/)?(?:reels?|p)/([\w-]+)", a.url) or sys.exit("인스타 릴스 주소가 아님")
+    c, i = m.group(1), {}
+    url = f"https://www.instagram.com/reel/{c}/"
+    day = datetime.date.today()
+    tmp = BASE / f"{day:%Y%m%d}_{a.name or c}"
+    tmp.mkdir(parents=True, exist_ok=True)
+    mp4 = tmp / f"{c}.mp4"
+    try:
+        import yt_dlp
+        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "socket_timeout": 30, "retries": 2, "format": "b[ext=mp4]/b", "outtmpl": str(mp4)}) as y:
+            i = y.extract_info(url, download=not a.file)
+    except Exception as e:
+        print("링크로 못 받음:", str(e)[:200])
+    if a.file:
+        shutil.copy(a.file, mp4)
+    if not mp4.exists():
+        sys.exit("LINK_FAIL 인스타가 막았거나 비공개 릴스. 사용자에게 영상 파일을 받아 --file 로 다시 (로그인 정보를 받지 않는다)")
+    d = datetime.date.fromtimestamp(i["timestamp"]) if i.get("timestamp") else day
+    save(tmp / "수집.json", {"day": day.isoformat(), "mode": "link", "reels": [dict(c=c, u=i.get("channel") or "계정 모름", url=url, d=d.isoformat(), p=None,
+         l=i.get("like_count"), m=i.get("comment_count"), s=0, t=i.get("description") or "", img=i.get("thumbnail"), vid=None)]})
+    print(f"폴더 {tmp}\n{i.get('channel')} · 좋아요 {i.get('like_count')} · 댓글 {i.get('comment_count')} (조회수는 이 방법으로 못 받음)\n{(i.get('description') or '')[:600]}\n다음: prep")
 
 
 def cmd_who(a):
@@ -191,10 +227,11 @@ def cmd_prep(a):
     o = folder(a.folder)
     j = load(o / "수집.json")
     D = {x["c"]: x for x in j["reels"]}
-    G = groups(j["reels"])
+    G = groups(j["reels"]) if j.get("mode") != "link" else {"": j["reels"]}
     (o / "표지").mkdir(exist_ok=True)
     (o / "장면").mkdir(exist_ok=True)
-    for v in G.values():
+    link = j.get("mode") == "link"
+    for v in [] if link else G.values():
         for x in sum(pick(v, j["day"]), []):
             p = o / "표지" / f"{x['c']}.jpg"
             if not p.exists():
@@ -221,7 +258,7 @@ def cmd_prep(a):
             A["deep"].append(e)
         e.update(L=L, cut=cuts, fn=n)
         print(f"{c} {L}초 · 화면 바뀜 {len(cuts)}번 {cuts} · 장면표_{c}.jpg")
-    need = [] if a.no_script else [e["c"] for e in A["deep"] if not e["say"] and e["c"] in deep]
+    need = [] if a.no_script or link else [e["c"] for e in A["deep"] if not e["say"] and e["c"] in deep]
     if need:
         cost = START + sum(REEL + math.ceil(D[c]["s"] / 60) * SCRIPT for c in need)
         print(f"대본 {len(need)}개, 많아야 {cost:.2f}달러")
@@ -263,7 +300,8 @@ def cmd_build(a):
     o = folder(a.folder)
     j, A = load(o / "수집.json"), load(o / "분석.json")
     D = {x["c"]: x for x in j["reels"]}
-    G = groups(j["reels"])
+    link = j.get("mode") == "link"
+    G = {} if link else groups(j["reels"])
     first = lambda x, n: (x["t"].splitlines() or [""])[0][:n]
     acc = []
     for u, v in G.items():
@@ -279,8 +317,8 @@ def cmd_build(a):
         if e["acts"][0][0] != 0 or any(abs(p[1] - q[0]) > .05 for p, q in zip(e["acts"], e["acts"][1:])):
             sys.exit(f"{e['c']} 막 시간이 이어지지 않음")
         x = D[e["c"]]
-        med = statistics.median(y["p"] for y in G[x["u"]])
-        V.append({**{k: e[k] for k in ("c", "n", "L", "cut", "fn", "acts", "why", "use", "no")}, "u": x["u"], "x": f"평소의 {x['p'] / med:.0f}배", "p": x["p"], "l": x["l"], "m": x["m"],
+        tag = "릴스 하나만 봄 · 견준 릴스 없음" if link else f"평소의 {x['p'] / statistics.median(y['p'] for y in G[x['u']]):.0f}배"
+        V.append({**{k: e[k] for k in ("c", "n", "L", "cut", "fn", "acts", "why", "use", "no")}, "u": x["u"], "x": tag, "p": x["p"], "l": x["l"], "m": x["m"],
                   "d": x["d"], "url": x["url"], "mp4": (o / f"{e['c']}.mp4").exists(), "tx": lines(e.get("say", ""), e.get("at", []), e["L"])})
     js = lambda d: json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     h = TPL.read_text(encoding="utf-8").replace("/*DATA*/", f"const A={js(acc)},V={js(V)},F={js(A.get('formulas', []))},DAY={js(j['day'])};")
@@ -324,7 +362,8 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = ap.add_subparsers(dest="cmd", required=True)
-    s.add_parser("key")
+    p = s.add_parser("key"); p.add_argument("--make", action="store_true")
+    p = s.add_parser("link"); p.add_argument("url"); p.add_argument("--file"); p.add_argument("--name")
     p = s.add_parser("who"); p.add_argument("no", nargs="+")
     p = s.add_parser("fetch"); p.add_argument("accounts"); p.add_argument("--n", type=int, default=30); p.add_argument("--name"); p.add_argument("--go", action="store_true")
     p = s.add_parser("prep"); p.add_argument("folder"); p.add_argument("--deep"); p.add_argument("--no-script", action="store_true")

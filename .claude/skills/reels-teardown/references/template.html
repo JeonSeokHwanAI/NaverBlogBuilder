@@ -15,17 +15,17 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 
 video.fr{background:#000;border-radius:10px;display:block}img.fr{border-radius:10px;background:#000;display:block}
 .tx{max-height:330px;overflow-y:auto;border:1px solid #e7e2d8;border-radius:10px;margin-top:6px;background:#fff}.ln{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:6px 12px;cursor:pointer;align-items:start}.ln:hover{background:#f6f2ea}.ln b{color:#1a5fb4;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.ln.on{background:#fff0c2}
-.now{min-height:0}</style></head><body><main>
+.now{min-height:0}.one .cmp{display:none}</style></head><body><main>
 <h1>인스타 계정 뜯어보기</h1><p class="g" id="sub"></p>
 <h2>릴스 깊게 보기</h2><div class="tabs" id="tabs"></div><div class="box" id="deep"></div>
-<h2>계정별로 줄 세우기</h2><p class="g">막대 하나가 릴스 하나입니다. 빨간 막대는 위 3개이고, 누르면 인스타에서 열립니다. 차이가 커서 막대 높이는 줄여 그렸습니다(로그). 못된 3개는 올린 지 닷새 넘은 것 중에서 골랐습니다.</p><div id="acc"></div>
-<h2>써 볼 공식</h2><div class="box"><table><tr><th>공식</th><th>본 곳</th><th>못된 쪽은</th></tr><tbody id="fm"></tbody></table>
+<h2 class="cmp">계정별로 줄 세우기</h2><p class="g cmp">막대 하나가 릴스 하나입니다. 빨간 막대는 위 3개이고, 누르면 인스타에서 열립니다. 차이가 커서 막대 높이는 줄여 그렸습니다(로그). 못된 3개는 올린 지 닷새 넘은 것 중에서 골랐습니다.</p><div id="acc"></div>
+<h2 class="cmp">써 볼 공식</h2><div class="box cmp"><table><tr><th>공식</th><th>본 곳</th><th>못된 쪽은</th></tr><tbody id="fm"></tbody></table>
 <p class="g">아직 시험 전인 가설입니다. 광고로 올린 조회수가 섞였는지는 알 수 없습니다.</p></div>
 </main><script>/*DATA*/
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],f=n=>n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+"만":Math.round(n).toLocaleString(),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),mm=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
-$("#sub").textContent=`${DAY} · 계정 ${A.length}개, 최근 릴스 ${A.reduce((s,a)=>s+a.bars.length,0)}개(고정해 둔 릴스 제외) · 혼자 보는 분석 자료`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],f=n=>n==null?"모름":n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+"만":Math.round(n).toLocaleString(),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),mm=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+$("#sub").textContent=`${DAY} · ${A.length?`계정 ${A.length}개, 최근 릴스 ${A.reduce((s,a)=>s+a.bars.length,0)}개(고정해 둔 릴스 제외)`:"릴스 하나만 뜯어봄 · 다른 릴스와 견주지 않아 「왜 됐나」는 짐작"} · 혼자 보는 분석 자료`;if(!A.length)document.body.classList.add("one");
 $("#fm").innerHTML=F.map(r=>`<tr><td><b>${e(r[0])}</b></td><td>${e(r[1])}</td><td>${e(r[2])}</td></tr>`).join("");
-$("#tabs").innerHTML=V.map((v,i)=>`<button data-i="${i}">${e(v.u)} · ${f(v.p)}</button>`).join("");
+$("#tabs").innerHTML=V.map((v,i)=>`<button data-i="${i}">${e(v.u)}${v.p==null?"":" · "+f(v.p)}</button>`).join("");
 let tm=0;
 function show(i){const v=V[i];clearInterval(tm);tm=0;$$("#tabs button").forEach((b,j)=>b.classList.toggle("on",i==j));
 $("#deep").innerHTML=`<p class="k">${v.x} · 조회 ${f(v.p)} · 좋아요 ${f(v.l)} · 댓글 ${f(v.m)} · ${v.d}</p><h3 style="margin:0 0 14px;font-size:22px">${e(v.n)}</h3><div class="deep"><div><img class="fr" alt="지금 장면">${v.mp4?`<button class="mp">▶ 미디어 플레이어로 영상 보기</button>`:""}<p class="g"><a href="${v.url}" target="_blank">인스타에서 보기</a></p></div><div>
@@ -33,7 +33,7 @@ $("#deep").innerHTML=`<p class="k">${v.x} · 조회 ${f(v.p)} · 좋아요 ${f(v
 <p class="g">작은 세로줄은 화면이 바뀌는 때입니다 (${v.cut.length}번). 타임라인을 누르거나 끌면 그 장면으로 갑니다.</p>
 <div class="tabs"><button class="pl">▶ 재생</button>${[.25,.5,1,1.5,2].map(r=>`<button class="sp" data-r="${r}">${r}배</button>`).join("")}</div><div class="now"></div>
 <h3 style="margin:14px 0 0">대본</h3>${v.tx.length?`<div class="tx">${v.tx.map((x,j)=>`<div class="ln" data-j="${j}"><b>${mm(x[0])}</b><span>${e(x[1])}</span></div>`).join("")}</div><p class="g">시간은 화면 자막에 맞춰 매긴 것이라 1초 안팎 어긋날 수 있습니다.</p>`:`<p class="g">대본이 없습니다. 말이 없거나 받지 않은 릴스입니다.</p>`}</div></div>
-<h3>왜 됐나</h3><ul>${v.why.map(w=>`<li>${e(w)}</li>`).join("")}</ul><div class="two"><div class="ok"><b>가져올 것</b><br>${e(v.use)}</div><div class="no"><b>가져오지 않을 것</b><br>${e(v.no)}</div></div>`;
+<h3>${A.length?"왜 됐나":"눈에 띄는 점 (짐작)"}</h3><ul>${v.why.map(w=>`<li>${e(w)}</li>`).join("")}</ul><div class="two"><div class="ok"><b>가져올 것</b><br>${e(v.use)}</div><div class="no"><b>가져오지 않을 것</b><br>${e(v.no)}</div></div>`;
 const tl=$(".tl"),ac=$$(".act"),ln=$$(".ln"),pl=$(".pl"),im=$(".fr");let la=-1,ls=-1,t=0,sp=1,vd=null;
 const src=n=>`장면/${v.c}_${String(n).padStart(3,"0")}.jpg`;
 const up=()=>{if(vd)t=Math.min(v.L-.05,vd.currentTime);else im.src=src(Math.min(v.fn,Math.floor(t*2)+1));$(".ph").style.left=t/v.L*100+"%";
