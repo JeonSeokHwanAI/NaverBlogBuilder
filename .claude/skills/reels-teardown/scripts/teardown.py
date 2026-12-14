@@ -7,6 +7,7 @@
   teardown.py fetch 계정1,계정2 [--n 30] [--name 이름] [--go]   --go 없으면 예상 금액만
   teardown.py prep <폴더> [--deep 코드,코드] [--no-script]      표지·영상·장면·대본, 장면표_*.jpg, 분석.json 틀
   teardown.py build <폴더>                분석.json → index.html (틀 = references/template.html)
+  teardown.py home                        릴스분석 모음(이전 분석 전부 + 공식 장부) 다시 만들기. build·formula 때 저절로 됨
   teardown.py clean <폴더> [--apply]      다 본 영상(mp4)과 장면표만 지움, 장면·분석은 남김
   teardown.py formula list | add "공식" "본 곳" "못된 쪽" | result 번호 "써 본 곳과 결과"
 """
@@ -16,6 +17,7 @@ PROJ = pathlib.Path(__file__).resolve().parents[4]
 BASE = PROJ / "docs/90.reference/99.private/릴스뜯어보기"
 KEY = PROJ / "config/apify.local.json"
 TPL = pathlib.Path(__file__).resolve().parents[1] / "references/template.html"
+HOME = TPL.with_name("home.html")
 BOOK = BASE / "공식장부.json"
 GAL = PROJ / "docs/90.reference/92.clips/reels"
 ACTOR = "apify~instagram-reel-scraper"
@@ -86,7 +88,8 @@ def folder(x):
 def groups(d):
     g = {}
     for x in d:
-        g.setdefault(x["u"], []).append(x)
+        if x["p"] is not None:                                                   # 조회수 없는 릴스(따로 더한 것)는 줄 세우지 않음
+            g.setdefault(x["u"], []).append(x)
     for v in g.values():
         v.sort(key=lambda x: -x["p"])
     return g
@@ -114,30 +117,36 @@ def cmd_key(a):
     print(f"KEY_OK 이번 달 남은 한도 {left():.2f}달러")
 
 
-def cmd_link(a):
-    """Apify 없이 릴스 하나: yt-dlp 로 공개 릴스의 영상·글·좋아요·댓글 수. 막히면 사용자가 준 영상 파일(--file)"""
+def grab(c, o, file=None):
+    """릴스 하나를 yt-dlp 로 (값 없음, 조회수 없음). 영상은 o/{c}.mp4"""
     import shutil
-    m = re.search(r"instagram\.com/(?:[\w.]+/)?(?:reels?|p)/([\w-]+)", a.url) or sys.exit("인스타 릴스 주소가 아님")
-    c, i = m.group(1), {}
-    url = f"https://www.instagram.com/reel/{c}/"
-    day = datetime.date.today()
-    tmp = BASE / f"{day:%Y%m%d}_{a.name or c}"
-    tmp.mkdir(parents=True, exist_ok=True)
-    mp4 = tmp / f"{c}.mp4"
+    url, mp4, i = f"https://www.instagram.com/reel/{c}/", o / f"{c}.mp4", {}
     try:
         import yt_dlp
-        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "socket_timeout": 30, "retries": 2, "format": "b[ext=mp4]/b", "outtmpl": str(mp4)}) as y:
-            i = y.extract_info(url, download=not a.file)
+        with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "socket_timeout": 30, "retries": 2, "noprogress": True, "format": "b[ext=mp4]/b", "outtmpl": str(mp4)}) as y:
+            i = y.extract_info(url, download=not file)
     except Exception as e:
         print("링크로 못 받음:", str(e)[:200])
-    if a.file:
-        shutil.copy(a.file, mp4)
+    if file:
+        shutil.copy(file, mp4)
     if not mp4.exists():
+        return None
+    d = datetime.date.fromtimestamp(i["timestamp"]) if i.get("timestamp") else datetime.date.today()
+    return dict(c=c, u=i.get("channel") or "계정 모름", url=url, d=d.isoformat(), p=None, l=i.get("like_count"), m=i.get("comment_count"),
+                s=0, t=i.get("description") or "", img=i.get("thumbnail"), vid=None)
+
+
+def cmd_link(a):
+    """Apify 없이 릴스 하나: yt-dlp 로 공개 릴스의 영상·글·좋아요·댓글 수. 막히면 사용자가 준 영상 파일(--file)"""
+    m = re.search(r"instagram\.com/(?:[\w.]+/)?(?:reels?|p)/([\w-]+)", a.url) or sys.exit("인스타 릴스 주소가 아님")
+    c, day = m.group(1), datetime.date.today()
+    tmp = BASE / f"{day:%Y%m%d}_{a.name or c}"
+    tmp.mkdir(parents=True, exist_ok=True)
+    x = grab(c, tmp, a.file)
+    if not x:
         sys.exit("LINK_FAIL 인스타가 막았거나 비공개 릴스. 사용자에게 영상 파일을 받아 --file 로 다시 (로그인 정보를 받지 않는다)")
-    d = datetime.date.fromtimestamp(i["timestamp"]) if i.get("timestamp") else day
-    save(tmp / "수집.json", {"day": day.isoformat(), "mode": "link", "reels": [dict(c=c, u=i.get("channel") or "계정 모름", url=url, d=d.isoformat(), p=None,
-         l=i.get("like_count"), m=i.get("comment_count"), s=0, t=i.get("description") or "", img=i.get("thumbnail"), vid=None)]})
-    print(f"폴더 {tmp}\n{i.get('channel')} · 좋아요 {i.get('like_count')} · 댓글 {i.get('comment_count')} (조회수는 이 방법으로 못 받음)\n{(i.get('description') or '')[:600]}\n다음: prep")
+    save(tmp / "수집.json", {"day": day.isoformat(), "at": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "mode": "link", "reels": [x]})
+    print(f"폴더 {tmp}\n{x['u']} · 좋아요 {x['l']} · 댓글 {x['m']} (조회수는 이 방법으로 못 받음)\n{x['t'][:600]}\n다음: prep")
 
 
 def cmd_who(a):
@@ -151,13 +160,25 @@ def cmd_who(a):
                 acc[code(r.get("url"))] = r.get("account")
     inv = {str(v): k for k, v in n.items()}
     for x in a.no:
-        print(x, acc.get(inv.get(str(x))) or "못 찾음")
+        u = inv.get(str(x))
+        name = acc.get(code(u)) if u else None
+        if u and not name:   # 모을 때 계정 이름이 빠진 릴스 → 주소로 찾음 (값 없음)
+            try:
+                import yt_dlp
+                with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "socket_timeout": 20}) as y:
+                    name = y.extract_info(f"https://www.instagram.com/reel/{code(u)}/", download=False).get("channel")
+            except Exception as e:
+                print("  주소로도 못 찾음:", str(e)[:150])
+        print(x, name or "못 찾음", u or "")
 
 
 def cmd_fetch(a):
     us = [u.strip().lstrip("@") for u in a.accounts.split(",") if u.strip()]
     cost = START + len(us) * a.n * REEL
     print(f"계정 {len(us)}개 × {a.n}개 = 많아야 {cost:.2f}달러 · 남은 한도 {left():.2f}달러 (깊게 볼 때 대본 값 따로, 1분에 {SCRIPT}달러)")
+    for x in past():
+        if x["u"] in us:
+            print(f"  이전 분석 있음: {x['day']} {x['u']} 「{x['n']}」 {x['x']} → {x['o']}")
     if not a.go:
         print("예상만 봄. 하려면 --go")
         return
@@ -170,7 +191,7 @@ def cmd_fetch(a):
     day = datetime.date.today()
     o = BASE / f"{day:%Y%m%d}_{a.name or us[0]}"
     o.mkdir(parents=True, exist_ok=True)
-    save(o / "수집.json", {"day": day.isoformat(), "reels": d})
+    save(o / "수집.json", {"day": day.isoformat(), "at": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "reels": d})
     print("폴더", o)
     for u in us:
         v = groups(d).get(u)
@@ -244,6 +265,15 @@ def cmd_prep(a):
     deep = a.deep.split(",") if a.deep else [v[0]["c"] for v in G.values()]
     A = load(o / "분석.json") if (o / "분석.json").exists() else {"deep": [], "formulas": []}
     for c in deep:
+        if c not in D:                                                           # 최근 N개에 없는 릴스(갤러리 번호 등)는 하나만 따로
+            x = grab(c, o)
+            if not x:
+                print(c, "따로 못 받음")
+                continue
+            print(f"{c} 따로 더함 · {x['d']} · 좋아요 {x['l']} · 댓글 {x['m']} (조회수 없음)")
+            D[c] = x
+            j["reels"].append(x)
+            save(o / "수집.json", j)
         mp4 = o / f"{c}.mp4"
         if not mp4.exists():
             b = get(D[c]["vid"])
@@ -260,7 +290,7 @@ def cmd_prep(a):
         print(f"{c} {L}초 · 화면 바뀜 {len(cuts)}번 {cuts} · 장면표_{c}.jpg")
     need = [] if a.no_script or link else [e["c"] for e in A["deep"] if not e["say"] and e["c"] in deep]
     if need:
-        cost = START + sum(REEL + math.ceil(D[c]["s"] / 60) * SCRIPT for c in need)
+        cost = START + sum(REEL + max(1, math.ceil(next(e["L"] for e in A["deep"] if e["c"] == c) / 60)) * SCRIPT for c in need)
         print(f"대본 {len(need)}개, 많아야 {cost:.2f}달러")
         for x in run({"username": [D[c]["url"] for c in need], "resultsLimit": 1, "includeTranscript": True}, math.ceil(cost * 100 + 1) / 100):
             for e in A["deep"]:
@@ -296,6 +326,49 @@ def lines(say, at, L):
     return out
 
 
+def tag_of(x, G, link):
+    v = G.get(x["u"])
+    if link:
+        return "릴스 하나만 봄 · 견준 릴스 없음"
+    if x["p"] is None:
+        return f"따로 더한 릴스 · 좋아요가 최근 릴스 보통의 {(x['l'] or 0) / max(1, statistics.median(y['l'] for y in v)):.0f}배" if v else "따로 더한 릴스"
+    return f"평소의 {x['p'] / statistics.median(y['p'] for y in v):.0f}배"
+
+
+def when(o):
+    """릴스를 모은 시각 = 모음의 순서 기준 (최근이 맨 앞)"""
+    j = load(o / "수집.json") if (o / "수집.json").exists() else {}
+    return j.get("at") or j.get("day", "")
+
+
+def past():
+    """지금까지 분석한 릴스 (새것부터). 폴더마다 수집.json·분석.json 을 읽음"""
+    out = []
+    for o in sorted(BASE.glob("*/"), key=when, reverse=True) if BASE.exists() else []:
+        if not all((o / n).exists() for n in ("수집.json", "분석.json", "index.html")):
+            continue
+        j, A = load(o / "수집.json"), load(o / "분석.json")
+        link = j.get("mode") == "link"
+        D, G = {x["c"]: x for x in j["reels"]}, {} if link else groups(j["reels"])
+        for e in A["deep"]:
+            x = D.get(e["c"])
+            if not x or not e.get("n"):
+                continue
+            im = next((p for p in (o / "표지" / f"{e['c']}.jpg", o / "장면" / f"{e['c']}_001.jpg") if p.exists()), None)
+            out.append(dict(c=e["c"], o=o.name, day=when(o), u=x["u"], n=e["n"], x=tag_of(x, G, link), p=x["p"], l=x["l"], d=x["d"], s=round(e["L"]),
+                            use=e["use"], img=im.relative_to(BASE).as_posix() if im else ""))
+    return out
+
+
+def cmd_home(a=None):
+    """릴스분석 모음 = 공식 장부 + 지금까지 분석한 릴스 카드 (릴스샘플 갤러리와 따로)"""
+    BASE.mkdir(parents=True, exist_ok=True)
+    js = lambda d: json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    V, B = past(), load(BOOK) if BOOK.exists() else []
+    (BASE / "index.html").write_text(HOME.read_text(encoding="utf-8").replace("/*DATA*/", f"const V={js(V)},B={js(B)};"), encoding="utf-8")
+    print(f"모음 {(BASE / 'index.html').relative_to(PROJ).as_posix()} · 분석한 릴스 {len(V)}개 · 공식 {len(B)}개")
+
+
 def cmd_build(a):
     o = folder(a.folder)
     j, A = load(o / "수집.json"), load(o / "분석.json")
@@ -317,13 +390,14 @@ def cmd_build(a):
         if e["acts"][0][0] != 0 or any(abs(p[1] - q[0]) > .05 for p, q in zip(e["acts"], e["acts"][1:])):
             sys.exit(f"{e['c']} 막 시간이 이어지지 않음")
         x = D[e["c"]]
-        tag = "릴스 하나만 봄 · 견준 릴스 없음" if link else f"평소의 {x['p'] / statistics.median(y['p'] for y in G[x['u']]):.0f}배"
+        tag = tag_of(x, G, link)
         V.append({**{k: e[k] for k in ("c", "n", "L", "cut", "fn", "acts", "why", "use", "no")}, "u": x["u"], "x": tag, "p": x["p"], "l": x["l"], "m": x["m"],
                   "d": x["d"], "url": x["url"], "mp4": (o / f"{e['c']}.mp4").exists(), "tx": lines(e.get("say", ""), e.get("at", []), e["L"])})
     js = lambda d: json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     h = TPL.read_text(encoding="utf-8").replace("/*DATA*/", f"const A={js(acc)},V={js(V)},F={js(A.get('formulas', []))},DAY={js(j['day'])};")
     (o / "index.html").write_text(h, encoding="utf-8")
     print("만듦", (o / "index.html").relative_to(PROJ).as_posix())
+    cmd_home()
 
 
 def cmd_clean(a):
@@ -354,6 +428,7 @@ def cmd_formula(a):
     if a.op != "list":
         BASE.mkdir(parents=True, exist_ok=True)
         save(BOOK, B)
+        cmd_home()
     for x in B:
         print(f"{x['no']}. {x['f']} | 본 곳: {x['good']} | 못된 쪽: {x['bad']} | 써 본 결과: {' / '.join(x['used']) or '아직'}")
 
@@ -368,6 +443,7 @@ if __name__ == "__main__":
     p = s.add_parser("fetch"); p.add_argument("accounts"); p.add_argument("--n", type=int, default=30); p.add_argument("--name"); p.add_argument("--go", action="store_true")
     p = s.add_parser("prep"); p.add_argument("folder"); p.add_argument("--deep"); p.add_argument("--no-script", action="store_true")
     p = s.add_parser("build"); p.add_argument("folder")
+    s.add_parser("home")
     p = s.add_parser("clean"); p.add_argument("folder"); p.add_argument("--apply", action="store_true")
     p = s.add_parser("formula"); p.add_argument("op", choices=["list", "add", "result"]); p.add_argument("rest", nargs="*")
     a = ap.parse_args()

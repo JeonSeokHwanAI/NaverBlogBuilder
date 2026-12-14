@@ -27,8 +27,10 @@ REELS = "docs/90.reference/92.clips/reels/index.html"
 CRAFT = "docs/90.reference/97.guides/포토크래프트_견본.html"
 KEYWORD = "docs/30.output/33.reports/keywords/키워드목록.html"
 MOTION = "docs/90.reference/97.guides/motion/motion.html"
+TEARDOWN = "docs/90.reference/99.private/릴스뜯어보기/index.html"   # 없으면 reels-teardown 의 teardown.py home
 ALIASES = {
     "인스타샘플": REELS, "릴스샘플": REELS, "릴스갤러리": REELS, "릴스참고갤러리": REELS,
+    "릴스분석": TEARDOWN, "릴스분석모음": TEARDOWN, "릴스분석보기": TEARDOWN, "공식장부": TEARDOWN,
     "포토크래프트견본": CRAFT,
     "키워드목록": KEYWORD,
     "모션견본": MOTION,

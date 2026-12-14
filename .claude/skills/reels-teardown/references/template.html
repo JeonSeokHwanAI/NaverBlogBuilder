@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 video.fr{background:#000;border-radius:10px;display:block}img.fr{border-radius:10px;background:#000;display:block}
 .tx{max-height:330px;overflow-y:auto;border:1px solid #e7e2d8;border-radius:10px;margin-top:6px;background:#fff}.ln{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:6px 12px;cursor:pointer;align-items:start}.ln:hover{background:#f6f2ea}.ln b{color:#1a5fb4;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.ln.on{background:#fff0c2}
 .now{min-height:0}.one .cmp{display:none}</style></head><body><main>
-<h1>인스타 계정 뜯어보기</h1><p class="g" id="sub"></p>
+<p class="g"><a href="../index.html">← 릴스분석 모음 (이전 분석 · 공식 장부)</a></p><h1>인스타 계정 뜯어보기</h1><p class="g" id="sub"></p>
 <h2>릴스 깊게 보기</h2><div class="tabs" id="tabs"></div><div class="box" id="deep"></div>
 <h2 class="cmp">계정별로 줄 세우기</h2><p class="g cmp">막대 하나가 릴스 하나입니다. 빨간 막대는 위 3개이고, 누르면 인스타에서 열립니다. 차이가 커서 막대 높이는 줄여 그렸습니다(로그). 못된 3개는 올린 지 닷새 넘은 것 중에서 골랐습니다.</p><div id="acc"></div>
 <h2 class="cmp">써 볼 공식</h2><div class="box cmp"><table><tr><th>공식</th><th>본 곳</th><th>못된 쪽은</th></tr><tbody id="fm"></tbody></table>
@@ -47,6 +47,6 @@ pl.onclick=()=>{if(tm)return stop();if(t>=v.L-.6)go(0);pl.textContent="❚❚ �
 if(v.mp4){const q=document.createElement("video");q.className="fr";q.playsInline=true;q.preload="auto";q.poster=src(1);q.onloadeddata=()=>{if(!im.isConnected||!q.videoWidth)return;q.currentTime=t;q.playbackRate=sp;vd=q;im.replaceWith(q);q.onclick=()=>pl.click();q.onseeked=up};q.src=v.c+".mp4";   // 탭에서 못 트는 곳이면 장면 사진 그대로
 $(".mp").onclick=async()=>{stop();const d=decodeURIComponent(location.pathname).replace(/[^/]*$/,""),r=await fetch("/__play?file="+encodeURIComponent(d+v.c+".mp4")).catch(()=>0);if(!r||!r.ok)$(".mp").textContent="열지 못했습니다"}}
 $$(".sp").forEach(b=>{b.classList.toggle("on",b.dataset.r=="1");b.onclick=()=>{sp=+b.dataset.r;if(vd)vd.playbackRate=sp;$$(".sp").forEach(z=>z.classList.toggle("on",z==b))}});up()}
-$("#tabs").onclick=x=>{if(x.target.dataset.i)show(+x.target.dataset.i)};if(V.length)show(0);
+$("#tabs").onclick=x=>{if(x.target.dataset.i)show(+x.target.dataset.i)};if(V.length)show(Math.max(0,V.findIndex(v=>"#"+v.c==location.hash)));
 $("#acc").innerHTML=A.map(a=>{const M=Math.log10(Math.max(10,a.bars[0][0])),m=Math.max(0,Math.log10(Math.max(1,a.bars[a.bars.length-1][0]))-.3);return `<div class="box"><b style="font-size:18px">${e(a.u)}</b> <span class="g">보통 ${f(a.med)}회</span><div class="bars">${a.bars.map((b,i)=>`<a class="${i<3?"t":""}" href="${b[1]}" target="_blank" title="${f(b[0])} · ${e(b[2])}" style="height:${Math.max(3,(Math.log10(Math.max(1,b[0]))-m)/(M-m||1)*100)}%"></a>`).join("")}</div><div class="cards">${a.cards.map(c=>`<a class="c ${c.g?"":"w"}" href="${c.u}" target="_blank">${c.img?`<img src="표지/${c.c}.jpg" alt="">`:""}<b>${f(c.p)}</b>${c.g?"잘된 것":"못된 것"} · ${c.r}배 · ${c.s}초<br>${e(c.t)}</a>`).join("")}</div></div>`}).join("");
 </script></body></html>

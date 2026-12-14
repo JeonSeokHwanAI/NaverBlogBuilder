@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>릴스분석 모음</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f4;color:#222;font:16px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1180px;margin:auto;padding:28px 20px 80px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:36px 0 12px}.g{color:#6b6760;font-size:14px;margin:4px 0}
+input{font:inherit;width:100%;padding:10px 14px;border:1px solid #d9d3c7;border-radius:10px;background:#fff;margin-top:14px}
+.box{background:#fff;border:1px solid #e7e2d8;border-radius:12px;padding:8px 18px;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid #eee7da}tr:last-child td{border:0}th{color:#6b6760;font-size:13px;font-weight:400}.w{color:#8b857a}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}.c{display:block;background:#fff;border:1px solid #e7e2d8;border-radius:12px;overflow:hidden;color:#222;text-decoration:none;font-size:14px}.c:hover{border-color:#b0203a}
+.c img,.c i{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ddd}.c div{padding:12px 14px 14px}.c b{display:block;font-size:16px;line-height:1.4;margin:2px 0 6px}.k{color:#b0203a;font-size:13px;font-weight:700}.u{border-top:1px solid #eee7da;margin:8px 0 0;padding-top:8px}
+</style></head><body><main><h1>릴스분석 모음</h1><p class="g" id="sub"></p><input id="q" placeholder="찾기: 계정 · 첫마디 · 공식 · 가져올 것">
+<h2>분석한 릴스 <span class="g">최근에 분석한 것부터</span></h2><div class="cards" id="v"></div><h2>공식 장부</h2><div class="box"><table><tr><th>#</th><th>공식</th><th>본 곳</th><th>못된 쪽은</th><th>써 본 결과</th></tr><tbody id="b"></tbody></table></div>
+</main><script>/*DATA*/
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),f=n=>n>=1e4?(n/1e4).toFixed(n>=1e5?0:1)+"만":Number(n||0).toLocaleString();
+$("#sub").textContent=`분석한 릴스 ${V.length}개 · 계정 ${new Set(V.map(v=>v.u)).size}개 · 공식 ${B.length}개 · 혼자 보는 자료`;
+const draw=()=>{const q=$("#q").value.trim().toLowerCase(),ok=o=>!q||JSON.stringify(Object.values(o)).toLowerCase().includes(q),a=V.filter(ok),b=B.filter(ok);
+$("#v").innerHTML=a.map(v=>`<a class="c" href="${encodeURIComponent(v.o)}/index.html#${v.c}">${v.img?`<img loading="lazy" src="${v.img.split("/").map(encodeURIComponent).join("/")}" alt="">`:"<i></i>"}<div><span class="k">${v.p==null?"좋아요 "+f(v.l):"조회 "+f(v.p)}</span><b>${e(v.n)}</b>@${e(v.u)} · ${v.s}초<br><span class="g">${e(v.x)}<br>${v.day} 분석</span><p class="u">${e(v.use)}</p></div></a>`).join("")||`<p class="g">${V.length?"찾는 것이 없습니다.":"아직 분석한 릴스가 없습니다. 「릴스분석 계정이름」이라고 하면 여기에 쌓입니다."}</p>`;
+$("#b").innerHTML=b.map(x=>`<tr><td>${x.no}</td><td><b>${e(x.f)}</b></td><td>${e(x.good)}</td><td>${e(x.bad)}</td><td class="${x.used.length?"":"w"}">${e(x.used.join(" / ")||"아직")}</td></tr>`).join("")||`<tr><td colspan="5" class="w">없음</td></tr>`};
+$("#q").oninput=draw;draw();
+</script></body></html>
